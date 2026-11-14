@@ -12,7 +12,7 @@ for(const [,src] of html.matchAll(/<script src="([^"]+)"/g)){
  const filename=path.resolve(__dirname,src.split('?')[0]);
  vm.runInContext(fs.readFileSync(filename,'utf8'),context,{filename});
 }
-vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMatch,renderDetail,renderRuleDetail,renderExpressionDetail,analyzeForgeTerm,buildPronunciation,displayUses,normalizeHeadword,setTheme}',context);
+vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMatch,renderDetail,renderRuleDetail,renderExpressionDetail,applyExpressionFilters,analyzeForgeTerm,buildPronunciation,displayUses,normalizeHeadword,setTheme}',context);
 (async()=>{
  const api=context.appTest;
  assert.equal(document.documentElement.dataset.theme,'dark');
@@ -191,5 +191,63 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  api.renderDetail(api.findBestLexiconMatch('Morl'));
  page=elements.get('detailView').innerHTML;
  assert.doesNotMatch(page,/<p class="sense-meaning">Mountain; stone; endurance; the unchanging past<\/p>/);
+ // App cleanup: query punctuation must not hide known expressions.
+ for(const query of ["Lia'ser",'Lia‘ser','Lia’ser',"Reth'thal",'Reth‘thal']){
+   elements.get('expressionSearchInput').value=query;
+   elements.get('expressionTypeFilter').value='ALL';
+   elements.get('expressionNationFilter').value='ALL';
+   api.applyExpressionFilters();
+   assert.ok(api.state.filteredExpressions.some(entry=>api.normalizeHeadword(entry.celan_expression)===api.normalizeHeadword(query)),`apostrophe query cannot find expression: ${query}`);
+ }
+ const proposed=api.state.expressions.find(entry=>entry.expression_id==='EX-APP-KADREN-0001');
+ api.renderExpressionDetail(proposed);
+ assert.match(elements.get('expressionDetailView').innerHTML,/Provisional wording/);
+ const canonWithReview=api.state.expressions.find(entry=>entry.celan_expression==="Lian'lia");
+ api.renderExpressionDetail(canonWithReview);
+ assert.doesNotMatch(elements.get('expressionDetailView').innerHTML,/Provisional wording/,'source review flags alone must not relabel a Canon expression');
+ for(const id of ['ilinor','melen','vellian','vaneshem']){
+   api.renderDetail(api.state.groupedEntries.find(group=>group.id===id));
+   assert.doesNotMatch(elements.get('detailView').innerHTML,/<h3>Morphology<\/h3>|perhaps|Hypothetical|Suggests/i,`${id} still teaches a conjectural origin as settled morphology`);
+ }
+ for(const id of ['aen-','bel-','dren-','kel-','krez-','lian-','morl-','rath-','rin-','ser-','shal-','shara-','var-','vok-','zhir-','ven','thalaneshen','morlak','velrin']){
+   api.renderDetail(api.state.groupedEntries.find(group=>group.id===id));
+   assert.doesNotMatch(elements.get('detailView').innerHTML,/Conceptual layer preserved|no resolution applied|no merge or correction applied|unchanged;|general; unchanged/i,`${id} exposes editing history`);
+ }
+ for(const id of ['reth- / rethvok-','terra- / terra-']){
+   const group=api.state.groupedEntries.find(group=>group.id===id);
+   api.renderDetail(group);
+   const detail=elements.get('detailView').innerHTML;
+   assert.match(detail,/class="combining-forms"/);
+   assert.equal((detail.match(/<dt>/g)||[]).length,2,'each combining form needs its own definition');
+   assert.ok(detail.includes(group.override.displayLabel));
+   for(const form of group.override.combiningForms){
+     assert.ok(api.findBestLexiconMatch(form.headword),`combining form points to missing headword: ${form.headword}`);
+   }
+ }
+ const aenFamily=api.state.familyIndex.get('aen-');
+ assert.ok(aenFamily.relatedEntries.some(entry=>entry.id==='rinaen'),'Rinaen explicitly contains the Aen root and must remain in its family');
+ const eshFamily=api.state.familyIndex.get('esh');
+ for(const id of ['drenesh','xaresh','zunesh','terraesh'])assert.ok(eshFamily.relatedEntries.some(entry=>entry.id===id),`${id} explicitly contains the sky/air root`);
+ for(const id of ['drenvokesh','pralvokesh','zhivokesh']){
+   assert.ok(!eshFamily.relatedEntries.some(entry=>entry.id===id),`${id} must use the relational suffix family`);
+   assert.ok(api.state.familyIndex.get('-esh').relatedEntries.some(entry=>entry.id===id));
+   assert.ok(api.state.familyIndex.get(id).components.some(part=>part.id==='suffix:esh'&&part.target==='-esh'));
+ }
+ assert.equal(api.displayUses(api.findBestLexiconMatch('Alor'))[0].type,'Verb');
+ assert.equal(api.displayUses(api.findBestLexiconMatch('Bros'))[0].type,'Noun');
+ assert.ok(api.findEnglishMatches(api.findBestLexiconMatch('Awek'),'water source').length);
+ assert.ok(api.findEnglishMatches(api.findBestLexiconMatch('Zhaelor'),'blooming season').length);
+ api.renderDetail(api.findBestLexiconMatch('Seraen'));
+ page=elements.get('detailView').innerHTML;
+ assert.match(page,/seraen I an Thal\./);
+ assert.match(page,/I trust in balance\./);
+ assert.doesNotMatch(page,/Nys.aleth/);
+ assert.match(page,/aria-label="Play seraen I an Thal\."/);
+ assert.match(page,/PE-S4A-0004%20-%20seraen%20I%20an%20Thal\.mp3/,'the approved replacement recording must be attached');
+ api.renderDetail(api.findBestLexiconMatch('Harven'));
+ assert.match(elements.get('detailView').innerHTML,/Habitat: Ohnosha Forest\nDescription:/);
+ api.renderRuleDetail(phoneticGuide);
+ assert.match(elements.get('ruleDetailView').innerHTML,/Vokathal/);
+ assert.doesNotMatch(elements.get('ruleDetailView').innerHTML,/Vokathar|an euphonic choice/);
  console.log('PASS: approved sources load and dictionary lookup, family links, examples, grammar, expressions, and Phrase Builder inputs remain available.');
 })().catch(error=>{console.error(error);process.exit(1)});

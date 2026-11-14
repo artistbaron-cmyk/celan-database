@@ -713,6 +713,23 @@ input, select {
 
 .sense-usage {
   margin-top: 8px !important;
+  white-space: pre-line;
+}
+
+.combining-forms {
+  margin: 0;
+}
+
+.combining-forms > div + div {
+  margin-top: 16px;
+}
+
+.combining-forms dt {
+  font-weight: 700;
+}
+
+.combining-forms dd {
+  margin: 4px 0 0;
 }
 
 .family-links {

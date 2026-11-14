@@ -42,3 +42,18 @@ node dictionary/edit_rebuild.test.cjs
 `../exports/dictionary_entries.csv` is a generated spreadsheet export. The app does **not** read it. It has one row per visible meaning. Its five preview slots contain ordinary sentence examples appropriate to that row: meaning-linked examples on their own row, plus unassigned word-level examples once on the first row. Each preview includes its `sense_id` if it has one. The count columns distinguish meaning-linked sentences, unassigned sentences, phrases, idioms, and related examples. `example_count` is the total number of direct placements, including phrases, idioms, and teaching illustrations; it repeats on every meaning row for that headword. The full set of examples remains in `dictionary_examples.csv`.
 
 The app's layout and interaction code are `../index.html`, `../styles.css`, and `../script.js`.
+
+## Learner display details
+
+`override_json.displayLabel` can give an existing record a clearer displayed title
+without changing its ID or old links. `override_json.combiningForms` separates a
+record's combining forms into individual definitions; each item has `form`,
+`meaning`, and an existing dictionary `headword` to link to. These fields do not
+make the forms interchangeable aliases.
+
+Usage notes may contain line breaks, for example separate Habitat, Description,
+and Cultural role lines. The app preserves those line breaks in the word page.
+
+Expressions with `canon_status=Proposed` display a Provisional wording label in
+the index and detail page. An older ambiguity or terminology-review flag on a
+Canon expression does not by itself make the expression provisional.

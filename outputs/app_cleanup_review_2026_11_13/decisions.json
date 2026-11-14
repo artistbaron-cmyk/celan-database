@@ -1,0 +1,1092 @@
+{
+  "scope": "App only; feedback, no content changes",
+  "counts": {
+    "Update": 47,
+    "No app change": 53,
+    "Optional polish": 8,
+    "Review": 24,
+    "Product decision": 3
+  },
+  "decisions": [
+    {
+      "verdict": "Update",
+      "feedback": "The editing note is visible, including “no resolution applied.” Remove the process history; explain the existing speaking/breathing and complementizer uses only if that helps a learner.",
+      "number": 1,
+      "entry": "Aen-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "“Conceptual layer preserved” is visible and teaches nothing. Remove it; retain the definition and family links.",
+      "number": 2,
+      "entry": "Bel-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Remove the visible record-creation/process note. Explain any actual water-related combining use in ordinary language instead.",
+      "number": 3,
+      "entry": "Dren-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Remove the visible “Conceptual layer preserved” note. No change to the word itself is indicated.",
+      "number": 4,
+      "entry": "Esh-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The audit/refinement note is visible. Replace it with a concrete explanation of the existing Aen/Kel distinction; do not imply that the underlying words must be merged.",
+      "number": 5,
+      "entry": "Kel-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The editing-history note is visible. The app already teaches Krezthal/Krezathal as euphonic alternatives; use that learner explanation if a note is needed.",
+      "number": 6,
+      "entry": "Krez-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Remove the visible preservation/Volume 4 note. An explanation of the existing Lian/Lianeth relationship would be useful only if stated directly.",
+      "number": 7,
+      "entry": "Lian-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Replace the visible source-linking commentary with a learner explanation of the root or its sound-smoothing example.",
+      "number": 8,
+      "entry": "Morl-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted Nor- refinement note belongs to a hidden sense. The current display does not show it. Keep this separate from the genuinely visible notes in the neighboring rows.",
+      "number": 9,
+      "entry": "Nor-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Remove the visible “Conceptual layer preserved” note. The established crafting meaning can stay.",
+      "number": 10,
+      "entry": "Pralaen-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Remove the visible “no resolution applied” commentary. Explain the existing enemy/conditional uses without implying a new lexical decision.",
+      "number": 11,
+      "entry": "Rath-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Remove the visible statement about what an earlier edit changed. Retain useful guidance about Rin and identity if it can be expressed directly.",
+      "number": 12,
+      "entry": "Rin-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Remove the visible refinement/audit note. A direct explanation of the friend, with, and and uses would help more.",
+      "number": 13,
+      "entry": "Ser-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Remove the visible preservation/non-replacement commentary. Keep the current senses.",
+      "number": 14,
+      "entry": "Shal-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Remove the visible “Conceptual layer preserved” note. No spelling or meaning change is established.",
+      "number": 15,
+      "entry": "Shara-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Replace the visible source-linking note with a direct distinction between the current verb and prepositional uses, if needed.",
+      "number": 16,
+      "entry": "Var-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Remove the visible “no merge or correction applied” note. Any unity/betrayal distinction requires an actual usage explanation rather than editing history.",
+      "number": 17,
+      "entry": "Vok-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The comparison/audit note is visible. Explain the existing distinctions between Bel, Ohm, and Zhir only where the app supplies enough support; remove the process wording.",
+      "number": 18,
+      "entry": "Zhir-",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The correction history is visible. Replace it with “Place Ven between number forms to mean minus,” following the app’s number lesson.",
+      "number": 19,
+      "entry": "Ven",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The speculative -em explanation is visible, including “perhaps.” Keep the established word and meaning; remove the guess or clearly label it as a possible origin.",
+      "number": 20,
+      "entry": "Vaneshem",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Keep the useful fact that Kora introduces a reason clause. Remove “might need careful handling”; any clause pattern shown as guidance should be settled and illustrated.",
+      "number": 21,
+      "entry": "Kora",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Two competing etymologies are visible in the usage note even though the morphology box is hidden. Remove that unresolved analysis from ordinary usage guidance; do not choose an origin automatically.",
+      "number": 22,
+      "entry": "Thalaneshen",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The uncertain Vel gloss is visible. Keep the current quality/value meaning and replace the speculative note with useful usage guidance, or label the origin as tentative.",
+      "number": 23,
+      "entry": "Vellian",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The hypothetical Vaaranor derivation is visible. Retain the verb and its example; remove or label the conjecture. This does not justify creating a Vaaranor entry.",
+      "number": 24,
+      "entry": "Vaaranoraen",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The “hypothetical kel (arrive)” claim is visible, while the app’s Kel entry records speaking/naming/text uses. Remove or label that conjecture; do not teach arrive as an established Kel sense.",
+      "number": 25,
+      "entry": "Vaar'kelaen",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Optional polish",
+      "feedback": "These three entries are sparse, but “Legendary Figure” and “Mythic / Rumored” can be intentional. Add a distinguishing description if established information is available; do not invent lore or hide them solely because the beings are uncertain.",
+      "number": 26,
+      "entry": "Zhenlor / Zharak / Lorynth",
+      "issue": "Placeholder definition",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The speculative Ilin + -or wording really appears in Morphology. Present it as a possible origin, or omit that analysis until settled. The quantifier meaning and examples can remain.",
+      "number": 27,
+      "entry": "Ilinor",
+      "issue": "Uncertain etymology shown publicly",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The speculative Mel- + -en wording appears in Morphology. Separate possible etymology from the established many/much meaning; do not turn a guess into a rule.",
+      "number": 28,
+      "entry": "Melen",
+      "issue": "Uncertain etymology shown publicly",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The uncertainty and whole-word definition contaminate the visible component glosses. Shorten each gloss and label unresolved origin separately. This overlaps #23 and #84.",
+      "number": 29,
+      "entry": "Vellian",
+      "issue": "Uncertain etymology shown publicly",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The parenthetical speculation is visible. The expression already has a Verdalris tag, so a new nation assignment is not needed to remove the editorial aside. Preserve or review the existing tag separately.",
+      "number": 30,
+      "entry": "Aen Terra Thal-ka.",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The parenthetical speculation is visible. The expression already has a Nivveil tag. Remove the aside without arbitrarily choosing a different nation.",
+      "number": 31,
+      "entry": "Lorin Dren Morl.",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "The app includes this expression with merged “Approved / Needs Human Review” metadata. Reconcile which meaning/use the review concerns. A merged source-review status alone does not prove the expression is invalid or require hiding it.",
+      "number": 32,
+      "entry": "Lian'lia",
+      "issue": "Published while marked for review",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "The expression is visible and its review reason is terminology overlap. Review the idiom as a whole, then reconcile its status. The audit supplies no evidence that the translation itself is wrong. The separate homepage was outside this app review.",
+      "number": 33,
+      "entry": "Verka an dral!",
+      "issue": "Published while marked for review",
+      "tracker_severity": "High"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Standardize the displayed apostrophe consistently, preserving the existing identity and links. The dictionary already normalizes curly apostrophes, so the claimed dictionary-search break is overstated; Expressions search currently uses literal text and would benefit from the same normalization.",
+      "number": 34,
+      "entry": "Lia‘ser",
+      "issue": "Curly apostrophe in headword",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Use consistent apostrophes in the dictionary and expression display, and normalize expression queries. Dictionary lookup already handles this character; avoid unnecessary ID changes or broken old links.",
+      "number": 35,
+      "entry": "Reth‘thal",
+      "issue": "Curly apostrophe in headword",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 36,
+      "entry": "Dresh",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 37,
+      "entry": "Gora",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 38,
+      "entry": "Gorm",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 39,
+      "entry": "Hir",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 40,
+      "entry": "Mara",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 41,
+      "entry": "Naku",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 42,
+      "entry": "Nderu",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 43,
+      "entry": "Njor",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 44,
+      "entry": "Noka",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The Phelvin note is visible. Keep the useful warm/herbal-drink guidance and remove “approved food use.” A list of derived words is unnecessary here.",
+      "number": 45,
+      "entry": "Phelvin",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 46,
+      "entry": "Rema",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 47,
+      "entry": "Sadar",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 48,
+      "entry": "Saren",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 49,
+      "entry": "Sora",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 50,
+      "entry": "Sura",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 51,
+      "entry": "Tash",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The quoted wording exists only in a hidden sense. It is excluded from the current word page and search index. Do not add a public Builds list merely to “fix” text learners do not see.",
+      "number": 52,
+      "entry": "Tir",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Remove “Approved” from the visible note. “Exclamation formed from Vaar with emphatic -a” already supplies useful information; no new Builds list is needed.",
+      "number": 53,
+      "entry": "Vaar'a!",
+      "issue": "Editor's note visible to the public",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "The app mixes ph and f in pronunciation respellings and does not explain PH in the pronunciation lesson. Clarify the intended sound/accepted alternatives before normalizing the respelling. This is a documentation inconsistency, not proof that the spelling or recording is wrong.",
+      "number": 54,
+      "entry": "Zhaelphel",
+      "issue": "PH pronounced differently from other PH words",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The slash heading is awkward, but Reth and Rethvok have different recorded meanings and already have separate entries. Put the combining information with the appropriate entries or show clearly separated forms. Do not make them interchangeable aliases.",
+      "number": 55,
+      "entry": "Reth- / Rethvok-",
+      "issue": "Two forms in one headword",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Move the combining-form explanation into the existing Terra entry or clearly separate its uses. Preserve the meaningful terra/Terra capitalization distinction; these are not merely interchangeable spellings.",
+      "number": 56,
+      "entry": "terra- / Terra-",
+      "issue": "Two forms in one headword",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Alor is used as the main verb in “alor eshvelor …” translated as snow falls. Reword the displayed verb gloss as “To fall; to descend.” Do not reclassify it as a noun just because its current English gloss is nominal.",
+      "number": 57,
+      "entry": "Alor",
+      "issue": "Word type vs definition mismatch",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Both direct examples use Bros as a layer/stratum noun, whereas the only visible sense is Verb. Align the displayed sense with that evidence; if a separate layering verb is intended, establish and illustrate it separately.",
+      "number": 58,
+      "entry": "Bros",
+      "issue": "Word type vs definition mismatch",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "The displayed Verb label conflicts with examples using Mek for a machine, mechanism, or tool. Decide which standalone uses are intended before changing the type or mechanically rewriting the gloss as “to forge.”",
+      "number": 59,
+      "entry": "Mek",
+      "issue": "Word type vs definition mismatch",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Metha currently displays a Noun sense for flesh/soft bodily tissue. The quoted Verb root sense is hidden. This was also checked in the live app.",
+      "number": 60,
+      "entry": "Metha",
+      "issue": "Word type vs definition mismatch",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Nem currently displays a Noun sense for understanding/comprehension, with Nemaen as the verb. The quoted Verb root sense is hidden. This was also checked in the live app.",
+      "number": 61,
+      "entry": "Nem",
+      "issue": "Word type vs definition mismatch",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Tham is labeled Verb, but the attached illustration uses the derived Felthamaen rather than standalone Tham. Confirm standalone usage before deciding between a verb gloss and a conceptual root/noun label.",
+      "number": 62,
+      "entry": "Tham",
+      "issue": "Word type vs definition mismatch",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Wel’s direct examples translate flowing continuously or spreading, while its gloss says sharing/unity. Resolve that meaning/example mismatch. Adding “to” to sharing would not by itself fix the learner problem.",
+      "number": 63,
+      "entry": "Wel",
+      "issue": "Word type vs definition mismatch",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Use Serilin consistently in these four placements unless an accented variant is intentionally established. The current app headword is Serilin. Preserve the sentence’s intended national/poetic register separately.",
+      "number": 64,
+      "entry": "Var serilín dren Theren.",
+      "issue": "Accented letter in Celan text",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "All three current examples already differ correctly: Mel-unar = 1,000; Fen-unar = 10,000; Hek-Mel-unar = 100,000. The grammar agrees. Fen-unar was checked in the live app. Do not apply the tracker’s claimed correction again.",
+      "number": 65,
+      "entry": "rinaen Mel-unar / Fen-unar / Hek-Mel-unar welrinin an Varthas.",
+      "issue": "Same sentence uses three different words for one number",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Nys’aleth has no current app entry/alias and occurs in three placements of one sentence. Prefer an established expression using Thal after checking the intended trust/belief reading. Do not add a new word solely to make token matching pass; Seraen is currently glossed trust/ally with.",
+      "number": 66,
+      "entry": "Nys'aleth",
+      "issue": "Word used in examples but missing from the dictionary",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Drenkaesh is recorded as Canon with Source Ambiguity; it is also visibly labeled as a slur with explanatory context. Review the ambiguous derivation/meaning or origin. Ambiguity metadata alone does not establish that publication is an error; keep its existing register/context if retained.",
+      "number": 67,
+      "entry": "Drenkaesh",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Eshreth is recorded as Canon with Source Ambiguity; it is also visibly labeled as a slur with explanatory context. Review the ambiguous derivation/meaning or origin. Ambiguity metadata alone does not establish that publication is an error; keep its existing register/context if retained.",
+      "number": 68,
+      "entry": "Eshreth",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Ka is visible with a terminology-overlap review flag. Distinguish the free response “No” from bound -ka and other uses. An overlap is not by itself grounds to remove an established response or mark it approved without review.",
+      "number": 69,
+      "entry": "Ka",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Review the fixed exclamation and its terminology overlap with Ka/-ka. Its existing Zarithan/oath context should remain if confirmed; do not automatically hide it merely because a review flag survives.",
+      "number": 70,
+      "entry": "Ka-dren!",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Review the causative discourse use against the existing Kora dictionary entry and clause guidance. This overlaps #21 and #104. Resolve the actual ambiguity rather than simply replacing Source Ambiguity with Approved.",
+      "number": 71,
+      "entry": "Kora",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Krez-verin is recorded as Canon with Source Ambiguity; it is also visibly labeled as a slur with explanatory context. Review the ambiguous derivation/meaning or origin. Ambiguity metadata alone does not establish that publication is an error; keep its existing register/context if retained.",
+      "number": 72,
+      "entry": "Krez-verin",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Review the fixed interjection and the recorded terminology overlap. Idiomatic confirmation need not equal a literal sum of every component; the flag alone does not establish an incorrect expression.",
+      "number": 73,
+      "entry": "Lia'ka!",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Morl-karash is recorded as Canon with Source Ambiguity; it is also visibly labeled as a slur with explanatory context. Review the ambiguous derivation/meaning or origin. Ambiguity metadata alone does not establish that publication is an error; keep its existing register/context if retained.",
+      "number": 74,
+      "entry": "Morl-karash",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Rathorkinash is recorded as Canon with Source Ambiguity; it is also visibly labeled as a slur with explanatory context. Review the ambiguous derivation/meaning or origin. Ambiguity metadata alone does not establish that publication is an error; keep its existing register/context if retained.",
+      "number": 75,
+      "entry": "Rathorkinash",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "This is the strongest publication-status concern: the app record is explicitly Proposed, with wording composed for the app and Pending lexical review, yet the live page presents it without that qualification. Complete review of the Celan wording or make its provisional status clear before presenting it as settled learner material.",
+      "number": 76,
+      "entry": "Rinaen kadren an rin-ian.",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Tharfah is recorded as Canon with Source Ambiguity; it is also visibly labeled as a slur with explanatory context. Review the ambiguous derivation/meaning or origin. Ambiguity metadata alone does not establish that publication is an error; keep its existing register/context if retained.",
+      "number": 77,
+      "entry": "Tharfah",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Varkareth is recorded as Canon with Source Ambiguity; it is also visibly labeled as a slur with explanatory context. Review the ambiguous derivation/meaning or origin. Ambiguity metadata alone does not establish that publication is an error; keep its existing register/context if retained.",
+      "number": 78,
+      "entry": "Varkareth",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Vethordrenka is recorded as Canon with Source Ambiguity; it is also visibly labeled as a slur with explanatory context. Review the ambiguous derivation/meaning or origin. Ambiguity metadata alone does not establish that publication is an error; keep its existing register/context if retained.",
+      "number": 79,
+      "entry": "Vethordrenka",
+      "issue": "Published while marked for review",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The stored preview is cut at e.g., but the current result-card renderer does not use that preview. The live search card shows the intact purpose “How social tone and cultural nuance shape this form.” A future preview-generator cleanup is separate from an existing display defect.",
+      "number": 80,
+      "entry": "Contextual Flexibility",
+      "issue": "Preview cut off at 'e.g.'",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The stored preview is truncated, but the live result card shows the intact purpose “How parts combine to build new meaning.” Do not count this as a current broken app preview.",
+      "number": 81,
+      "entry": "The Adjectival Suffix -eth",
+      "issue": "Preview cut off at 'e.g.'",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Confirmed in the live pronunciation lesson and the app’s sound-smoothing illustrations. Vowel insertion cannot change Thal into Thar. If balance is intended, the illustrated output should be Vokathal; if Vokathar must remain, review the intended second root. Correct both appearances together.",
+      "number": 82,
+      "entry": "Pronunciation › The Rule of Euphony",
+      "issue": "Word-building example does not add up",
+      "tracker_severity": "Medium"
+    },
+    {
+      "verdict": "Optional polish",
+      "feedback": "The workbook supplies 142 clauses, all found in current visible app senses. I recommend punctuation edits for 139; Lun, Eshkrezaen, and Lesh do not need list commas. The separate comma review gives a proposed clause for every row. Confirm whether Njor’s “people groups” is one compound term before applying that particular suggestion.",
+      "number": 83,
+      "entry": "Missing commas (142 entries)",
+      "issue": "Missing commas in definition lists",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Whole-word “/ Meaning:” text is present in visible component glosses, so cleaning it is worthwhile. Arthlor and Thalaneshen already have their morphology hidden; the other ten named entries show a breakdown. Fix the displayed cases first rather than treating all twelve as equally exposed.",
+      "number": 84,
+      "entry": "Jorkal, Arthlor, Serenkal, Rathvethor, Lianaen, Talrin, Rinvarash, Belshen, Vaneshem, Thalaneshen, Ka-Shen, Vellian",
+      "issue": "'/ Meaning: …' text inside morphology parts",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "These fourteen visible Bel breakdowns combine several glosses into an oversized component description. Use one concise, context-appropriate gloss per component and retain the full root senses on the root entry. No lexical merge is needed.",
+      "number": 85,
+      "entry": "Belrin, Belar, Belmor, Drobel, Zhelbel, Belzhir, Belwek, Belverd, Dralbelaen, Thalbel, Belreth, Lianbel, Belvelrathor, Belkoraen",
+      "issue": "Root meaning shown as several definitions glued together",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Optional polish",
+      "feedback": "The creature usage notes visibly concatenate habitat, description, and cultural role. Separate them into readable labeled lines or sentences. This is presentation cleanup; it does not establish incorrect creature content.",
+      "number": 86,
+      "entry": "Harven, Zharrel, Tharokh, Velshen, Shavrek, Mossquill, Rynarth, Vroshan, Brinnek, Thravic, Fennlur, Vexflit, Grivol, Rethal, Lumora, Thryssal, Braskal, Selkari",
+      "issue": "Creature notes run fields together",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Optional polish",
+      "feedback": "Quote the English words: “Friend, ally; also ‘with’ and ‘and’.” The current meaning is understandable but awkward. Coordinate this wording change with #13.",
+      "number": 87,
+      "entry": "Ser-",
+      "issue": "Confusing wording",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Fahaen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 88,
+      "entry": "Fahaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Krezaen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 89,
+      "entry": "Krezaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Nkathalaen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 90,
+      "entry": "Nkathalaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Ohmaen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 91,
+      "entry": "Ohmaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Rathaen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 92,
+      "entry": "Rathaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Ravokhaen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 93,
+      "entry": "Ravokhaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Rethaen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 94,
+      "entry": "Rethaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Seraen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 95,
+      "entry": "Seraen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Thaalaen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 96,
+      "entry": "Thaalaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Theraen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 97,
+      "entry": "Theraen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Vialaen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 98,
+      "entry": "Vialaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Vokaen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 99,
+      "entry": "Vokaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Vershalaen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 100,
+      "entry": "Vershalaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Veth’tharaen’s malformed parsed breakdown is already explicitly marked open and hidden. The stored parts are a real internal cleanup opportunity, but the app does not teach “From” as a root. Repair only from supported components if this becomes a later data-maintenance task.",
+      "number": 101,
+      "entry": "Veth'tharaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The malformed morphology is already hidden. Its visible hypothetical Kel explanation is a separate issue addressed by #25. Do not restore a breakdown that silently establishes arrive as a Kel sense.",
+      "number": 102,
+      "entry": "Vaar'kelaen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The malformed morphology is already hidden. Its visible conjectural origin is addressed by #24. A hidden parser record does not justify creating the hypothetical noun.",
+      "number": 103,
+      "entry": "Vaaranoraen",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Kora’s Usage/Reason pseudo-components are already hidden. They should not become Root + suffix: the app does not establish such an analysis. Improve the visible usage guidance under #21 and review #71 separately.",
+      "number": 104,
+      "entry": "Kora",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The broken morphology is hidden, but “unchanged; Mor + lak = earthy substance” is still visible as usage text. Remove the editing residue and review the analysis before teaching it. The morphology repair itself can remain internal.",
+      "number": 105,
+      "entry": "Morlak",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The broken morphology is hidden, but “general; unchanged; Vel + rin = sustenance essence” is visible in the note. Remove the process residue; do not assume an unqualified etymology from the parser output.",
+      "number": 106,
+      "entry": "Velrin",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Ekor’s speculative parsed parts are already hidden; its visible note correctly says it precedes the noun. Do not establish a hypothetical Ek root merely to repair an unused breakdown.",
+      "number": 107,
+      "entry": "Ekor",
+      "issue": "Broken morphology data (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Lorlivok’s breakdown is already hidden. A missing li gloss is insufficient evidence to add a new morpheme meaning or delete letters. Leave it hidden until a supported analysis is available.",
+      "number": 108,
+      "entry": "Lorlivok",
+      "issue": "Morphology part with no meaning (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Arthlor’s morphology is hidden, but the shorter Arth + -or analysis still appears in its usage note. Review whether it is incomplete or historically contracted; do not rename the word or invent an l component to satisfy concatenation.",
+      "number": 109,
+      "entry": "Arthlor",
+      "issue": "Morphology parts don't spell the word (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Maganeth’s morphology is hidden, but Mag- + -eth remains in the visible note. Review the extra an and any established base/derivation; keep unsupported analysis out of learner guidance. Do not alter the headword from a string test alone.",
+      "number": 110,
+      "entry": "Maganeth",
+      "issue": "Morphology parts don't spell the word (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Selineth’s morphology is hidden, but Sel- + -eth remains in the visible note. Review whether an intermediate base or historical formation explains in; do not mechanically shorten the word.",
+      "number": 111,
+      "entry": "Selineth",
+      "issue": "Morphology parts don't spell the word (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "The mixed analysis is already hidden as morphology but still visible in the usage note. This is the same unresolved-origin problem as #22. Review one supported analysis rather than combining alternatives.",
+      "number": 112,
+      "entry": "Thalaneshen",
+      "issue": "Morphology parts don't spell the word (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "Vershara’s box is hidden, but Verdor + Shara is still visible in the note. The app defines a deer-like prey animal, so changing Verdor to the negation prefix Ver- could distort its intended meaning. Review possible shortening/origin; do not apply that suggested replacement automatically.",
+      "number": 113,
+      "entry": "Vershara",
+      "issue": "Morphology parts don't spell the word (hidden on page)",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The current formula placements are already display_kind=teaching, not ordinary sentences; there are two placements in the current app data. A formula can have an explanatory recording. An optional dedicated formula presentation is reasonable, but the tracker’s proposed reclassification is already in place.",
+      "number": 114,
+      "entry": "Morl + Thar -> Morlathar",
+      "issue": "Formula shown as an example sentence",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Optional polish",
+      "feedback": "The Nivveil tag already supplies the nation. Removing the repeated parenthetical makes the conventional meaning cleaner without changing content.",
+      "number": 115,
+      "entry": "Arth Vel vaar.",
+      "issue": "Nation repeated inside the meaning",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Optional polish",
+      "feedback": "The Zarithan tag already supplies the nation. Removing the repeated parenthetical is a small readability improvement.",
+      "number": 116,
+      "entry": "Tal Krez vaar.",
+      "issue": "Nation repeated inside the meaning",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Optional polish",
+      "feedback": "Yes: change “an euphonic choice” to “a euphonic choice.” This is a straightforward English copy edit, unrelated to any change in Celan phonology.",
+      "number": 117,
+      "entry": "Pronunciation › The Rule of Euphony",
+      "issue": "'an' before a consonant sound",
+      "tracker_severity": "Low"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "The app itself resolves the distinction: its pronunciation lesson explicitly calls Awek a water spring, and Zhaelor’s note calls it the blooming season. Use “Spring; a natural water source” and “Spring; the blooming season” in the definitions so result lists distinguish them immediately.",
+      "number": 118,
+      "entry": "Awek / Zhaelor",
+      "issue": "Different words share the exact same definition",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Anvanesh is already used directly as the verb buy in two examples and has a recorded An + Vanesh analysis. The app describes -aen as verb-forming, not compulsory on every verb. Frequency and word length do not justify renaming this established form. A general grammar note about existing exceptions would be optional.",
+      "number": 119,
+      "entry": "Anvanesh",
+      "issue": "Long compound verb without -aen",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Thalvanesh is already used directly as the verb sell in several examples and has a recorded Thal + Vanesh analysis. The app describes -aen as verb-forming, not compulsory on every verb. Frequency and word length do not justify renaming this established form. A general grammar note about existing exceptions would be optional.",
+      "number": 120,
+      "entry": "Thalvanesh",
+      "issue": "Long compound verb without -aen",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Lorzhiranshan is already used directly as the verb import in its two examples, with an explicit compound analysis. The app describes -aen as verb-forming, not compulsory on every verb. Frequency and word length do not justify renaming this established form. A general grammar note about existing exceptions would be optional.",
+      "number": 121,
+      "entry": "Lorzhiranshan",
+      "issue": "Long compound verb without -aen",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Lorzhirthalshan is already used directly as the verb export in its two examples, with an explicit compound analysis. The app describes -aen as verb-forming, not compulsory on every verb. Frequency and word length do not justify renaming this established form. A general grammar note about existing exceptions would be optional.",
+      "number": 122,
+      "entry": "Lorzhirthalshan",
+      "issue": "Long compound verb without -aen",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Shentalzhael deliberately has both noun and verb senses, with examples for triage and to triage. The app describes -aen as verb-forming, not compulsory on every verb. Frequency and word length do not justify renaming this established form. A general grammar note about existing exceptions would be optional.",
+      "number": 123,
+      "entry": "Shentalzhael",
+      "issue": "Long compound verb without -aen",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Thalesh deliberately has both noun and verb senses, including an example of performing a balance rite. The app describes -aen as verb-forming, not compulsory on every verb. Frequency and word length do not justify renaming this established form. A general grammar note about existing exceptions would be optional.",
+      "number": 124,
+      "entry": "Thalesh",
+      "issue": "Long compound verb without -aen",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Ohmbaen is consistently a noun in the app. Final letters aen do not prove the verb suffix is present. Keep the form; do not invent an Aen/breath etymology just to explain it. A supported historical note would be optional.",
+      "number": 125,
+      "entry": "Ohmbaen",
+      "issue": "Noun ending in verb suffix -aen",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Thaen is an independent noun/root for spirit-breath. Treating its last letters as a mandatory suffix is a false positive. Keep it unchanged.",
+      "number": 126,
+      "entry": "Thaen",
+      "issue": "Noun ending in verb suffix -aen",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "The app explicitly analyzes Velthaen as Vel + Thaen, not a stem plus -aen. Its noun type Winter is consistent with that record.",
+      "number": 127,
+      "entry": "Velthaen",
+      "issue": "Noun ending in verb suffix -aen",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Vaar’a! is intentionally an interjection; the exclamation mark is appropriate. The dictionary already strips terminal !/? when normalizing identity. Keep it unless a separate display-style policy is desired.",
+      "number": 128,
+      "entry": "Vaar'a!",
+      "issue": "Punctuation in headword",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "Update",
+      "feedback": "Separate root families from suffix families where the app currently conflates them. Ending in -aen or -esh does not by itself establish descent from Aen (speech/breath) or Esh (sky). Preserve genuine root-derived links and route suffix examples to the suffix entries.",
+      "number": 129,
+      "entry": "Aen- family; Esh family",
+      "issue": "Word family mixes root with same-sounding suffix",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "Review",
+      "feedback": "The recorded component lists do not explain SHAN→Velpralim or MEK→Zhelvek; Liorin→LOR may need historical evidence. Review these as relationships, not spelling errors. Keep semantic associations only under a clearly labeled Related by meaning section if they are not derivational family links.",
+      "number": 130,
+      "entry": "Velpralim, Zhelvek, Liorin",
+      "issue": "Word grouped under a root it doesn't contain",
+      "tracker_severity": "Review"
+    },
+    {
+      "verdict": "Product decision",
+      "feedback": "Separate roots and combining forms are a valid editorial design, not duplicate-word corruption. Recommend one learner lookup with clearly distinguished standalone and combining uses, while preserving stable identities behind it. Do not merge senses or all 31 pairs automatically.",
+      "number": 131,
+      "entry": "Var/Var-, Ser/Ser-, Thal/Thal-, Ka/-ka, Nor/Nor-, Esh/-esh/Esh-, Morl/Morl-, Dren/Dren-, Shal/Shal-, Krez/Krez-, Thar/Thar-, Shara/Shara-, Lian/Lian-, Aen/-aen/Aen-, Kal/Kal-, Rath/Rath-, Kel/Kel-, Pralaen/Pralaen-, Vok/Vok-, Eth/-eth, Rin/Rin-, Bel/Bel-, Ohm/Ohm-, Zhir/Zhir-, Khum/Khum-, Tla/Tla-, Nk/Nk-, Nku/Nku-, Mb/Mb-, Rav/Rav-, Ver/Ver-",
+      "issue": "Root and combining form are separate entries",
+      "tracker_severity": "Decision"
+    },
+    {
+      "verdict": "Optional polish",
+      "feedback": "Normalize ordinary learner examples toward the app’s existing lowercase-opening convention, keeping names, pronouns, sacred contrasts, and established ceremonial uses. The app already states a convention; a new all-uppercase/all-lowercase decision is unnecessary. Avoid blanket lowercasing.",
+      "number": 132,
+      "entry": "All example sentences",
+      "issue": "Mixed capitalization at sentence start",
+      "tracker_severity": "Decision"
+    },
+    {
+      "verdict": "No app change",
+      "feedback": "Proper names in examples do not require dictionary headwords. A small Names and Places reference could help learners, but missing entries for these names are not token-coverage errors.",
+      "number": 133,
+      "entry": "Mechuma, Jasara, Pelagae, Kaikoa",
+      "issue": "Names in examples have no entries",
+      "tracker_severity": "Decision"
+    },
+    {
+      "verdict": "Product decision",
+      "feedback": "The 79/108 count is correct. A missing national origin does not prove universal use. Offer “Shared/common” only when established and “Origin unspecified” for the remainder; keep specific national tags where supported. Do not assign all blanks to Universal.",
+      "number": 134,
+      "entry": "79 of 108 expressions",
+      "issue": "Most expressions have no nation",
+      "tracker_severity": "Decision"
+    },
+    {
+      "verdict": "Product decision",
+      "feedback": "The catalog confirms 1,430 Ehshara and 69 Taiwo headword clips, with all 1,499 headwords covered. Two voices are not inherently an error. Decide whether uniform narration matters, and listen for actual pronunciation inconsistency before regenerating approved audio; this review did not assess the recordings by ear.",
+      "number": 135,
+      "entry": "69 headwords (‑as, ‑ath, Aenthael, Amthaen, An, La, Min, Mb …)",
+      "issue": "Two voices in headword audio",
+      "tracker_severity": "Decision"
+    }
+  ]
+}

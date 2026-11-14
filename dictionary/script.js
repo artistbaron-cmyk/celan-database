@@ -381,7 +381,15 @@ function inferExpressionNation(text) {
 }
 
 function expressionKey(value) {
-  return String(value || "").trim().toLowerCase().replace(/[.!?]+$/g, "");
+  return normalizeExpressionSearch(value).replace(/[.!?]+$/g, "");
+}
+
+function normalizeExpressionSearch(value) {
+  return String(value || "").normalize("NFKC").replace(/[‘’ʼ]/g, "'").trim().toLowerCase();
+}
+
+function isProvisionalExpression(entry) {
+  return String(entry.canon_status || "").trim().toLowerCase() === "proposed";
 }
 
 function joinExpressionValues(left, right, separator = " / ") {
@@ -481,13 +489,13 @@ function renderExpressionFilters() {
 }
 
 function applyExpressionFilters() {
-  const query = els.expressionSearchInput.value.trim().toLowerCase();
+  const query = normalizeExpressionSearch(els.expressionSearchInput.value);
   const type = els.expressionTypeFilter.value || "ALL";
   const nation = els.expressionNationFilter.value || "ALL";
   state.filteredExpressions = state.expressions.filter((entry) => {
     if (type !== "ALL" && entry.expression_type !== type) return false;
     if (nation !== "ALL" && entry.origin_nation !== nation) return false;
-    return !query || entry.searchText.includes(query);
+    return !query || normalizeExpressionSearch(entry.searchText).includes(query);
   });
   renderExpressionList();
 }
@@ -507,7 +515,8 @@ function renderExpressionList() {
     button.className = entry.expression_id === state.selectedExpressionId ? "active" : "";
     const kicker = document.createElement("span");
     kicker.className = "expression-kicker";
-    kicker.textContent = [entry.expression_type, entry.origin_nation].filter(Boolean).join(" · ");
+    kicker.textContent = [entry.expression_type, entry.origin_nation,
+      isProvisionalExpression(entry) ? "Provisional wording" : ""].filter(Boolean).join(" · ");
     const term = document.createElement("span");
     term.className = "term";
     term.textContent = entry.celan_expression;
@@ -539,7 +548,8 @@ function renderExpressionDetail(entry) {
   const standaloneHeadword = !/\s/.test(entry.celan_expression.trim())
     ? audioCatalog.headwords[normalizeHeadword(entry.celan_expression)] : null;
   const expressionClip = audioCatalog.phrases[entry.expression_id] || standaloneHeadword;
-  const tags = [entry.expression_type, entry.register, entry.origin_nation]
+  const tags = [entry.expression_type, entry.register, entry.origin_nation,
+    isProvisionalExpression(entry) ? "Provisional wording" : ""]
     .filter(Boolean).map((value) => `<span class="expression-tag">${escapeMarkup(value)}</span>`).join("");
   els.expressionEmptyState.classList.add("hidden");
   els.expressionDetailView.classList.remove("hidden");
@@ -547,6 +557,7 @@ function renderExpressionDetail(entry) {
     <div class="entry-title-row"><h2 class="entry-word">${escapeMarkup(entry.celan_expression)}</h2>${audioButton(expressionClip, entry.celan_expression)}</div>
     <p class="entry-pronunciation">${escapeMarkup(entry.pronunciation || "Pronunciation not available.")}</p>
     <div class="expression-meta">${tags}</div>
+    ${isProvisionalExpression(entry) ? `<p class="expression-warning"><strong>Provisional wording:</strong> This Celan wording is still being reviewed.</p>` : ""}
     ${isSlur ? `<p class="expression-warning"><strong>Offensive language:</strong> This entry documents how national hostility appears in Celan. It should not be treated as neutral address.</p>` : ""}
     <div class="detail-grid">
       <section class="card"><h3>Conventional meaning</h3><p>${escapeMarkup(entry.natural_meaning)}</p></section>
@@ -2210,7 +2221,7 @@ function renderList(appendFrom = 0) {
     const preview = matches.length ? [...new Set(matches.map((sense) => sense.meaning))].join(" ; ") : (displayUses(group)[0]?.meaning || group.preview);
     const term = document.createElement("span");
     term.className = "term";
-    term.textContent = group.term;
+    term.textContent = displayHeadword(group);
     const gloss = document.createElement("span");
     gloss.className = "sub";
     gloss.textContent = preview || "No gloss";
@@ -2845,6 +2856,10 @@ function displayUseType(group, use) {
   return use.type || "";
 }
 
+function displayHeadword(group) {
+  return group.override?.displayLabel || group.term;
+}
+
 function displayRootWordMarker(group, use) {
   if (headwordOverride(group.term)?.showRootSense) {
     return isRootUse(use) ? "Root Word" : "";
@@ -2936,7 +2951,9 @@ function renderDetail(group) {
     return `
       <section class="sense-block ${wordTypeClass(displayType)}" data-sense-id="${escapeMarkup(use.senseId || '')}">
         <div class="sense-heading">${displayType ? `<span class="sense-type">${escapeMarkup(displayType)}</span>` : ""}${rootWordMarker ? `<span class="sense-marker">${escapeMarkup(rootWordMarker)}</span>` : ""}</div>
-        <p class="sense-meaning">${escapeMarkup(use.meaning || "No meaning available.")}</p>
+        ${override?.combiningForms?.length ? `<dl class="combining-forms">${override.combiningForms.map(form => `
+          <div><dt>${escapeMarkup(form.form)}</dt><dd>${escapeMarkup(form.meaning)} <button type="button" class="family-link" data-headword="${escapeMarkup(form.headword)}">See ${escapeMarkup(form.headword)}</button></dd></div>
+        `).join("")}</dl>` : `<p class="sense-meaning">${escapeMarkup(use.meaning || "No meaning available.")}</p>`}
         ${usageNote && !repeatedInMorphology ? `<p class="sense-usage">${escapeMarkup(usageNote)}</p>` : ""}
         ${linkedExamples.length ? `<div class="sense-examples"><h4>${linkedExamples.length === 1 ? 'Example' : 'Examples'} for this meaning (${linkedExamples.length})</h4>${renderExampleList(linkedExamples)}</div>` : ''}
       </section>
@@ -2946,7 +2963,7 @@ function renderDetail(group) {
   els.emptyState.classList.add("hidden");
   els.detailView.classList.remove("hidden");
   els.detailView.innerHTML = `
-    <div class="entry-title-row"><h2 class="entry-word">${escapeMarkup(group.term)}</h2>${audioButton(audioCatalog.headwords[group.id], group.term)}</div>
+    <div class="entry-title-row"><h2 class="entry-word">${escapeMarkup(displayHeadword(group))}</h2>${audioButton(audioCatalog.headwords[group.id], displayHeadword(group))}</div>
     <p class="entry-pronunciation">${escapeMarkup(pronunciation || "Pronunciation not available.")}</p>
     <div class="detail-grid entry-template entry-template--${template}" data-entry-template="${template}">
       <section class="card meaning-card">
@@ -3038,6 +3055,7 @@ async function init() {
     const {morphologyAnalyses, visibleDerivations} = visibleWordBuilding(group, family, visible, metadata);
     group.searchText = normalizeHeadword([
       group.term,
+      group.override.displayLabel || "",
       ...(group.override.aliases || []),
       ...visible.flatMap(use => [use.type, use.meaning, displayUsageNote(use)]),
       ...(metadata.origins || []),

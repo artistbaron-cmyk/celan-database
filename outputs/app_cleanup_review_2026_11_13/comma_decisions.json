@@ -1,0 +1,1711 @@
+{
+  "total": 142,
+  "add_punctuation": 139,
+  "keep": 3,
+  "decisions": [
+    {
+      "number": 1,
+      "sheet_row": 2,
+      "word": "Lun",
+      "current_clause": "Ohnosha's natural satellite or lunar body",
+      "verdict": "Keep as written",
+      "suggested_clause": "Ohnosha's natural satellite or lunar body",
+      "feedback": "No three-item list here: the alternatives are joined normally by or.",
+      "sense_ids": [
+        "lun-s3"
+      ]
+    },
+    {
+      "number": 2,
+      "sheet_row": 3,
+      "word": "Aloraen",
+      "current_clause": "To drop release downward or let fall",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To drop, release downward, or let fall",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "aloraen-s1"
+      ]
+    },
+    {
+      "number": 3,
+      "sheet_row": 4,
+      "word": "Sharaen",
+      "current_clause": "To follow a person route sequence or instruction",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To follow a person, route, sequence, or instruction",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "sharaen-s1"
+      ]
+    },
+    {
+      "number": 4,
+      "sheet_row": 5,
+      "word": "Velzhiraen",
+      "current_clause": "To remember or retain a fact person event or intention in memory",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To remember or retain a fact, person, event, or intention in memory",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "velzhiraen-s1"
+      ]
+    },
+    {
+      "number": 5,
+      "sheet_row": 6,
+      "word": "Rethpral",
+      "current_clause": "an incorrect act judgment or construction",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an incorrect act, judgment, or construction",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "rethpral-s1"
+      ]
+    },
+    {
+      "number": 6,
+      "sheet_row": 7,
+      "word": "Tirkal",
+      "current_clause": "the hardened copper-based alloy used for tools vessels fittings or ornament",
+      "verdict": "Add punctuation",
+      "suggested_clause": "the hardened copper-based alloy used for tools, vessels, fittings, or ornament",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "tirkal-s1"
+      ]
+    },
+    {
+      "number": 7,
+      "sheet_row": 8,
+      "word": "Selpralaen",
+      "current_clause": "to rub or work a surface until it becomes smooth clean or reflective",
+      "verdict": "Add punctuation",
+      "suggested_clause": "to rub or work a surface until it becomes smooth, clean, or reflective",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "selpralaen-s1"
+      ]
+    },
+    {
+      "number": 8,
+      "sheet_row": 9,
+      "word": "Lianthalaen",
+      "current_clause": "To stabilize an anomaly by restoring coherent physical spatial and temporal law",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To stabilize an anomaly by restoring coherent physical, spatial, and temporal law",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "lianthalaen-s1"
+      ]
+    },
+    {
+      "number": 9,
+      "sheet_row": 10,
+      "word": "Kasharaen",
+      "current_clause": "To avoid or route around a known person object place or hazard so it does not enter one's path",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To avoid or route around a known person, object, place, or hazard so it does not enter one's path",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kasharaen-s1"
+      ]
+    },
+    {
+      "number": 10,
+      "sheet_row": 11,
+      "word": "Eshkrezaen",
+      "current_clause": "to cook an exposed solid food through sustained dry heat surrounding or radiating toward it",
+      "verdict": "Keep as written",
+      "suggested_clause": "to cook an exposed solid food through sustained dry heat surrounding or radiating toward it",
+      "feedback": "No three-item list here: the alternatives are joined normally by or.",
+      "sense_ids": [
+        "eshkrezaen-s1"
+      ]
+    },
+    {
+      "number": 11,
+      "sheet_row": 12,
+      "word": "Zhirbel",
+      "current_clause": "a flexible narrow band used to secure carry suspend or fasten something",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a flexible narrow band used to secure, carry, suspend, or fasten something",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "zhirbel-s1"
+      ]
+    },
+    {
+      "number": 12,
+      "sheet_row": 13,
+      "word": "Welzhirbel",
+      "current_clause": "a coordinated set of worn straps used to carry restrain secure or transmit pulling force",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a coordinated set of worn straps used to carry, restrain, secure, or transmit pulling force",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "welzhirbel-s1"
+      ]
+    },
+    {
+      "number": 13,
+      "sheet_row": 14,
+      "word": "Remashalxar",
+      "current_clause": "a worn eye or face shield that filters light blocks hazards or carries visible information",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a worn eye or face shield that filters light, blocks hazards, or carries visible information",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "remashalxar-s1"
+      ]
+    },
+    {
+      "number": 14,
+      "sheet_row": 15,
+      "word": "Sura",
+      "current_clause": "dense animal hair as a natural body covering or as a material used for warmth padding trim or craft",
+      "verdict": "Add punctuation",
+      "suggested_clause": "dense animal hair as a natural body covering or as a material used for warmth, padding, trim, or craft",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "sura-s2"
+      ]
+    },
+    {
+      "number": 15,
+      "sheet_row": 16,
+      "word": "Belsura",
+      "current_clause": "spinnable insulating animal fiber prepared for thread felt padding or woven cloth",
+      "verdict": "Add punctuation",
+      "suggested_clause": "spinnable insulating animal fiber prepared for thread, felt, padding, or woven cloth",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "belsura-s1"
+      ]
+    },
+    {
+      "number": 16,
+      "sheet_row": 17,
+      "word": "Kalmek",
+      "current_clause": "a constructed system whose connected parts transmit or transform force energy motion or information",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a constructed system whose connected parts transmit or transform force, energy, motion, or information",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kalmek-s1"
+      ]
+    },
+    {
+      "number": 17,
+      "sheet_row": 18,
+      "word": "Felmek",
+      "current_clause": "one constructed part intended to function within a larger machine device or assembly",
+      "verdict": "Add punctuation",
+      "suggested_clause": "one constructed part intended to function within a larger machine, device, or assembly",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "felmek-s1"
+      ]
+    },
+    {
+      "number": 18,
+      "sheet_row": 19,
+      "word": "Pelkorin",
+      "current_clause": "a handheld pointed tool for piercing holes in hide cloth wood or another workable material",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a handheld pointed tool for piercing holes in hide, cloth, wood, or another workable material",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "pelkorin-s1"
+      ]
+    },
+    {
+      "number": 19,
+      "sheet_row": 20,
+      "word": "Delkorin",
+      "current_clause": "a paired gripping tool used to hold lift or turn hot dangerous or difficult objects",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a paired gripping tool used to hold, lift, or turn hot, dangerous, or difficult objects",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "delkorin-s1"
+      ]
+    },
+    {
+      "number": 20,
+      "sheet_row": 21,
+      "word": "Pelkar",
+      "current_clause": "a hard-edged tool driven or pressed to cut groove or shape stone wood ice or metal",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a hard-edged tool driven or pressed to cut, groove, or shape stone, wood, ice, or metal",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "pelkar-s1"
+      ]
+    },
+    {
+      "number": 21,
+      "sheet_row": 22,
+      "word": "Kelpel",
+      "current_clause": "a narrow handheld instrument used to write mark draw or operate a responsive surface",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a narrow handheld instrument used to write, mark, draw, or operate a responsive surface",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kelpel-s1"
+      ]
+    },
+    {
+      "number": 22,
+      "sheet_row": 23,
+      "word": "Kelpral",
+      "current_clause": "a reusable flat object used to hold written calculated drawn or displayed information",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a reusable flat object used to hold written, calculated, drawn, or displayed information",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kelpral-s1"
+      ]
+    },
+    {
+      "number": 23,
+      "sheet_row": 24,
+      "word": "Jekzhirvek",
+      "current_clause": "a holder around which thread wire cord or another flexible line is wound",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a holder around which thread, wire, cord, or another flexible line is wound",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "jekzhirvek-s1"
+      ]
+    },
+    {
+      "number": 24,
+      "sheet_row": 25,
+      "word": "Kesmek",
+      "current_clause": "a device that detects a physical environmental energetic or magical condition",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a device that detects a physical, environmental, energetic, or magical condition",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kesmek-s1"
+      ]
+    },
+    {
+      "number": 25,
+      "sheet_row": 26,
+      "word": "Shanmek",
+      "current_clause": "an enclosed constructed channel that carries liquid gas energy or protected lines",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an enclosed constructed channel that carries liquid, gas, energy, or protected lines",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "shanmek-s1"
+      ]
+    },
+    {
+      "number": 26,
+      "sheet_row": 27,
+      "word": "Krenzhir",
+      "current_clause": "a flexible metallic line alone or bundled used to carry force charge or signal",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a flexible metallic line, alone or bundled, used to carry force, charge, or signal",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "krenzhir-s1"
+      ]
+    },
+    {
+      "number": 27,
+      "sheet_row": 28,
+      "word": "Jekkal",
+      "current_clause": "a resilient component that stores force through bending compression extension or coiling",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a resilient component that stores force through bending, compression, extension, or coiling",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "jekkal-s1"
+      ]
+    },
+    {
+      "number": 28,
+      "sheet_row": 29,
+      "word": "Pralvek",
+      "current_clause": "a runner-supported vehicle drawn or pushed across snow ice sand or another yielding surface",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a runner-supported vehicle drawn or pushed across snow, ice, sand, or another yielding surface",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "pralvek-s1"
+      ]
+    },
+    {
+      "number": 29,
+      "sheet_row": 30,
+      "word": "Kormekvek",
+      "current_clause": "an engine-driven land vehicle including an ordinary car field car or jeep",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an engine-driven land vehicle including an ordinary car, field car, or jeep",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kormekvek-s1"
+      ]
+    },
+    {
+      "number": 30,
+      "sheet_row": 31,
+      "word": "Xarzhir",
+      "current_clause": "a patterned covering that filters light sight air or passage",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a patterned covering that filters light, sight, air, or passage",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "xarzhir-s1"
+      ]
+    },
+    {
+      "number": 31,
+      "sheet_row": 32,
+      "word": "Njor",
+      "current_clause": "A bridge between separated people groups systems or ideas",
+      "verdict": "Add punctuation",
+      "suggested_clause": "A bridge between separated people, groups, systems, or ideas",
+      "feedback": "This assumes people and groups are separate list items. If “people groups” is intended as a compound term, keep that phrase together and punctuate the remaining items.",
+      "sense_ids": [
+        "njor-s1"
+      ]
+    },
+    {
+      "number": 32,
+      "sheet_row": 33,
+      "word": "Morlshan",
+      "current_clause": "an enclosed passage through or beneath earth stone or another obstruction",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an enclosed passage through or beneath earth, stone, or another obstruction",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "morlshan-s1"
+      ]
+    },
+    {
+      "number": 33,
+      "sheet_row": 34,
+      "word": "Varbelor",
+      "current_clause": "an organized place where a scheduled transport journey begins ends or transfers",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an organized place where a scheduled transport journey begins, ends, or transfers",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "varbelor-s1"
+      ]
+    },
+    {
+      "number": 34,
+      "sheet_row": 35,
+      "word": "Eshpralor",
+      "current_clause": "a prepared raised surface used for boarding loading speaking working or observation",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a prepared raised surface used for boarding, loading, speaking, working, or observation",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "eshpralor-s1"
+      ]
+    },
+    {
+      "number": 35,
+      "sheet_row": 36,
+      "word": "Mahrpralor",
+      "current_clause": "a built waterside platform used to board load unload or secure vessels",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a built waterside platform used to board, load, unload, or secure vessels",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "mahrpralor-s1"
+      ]
+    },
+    {
+      "number": 36,
+      "sheet_row": 37,
+      "word": "Mahrxaror",
+      "current_clause": "a sheltered water area where vessels can anchor arrive or depart",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a sheltered water area where vessels can anchor, arrive, or depart",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "mahrxaror-s1"
+      ]
+    },
+    {
+      "number": 37,
+      "sheet_row": 38,
+      "word": "Nethmek",
+      "current_clause": "movable constructed objects that support sitting resting storing eating or ordinary indoor work",
+      "verdict": "Add punctuation",
+      "suggested_clause": "movable constructed objects that support sitting, resting, storing, eating, or ordinary indoor work",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "nethmek-s1"
+      ]
+    },
+    {
+      "number": 38,
+      "sheet_row": 39,
+      "word": "Belor",
+      "current_clause": "an enduring organized body or system established to perform a recognized social civic educational religious or economic function",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an enduring organized body or system established to perform a recognized social, civic, educational, religious, or economic function",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "belor-s1"
+      ]
+    },
+    {
+      "number": 39,
+      "sheet_row": 40,
+      "word": "Khumkel",
+      "current_clause": "a deliberative governing or advisory body whose members listen speak and decide together",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a deliberative governing or advisory body whose members listen, speak, and decide together",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "khumkel-s1"
+      ]
+    },
+    {
+      "number": 40,
+      "sheet_row": 41,
+      "word": "Belvoklor",
+      "current_clause": "the recognized leader and guide of a clan mobile community or local people",
+      "verdict": "Add punctuation",
+      "suggested_clause": "the recognized leader and guide of a clan, mobile community, or local people",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "belvoklor-s1"
+      ]
+    },
+    {
+      "number": 41,
+      "sheet_row": 42,
+      "word": "Lorshara",
+      "current_clause": "an adopted principle plan or course that guides recurring institutional decisions",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an adopted principle, plan, or course that guides recurring institutional decisions",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "lorshara-s1"
+      ]
+    },
+    {
+      "number": 42,
+      "sheet_row": 43,
+      "word": "Kelreth",
+      "current_clause": "an active disagreement involving competing claims rights accounts or interests",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an active disagreement involving competing claims, rights, accounts, or interests",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kelreth-s1"
+      ]
+    },
+    {
+      "number": 43,
+      "sheet_row": 44,
+      "word": "Welrinath",
+      "current_clause": "the enduring recognized civic status rights and duties of a citizen",
+      "verdict": "Add punctuation",
+      "suggested_clause": "the enduring recognized civic status, rights, and duties of a citizen",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "welrinath-s1"
+      ]
+    },
+    {
+      "number": 44,
+      "sheet_row": 45,
+      "word": "Kelvok",
+      "current_clause": "a deliberate binding agreement that states obligations permissions or exchange",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a deliberate binding agreement that states obligations, permissions, or exchange",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kelvok-s1"
+      ]
+    },
+    {
+      "number": 45,
+      "sheet_row": 46,
+      "word": "Ral",
+      "current_clause": "a person entrusted with managing and caring for a shared resource place household institution or continuing responsibility",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a person entrusted with managing and caring for a shared resource, place, household, institution, or continuing responsibility",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "ral-s1"
+      ]
+    },
+    {
+      "number": 46,
+      "sheet_row": 47,
+      "word": "Krenral",
+      "current_clause": "a craftsperson whose defining work is shaping joining treating or repairing metal",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a craftsperson whose defining work is shaping, joining, treating, or repairing metal",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "krenral-s1"
+      ]
+    },
+    {
+      "number": 47,
+      "sheet_row": 48,
+      "word": "Mormekral",
+      "current_clause": "a craftsperson who builds or repairs using prepared stone brick or comparable structural units",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a craftsperson who builds or repairs using prepared stone, brick, or comparable structural units",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "mormekral-s1"
+      ]
+    },
+    {
+      "number": 48,
+      "sheet_row": 49,
+      "word": "Lormekral",
+      "current_clause": "a person who designs analyzes directs or maintains complex constructed systems",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a person who designs, analyzes, directs, or maintains complex constructed systems",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "lormekral-s1"
+      ]
+    },
+    {
+      "number": 49,
+      "sheet_row": 50,
+      "word": "Shenral",
+      "current_clause": "a person engaged in systematic study measurement interpretation and production of knowledge",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a person engaged in systematic study, measurement, interpretation, and production of knowledge",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "shenral-s1"
+      ]
+    },
+    {
+      "number": 50,
+      "sheet_row": 51,
+      "word": "Kelvekral",
+      "current_clause": "a person responsible for carrying messages records or small entrusted goods between people or places",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a person responsible for carrying messages, records, or small entrusted goods between people or places",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kelvekral-s1"
+      ]
+    },
+    {
+      "number": 51,
+      "sheet_row": 52,
+      "word": "Sharalorin",
+      "current_clause": "a person who determines and guides a safe route through terrain sea air underground space or outer space",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a person who determines and guides a safe route through terrain, sea, air, underground space, or outer space",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "sharalorin-s1"
+      ]
+    },
+    {
+      "number": 52,
+      "sheet_row": 53,
+      "word": "Anvanesh",
+      "current_clause": "to acquire goods access or services into one's possession through payment",
+      "verdict": "Add punctuation",
+      "suggested_clause": "to acquire goods, access, or services into one's possession through payment",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "anvanesh-s1"
+      ]
+    },
+    {
+      "number": 53,
+      "sheet_row": 54,
+      "word": "Thalvanesh",
+      "current_clause": "to transfer goods access or services out of one's possession in return for payment",
+      "verdict": "Add punctuation",
+      "suggested_clause": "to transfer goods, access, or services out of one's possession in return for payment",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "thalvanesh-s1"
+      ]
+    },
+    {
+      "number": 54,
+      "sheet_row": 55,
+      "word": "Ianath",
+      "current_clause": "an established state or recognized right of direct possession control use exclusion or transfer",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an established state or recognized right of direct possession, control, use, exclusion, or transfer",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "ianath-s1"
+      ]
+    },
+    {
+      "number": 55,
+      "sheet_row": 56,
+      "word": "Ngar",
+      "current_clause": "an object or device designed or deliberately used to injure disable threaten or destroy",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an object or device designed or deliberately used to injure, disable, threaten, or destroy",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "ngar-s2"
+      ]
+    },
+    {
+      "number": 56,
+      "sheet_row": 57,
+      "word": "Arthkal",
+      "current_clause": "a handheld worn generated or projected defensive barrier that intercepts or deflects attack",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a handheld, worn, generated, or projected defensive barrier that intercepts or deflects attack",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "arthkal-s1"
+      ]
+    },
+    {
+      "number": 57,
+      "sheet_row": 58,
+      "word": "Ngarzhel",
+      "current_clause": "a weapon that directs electrical magical kinetic radiant or comparable non-material energy",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a weapon that directs electrical, magical, kinetic, radiant, or comparable non-material energy",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "ngarzhel-s1"
+      ]
+    },
+    {
+      "number": 58,
+      "sheet_row": 59,
+      "word": "Ngarvek",
+      "current_clause": "a consumable projectile cartridge charge or stored firing unit loaded or supplied to a weapon",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a consumable projectile, cartridge, charge, or stored firing unit loaded or supplied to a weapon",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "ngarvek-s1"
+      ]
+    },
+    {
+      "number": 59,
+      "sheet_row": 60,
+      "word": "Ngarwel",
+      "current_clause": "a formally organized body trained equipped and commanded for sustained armed operations",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a formally organized body trained, equipped, and commanded for sustained armed operations",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "ngarwel-s1"
+      ]
+    },
+    {
+      "number": 60,
+      "sheet_row": 61,
+      "word": "Kesvar",
+      "current_clause": "an organized watch journey repeatedly made through an area to observe warn deter danger or maintain security",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an organized watch journey repeatedly made through an area to observe, warn, deter danger, or maintain security",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kesvar-s1"
+      ]
+    },
+    {
+      "number": 61,
+      "sheet_row": 62,
+      "word": "Vethbel",
+      "current_clause": "a concealed or prepared device placement or situation intended to capture restrain injure or disable",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a concealed or prepared device, placement, or situation intended to capture, restrain, injure, or disable",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "vethbel-s1"
+      ]
+    },
+    {
+      "number": 62,
+      "sheet_row": 63,
+      "word": "Lorpel",
+      "current_clause": "a person place object or point deliberately selected as the focus of observation pursuit action or attack",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a person, place, object, or point deliberately selected as the focus of observation, pursuit, action, or attack",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "lorpel-s1"
+      ]
+    },
+    {
+      "number": 63,
+      "sheet_row": 64,
+      "word": "Lorpelaen",
+      "current_clause": "to align one's attention body tool weapon or projected action toward an intended target",
+      "verdict": "Add punctuation",
+      "suggested_clause": "to align one's attention, body, tool, weapon, or projected action toward an intended target",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "lorpelaen-s1"
+      ]
+    },
+    {
+      "number": 64,
+      "sheet_row": 65,
+      "word": "Arthkaraen",
+      "current_clause": "to intercept stop or turn aside an incoming strike projectile or directed attack",
+      "verdict": "Add punctuation",
+      "suggested_clause": "to intercept, stop, or turn aside an incoming strike, projectile, or directed attack",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "arthkaraen-s1"
+      ]
+    },
+    {
+      "number": 65,
+      "sheet_row": 66,
+      "word": "Mavmor",
+      "current_clause": "a substance that disrupts bodily function or causes illness injury or death through ingestion contact inhalation or injection",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a substance that disrupts bodily function or causes illness, injury, or death through ingestion, contact, inhalation, or injection",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "mavmor-s1"
+      ]
+    },
+    {
+      "number": 66,
+      "sheet_row": 67,
+      "word": "Rathnor",
+      "current_clause": "sustained organized armed conflict between political communities states peoples or major factions",
+      "verdict": "Add punctuation",
+      "suggested_clause": "sustained organized armed conflict between political communities, states, peoples, or major factions",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "rathnor-s1"
+      ]
+    },
+    {
+      "number": 67,
+      "sheet_row": 68,
+      "word": "Tlamor",
+      "current_clause": "sexual activity or intercourse involving bodily intimacy without specifying participants relationship purpose or gender",
+      "verdict": "Add punctuation",
+      "suggested_clause": "sexual activity or intercourse involving bodily intimacy without specifying participants, relationship, purpose, or gender",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "tlamor-s1"
+      ]
+    },
+    {
+      "number": 68,
+      "sheet_row": 69,
+      "word": "Sel",
+      "current_clause": "an unobscured and internally ordered state of thought without implying truth evidence or correctness",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an unobscured and internally ordered state of thought without implying truth, evidence, or correctness",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "sel-s1"
+      ]
+    },
+    {
+      "number": 69,
+      "sheet_row": 70,
+      "word": "Trakshalilaen",
+      "current_clause": "to glide using foot-worn runners wheels or comparable low-friction equipment",
+      "verdict": "Add punctuation",
+      "suggested_clause": "to glide using foot-worn runners, wheels, or comparable low-friction equipment",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "trakshalilaen-s1"
+      ]
+    },
+    {
+      "number": 70,
+      "sheet_row": 71,
+      "word": "Rim",
+      "current_clause": "a festive observance expressing shared joy recognition or remembrance",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a festive observance expressing shared joy, recognition, or remembrance",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "rim-s1"
+      ]
+    },
+    {
+      "number": 71,
+      "sheet_row": 72,
+      "word": "Keshenaen",
+      "current_clause": "To examine or assess clinically through directed observation questions touch measurement or testing",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To examine or assess clinically through directed observation, questions, touch, measurement, or testing",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "keshenaen-s1"
+      ]
+    },
+    {
+      "number": 72,
+      "sheet_row": 73,
+      "word": "Talzhael",
+      "current_clause": "Defined medical treatment therapeutic intervention or planned course selected for a particular condition",
+      "verdict": "Add punctuation",
+      "suggested_clause": "Defined medical treatment, therapeutic intervention, or planned course selected for a particular condition",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "talzhael-s1"
+      ]
+    },
+    {
+      "number": 73,
+      "sheet_row": 74,
+      "word": "Zhaelphel",
+      "current_clause": "a prepared substance formulation or directed therapeutic agent used to prevent relieve or treat illness or injury",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a prepared substance, formulation, or directed therapeutic agent used to prevent, relieve, or treat illness or injury",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "zhaelphel-s1"
+      ]
+    },
+    {
+      "number": 74,
+      "sheet_row": 75,
+      "word": "Jorzhael",
+      "current_clause": "immediate limited care intended to preserve life prevent worsening or stabilize someone before fuller treatment",
+      "verdict": "Add punctuation",
+      "suggested_clause": "immediate limited care intended to preserve life, prevent worsening, or stabilize someone before fuller treatment",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "jorzhael-s1"
+      ]
+    },
+    {
+      "number": 75,
+      "sheet_row": 76,
+      "word": "Shalkav",
+      "current_clause": "continued bodily life or essential function despite danger deprivation injury or destructive conditions",
+      "verdict": "Add punctuation",
+      "suggested_clause": "continued bodily life or essential function despite danger, deprivation, injury, or destructive conditions",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "shalkav-s1"
+      ]
+    },
+    {
+      "number": 76,
+      "sheet_row": 77,
+      "word": "Mahrmorl",
+      "current_clause": "a shallow submerged ridge or structure of rock coral or accumulated biological material",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a shallow submerged ridge or structure of rock, coral, or accumulated biological material",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "mahrmorl-s1"
+      ]
+    },
+    {
+      "number": 77,
+      "sheet_row": 78,
+      "word": "Drenjor",
+      "current_clause": "a traveling rise fall or surge across a body of water",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a traveling rise, fall, or surge across a body of water",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "drenjor-s1"
+      ]
+    },
+    {
+      "number": 78,
+      "sheet_row": 79,
+      "word": "Drenesh",
+      "current_clause": "a visible gathered body of water droplets ice dust or vapor in the sky",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a visible gathered body of water droplets, ice, dust, or vapor in the sky",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "drenesh-s1"
+      ]
+    },
+    {
+      "number": 79,
+      "sheet_row": 80,
+      "word": "Sadarjor",
+      "current_clause": "wind-driven sand dense or forceful enough to impair travel sight or safety",
+      "verdict": "Add punctuation",
+      "suggested_clause": "wind-driven sand dense or forceful enough to impair travel, sight, or safety",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "sadarjor-s1"
+      ]
+    },
+    {
+      "number": 80,
+      "sheet_row": 81,
+      "word": "Welzor",
+      "current_clause": "a socially or spatially gathered body of animals including a herd flock pack school or swarm",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a socially or spatially gathered body of animals including a herd, flock, pack, school, or swarm",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "welzor-s1"
+      ]
+    },
+    {
+      "number": 81,
+      "sheet_row": 82,
+      "word": "Zornethor",
+      "current_clause": "a place used by an animal for shelter rest birth or raising young",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a place used by an animal for shelter, rest, birth, or raising young",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "zornethor-s1"
+      ]
+    },
+    {
+      "number": 82,
+      "sheet_row": 83,
+      "word": "Terramav",
+      "current_clause": "sustained damage that weakens the health or functioning of land water air or living systems",
+      "verdict": "Add punctuation",
+      "suggested_clause": "sustained damage that weakens the health or functioning of land, water, air, or living systems",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "terramav-s1"
+      ]
+    },
+    {
+      "number": 83,
+      "sheet_row": 84,
+      "word": "Welgorm",
+      "current_clause": "harmful or unwanted matter or energy dispersed through shared air water soil or surroundings",
+      "verdict": "Add punctuation",
+      "suggested_clause": "harmful or unwanted matter or energy dispersed through shared air, water, soil, or surroundings",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "welgorm-s1"
+      ]
+    },
+    {
+      "number": 84,
+      "sheet_row": 85,
+      "word": "Pelnor",
+      "current_clause": "gradual wearing cutting or removal of soil rock or surface material over time",
+      "verdict": "Add punctuation",
+      "suggested_clause": "gradual wearing, cutting, or removal of soil, rock, or surface material over time",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "pelnor-s1"
+      ]
+    },
+    {
+      "number": 85,
+      "sheet_row": 86,
+      "word": "Terrakav",
+      "current_clause": "deliberate long-term protection of lands waters species or ecological processes",
+      "verdict": "Add punctuation",
+      "suggested_clause": "deliberate long-term protection of lands, waters, species, or ecological processes",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "terrakav-s1"
+      ]
+    },
+    {
+      "number": 86,
+      "sheet_row": 87,
+      "word": "Sul",
+      "current_clause": "a usable supply substance energy source or environmental provision available to meet a need",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a usable supply, substance, energy source, or environmental provision available to meet a need",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "sul-s1"
+      ]
+    },
+    {
+      "number": 87,
+      "sheet_row": 88,
+      "word": "Dava",
+      "current_clause": "meaningful content capable of being known communicated represented or stored",
+      "verdict": "Add punctuation",
+      "suggested_clause": "meaningful content capable of being known, communicated, represented, or stored",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "dava-s1"
+      ]
+    },
+    {
+      "number": 88,
+      "sheet_row": 89,
+      "word": "Shendava",
+      "current_clause": "observations measurements states or symbols arranged so they can be examined or processed",
+      "verdict": "Add punctuation",
+      "suggested_clause": "observations, measurements, states, or symbols arranged so they can be examined or processed",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "shendava-s1"
+      ]
+    },
+    {
+      "number": 89,
+      "sheet_row": 90,
+      "word": "Kavdava",
+      "current_clause": "information deliberately preserved as an account of an event state decision person or transaction",
+      "verdict": "Add punctuation",
+      "suggested_clause": "information deliberately preserved as an account of an event, state, decision, person, or transaction",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kavdava-s1"
+      ]
+    },
+    {
+      "number": 90,
+      "sheet_row": 91,
+      "word": "Zheldava",
+      "current_clause": "a detectable variation of energy sound light pressure motion or magic that carries information",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a detectable variation of energy, sound, light, pressure, motion, or magic that carries information",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "zheldava-s1"
+      ]
+    },
+    {
+      "number": 91,
+      "sheet_row": 92,
+      "word": "Ohmshan",
+      "current_clause": "the shared boundary through which two people devices or systems exchange information or control",
+      "verdict": "Add punctuation",
+      "suggested_clause": "the shared boundary through which two people, devices, or systems exchange information or control",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "ohmshan-s1"
+      ]
+    },
+    {
+      "number": 92,
+      "sheet_row": 93,
+      "word": "Anmek",
+      "current_clause": "information energy material or instruction supplied into a system for operation or processing",
+      "verdict": "Add punctuation",
+      "suggested_clause": "information, energy, material, or instruction supplied into a system for operation or processing",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "anmek-s1"
+      ]
+    },
+    {
+      "number": 93,
+      "sheet_row": 94,
+      "word": "Thalmek",
+      "current_clause": "information energy material or result produced outward from a system",
+      "verdict": "Add punctuation",
+      "suggested_clause": "information, energy, material, or result produced outward from a system",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "thalmek-s1"
+      ]
+    },
+    {
+      "number": 94,
+      "sheet_row": 95,
+      "word": "Raku",
+      "current_clause": "rule-governed transformation or evaluation of numbers symbols states or information",
+      "verdict": "Add punctuation",
+      "suggested_clause": "rule-governed transformation or evaluation of numbers, symbols, states, or information",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "raku-s1"
+      ]
+    },
+    {
+      "number": 95,
+      "sheet_row": 96,
+      "word": "Rakuaen",
+      "current_clause": "to transform or evaluate numbers symbols states or information through defined operations",
+      "verdict": "Add punctuation",
+      "suggested_clause": "to transform or evaluate numbers, symbols, states, or information through defined operations",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "rakuaen-s1"
+      ]
+    },
+    {
+      "number": 96,
+      "sheet_row": 97,
+      "word": "Davashanaen",
+      "current_clause": "To transmit information or a signal from one person device or place toward another",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To transmit information or a signal from one person, device, or place toward another",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "davashanaen-s1"
+      ]
+    },
+    {
+      "number": 97,
+      "sheet_row": 98,
+      "word": "Felmekreth",
+      "current_clause": "one bounded flaw in a component design instruction set or program that can produce incorrect behavior",
+      "verdict": "Add punctuation",
+      "suggested_clause": "one bounded flaw in a component, design, instruction set, or program that can produce incorrect behavior",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "felmekreth-s1"
+      ]
+    },
+    {
+      "number": 98,
+      "sheet_row": 99,
+      "word": "Zhelpel",
+      "current_clause": "a defined point at which charge signal or a conductive connection enters leaves or joins a component",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a defined point at which charge, signal, or a conductive connection enters, leaves, or joins a component",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "zhelpel-s1"
+      ]
+    },
+    {
+      "number": 99,
+      "sheet_row": 100,
+      "word": "Worzhel",
+      "current_clause": "a condition in which supplied power current or demand exceeds the safe capacity of a system",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a condition in which supplied power, current, or demand exceeds the safe capacity of a system",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "worzhel-s1"
+      ]
+    },
+    {
+      "number": 100,
+      "sheet_row": 101,
+      "word": "Aru",
+      "current_clause": "intentional relationship or practice through which extraordinary forces beings places artifacts conditions or systems produce effects beyond ordinary causation",
+      "verdict": "Add punctuation",
+      "suggested_clause": "intentional relationship or practice through which extraordinary forces, beings, places, artifacts, conditions, or systems produce effects beyond ordinary causation",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "aru-s2"
+      ]
+    },
+    {
+      "number": 101,
+      "sheet_row": 102,
+      "word": "Rinaru",
+      "current_clause": "magic acting through essence spirits attunement spiritual bonds or metaphysical identity",
+      "verdict": "Add punctuation",
+      "suggested_clause": "magic acting through essence, spirits, attunement, spiritual bonds, or metaphysical identity",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "rinaru-s1"
+      ]
+    },
+    {
+      "number": 102,
+      "sheet_row": 103,
+      "word": "Kalaru",
+      "current_clause": "magic acting upon matter bodies elements energy force motion or physically manifested change",
+      "verdict": "Add punctuation",
+      "suggested_clause": "magic acting upon matter, bodies, elements, energy, force, motion, or physically manifested change",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kalaru-s1"
+      ]
+    },
+    {
+      "number": 103,
+      "sheet_row": 104,
+      "word": "Esharu",
+      "current_clause": "magic acting upon thought awareness perception memory emotion dream or will",
+      "verdict": "Add punctuation",
+      "suggested_clause": "magic acting upon thought, awareness, perception, memory, emotion, dream, or will",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "esharu-s1"
+      ]
+    },
+    {
+      "number": 104,
+      "sheet_row": 105,
+      "word": "Arukel",
+      "current_clause": "a bounded repeatable magical formulation encoded through words movement marks calculation music tools or another defined expression",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a bounded repeatable magical formulation encoded through words, movement, marks, calculation, music, tools, or another defined expression",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "arukel-s1"
+      ]
+    },
+    {
+      "number": 105,
+      "sheet_row": 106,
+      "word": "Rinbel",
+      "current_clause": "a sustained extraordinary property or directive bound into the operative identity of a person object or place",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a sustained extraordinary property or directive bound into the operative identity of a person, object, or place",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "rinbel-s1"
+      ]
+    },
+    {
+      "number": 106,
+      "sheet_row": 107,
+      "word": "Arthrin",
+      "current_clause": "a maintained protective condition held through essence bond intention or magic",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a maintained protective condition held through essence, bond, intention, or magic",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "arthrin-s1"
+      ]
+    },
+    {
+      "number": 107,
+      "sheet_row": 108,
+      "word": "Vaarrin",
+      "current_clause": "an intended beneficial condition conferred upon a person object place relationship or undertaking",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an intended beneficial condition conferred upon a person, object, place, relationship, or undertaking",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "vaarrin-s1"
+      ]
+    },
+    {
+      "number": 108,
+      "sheet_row": 109,
+      "word": "Rathrin",
+      "current_clause": "a sustained hostile condition imposed upon a person object place relationship or undertaking",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a sustained hostile condition imposed upon a person, object, place, relationship, or undertaking",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "rathrin-s1"
+      ]
+    },
+    {
+      "number": 109,
+      "sheet_row": 110,
+      "word": "Rinvek",
+      "current_clause": "an object made carried or used as an independently meaningful magical instrument",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an object made, carried, or used as an independently meaningful magical instrument",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "rinvek-s1"
+      ]
+    },
+    {
+      "number": 110,
+      "sheet_row": 111,
+      "word": "Mekaru",
+      "current_clause": "magical practice whose operation depends upon active integration with machines computation constructed systems or engineered interfaces",
+      "verdict": "Add punctuation",
+      "suggested_clause": "magical practice whose operation depends upon active integration with machines, computation, constructed systems, or engineered interfaces",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "mekaru-s1"
+      ]
+    },
+    {
+      "number": 111,
+      "sheet_row": 112,
+      "word": "Thaenin",
+      "current_clause": "a nonbodily or partly embodied presence understood to possess awareness will or agency",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a nonbodily or partly embodied presence understood to possess awareness, will, or agency",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "thaenin-s1"
+      ]
+    },
+    {
+      "number": 112,
+      "sheet_row": 113,
+      "word": "Thaenbel",
+      "current_clause": "a maintained bond that attaches confines obligates or anchors a spirit-being to a person object place agreement or task",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a maintained bond that attaches, confines, obligates, or anchors a spirit-being to a person, object, place, agreement, or task",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "thaenbel-s1"
+      ]
+    },
+    {
+      "number": 113,
+      "sheet_row": 114,
+      "word": "Thaenbelaen",
+      "current_clause": "To bind a spirit-being to a person object place agreement or task",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To bind a spirit-being to a person, object, place, agreement, or task",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "thaenbelaen-s1"
+      ]
+    },
+    {
+      "number": 114,
+      "sheet_row": 115,
+      "word": "Eshpralaen",
+      "current_clause": "To shape or control air wind or atmospheric motion through extraordinary trained practice",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To shape or control air, wind, or atmospheric motion through extraordinary trained practice",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "eshpralaen-s1"
+      ]
+    },
+    {
+      "number": 115,
+      "sheet_row": 116,
+      "word": "Velpralaen",
+      "current_clause": "To shape or control cold frost snow or ice through extraordinary trained practice",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To shape or control cold, frost, snow, or ice through extraordinary trained practice",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "velpralaen-s1"
+      ]
+    },
+    {
+      "number": 116,
+      "sheet_row": 117,
+      "word": "Zhelpralaen",
+      "current_clause": "To shape or control electricity lightning energetic charge or comparable active power through extraordinary trained practice",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To shape or control electricity, lightning, energetic charge, or comparable active power through extraordinary trained practice",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "zhelpralaen-s1"
+      ]
+    },
+    {
+      "number": 117,
+      "sheet_row": 118,
+      "word": "Tenarpralaen",
+      "current_clause": "To shape direct or sustain visible light or radiance through extraordinary trained practice",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To shape, direct, or sustain visible light or radiance through extraordinary trained practice",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "tenarpralaen-s1"
+      ]
+    },
+    {
+      "number": 118,
+      "sheet_row": 119,
+      "word": "Vethpralaen",
+      "current_clause": "To shape deepen move or sustain shadow and concealment through extraordinary trained practice",
+      "verdict": "Add punctuation",
+      "suggested_clause": "To shape, deepen, move, or sustain shadow and concealment through extraordinary trained practice",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "vethpralaen-s1"
+      ]
+    },
+    {
+      "number": 119,
+      "sheet_row": 120,
+      "word": "Tharbelaen",
+      "current_clause": "to bind or override another person's choice or will toward an action decision or restraint",
+      "verdict": "Add punctuation",
+      "suggested_clause": "to bind or override another person's choice or will toward an action, decision, or restraint",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "tharbelaen-s1"
+      ]
+    },
+    {
+      "number": 120,
+      "sheet_row": 121,
+      "word": "Kesxar",
+      "current_clause": "a condition that blocks narrows redirects or suppresses what reaches conscious awareness",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a condition that blocks, narrows, redirects, or suppresses what reaches conscious awareness",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kesxar-s1"
+      ]
+    },
+    {
+      "number": 121,
+      "sheet_row": 122,
+      "word": "Kesxaraen",
+      "current_clause": "to prevent or redirect conscious notice of a person object event sensation or feature",
+      "verdict": "Add punctuation",
+      "suggested_clause": "to prevent or redirect conscious notice of a person, object, event, sensation, or feature",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kesxaraen-s1"
+      ]
+    },
+    {
+      "number": 122,
+      "sheet_row": 123,
+      "word": "Worshankal",
+      "current_clause": "passage of more force energy or magical influence than a body tool bond environment or system can safely mediate",
+      "verdict": "Add punctuation",
+      "suggested_clause": "passage of more force, energy, or magical influence than a body, tool, bond, environment, or system can safely mediate",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "worshankal-s1"
+      ]
+    },
+    {
+      "number": 123,
+      "sheet_row": 124,
+      "word": "Shantham",
+      "current_clause": "an unintended harmful return spill or breakdown traveling through the path of a forceful energetic or magical working",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an unintended harmful return, spill, or breakdown traveling through the path of a forceful, energetic, or magical working",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "shantham-s1"
+      ]
+    },
+    {
+      "number": 124,
+      "sheet_row": 125,
+      "word": "Anor",
+      "current_clause": "Interior or inside area of a bounded place object or region",
+      "verdict": "Add punctuation",
+      "suggested_clause": "Interior or inside area of a bounded place, object, or region",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "anor-s1"
+      ]
+    },
+    {
+      "number": 125,
+      "sheet_row": 126,
+      "word": "Hav",
+      "current_clause": "a bodily vocal or breath-driven expression arising from amusement relief tension embarrassment disbelief or social response",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a bodily, vocal, or breath-driven expression arising from amusement, relief, tension, embarrassment, disbelief, or social response",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "hav-s1"
+      ]
+    },
+    {
+      "number": 126,
+      "sheet_row": 127,
+      "word": "Havaen",
+      "current_clause": "to express laughter through voice breath face or bodily movement",
+      "verdict": "Add punctuation",
+      "suggested_clause": "to express laughter through voice, breath, face, or bodily movement",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "havaen-s1"
+      ]
+    },
+    {
+      "number": 127,
+      "sheet_row": 128,
+      "word": "Dovhav",
+      "current_clause": "playful framing incongruity or expression offered or received as amusing",
+      "verdict": "Add punctuation",
+      "suggested_clause": "playful framing, incongruity, or expression offered or received as amusing",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "dovhav-s1"
+      ]
+    },
+    {
+      "number": 128,
+      "sheet_row": 129,
+      "word": "Dovkel",
+      "current_clause": "a bounded utterance story beat gesture or act framed for amusement rather than ordinary literal uptake",
+      "verdict": "Add punctuation",
+      "suggested_clause": "a bounded utterance, story beat, gesture, or act framed for amusement rather than ordinary literal uptake",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "dovkel-s1"
+      ]
+    },
+    {
+      "number": 129,
+      "sheet_row": 130,
+      "word": "Keljek",
+      "current_clause": "humor made through a turn in sound wording segmentation or multiple meaning",
+      "verdict": "Add punctuation",
+      "suggested_clause": "humor made through a turn in sound, wording, segmentation, or multiple meaning",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "keljek-s1"
+      ]
+    },
+    {
+      "number": 130,
+      "sheet_row": 131,
+      "word": "Pralhav",
+      "current_clause": "skill in producing apt economical or artfully timed humor",
+      "verdict": "Add punctuation",
+      "suggested_clause": "skill in producing apt, economical, or artfully timed humor",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "pralhav-s1"
+      ]
+    },
+    {
+      "number": 131,
+      "sheet_row": 132,
+      "word": "Peljekkel",
+      "current_clause": "pointed irony used to criticize sting challenge or teasingly rebuke",
+      "verdict": "Add punctuation",
+      "suggested_clause": "pointed irony used to criticize, sting, challenge, or teasingly rebuke",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "peljekkel-s1"
+      ]
+    },
+    {
+      "number": 132,
+      "sheet_row": 133,
+      "word": "Selnemaen",
+      "current_clause": "to make an existing statement idea instruction or understanding less obscure or ambiguous",
+      "verdict": "Add punctuation",
+      "suggested_clause": "to make an existing statement, idea, instruction, or understanding less obscure or ambiguous",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "selnemaen-s1"
+      ]
+    },
+    {
+      "number": 133,
+      "sheet_row": 134,
+      "word": "Mbaen",
+      "current_clause": "to contribute effort ability care or resources toward another's need or undertaking",
+      "verdict": "Add punctuation",
+      "suggested_clause": "to contribute effort, ability, care, or resources toward another's need or undertaking",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "mbaen-s1"
+      ]
+    },
+    {
+      "number": 134,
+      "sheet_row": 135,
+      "word": "Zev",
+      "current_clause": "painful comparative desire for an advantage possession quality opportunity or position understood to belong to another",
+      "verdict": "Add punctuation",
+      "suggested_clause": "painful comparative desire for an advantage, possession, quality, opportunity, or position understood to belong to another",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "zev-s1"
+      ]
+    },
+    {
+      "number": 135,
+      "sheet_row": 136,
+      "word": "Fahohm",
+      "current_clause": "fear that another may displace oneself within a valued bond attention or relational place",
+      "verdict": "Add punctuation",
+      "suggested_clause": "fear that another may displace oneself within a valued bond, attention, or relational place",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "fahohm-s1"
+      ]
+    },
+    {
+      "number": 136,
+      "sheet_row": 137,
+      "word": "Mira",
+      "current_clause": "immediate self-conscious social discomfort caused by awkwardness exposure error or unwanted attention",
+      "verdict": "Add punctuation",
+      "suggested_clause": "immediate self-conscious social discomfort caused by awkwardness, exposure, error, or unwanted attention",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "mira-s2"
+      ]
+    },
+    {
+      "number": 137,
+      "sheet_row": 138,
+      "word": "Daku",
+      "current_clause": "an unpleasant or restless absence of engagement meaningful occupation novelty or attention",
+      "verdict": "Add punctuation",
+      "suggested_clause": "an unpleasant or restless absence of engagement, meaningful occupation, novelty, or attention",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "daku-s1"
+      ]
+    },
+    {
+      "number": 138,
+      "sheet_row": 139,
+      "word": "Ravohm",
+      "current_clause": "painful longing for connection that feels absent insufficient or unreachable",
+      "verdict": "Add punctuation",
+      "suggested_clause": "painful longing for connection that feels absent, insufficient, or unreachable",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "ravohm-s1"
+      ]
+    },
+    {
+      "number": 139,
+      "sheet_row": 140,
+      "word": "Kavkrez",
+      "current_clause": "anger or grievance retained across time because a harm insult exclusion or unfairness feels unanswered",
+      "verdict": "Add punctuation",
+      "suggested_clause": "anger or grievance retained across time because a harm, insult, exclusion, or unfairness feels unanswered",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "kavkrez-s1"
+      ]
+    },
+    {
+      "number": 140,
+      "sheet_row": 141,
+      "word": "Lesh",
+      "current_clause": "a bodily strand or pathway carrying sensation or movement signals",
+      "verdict": "Keep as written",
+      "suggested_clause": "a bodily strand or pathway carrying sensation or movement signals",
+      "feedback": "No three-item list here: the alternatives are joined normally by or.",
+      "sense_ids": [
+        "lesh-s2"
+      ]
+    },
+    {
+      "number": 141,
+      "sheet_row": 142,
+      "word": "Mu",
+      "current_clause": "optional content-question particle requesting an unidentified thing event content or matter",
+      "verdict": "Add punctuation",
+      "suggested_clause": "optional content-question particle requesting an unidentified thing, event, content, or matter",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "mu-s1"
+      ]
+    },
+    {
+      "number": 142,
+      "sheet_row": 143,
+      "word": "Lo",
+      "current_clause": "optional content-question particle requesting a place location source or destination",
+      "verdict": "Add punctuation",
+      "suggested_clause": "optional content-question particle requesting a place, location, source, or destination",
+      "feedback": "List punctuation improves this visible definition without changing its words.",
+      "sense_ids": [
+        "lo-s1"
+      ]
+    }
+  ]
+}

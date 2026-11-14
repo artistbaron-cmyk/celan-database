@@ -3,7 +3,7 @@
     "expression_id": "EX-SRC-PE-V3-0071",
     "celan_expression": "Aen Terra Thal-ka.",
     "pronunciation": "/ah-ehn tehrrah thahl-kah/",
-    "natural_meaning": "The land itself remembers; listen to the world for truth (potentially Zarithan/Verdalris leaning).",
+    "natural_meaning": "The land itself remembers; listen to the world for truth.",
     "literal_meaning": "Speaks Earth From-Particle / Earth speaks from itself.",
     "expression_type": "Idiom or proverb",
     "register": "Proverbial",
@@ -17,7 +17,7 @@
     "review_reason": "",
     "approval_batch": "Source canon",
     "notes": "Original idiom/proverb preserved with source meaning.",
-    "searchText": "ex-src-pe-v3-0071 aen terra thal-ka. /ah-ehn tehrrah thahl-kah/ the land itself remembers; listen to the world for truth (potentially zarithan/verdalris leaning). speaks earth from-particle / earth speaks from itself. idiom or proverb proverbial verdalris day one / history / memory  pe-v3-0071  canon approved  source canon original idiom/proverb preserved with source meaning."
+    "searchText": "ex-src-pe-v3-0071 aen terra thal-ka. /ah-ehn tehrrah thahl-kah/ the land itself remembers; listen to the world for truth. speaks earth from-particle / earth speaks from itself. idiom or proverb proverbial verdalris day one / history / memory  pe-v3-0071  canon approved  source canon original idiom/proverb preserved with source meaning."
   },
   {
     "expression_id": "EX-SRC-LX-V2-0218",
@@ -37,7 +37,7 @@
     "review_reason": "",
     "approval_batch": "Source canon",
     "notes": "Original interjection entry preserved.",
-    "searchText": "ex-src-lx-v2-0218 aie! / aia! /ah-ee-eh / ah-ee-ah/ ouch! ow! (sudden pain).  interjection interjection / exclamation  sharp vowel sounds.  lx-v2-0218 aie! / aia! canon approved  source canon original interjection entry preserved."
+    "searchText": "ex-src-lx-v2-0218 aie! / aia! /eye-eh / eye-ah/ ouch! ow! (sudden pain).  interjection interjection / exclamation  sharp vowel sounds.  lx-v2-0218 aie! / aia! canon approved  source canon original interjection entry preserved."
   },
   {
     "expression_id": "EX-SRC-LX-V2-0012",
@@ -103,7 +103,7 @@
     "expression_id": "EX-SRC-PE-V3-0080",
     "celan_expression": "Arth Vel vaar.",
     "pronunciation": "/ahrth vehl vah-ahr/",
-    "natural_meaning": "Calm endurance preserves peace; find strength in stillness (Nivveil).",
+    "natural_meaning": "Calm endurance preserves peace; find strength in stillness.",
     "literal_meaning": "Protects Stillness/Cold peace.",
     "expression_type": "Idiom or proverb",
     "register": "Proverbial",
@@ -117,7 +117,7 @@
     "review_reason": "",
     "approval_batch": "Source canon",
     "notes": "Original idiom/proverb preserved with source meaning.",
-    "searchText": "ex-src-pe-v3-0080 arth vel vaar. /ahrth vehl vah-ahr/ calm endurance preserves peace; find strength in stillness (nivveil). protects stillness/cold peace. idiom or proverb proverbial nivveil scarcity / hardship  pe-v3-0080  canon approved  source canon original idiom/proverb preserved with source meaning."
+    "searchText": "ex-src-pe-v3-0080 arth vel vaar. /ahrth vehl vah-ahr/ calm endurance preserves peace; find strength in stillness. protects stillness/cold peace. idiom or proverb proverbial nivveil scarcity / hardship  pe-v3-0080  canon approved  source canon original idiom/proverb preserved with source meaning."
   },
   {
     "expression_id": "EX-LC1C-0008",
@@ -437,7 +437,7 @@
     "review_reason": "",
     "approval_batch": "Source canon",
     "notes": "Original vocabulary table row preserved.",
-    "searchText": "ex-src-lx-v2-0016 jexhaer /jehxhah-ehr/ \"good night\"  greeting or farewell greetings    lx-v2-0016 jexhaer canon approved  source canon original vocabulary table row preserved."
+    "searchText": "ex-src-lx-v2-0016 jexhaer /zhehkhah-ehr/ \"good night\"  greeting or farewell greetings    lx-v2-0016 jexhaer canon approved  source canon original vocabulary table row preserved."
   },
   {
     "expression_id": "EX-SRC-LX-V3-0018",
@@ -741,7 +741,7 @@
   },
   {
     "expression_id": "EX-SRC-LX-V3-0034",
-    "celan_expression": "Lia‘ser",
+    "celan_expression": "Lia'ser",
     "pronunciation": "/lee-ahsehr/",
     "natural_meaning": "Right, Okay, I see, Understood (acknowledgement).",
     "literal_meaning": "",
@@ -751,13 +751,13 @@
     "social_context": "Usage: Response marker.",
     "tone_or_risk": "",
     "source_entry_ids": "LX-V3-0034",
-    "dictionary_headwords": "Lia‘ser",
+    "dictionary_headwords": "Lia'ser",
     "canon_status": "Canon",
     "review_status": "Approved",
     "review_reason": "",
     "approval_batch": "Source canon",
     "notes": "Original term entry preserved.",
-    "searchText": "ex-src-lx-v3-0034 lia‘ser /lee-ahsehr/ right, okay, i see, understood (acknowledgement).  discourse expression discourse particle  usage: response marker.  lx-v3-0034 lia‘ser canon approved  source canon original term entry preserved."
+    "searchText": "ex-src-lx-v3-0034 lia'ser /lee-ahsehr/ right, okay, i see, understood (acknowledgement).  discourse expression discourse particle  usage: response marker.  lx-v3-0034 lia'ser canon approved  source canon original term entry preserved."
   },
   {
     "expression_id": "EX-SRC-LX-V3-0022",
@@ -863,7 +863,7 @@
     "expression_id": "EX-SRC-PE-V3-0074",
     "celan_expression": "Lorin Dren Morl.",
     "pronunciation": "/loh-reen drehn mohrl/",
-    "natural_meaning": "Natural forces guide each other; look to established patterns; strength directs flow (potentially Valkeldor/Nivveil leaning).",
+    "natural_meaning": "Natural forces guide each other; look to established patterns; strength directs flow.",
     "literal_meaning": "Guides Water the Mountain.",
     "expression_type": "Idiom or proverb",
     "register": "Proverbial",
@@ -877,7 +877,7 @@
     "review_reason": "",
     "approval_batch": "Source canon",
     "notes": "Original idiom/proverb preserved with source meaning.",
-    "searchText": "ex-src-pe-v3-0074 lorin dren morl. /loh-reen drehn mohrl/ natural forces guide each other; look to established patterns; strength directs flow (potentially valkeldor/nivveil leaning). guides water the mountain. idiom or proverb proverbial nivveil balance / nature  pe-v3-0074  canon approved  source canon original idiom/proverb preserved with source meaning."
+    "searchText": "ex-src-pe-v3-0074 lorin dren morl. /loh-reen drehn mohrl/ natural forces guide each other; look to established patterns; strength directs flow. guides water the mountain. idiom or proverb proverbial nivveil balance / nature  pe-v3-0074  canon approved  source canon original idiom/proverb preserved with source meaning."
   },
   {
     "expression_id": "EX-SRC-LX-V3-0021",
@@ -1101,7 +1101,7 @@
   },
   {
     "expression_id": "EX-SRC-LX-V3-0033",
-    "celan_expression": "Reth‘thal",
+    "celan_expression": "Reth'thal",
     "pronunciation": "/rehththahl/",
     "natural_meaning": "Perhaps, Possibly (stronger doubt than Rethlian).",
     "literal_meaning": "",
@@ -1111,13 +1111,13 @@
     "social_context": "Usage: Typically sentence-initial.",
     "tone_or_risk": "",
     "source_entry_ids": "LX-V3-0033",
-    "dictionary_headwords": "Reth‘thal",
+    "dictionary_headwords": "Reth'thal",
     "canon_status": "Canon",
     "review_status": "Approved",
     "review_reason": "",
     "approval_batch": "Source canon",
     "notes": "Original term entry preserved.",
-    "searchText": "ex-src-lx-v3-0033 reth‘thal /rehththahl/ perhaps, possibly (stronger doubt than rethlian).  discourse expression discourse particle  usage: typically sentence-initial.  lx-v3-0033 reth‘thal canon approved  source canon original term entry preserved."
+    "searchText": "ex-src-lx-v3-0033 reth'thal /rehththahl/ perhaps, possibly (stronger doubt than rethlian).  discourse expression discourse particle  usage: typically sentence-initial.  lx-v3-0033 reth'thal canon approved  source canon original term entry preserved."
   },
   {
     "expression_id": "EX-SRC-LX-V3-0019",
@@ -1403,7 +1403,7 @@
     "expression_id": "EX-SRC-PE-V3-0079",
     "celan_expression": "Tal Krez vaar.",
     "pronunciation": "/tahl krehz vah-ahr/",
-    "natural_meaning": "Hardship or intense effort brings eventual rest/peace; find warmth in difficulty (Zarithan).",
+    "natural_meaning": "Hardship or intense effort brings eventual rest/peace; find warmth in difficulty.",
     "literal_meaning": "Gives Fire peace.",
     "expression_type": "Idiom or proverb",
     "register": "Proverbial",
@@ -1417,7 +1417,7 @@
     "review_reason": "",
     "approval_batch": "Source canon",
     "notes": "Original idiom/proverb preserved with source meaning.",
-    "searchText": "ex-src-pe-v3-0079 tal krez vaar. /tahl krehz vah-ahr/ hardship or intense effort brings eventual rest/peace; find warmth in difficulty (zarithan). gives fire peace. idiom or proverb proverbial zarithan scarcity / hardship  pe-v3-0079  canon approved  source canon original idiom/proverb preserved with source meaning."
+    "searchText": "ex-src-pe-v3-0079 tal krez vaar. /tahl krehz vah-ahr/ hardship or intense effort brings eventual rest/peace; find warmth in difficulty. gives fire peace. idiom or proverb proverbial zarithan scarcity / hardship  pe-v3-0079  canon approved  source canon original idiom/proverb preserved with source meaning."
   },
   {
     "expression_id": "EX-LC1A-0007",
@@ -1717,7 +1717,7 @@
     "review_reason": "",
     "approval_batch": "Source canon",
     "notes": "Original interjection entry preserved.",
-    "searchText": "ex-src-lx-v2-0221 vaar'a! (vaar-ah!) /vah-ahr'ah vah-ahr-ahh/ phew! ahh! (relief, release of tension).  interjection interjection / exclamation  vaar (peace) + emphasizing -a.  lx-v2-0221 vaar'a! (vaar-ah!) canon approved  source canon original interjection entry preserved."
+    "searchText": "ex-src-lx-v2-0221 vaar'a! (vaar-ah!) /vah-ahr'ah vah-ahr-ahh/ phew! ahh! (relief, release of tension).  interjection interjection / exclamation  vaar (peace) + emphasizing -a.  lx-v2-0221 vaar'a! canon approved  source canon original interjection entry preserved."
   },
   {
     "expression_id": "EX-LC1B-0003",
@@ -1877,7 +1877,7 @@
     "review_reason": "",
     "approval_batch": "Living Celan 1E",
     "notes": "National origin does not restrict who may use the expression.",
-    "searchText": "ex-lc1e-0003 ver jekaen morl. /vehr jeh-kah-ehn mohrl/ the decision stands; the foundation will not be casually moved. stone does not turn. national expression characteristic national valkeldor stonework; load; endurance; engineered stability may praise resolve or criticize stubbornness.  ver; jekaen; morl canon approved  living celan 1e national origin does not restrict who may use the expression."
+    "searchText": "ex-lc1e-0003 ver jekaen morl. /vehr zheh-kah-ehn mohrl/ the decision stands; the foundation will not be casually moved. stone does not turn. national expression characteristic national valkeldor stonework; load; endurance; engineered stability may praise resolve or criticize stubbornness.  ver; jekaen; morl canon approved  living celan 1e national origin does not restrict who may use the expression."
   },
   {
     "expression_id": "EX-SRC-PE-V3-0075",
@@ -2157,6 +2157,6 @@
     "review_reason": "The user chose the meaning; this specific Celan wording was composed for the app.",
     "approval_batch": "Kadren app correction",
     "notes": "Replaces an unrelated Kadfel example on Kadren's page. The original Kadfel placement remains.",
-    "searchText": "ex-app-kadren-0001 rinaen kadren an rin-ian. /ree-nah-ehn kahdrehn ahn reen-ee-ahn/ masculine essence is in my true self. masculine essence exists in my essence. affirmation personal kadren rin rinaen"
+    "searchText": "ex-app-kadren-0001 rinaen kadren an rin-ian. /ree-nah-ehn kahdrehn ahn reen-ee-ahn/ masculine essence is in my true self. masculine essence exists in my essence. affirmation personal  an affirmation of masculine essence as an inner quality, not a claim about the body.   kadren; rin; rinaen proposed pending lexical review the user chose the meaning; this specific celan wording was composed for the app. kadren app correction replaces an unrelated kadfel example on kadren's page. the original kadfel placement remains."
   }
 ]

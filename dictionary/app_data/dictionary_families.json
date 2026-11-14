@@ -1995,10 +1995,6 @@
         "term": "Drenvelesh"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "esharu",
         "term": "Esharu"
       },
@@ -2107,20 +2103,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -2147,10 +2135,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -2261,20 +2245,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -9638,7 +9614,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-V2-0095"
       },
       {
@@ -10342,7 +10318,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-V2-0096"
       },
       {
@@ -17069,7 +17045,7 @@
         "id": "root:kal",
         "kind": "root",
         "target": "kal",
-        "meaning": "(strength/power) / Meaning: Charge / Attack / Assault",
+        "meaning": "(strength/power)",
         "entryId": "LX-V2-0127"
       }
     ],
@@ -17556,7 +17532,7 @@
         "id": "suffix:or",
         "kind": "affix",
         "target": "-or",
-        "meaning": "(place/location) / Meaning: Defensive Formation / Shield Wall / Fortified Position",
+        "meaning": "(place/location)",
         "entryId": "LX-V2-0128"
       }
     ],
@@ -17695,7 +17671,7 @@
         "id": "root:kal",
         "kind": "root",
         "target": "kal",
-        "meaning": "(strength) / Meaning: Elite Warrior / Vanguard / Shock Trooper",
+        "meaning": "(strength)",
         "entryId": "LX-V2-0129"
       }
     ],
@@ -18653,7 +18629,7 @@
         "id": "word:vethor",
         "kind": "word",
         "target": "vethor",
-        "meaning": "(shadow/mystery) / Meaning: Hidden Enemy / Ambush / Unseen Threat",
+        "meaning": "(shadow/mystery)",
         "entryId": "LX-V2-0131"
       }
     ],
@@ -18804,7 +18780,7 @@
         "id": "suffix:aen",
         "kind": "affix",
         "target": "-aen",
-        "meaning": "(verb-forming) / Meaning: To Pray / Prayer / Speaking Truth (to the divine/Heart/Balance)",
+        "meaning": "(verb-forming)",
         "entryId": "LX-V2-0132"
       }
     ],
@@ -19115,7 +19091,7 @@
         "id": "root:rin",
         "kind": "root",
         "target": "rin",
-        "meaning": "(essence) / Meaning: Offering / Spiritual Sacrifice (of self/intent/item)",
+        "meaning": "(essence)",
         "entryId": "LX-V2-0134"
       }
     ],
@@ -19456,7 +19432,7 @@
         "id": "word:varash",
         "kind": "word",
         "target": "varash",
-        "meaning": "(future/prophecy) / Meaning: Prophetic Vision / Spiritual Insight / Glimpse of Essence",
+        "meaning": "(future/prophecy)",
         "entryId": "LX-V2-0136"
       }
     ],
@@ -19750,7 +19726,7 @@
         "id": "root:shen",
         "kind": "root",
         "target": "shen",
-        "meaning": "(akar) (coinage - shortening for flow) / Meaning: Price / Binding Value / Agreed Cost",
+        "meaning": "(akar) (coinage - shortening for flow)",
         "entryId": "LX-V2-0137"
       }
     ],
@@ -20455,7 +20431,7 @@
         "id": "local:vaneshem:-em",
         "kind": "local",
         "target": null,
-        "meaning": "(perhaps related to emil food, or a general marker for 'items') / Meaning: Goods / Wares / Trade Items",
+        "meaning": "(perhaps related to emil food, or a general marker for 'items')",
         "entryId": "LX-V2-0138"
       }
     ],
@@ -20501,7 +20477,11 @@
           }
         ]
       }
-    ]
+    ],
+    "morphologyReview": {
+      "status": "open",
+      "reason": "The recorded etymology is conjectural; keep it out of the learner breakdown until reviewed."
+    }
   },
   "thalaneshen": {
     "familyRoots": [
@@ -20561,7 +20541,7 @@
         "id": "suffix:en",
         "kind": "affix",
         "target": "-en",
-        "meaning": "(abstract noun?) / Meaning: Bargaining / Haggling / Balanced Trade Talk",
+        "meaning": "(abstract noun?)",
         "entryId": "LX-V2-0139"
       }
     ],
@@ -21195,7 +21175,7 @@
         "id": "root:shen",
         "kind": "root",
         "target": "shen",
-        "meaning": "(akar) (coinage) / Meaning: Barter / Tradegoods (non-monetary) / Without Coin",
+        "meaning": "(akar) (coinage)",
         "entryId": "LX-V2-0140"
       }
     ],
@@ -21713,7 +21693,7 @@
         "id": "root:lian",
         "kind": "root",
         "target": "lian",
-        "meaning": "(truth/honesty) / Meaning: Quality Goods / Honest Value / True Sustenance",
+        "meaning": "(truth/honesty)",
         "entryId": "LX-V2-0141"
       }
     ],
@@ -22189,7 +22169,11 @@
           }
         ]
       }
-    ]
+    ],
+    "morphologyReview": {
+      "status": "open",
+      "reason": "The recorded etymology is conjectural; keep it out of the learner breakdown until reviewed."
+    }
   },
   "terradren": {
     "familyRoots": [
@@ -23270,10 +23254,6 @@
         "term": "Terramahr"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "terramav",
         "term": "Terramav"
       },
@@ -23398,16 +23378,8 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -23484,10 +23456,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -23598,16 +23566,8 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -25317,7 +25277,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-V2-0159"
       },
       {
@@ -29867,10 +29827,6 @@
         "term": "Drenvelesh"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "esharu",
         "term": "Esharu"
       },
@@ -29975,20 +29931,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -30037,10 +29985,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -30147,20 +30091,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -33002,10 +32938,6 @@
         "term": "Drenvelesh"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "esharu",
         "term": "Esharu"
       },
@@ -33110,20 +33042,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -33172,10 +33096,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -33282,20 +33202,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -38606,10 +38518,6 @@
         "term": "Velthaelvok"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "esharu",
         "term": "Esharu"
       },
@@ -38714,20 +38622,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -38788,10 +38688,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -38898,20 +38794,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -40077,10 +39965,6 @@
         "term": "Drenvelesh"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "esharu",
         "term": "Esharu"
       },
@@ -40185,20 +40069,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -40229,10 +40105,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -40339,20 +40211,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -41347,10 +41211,6 @@
         "term": "Velthaelvok"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "seldrenvinaen",
         "term": "Seldrenvinaen"
       },
@@ -41381,10 +41241,6 @@
       {
         "id": "velvaraen",
         "term": "Velvaraen"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "vindrenaen",
@@ -41769,10 +41625,6 @@
             "term": "Drenesh"
           },
           {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
-          },
-          {
             "id": "esharu",
             "term": "Esharu"
           },
@@ -41881,20 +41733,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -41979,10 +41823,6 @@
       {
         "id": "pelveltrakor",
         "term": "Pelveltrakor"
-      },
-      {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
       },
       {
         "id": "tharvelim",
@@ -42201,10 +42041,6 @@
         "term": "Velterim"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "velthaelvok",
         "term": "Velthaelvok"
       },
@@ -42223,10 +42059,6 @@
       {
         "id": "velthamor",
         "term": "Velthamor"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "velvaraen",
@@ -42273,10 +42105,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -42383,20 +42211,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -42624,7 +42444,11 @@
           }
         ]
       }
-    ]
+    ],
+    "morphologyReview": {
+      "status": "open",
+      "reason": "The recorded etymology is conjectural; keep it out of the learner breakdown until reviewed."
+    }
   },
   "som": {
     "familyRoots": [],
@@ -42664,7 +42488,11 @@
     ],
     "notes": [],
     "relatedEntries": [],
-    "relatedGroups": []
+    "relatedGroups": [],
+    "morphologyReview": {
+      "status": "open",
+      "reason": "The recorded etymology is conjectural; keep it out of the learner breakdown until reviewed."
+    }
   },
   "felin": {
     "familyRoots": [
@@ -51008,6 +50836,18 @@
           {
             "id": "thalesh",
             "term": "Thalesh"
+          },
+          {
+            "id": "drenvokesh",
+            "term": "Drenvokesh"
+          },
+          {
+            "id": "pralvokesh",
+            "term": "Pralvokesh"
+          },
+          {
+            "id": "zhivokesh",
+            "term": "Zhivokesh"
           }
         ]
       }
@@ -53700,10 +53540,11 @@
   "pralvokesh": {
     "familyRoots": [
       "PRAL",
-      "VOK",
-      "ESH"
+      "VOK"
     ],
-    "sharedAffixes": [],
+    "sharedAffixes": [
+      "-esh"
+    ],
     "components": [
       {
         "form": "Pral",
@@ -53726,13 +53567,13 @@
         "entryId": "LX-V3-0060"
       },
       {
-        "form": "esh",
-        "description": "(connection)",
+        "form": "-esh",
+        "description": "relational connection",
         "source": "Pral (intricacy) + vok (unity) + esh (connection).",
-        "id": "root:esh",
-        "kind": "root",
-        "target": "esh",
-        "meaning": "(connection)",
+        "id": "suffix:esh",
+        "kind": "affix",
+        "target": "-esh",
+        "meaning": "deep relational ties",
         "entryId": "LX-V3-0060"
       }
     ],
@@ -53747,20 +53588,12 @@
         "term": "Vok"
       },
       {
-        "id": "esh",
-        "term": "Esh"
-      },
-      {
         "id": "balpral",
         "term": "Balpral"
       },
       {
         "id": "vok-",
         "term": "Vok-"
-      },
-      {
-        "id": "esh-",
-        "term": "Esh-"
       },
       {
         "id": "balpralaen",
@@ -53771,10 +53604,6 @@
         "term": "Belvok"
       },
       {
-        "id": "aneshxar",
-        "term": "Aneshxar"
-      },
-      {
         "id": "belpralmek",
         "term": "Belpralmek"
       },
@@ -53783,20 +53612,12 @@
         "term": "Drenvokesh"
       },
       {
-        "id": "drenesh",
-        "term": "Drenesh"
-      },
-      {
         "id": "davapral",
         "term": "Davapral"
       },
       {
         "id": "kalvok",
         "term": "Kalvok"
-      },
-      {
-        "id": "drenvelesh",
-        "term": "Drenvelesh"
       },
       {
         "id": "drenpralaen",
@@ -53815,20 +53636,12 @@
         "term": "Kavok"
       },
       {
-        "id": "esharu",
-        "term": "Esharu"
-      },
-      {
         "id": "emilpral",
         "term": "Emilpral"
       },
       {
         "id": "kelvok",
         "term": "Kelvok"
-      },
-      {
-        "id": "eshdren",
-        "term": "Eshdren"
       },
       {
         "id": "emilpralaen",
@@ -53839,20 +53652,12 @@
         "term": "Lorlivok"
       },
       {
-        "id": "eshdrenaen",
-        "term": "Eshdrenaen"
-      },
-      {
         "id": "emilpraleth",
         "term": "Emilpraleth"
       },
       {
         "id": "pelvokaen",
         "term": "Pelvokaen"
-      },
-      {
-        "id": "eshjor",
-        "term": "Eshjor"
       },
       {
         "id": "eshpral",
@@ -53863,20 +53668,12 @@
         "term": "Rethvok"
       },
       {
-        "id": "eshkar",
-        "term": "Eshkar"
-      },
-      {
         "id": "eshpralaen",
         "term": "Eshpralaen"
       },
       {
         "id": "servok",
         "term": "Servok"
-      },
-      {
-        "id": "eshkrezaen",
-        "term": "Eshkrezaen"
       },
       {
         "id": "eshpralor",
@@ -53887,20 +53684,12 @@
         "term": "Sharavok"
       },
       {
-        "id": "eshlin",
-        "term": "Eshlin"
-      },
-      {
         "id": "kelpral",
         "term": "Kelpral"
       },
       {
         "id": "sivvok",
         "term": "Sivvok"
-      },
-      {
-        "id": "eshlor",
-        "term": "Eshlor"
       },
       {
         "id": "krezpral",
@@ -53911,20 +53700,12 @@
         "term": "Tharvok"
       },
       {
-        "id": "eshlorien",
-        "term": "Eshlorien"
-      },
-      {
         "id": "krezpralaen",
         "term": "Krezpralaen"
       },
       {
         "id": "velthaelvok",
         "term": "Velthaelvok"
-      },
-      {
-        "id": "eshlorral",
-        "term": "Eshlorral"
       },
       {
         "id": "mahrpral",
@@ -53935,20 +53716,12 @@
         "term": "Vokaen"
       },
       {
-        "id": "eshmekor",
-        "term": "Eshmekor"
-      },
-      {
         "id": "mahrpralor",
         "term": "Mahrpralor"
       },
       {
         "id": "voktarin",
         "term": "Voktarin"
-      },
-      {
-        "id": "eshnor",
-        "term": "Eshnor"
       },
       {
         "id": "mekeshpral",
@@ -53975,88 +53748,44 @@
         "term": "Morpralaen"
       },
       {
-        "id": "eshtenor",
-        "term": "Eshtenor"
-      },
-      {
         "id": "norpral",
         "term": "Norpral"
-      },
-      {
-        "id": "eshthael",
-        "term": "Eshthael"
       },
       {
         "id": "pralaen",
         "term": "Pralaen"
       },
       {
-        "id": "eshtrakor",
-        "term": "Eshtrakor"
-      },
-      {
         "id": "pralbal",
         "term": "Pralbal"
-      },
-      {
-        "id": "eshvan",
-        "term": "Eshvan"
       },
       {
         "id": "pralfel",
         "term": "Pralfel"
       },
       {
-        "id": "eshvaraen",
-        "term": "Eshvaraen"
-      },
-      {
         "id": "pralhav",
         "term": "Pralhav"
-      },
-      {
-        "id": "eshvek",
-        "term": "Eshvek"
       },
       {
         "id": "pralilan",
         "term": "Pralilan"
       },
       {
-        "id": "eshvelaneth",
-        "term": "Eshvelaneth"
-      },
-      {
         "id": "pralin",
         "term": "Pralin"
-      },
-      {
-        "id": "eshvelor",
-        "term": "Eshvelor"
       },
       {
         "id": "pralmor",
         "term": "Pralmor"
       },
       {
-        "id": "eshvilor",
-        "term": "Eshvilor"
-      },
-      {
         "id": "pralor",
         "term": "Pralor"
       },
       {
-        "id": "eshweknor",
-        "term": "Eshweknor"
-      },
-      {
         "id": "pralral",
         "term": "Pralral"
-      },
-      {
-        "id": "eshxar",
-        "term": "Eshxar"
       },
       {
         "id": "pralvek",
@@ -54071,16 +53800,8 @@
         "term": "Rethpral"
       },
       {
-        "id": "terraesh",
-        "term": "Terraesh"
-      },
-      {
         "id": "rinpral",
         "term": "Rinpral"
-      },
-      {
-        "id": "xaresh",
-        "term": "Xaresh"
       },
       {
         "id": "selpralaen",
@@ -54089,10 +53810,6 @@
       {
         "id": "shenpralor",
         "term": "Shenpralor"
-      },
-      {
-        "id": "zunesh",
-        "term": "Zunesh"
       },
       {
         "id": "tenarpralaen",
@@ -54133,6 +53850,14 @@
       {
         "id": "zhelpralaen",
         "term": "Zhelpralaen"
+      },
+      {
+        "id": "-esh",
+        "term": "-esh"
+      },
+      {
+        "id": "thalesh",
+        "term": "Thalesh"
       }
     ],
     "relatedGroups": [
@@ -54421,156 +54146,28 @@
         ]
       },
       {
-        "key": "root:esh",
-        "label": "ESH",
+        "key": "suffix:esh",
+        "label": "-esh",
         "entries": [
           {
-            "id": "esh",
-            "term": "Esh"
+            "id": "-esh",
+            "term": "-esh"
           },
           {
-            "id": "esh-",
-            "term": "Esh-"
+            "id": "kalvokesh",
+            "term": "Kalvokesh"
           },
           {
-            "id": "aneshxar",
-            "term": "Aneshxar"
-          },
-          {
-            "id": "drenesh",
-            "term": "Drenesh"
-          },
-          {
-            "id": "drenvelesh",
-            "term": "Drenvelesh"
+            "id": "thalesh",
+            "term": "Thalesh"
           },
           {
             "id": "drenvokesh",
             "term": "Drenvokesh"
           },
           {
-            "id": "esharu",
-            "term": "Esharu"
-          },
-          {
-            "id": "eshdren",
-            "term": "Eshdren"
-          },
-          {
-            "id": "eshdrenaen",
-            "term": "Eshdrenaen"
-          },
-          {
-            "id": "eshjor",
-            "term": "Eshjor"
-          },
-          {
-            "id": "eshkar",
-            "term": "Eshkar"
-          },
-          {
-            "id": "eshkrezaen",
-            "term": "Eshkrezaen"
-          },
-          {
-            "id": "eshlin",
-            "term": "Eshlin"
-          },
-          {
-            "id": "eshlor",
-            "term": "Eshlor"
-          },
-          {
-            "id": "eshlorien",
-            "term": "Eshlorien"
-          },
-          {
-            "id": "eshlorral",
-            "term": "Eshlorral"
-          },
-          {
-            "id": "eshmekor",
-            "term": "Eshmekor"
-          },
-          {
-            "id": "eshnor",
-            "term": "Eshnor"
-          },
-          {
-            "id": "eshpral",
-            "term": "Eshpral"
-          },
-          {
-            "id": "eshpralaen",
-            "term": "Eshpralaen"
-          },
-          {
-            "id": "eshpralor",
-            "term": "Eshpralor"
-          },
-          {
-            "id": "eshtenor",
-            "term": "Eshtenor"
-          },
-          {
-            "id": "eshthael",
-            "term": "Eshthael"
-          },
-          {
-            "id": "eshtrakor",
-            "term": "Eshtrakor"
-          },
-          {
-            "id": "eshvan",
-            "term": "Eshvan"
-          },
-          {
-            "id": "eshvaraen",
-            "term": "Eshvaraen"
-          },
-          {
-            "id": "eshvek",
-            "term": "Eshvek"
-          },
-          {
-            "id": "eshvelaneth",
-            "term": "Eshvelaneth"
-          },
-          {
-            "id": "eshvelor",
-            "term": "Eshvelor"
-          },
-          {
-            "id": "eshvilor",
-            "term": "Eshvilor"
-          },
-          {
-            "id": "eshweknor",
-            "term": "Eshweknor"
-          },
-          {
-            "id": "eshxar",
-            "term": "Eshxar"
-          },
-          {
-            "id": "mekeshpral",
-            "term": "Mekeshpral"
-          },
-          {
-            "id": "terraesh",
-            "term": "Terraesh"
-          },
-          {
-            "id": "xaresh",
-            "term": "Xaresh"
-          },
-          {
             "id": "zhivokesh",
             "term": "Zhivokesh"
-          },
-          {
-            "id": "zunesh",
-            "term": "Zunesh"
           }
         ]
       }
@@ -56525,10 +56122,11 @@
   "drenvokesh": {
     "familyRoots": [
       "DREN",
-      "VOK",
-      "ESH"
+      "VOK"
     ],
-    "sharedAffixes": [],
+    "sharedAffixes": [
+      "-esh"
+    ],
     "components": [
       {
         "form": "Dren",
@@ -56551,13 +56149,13 @@
         "entryId": "LX-V3-0107"
       },
       {
-        "form": "esh",
-        "description": "(connection)",
+        "form": "-esh",
+        "description": "relational connection",
         "source": "Dren (water) + vok (bond) + esh (connection).",
-        "id": "root:esh",
-        "kind": "root",
-        "target": "esh",
-        "meaning": "(connection)",
+        "id": "suffix:esh",
+        "kind": "affix",
+        "target": "-esh",
+        "meaning": "deep relational ties",
         "entryId": "LX-V3-0107"
       }
     ],
@@ -56572,10 +56170,6 @@
         "term": "Vok"
       },
       {
-        "id": "esh",
-        "term": "Esh"
-      },
-      {
         "id": "dren-",
         "term": "Dren-"
       },
@@ -56584,20 +56178,12 @@
         "term": "Vok-"
       },
       {
-        "id": "esh-",
-        "term": "Esh-"
-      },
-      {
         "id": "drenaen",
         "term": "Drenaen"
       },
       {
         "id": "belvok",
         "term": "Belvok"
-      },
-      {
-        "id": "aneshxar",
-        "term": "Aneshxar"
       },
       {
         "id": "drenalor",
@@ -56626,10 +56212,6 @@
       {
         "id": "kavok",
         "term": "Kavok"
-      },
-      {
-        "id": "esharu",
-        "term": "Esharu"
       },
       {
         "id": "dreneth",
@@ -56664,20 +56246,12 @@
         "term": "Pelvokaen"
       },
       {
-        "id": "eshjor",
-        "term": "Eshjor"
-      },
-      {
         "id": "drenjor",
         "term": "Drenjor"
       },
       {
         "id": "pralvokesh",
         "term": "Pralvokesh"
-      },
-      {
-        "id": "eshkar",
-        "term": "Eshkar"
       },
       {
         "id": "drenkavvek",
@@ -56688,20 +56262,12 @@
         "term": "Rethvok"
       },
       {
-        "id": "eshkrezaen",
-        "term": "Eshkrezaen"
-      },
-      {
         "id": "drenkor",
         "term": "Drenkor"
       },
       {
         "id": "servok",
         "term": "Servok"
-      },
-      {
-        "id": "eshlin",
-        "term": "Eshlin"
       },
       {
         "id": "drenkorath",
@@ -56712,20 +56278,12 @@
         "term": "Sharavok"
       },
       {
-        "id": "eshlor",
-        "term": "Eshlor"
-      },
-      {
         "id": "drenlivar",
         "term": "Drenlivar"
       },
       {
         "id": "sivvok",
         "term": "Sivvok"
-      },
-      {
-        "id": "eshlorien",
-        "term": "Eshlorien"
       },
       {
         "id": "drenpralaen",
@@ -56736,20 +56294,12 @@
         "term": "Tharvok"
       },
       {
-        "id": "eshlorral",
-        "term": "Eshlorral"
-      },
-      {
         "id": "drenrek",
         "term": "Drenrek"
       },
       {
         "id": "velthaelvok",
         "term": "Velthaelvok"
-      },
-      {
-        "id": "eshmekor",
-        "term": "Eshmekor"
       },
       {
         "id": "drenselaen",
@@ -56760,20 +56310,12 @@
         "term": "Vokaen"
       },
       {
-        "id": "eshnor",
-        "term": "Eshnor"
-      },
-      {
         "id": "drenshal",
         "term": "Drenshal"
       },
       {
         "id": "voktarin",
         "term": "Voktarin"
-      },
-      {
-        "id": "eshpral",
-        "term": "Eshpral"
       },
       {
         "id": "drentalaen",
@@ -56784,10 +56326,6 @@
         "term": "Zhirvok"
       },
       {
-        "id": "eshpralaen",
-        "term": "Eshpralaen"
-      },
-      {
         "id": "drenvaraen",
         "term": "Drenvaraen"
       },
@@ -56796,84 +56334,36 @@
         "term": "Zhivokesh"
       },
       {
-        "id": "eshpralor",
-        "term": "Eshpralor"
-      },
-      {
-        "id": "eshtenor",
-        "term": "Eshtenor"
-      },
-      {
         "id": "drenverd",
         "term": "Drenverd"
-      },
-      {
-        "id": "eshthael",
-        "term": "Eshthael"
       },
       {
         "id": "drenvor",
         "term": "Drenvor"
       },
       {
-        "id": "eshtrakor",
-        "term": "Eshtrakor"
-      },
-      {
         "id": "emildren",
         "term": "Emildren"
-      },
-      {
-        "id": "eshvan",
-        "term": "Eshvan"
-      },
-      {
-        "id": "eshvaraen",
-        "term": "Eshvaraen"
-      },
-      {
-        "id": "eshvek",
-        "term": "Eshvek"
       },
       {
         "id": "feldrenaen",
         "term": "Feldrenaen"
       },
       {
-        "id": "eshvelaneth",
-        "term": "Eshvelaneth"
-      },
-      {
         "id": "fennildren",
         "term": "Fennildren"
-      },
-      {
-        "id": "eshvelor",
-        "term": "Eshvelor"
       },
       {
         "id": "kelvordren",
         "term": "Kelvordren"
       },
       {
-        "id": "eshvilor",
-        "term": "Eshvilor"
-      },
-      {
         "id": "krezdrenaen",
         "term": "Krezdrenaen"
       },
       {
-        "id": "eshweknor",
-        "term": "Eshweknor"
-      },
-      {
         "id": "krezdrenvek",
         "term": "Krezdrenvek"
-      },
-      {
-        "id": "eshxar",
-        "term": "Eshxar"
       },
       {
         "id": "lorinshaldren",
@@ -56884,10 +56374,6 @@
         "term": "Morldren"
       },
       {
-        "id": "mekeshpral",
-        "term": "Mekeshpral"
-      },
-      {
         "id": "peldren",
         "term": "Peldren"
       },
@@ -56896,16 +56382,8 @@
         "term": "Seldrenvinaen"
       },
       {
-        "id": "terraesh",
-        "term": "Terraesh"
-      },
-      {
         "id": "terradren",
         "term": "Terradren"
-      },
-      {
-        "id": "xaresh",
-        "term": "Xaresh"
       },
       {
         "id": "vethdren",
@@ -56916,16 +56394,20 @@
         "term": "Vindrenaen"
       },
       {
-        "id": "zunesh",
-        "term": "Zunesh"
-      },
-      {
         "id": "zordren",
         "term": "Zordren"
       },
       {
         "id": "zordrenvinaen",
         "term": "Zordrenvinaen"
+      },
+      {
+        "id": "-esh",
+        "term": "-esh"
+      },
+      {
+        "id": "thalesh",
+        "term": "Thalesh"
       }
     ],
     "relatedGroups": [
@@ -57182,156 +56664,28 @@
         ]
       },
       {
-        "key": "root:esh",
-        "label": "ESH",
+        "key": "suffix:esh",
+        "label": "-esh",
         "entries": [
           {
-            "id": "esh",
-            "term": "Esh"
+            "id": "-esh",
+            "term": "-esh"
           },
           {
-            "id": "esh-",
-            "term": "Esh-"
+            "id": "kalvokesh",
+            "term": "Kalvokesh"
           },
           {
-            "id": "aneshxar",
-            "term": "Aneshxar"
-          },
-          {
-            "id": "drenesh",
-            "term": "Drenesh"
-          },
-          {
-            "id": "drenvelesh",
-            "term": "Drenvelesh"
-          },
-          {
-            "id": "esharu",
-            "term": "Esharu"
-          },
-          {
-            "id": "eshdren",
-            "term": "Eshdren"
-          },
-          {
-            "id": "eshdrenaen",
-            "term": "Eshdrenaen"
-          },
-          {
-            "id": "eshjor",
-            "term": "Eshjor"
-          },
-          {
-            "id": "eshkar",
-            "term": "Eshkar"
-          },
-          {
-            "id": "eshkrezaen",
-            "term": "Eshkrezaen"
-          },
-          {
-            "id": "eshlin",
-            "term": "Eshlin"
-          },
-          {
-            "id": "eshlor",
-            "term": "Eshlor"
-          },
-          {
-            "id": "eshlorien",
-            "term": "Eshlorien"
-          },
-          {
-            "id": "eshlorral",
-            "term": "Eshlorral"
-          },
-          {
-            "id": "eshmekor",
-            "term": "Eshmekor"
-          },
-          {
-            "id": "eshnor",
-            "term": "Eshnor"
-          },
-          {
-            "id": "eshpral",
-            "term": "Eshpral"
-          },
-          {
-            "id": "eshpralaen",
-            "term": "Eshpralaen"
-          },
-          {
-            "id": "eshpralor",
-            "term": "Eshpralor"
-          },
-          {
-            "id": "eshtenor",
-            "term": "Eshtenor"
-          },
-          {
-            "id": "eshthael",
-            "term": "Eshthael"
-          },
-          {
-            "id": "eshtrakor",
-            "term": "Eshtrakor"
-          },
-          {
-            "id": "eshvan",
-            "term": "Eshvan"
-          },
-          {
-            "id": "eshvaraen",
-            "term": "Eshvaraen"
-          },
-          {
-            "id": "eshvek",
-            "term": "Eshvek"
-          },
-          {
-            "id": "eshvelaneth",
-            "term": "Eshvelaneth"
-          },
-          {
-            "id": "eshvelor",
-            "term": "Eshvelor"
-          },
-          {
-            "id": "eshvilor",
-            "term": "Eshvilor"
-          },
-          {
-            "id": "eshweknor",
-            "term": "Eshweknor"
-          },
-          {
-            "id": "eshxar",
-            "term": "Eshxar"
-          },
-          {
-            "id": "mekeshpral",
-            "term": "Mekeshpral"
+            "id": "thalesh",
+            "term": "Thalesh"
           },
           {
             "id": "pralvokesh",
             "term": "Pralvokesh"
           },
           {
-            "id": "terraesh",
-            "term": "Terraesh"
-          },
-          {
-            "id": "xaresh",
-            "term": "Xaresh"
-          },
-          {
             "id": "zhivokesh",
             "term": "Zhivokesh"
-          },
-          {
-            "id": "zunesh",
-            "term": "Zunesh"
           }
         ]
       }
@@ -57405,10 +56759,6 @@
       {
         "id": "xarlorin",
         "term": "Xarlorin"
-      },
-      {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
       },
       {
         "id": "esharu",
@@ -57515,20 +56865,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -57559,10 +56901,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -57669,20 +57007,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -59681,10 +59011,11 @@
   },
   "zhivokesh": {
     "familyRoots": [
-      "VOK",
-      "ESH"
+      "VOK"
     ],
-    "sharedAffixes": [],
+    "sharedAffixes": [
+      "-esh"
+    ],
     "components": [
       {
         "form": "Zhi",
@@ -59707,13 +59038,13 @@
         "entryId": "LX-V3-0112"
       },
       {
-        "form": "esh",
-        "description": "(connection)",
+        "form": "-esh",
+        "description": "relational connection",
         "source": "Zhi (lineage) + vok (unity) + esh (connection).",
-        "id": "root:esh",
-        "kind": "root",
-        "target": "esh",
-        "meaning": "(connection)",
+        "id": "suffix:esh",
+        "kind": "affix",
+        "target": "-esh",
+        "meaning": "deep relational ties",
         "entryId": "LX-V3-0112"
       }
     ],
@@ -59724,40 +59055,20 @@
         "term": "Vok"
       },
       {
-        "id": "esh",
-        "term": "Esh"
-      },
-      {
         "id": "vok-",
         "term": "Vok-"
-      },
-      {
-        "id": "esh-",
-        "term": "Esh-"
       },
       {
         "id": "belvok",
         "term": "Belvok"
       },
       {
-        "id": "aneshxar",
-        "term": "Aneshxar"
-      },
-      {
         "id": "drenvokesh",
         "term": "Drenvokesh"
       },
       {
-        "id": "drenesh",
-        "term": "Drenesh"
-      },
-      {
         "id": "kalvok",
         "term": "Kalvok"
-      },
-      {
-        "id": "drenvelesh",
-        "term": "Drenvelesh"
       },
       {
         "id": "kalvokesh",
@@ -59768,176 +59079,64 @@
         "term": "Kavok"
       },
       {
-        "id": "esharu",
-        "term": "Esharu"
-      },
-      {
         "id": "kelvok",
         "term": "Kelvok"
-      },
-      {
-        "id": "eshdren",
-        "term": "Eshdren"
       },
       {
         "id": "lorlivok",
         "term": "Lorlivok"
       },
       {
-        "id": "eshdrenaen",
-        "term": "Eshdrenaen"
-      },
-      {
         "id": "pelvokaen",
         "term": "Pelvokaen"
-      },
-      {
-        "id": "eshjor",
-        "term": "Eshjor"
       },
       {
         "id": "pralvokesh",
         "term": "Pralvokesh"
       },
       {
-        "id": "eshkar",
-        "term": "Eshkar"
-      },
-      {
         "id": "rethvok",
         "term": "Rethvok"
-      },
-      {
-        "id": "eshkrezaen",
-        "term": "Eshkrezaen"
       },
       {
         "id": "servok",
         "term": "Servok"
       },
       {
-        "id": "eshlin",
-        "term": "Eshlin"
-      },
-      {
         "id": "sharavok",
         "term": "Sharavok"
-      },
-      {
-        "id": "eshlor",
-        "term": "Eshlor"
       },
       {
         "id": "sivvok",
         "term": "Sivvok"
       },
       {
-        "id": "eshlorien",
-        "term": "Eshlorien"
-      },
-      {
         "id": "tharvok",
         "term": "Tharvok"
-      },
-      {
-        "id": "eshlorral",
-        "term": "Eshlorral"
       },
       {
         "id": "velthaelvok",
         "term": "Velthaelvok"
       },
       {
-        "id": "eshmekor",
-        "term": "Eshmekor"
-      },
-      {
         "id": "vokaen",
         "term": "Vokaen"
-      },
-      {
-        "id": "eshnor",
-        "term": "Eshnor"
       },
       {
         "id": "voktarin",
         "term": "Voktarin"
       },
       {
-        "id": "eshpral",
-        "term": "Eshpral"
-      },
-      {
         "id": "zhirvok",
         "term": "Zhirvok"
       },
       {
-        "id": "eshpralaen",
-        "term": "Eshpralaen"
+        "id": "-esh",
+        "term": "-esh"
       },
       {
-        "id": "eshpralor",
-        "term": "Eshpralor"
-      },
-      {
-        "id": "eshtenor",
-        "term": "Eshtenor"
-      },
-      {
-        "id": "eshthael",
-        "term": "Eshthael"
-      },
-      {
-        "id": "eshtrakor",
-        "term": "Eshtrakor"
-      },
-      {
-        "id": "eshvan",
-        "term": "Eshvan"
-      },
-      {
-        "id": "eshvaraen",
-        "term": "Eshvaraen"
-      },
-      {
-        "id": "eshvek",
-        "term": "Eshvek"
-      },
-      {
-        "id": "eshvelaneth",
-        "term": "Eshvelaneth"
-      },
-      {
-        "id": "eshvelor",
-        "term": "Eshvelor"
-      },
-      {
-        "id": "eshvilor",
-        "term": "Eshvilor"
-      },
-      {
-        "id": "eshweknor",
-        "term": "Eshweknor"
-      },
-      {
-        "id": "eshxar",
-        "term": "Eshxar"
-      },
-      {
-        "id": "mekeshpral",
-        "term": "Mekeshpral"
-      },
-      {
-        "id": "terraesh",
-        "term": "Terraesh"
-      },
-      {
-        "id": "xaresh",
-        "term": "Xaresh"
-      },
-      {
-        "id": "zunesh",
-        "term": "Zunesh"
+        "id": "thalesh",
+        "term": "Thalesh"
       }
     ],
     "relatedGroups": [
@@ -60028,156 +59227,28 @@
         ]
       },
       {
-        "key": "root:esh",
-        "label": "ESH",
+        "key": "suffix:esh",
+        "label": "-esh",
         "entries": [
           {
-            "id": "esh",
-            "term": "Esh"
+            "id": "-esh",
+            "term": "-esh"
           },
           {
-            "id": "esh-",
-            "term": "Esh-"
+            "id": "kalvokesh",
+            "term": "Kalvokesh"
           },
           {
-            "id": "aneshxar",
-            "term": "Aneshxar"
-          },
-          {
-            "id": "drenesh",
-            "term": "Drenesh"
-          },
-          {
-            "id": "drenvelesh",
-            "term": "Drenvelesh"
+            "id": "thalesh",
+            "term": "Thalesh"
           },
           {
             "id": "drenvokesh",
             "term": "Drenvokesh"
           },
           {
-            "id": "esharu",
-            "term": "Esharu"
-          },
-          {
-            "id": "eshdren",
-            "term": "Eshdren"
-          },
-          {
-            "id": "eshdrenaen",
-            "term": "Eshdrenaen"
-          },
-          {
-            "id": "eshjor",
-            "term": "Eshjor"
-          },
-          {
-            "id": "eshkar",
-            "term": "Eshkar"
-          },
-          {
-            "id": "eshkrezaen",
-            "term": "Eshkrezaen"
-          },
-          {
-            "id": "eshlin",
-            "term": "Eshlin"
-          },
-          {
-            "id": "eshlor",
-            "term": "Eshlor"
-          },
-          {
-            "id": "eshlorien",
-            "term": "Eshlorien"
-          },
-          {
-            "id": "eshlorral",
-            "term": "Eshlorral"
-          },
-          {
-            "id": "eshmekor",
-            "term": "Eshmekor"
-          },
-          {
-            "id": "eshnor",
-            "term": "Eshnor"
-          },
-          {
-            "id": "eshpral",
-            "term": "Eshpral"
-          },
-          {
-            "id": "eshpralaen",
-            "term": "Eshpralaen"
-          },
-          {
-            "id": "eshpralor",
-            "term": "Eshpralor"
-          },
-          {
-            "id": "eshtenor",
-            "term": "Eshtenor"
-          },
-          {
-            "id": "eshthael",
-            "term": "Eshthael"
-          },
-          {
-            "id": "eshtrakor",
-            "term": "Eshtrakor"
-          },
-          {
-            "id": "eshvan",
-            "term": "Eshvan"
-          },
-          {
-            "id": "eshvaraen",
-            "term": "Eshvaraen"
-          },
-          {
-            "id": "eshvek",
-            "term": "Eshvek"
-          },
-          {
-            "id": "eshvelaneth",
-            "term": "Eshvelaneth"
-          },
-          {
-            "id": "eshvelor",
-            "term": "Eshvelor"
-          },
-          {
-            "id": "eshvilor",
-            "term": "Eshvilor"
-          },
-          {
-            "id": "eshweknor",
-            "term": "Eshweknor"
-          },
-          {
-            "id": "eshxar",
-            "term": "Eshxar"
-          },
-          {
-            "id": "mekeshpral",
-            "term": "Mekeshpral"
-          },
-          {
             "id": "pralvokesh",
             "term": "Pralvokesh"
-          },
-          {
-            "id": "terraesh",
-            "term": "Terraesh"
-          },
-          {
-            "id": "xaresh",
-            "term": "Xaresh"
-          },
-          {
-            "id": "zunesh",
-            "term": "Zunesh"
           }
         ]
       }
@@ -72439,10 +71510,6 @@
         "term": "Davaxar"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "dralxar",
         "term": "Dralxar"
       },
@@ -72663,10 +71730,6 @@
         "term": "Xarphelor"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "xarrin",
         "term": "Xarrin"
       },
@@ -72677,10 +71740,6 @@
       {
         "id": "xarvek",
         "term": "Xarvek"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "xarvel",
@@ -72915,10 +71974,6 @@
             "term": "Drenvelesh"
           },
           {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
-          },
-          {
             "id": "esharu",
             "term": "Esharu"
           },
@@ -73027,16 +72082,8 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -77498,10 +76545,6 @@
         "term": "Drenvelesh"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "esharu",
         "term": "Esharu"
       },
@@ -77606,20 +76649,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -77650,10 +76685,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -77760,20 +76791,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -85231,7 +84254,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-NE1-0004"
       }
     ],
@@ -87822,7 +86845,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-NE1-0011"
       }
     ],
@@ -88434,7 +87457,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-NE1-0012"
       },
       {
@@ -89644,7 +88667,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-NE1-0014"
       },
       {
@@ -91222,7 +90245,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-NE1-0018"
       },
       {
@@ -95650,7 +94673,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-NE1-0028"
       },
       {
@@ -97095,7 +96118,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-NE1-0031"
       }
     ],
@@ -100010,10 +99033,6 @@
         "term": "Fellor"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "liorin",
         "term": "Liorin"
       },
@@ -100174,20 +99193,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -100218,10 +99229,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -100328,20 +99335,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -111796,7 +110795,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-CNE1-0030"
       },
       {
@@ -112420,7 +111419,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-CNE1-0031"
       }
     ],
@@ -118478,10 +117477,6 @@
         "term": "Davapral"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "drenpralaen",
         "term": "Drenpralaen"
       },
@@ -118706,10 +117701,6 @@
         "term": "Rinpral"
       },
       {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
-      },
-      {
         "id": "selpralaen",
         "term": "Selpralaen"
       },
@@ -118786,10 +117777,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -118896,20 +117883,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -133525,7 +132504,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-PFM1-0019"
       },
       {
@@ -140057,7 +139036,7 @@
         "id": "root:bel",
         "kind": "root",
         "target": "bel",
-        "meaning": "Binding; weaving; systems; civilization; To bind or weave (symbolizing interconnection, fabric, or networks).; To bind, weave, connect, fasten; civilization, bonds, restrictions, systems.",
+        "meaning": "binding or weaving",
         "entryId": "LX-PFM1-0040"
       },
       {
@@ -153902,10 +152881,6 @@
         "term": "Krezdralfel"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "krezdrenaen",
         "term": "Krezdrenaen"
       },
@@ -154090,20 +153065,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -154134,10 +153101,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -154244,20 +153207,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -155424,10 +154379,6 @@
         "term": "Morldren"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "peldren",
         "term": "Peldren"
       },
@@ -155446,10 +154397,6 @@
       {
         "id": "terradren",
         "term": "Terradren"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "vethdren",
@@ -155496,10 +154443,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -155606,20 +154549,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -161717,10 +160652,6 @@
         "term": "Drenvelesh"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "esharu",
         "term": "Esharu"
       },
@@ -161825,20 +160756,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -161869,10 +160792,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -161979,20 +160898,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -200603,10 +199514,6 @@
         "term": "Dorvekaen"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "drenkavvek",
         "term": "Drenkavvek"
       },
@@ -200823,10 +199730,6 @@
         "term": "Vekaen"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "vekin",
         "term": "Vekin"
       },
@@ -200845,10 +199748,6 @@
       {
         "id": "vekpralor",
         "term": "Vekpralor"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "vekvaraen",
@@ -200903,10 +199802,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -201013,20 +199908,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -204584,10 +203471,6 @@
         "term": "Kesvar"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "mahrvaraen",
         "term": "Mahrvaraen"
       },
@@ -204760,20 +203643,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -204804,10 +203679,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -204914,20 +203785,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -211760,10 +210623,6 @@
         "term": "Belvethral"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "liorin",
         "term": "Liorin"
       },
@@ -212016,20 +210875,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -212060,10 +210911,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -212170,20 +211017,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -213397,10 +212236,6 @@
         "term": "Belxar"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "davaxar",
         "term": "Davaxar"
       },
@@ -213617,10 +212452,6 @@
         "term": "Xarnesh"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "xaror",
         "term": "Xaror"
       },
@@ -213635,10 +212466,6 @@
       {
         "id": "xarrin",
         "term": "Xarrin"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "xarvek",
@@ -213697,10 +212524,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -213807,20 +212630,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -214708,10 +213523,6 @@
         "term": "Anshanaen"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "davaxar",
         "term": "Davaxar"
       },
@@ -214952,10 +213763,6 @@
         "term": "Xarnesh"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "xaror",
         "term": "Xaror"
       },
@@ -214970,10 +213777,6 @@
       {
         "id": "xarrin",
         "term": "Xarrin"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "xarvek",
@@ -215074,10 +213877,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -215188,20 +213987,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -219299,10 +218090,6 @@
         "term": "Felmek"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "drenpralaen",
         "term": "Drenpralaen"
       },
@@ -219639,10 +218426,6 @@
         "term": "Rinpral"
       },
       {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
-      },
-      {
         "id": "selpralaen",
         "term": "Selpralaen"
       },
@@ -219867,10 +218650,6 @@
             "term": "Drenvelesh"
           },
           {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
-          },
-          {
             "id": "esharu",
             "term": "Esharu"
           },
@@ -219975,20 +218754,12 @@
             "term": "Eshxar"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -226667,10 +225438,6 @@
         "term": "Davapral"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "drenpralaen",
         "term": "Drenpralaen"
       },
@@ -226895,10 +225662,6 @@
         "term": "Rinpral"
       },
       {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
-      },
-      {
         "id": "selpralaen",
         "term": "Selpralaen"
       },
@@ -226975,10 +225738,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -227085,20 +225844,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -230882,10 +229633,6 @@
         "term": "Drenvelesh"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "esharu",
         "term": "Esharu"
       },
@@ -230990,20 +229737,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -231034,10 +229773,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -231144,20 +229879,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -286065,10 +284792,6 @@
         "term": "Delnor"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "eshweknor",
         "term": "Eshweknor"
       },
@@ -286265,20 +284988,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -286309,10 +285024,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -286419,20 +285130,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -286664,10 +285367,6 @@
       {
         "id": "delnor",
         "term": "Delnor"
-      },
-      {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
       },
       {
         "id": "lunwek",
@@ -286914,20 +285613,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -286958,10 +285649,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -287068,20 +285755,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -287570,10 +286249,6 @@
         "term": "Peldren"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "seldrenvinaen",
         "term": "Seldrenvinaen"
       },
@@ -287592,10 +286267,6 @@
       {
         "id": "vethdren",
         "term": "Vethdren"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "vindrenaen",
@@ -287802,10 +286473,6 @@
             "term": "Drenvelesh"
           },
           {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
-          },
-          {
             "id": "esharu",
             "term": "Esharu"
           },
@@ -287914,20 +286581,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -288006,10 +286665,6 @@
       {
         "id": "karjor",
         "term": "Karjor"
-      },
-      {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
       },
       {
         "id": "karmek",
@@ -288148,20 +286803,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -288192,10 +286839,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -288302,20 +286945,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -288452,10 +287087,6 @@
       {
         "id": "jorkal",
         "term": "Jorkal"
-      },
-      {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
       },
       {
         "id": "jorlin",
@@ -288646,20 +287277,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -288690,10 +287313,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -288800,20 +287419,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -289208,10 +287819,6 @@
         "term": "Morldren"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "peldren",
         "term": "Peldren"
       },
@@ -289230,10 +287837,6 @@
       {
         "id": "terradren",
         "term": "Terradren"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "vethdren",
@@ -289280,10 +287883,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -289390,20 +287989,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -324163,10 +322754,6 @@
         "term": "Drenvelesh"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "esharu",
         "term": "Esharu"
       },
@@ -324275,20 +322862,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       }
     ],
     "relatedGroups": [
@@ -324315,10 +322894,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -324429,20 +323004,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           }
         ]
       },
@@ -340354,10 +338921,6 @@
         "term": "Arural"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "kaaruaen",
         "term": "Kaaruaen"
       },
@@ -340482,20 +339045,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -340576,10 +339131,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "eshdren",
@@ -340686,20 +339237,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -348603,10 +347146,6 @@
         "term": "Davapral"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "drenpralaen",
         "term": "Drenpralaen"
       },
@@ -348831,10 +347370,6 @@
         "term": "Rinpral"
       },
       {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
-      },
-      {
         "id": "selpralaen",
         "term": "Selpralaen"
       },
@@ -348911,10 +347446,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -349021,20 +347552,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -373773,10 +372296,6 @@
         "term": "Drenvelesh"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "esharu",
         "term": "Esharu"
       },
@@ -373881,20 +372400,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -373939,10 +372450,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -374049,20 +372556,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
@@ -386888,6 +385387,18 @@
       {
         "id": "thalesh",
         "term": "Thalesh"
+      },
+      {
+        "id": "drenvokesh",
+        "term": "Drenvokesh"
+      },
+      {
+        "id": "pralvokesh",
+        "term": "Pralvokesh"
+      },
+      {
+        "id": "zhivokesh",
+        "term": "Zhivokesh"
       }
     ],
     "relatedGroups": [
@@ -386902,6 +385413,18 @@
           {
             "id": "thalesh",
             "term": "Thalesh"
+          },
+          {
+            "id": "drenvokesh",
+            "term": "Drenvokesh"
+          },
+          {
+            "id": "pralvokesh",
+            "term": "Pralvokesh"
+          },
+          {
+            "id": "zhivokesh",
+            "term": "Zhivokesh"
           }
         ]
       }
@@ -388406,10 +386929,6 @@
         "term": "Drenvelesh"
       },
       {
-        "id": "drenvokesh",
-        "term": "Drenvokesh"
-      },
-      {
         "id": "esharu",
         "term": "Esharu"
       },
@@ -388518,20 +387037,12 @@
         "term": "Mekeshpral"
       },
       {
-        "id": "pralvokesh",
-        "term": "Pralvokesh"
-      },
-      {
         "id": "terraesh",
         "term": "Terraesh"
       },
       {
         "id": "xaresh",
         "term": "Xaresh"
-      },
-      {
-        "id": "zhivokesh",
-        "term": "Zhivokesh"
       },
       {
         "id": "zunesh",
@@ -388558,10 +387069,6 @@
           {
             "id": "drenvelesh",
             "term": "Drenvelesh"
-          },
-          {
-            "id": "drenvokesh",
-            "term": "Drenvokesh"
           },
           {
             "id": "esharu",
@@ -388672,20 +387179,12 @@
             "term": "Mekeshpral"
           },
           {
-            "id": "pralvokesh",
-            "term": "Pralvokesh"
-          },
-          {
             "id": "terraesh",
             "term": "Terraesh"
           },
           {
             "id": "xaresh",
             "term": "Xaresh"
-          },
-          {
-            "id": "zhivokesh",
-            "term": "Zhivokesh"
           },
           {
             "id": "zunesh",
