@@ -7,17 +7,17 @@
   <link rel="stylesheet" href="https://use.typekit.net/ypy4ifv.css" />
   <link rel="stylesheet" href="./styles.css?v=20261115-conversations" />
   <link rel="stylesheet" href="./themes.css?v=20261016-list-spacing" />
-  <link rel="stylesheet" href="./conversations.css?v=20261115-conversations" />
-  <link rel="stylesheet" href="./practice.css?v=20261115-header-toggle" />
+  <link rel="stylesheet" href="./conversations.css?v=20261115-compact-collections" />
+  <link rel="stylesheet" href="./practice.css?v=20261115-meaning-lesson" />
 </head>
 <body>
   <div class="bg"></div>
   <main class="app">
-    <aside class="app-sidebar" aria-label="Celan workspace">
-    <header class="top">
+    <header class="app-header">
+    <div class="top">
       <h1 class="brand-mark">Celan</h1>
       <p>The language of Ohnosha</p>
-    </header>
+    </div>
 
     <nav class="view-switcher" aria-label="Dictionary views">
       <button id="dictionaryViewBtn" class="active" type="button">Dictionary</button>
@@ -26,10 +26,11 @@
       <button id="rulesViewBtn" type="button">Grammar Guide</button>
       <button id="forgeViewBtn" type="button">Phrase Builder</button>
     </nav>
-    </aside>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">☾ Dark</button>
+    </header>
 
     <div class="app-workspace">
-    <header class="workspace-header"><h2 id="workspaceTitle">Dictionary</h2><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">☾ Dark</button></header>
+    <header class="workspace-header"><h2 id="workspaceTitle">Dictionary</h2></header>
 
     <section id="dictionaryView">
       <section class="controls">
@@ -72,16 +73,11 @@
       </section>
     </section>
 
-    <section id="expressionsView" class="hidden">
-      <section class="expressions-intro panel">
-        <div class="forge-head">
-          <h2>Expressions</h2>
-          <p>Search the idioms, colloquialisms, reactions, oaths, greetings, slurs, and nationally characteristic sayings that give Celan its social voice.</p>
-        </div>
-      </section>
-
+    <section id="expressionsView" class="hidden" aria-label="Expressions">
+      <p class="expression-intro">Find the words for the moment. Listen, then explore how they land.</p>
+      <nav id="expressionMoments" class="expression-moments" aria-label="Browse expressions by situation"></nav>
       <section class="controls expression-controls">
-        <input id="expressionSearchInput" type="search" aria-label="Search expressions" placeholder="Search Celan, meaning, situation, or cultural voice..." />
+        <input id="expressionSearchInput" type="search" aria-label="Search expressions" placeholder="Search a meaning, a feeling, or a Celan phrase…" />
         <select id="expressionTypeFilter" aria-label="Filter by expression type">
           <option value="ALL">All expression types</option>
         </select>
@@ -89,27 +85,18 @@
           <option value="ALL">All cultural origins</option>
         </select>
       </section>
-      <p class="search-help">Dictionary words may also appear here when their social use is expressive. Phrase Builder prompts are not included.</p>
-
-      <section class="layout">
-        <aside class="panel list-panel">
-          <div class="panel-head">
-            <h2>Expression Index</h2>
-            <span id="expressionResultCount" role="status" aria-live="polite">0</span>
-          </div>
-          <ul id="expressionResultList"></ul>
-        </aside>
-
-        <section class="panel detail-panel">
-          <div id="expressionEmptyState" class="empty">Select an expression to view its meaning, register, and social context.</div>
-          <article id="expressionDetailView" class="hidden"></article>
-        </section>
-      </section>
+      <div class="expression-results-bar"><span id="expressionResultCount" role="status" aria-live="polite">0</span><button id="expressionReset" type="button" hidden>Clear filters</button></div>
+      <ul id="expressionResultList" class="expression-cards" aria-label="Expression phrasebook"></ul>
+      <div id="expressionEmptyState" class="expression-no-results hidden"><p>No expressions match yet. Try another situation or clear the filters.</p></div>
+      <button id="expressionLoadMore" class="expression-load-more" type="button" hidden>Show more expressions</button>
+      <dialog id="expressionDialog" class="expression-dialog" aria-labelledby="expressionDetailHeading">
+        <div class="expression-dialog-toolbar"><span>Use &amp; tone</span><button id="expressionClose" type="button" aria-label="Close expression details" autofocus>Close ×</button></div>
+        <article id="expressionDetailView" class="hidden"><h2 id="expressionDetailHeading"></h2></article>
+      </dialog>
     </section>
 
-    <section id="conversationsView" class="hidden" aria-labelledby="conversationsHeading">
+    <section id="conversationsView" class="hidden" aria-label="Conversations">
       <div id="conversationIntro" class="conversation-intro">
-        <h2 id="conversationsHeading">Conversations</h2>
         <p>Choose a part of everyday life to practise in Celan.</p>
       </div>
       <div id="conversationCategories" class="conversation-categories" aria-label="Conversation categories"></div>
@@ -172,31 +159,33 @@
     </section>
 
     <section id="rulesView" class="hidden">
-      <section class="rules-intro panel">
+      <section id="grammarBrowser" class="grammar-browser" aria-label="Grammar chapter index" tabindex="-1">
+      <header class="grammar-intro">
         <div class="forge-head">
-          <h2>Grammar Guide</h2>
-          <p>Learn how Celan sounds, moves, builds meaning, and shifts with culture and register.</p>
+          <p>Choose a chapter, or search for a specific topic.</p>
         </div>
+      </header>
+        <section class="controls rules-controls">
+          <label class="rule-search-label" for="ruleSearchInput">Search grammar</label>
+          <input id="ruleSearchInput" type="search" placeholder="Search grammar…" />
+        </section>
+        <section id="ruleSearchResults" class="panel rule-results hidden" aria-label="Grammar search results"></section>
+        <div class="grammar-lesson-menu">
+        <h3 class="grammar-menu-title">Chapters</h3>
         <div id="lessonStrip" class="lesson-strip"></div>
         <div class="companion-block">
           <h3>Advanced Companion</h3>
           <div id="companionStrip" class="companion-strip"></div>
         </div>
+        </div>
       </section>
-
-      <section class="controls rules-controls">
-        <label class="rule-search-label" for="ruleSearchInput">Find a grammar topic</label>
-        <input id="ruleSearchInput" type="search" placeholder="Try passive voice, possession, or questions" />
-      </section>
-
-      <section id="ruleSearchResults" class="panel rule-results hidden"></section>
-
-      <section class="rules-stage">
+      <section id="grammarReader" class="rules-stage" aria-label="Selected grammar lesson" hidden>
+        <button id="grammarBack" class="grammar-back" type="button">← Back to grammar</button>
         <section class="panel detail-panel rules-detail-panel">
           <div id="ruleEmptyState" class="empty">
             Choose a lesson to begin.
           </div>
-          <article id="ruleDetailView" class="hidden"></article>
+          <article id="ruleDetailView" class="hidden" tabindex="-1"></article>
         </section>
       </section>
     </section>
@@ -233,11 +222,11 @@
     </section>
     </div>
   </main>
-  <script src="./app_data/embedded_data.js?v=20261115-phonetic-guide"></script>
-  <script src="./app_data/audio_catalog.js?v=20261113-cleanup"></script>
+  <script src="./app_data/embedded_data.js?v=20261115-meaning-lesson"></script>
+  <script src="./app_data/audio_catalog.js?v=20261115-expression-retakes"></script>
   <script src="./app_data/phrase_builder_content.js"></script>
-  <script src="./app_data/conversations.js?v=20261115-nara-retake"></script>
-  <script src="./script.js?v=20261115-practice"></script>
-  <script src="./conversations.js?v=20261115-conversations"></script>
+  <script src="./app_data/conversations.js?v=20261115-ten-per-category"></script>
+  <script src="./script.js?v=20261115-meaning-lesson"></script>
+  <script src="./conversations.js?v=20261115-everyday-needs"></script>
 </body>
 </html>

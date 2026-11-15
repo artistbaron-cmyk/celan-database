@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const {createHash} = require('node:crypto');
 
 const appDir = __dirname;
 const dataDir = path.join(appDir, 'app_data');
@@ -28,13 +29,48 @@ const conversationScenes = bundleContext.window.CELAN_CONVERSATIONS;
 const conversationCategories = bundleContext.window.CELAN_CONVERSATION_CATEGORIES;
 assert.equal(conversationCategories.length, 7);
 assert.equal(new Set(conversationCategories.map(category => category.id)).size, conversationCategories.length);
-assert.equal(conversationScenes.length, 5, 'only the five People and connection conversations are in scope');
-assert.equal(new Set(conversationScenes.map(scene => scene.id)).size, 5);
-assert.ok(conversationScenes.every(scene => scene.categoryId === 'people-connection'));
-assert.deepEqual(Array.from(conversationScenes, scene => scene.title), ['Your name', 'My sister', 'The teacher', 'This one is for you', 'A song before good night']);
+assert.ok(conversationScenes.length >= 70, 'the library has at least ten scenes in all seven categories');
+assert.equal(new Set(conversationScenes.map(scene => scene.id)).size, conversationScenes.length);
+assert.equal(new Set(conversationScenes.map(scene => scene.audioPath)).size, conversationScenes.length, 'each scene uses a distinct recording');
+for (const category of conversationCategories) {
+  assert.ok(conversationScenes.filter(scene => scene.categoryId === category.id).length >= 10, `${category.title} needs at least ten conversations`);
+}
+assert.ok(conversationScenes.every(scene => conversationCategories.some(category => category.id === scene.categoryId)));
+assert.deepEqual(Array.from(conversationScenes.filter(scene => scene.categoryId === 'people-connection').slice(0, 5), scene => scene.title), ['Your name', 'My sister', 'The teacher', 'This one is for you', 'A song before good night']);
+assert.deepEqual(Array.from(conversationScenes.filter(scene => scene.categoryId === 'everyday-needs').slice(0, 8), scene => scene.title), ['The blue tunic', 'A coat for the cold', 'The blue glove', 'The wet shirt', 'The wind and the window', 'Wood for the hearth', 'The hot tea', 'Taste it again']);
+assert.deepEqual(Array.from(conversationScenes.filter(scene => scene.categoryId === 'asking-help').slice(0, 6), scene => scene.title), ['Two jobs in the kitchen', 'The awl', 'The heavy end', 'Bring the bowls here', 'The chair', 'The door']);
+assert.deepEqual(Array.from(conversationScenes.filter(scene => scene.categoryId === 'plans-invitations').slice(0, 8), scene => scene.title), ['Learn the song', 'Dance or play?', 'Who will win?', 'Coming along', 'Not this afternoon', 'A better time', "Let's sit", 'The walk home']);
+assert.deepEqual(Array.from(conversationScenes.filter(scene => scene.categoryId === 'things-places').slice(0, 9), scene => scene.title), ['Under the tree', 'Which stall?', 'The wrong door', 'The missing knife', 'The road, not the bridge', 'Behind the toolkit', 'The one by you', 'Whose left?', 'How far from here?']);
+assert.deepEqual(Array.from(conversationScenes.filter(scene => scene.categoryId === 'amounts-sharing').slice(0, 9), scene => scene.title), ['Three seeds', 'Just a little water', 'Three coins', 'The last bread', 'One for each', 'Half the water', 'Keep a quarter', 'At least five', 'No more than two']);
+const checkedSceneIds = new Set();
+for (const [file,categoryId] of [['everyday_needs_timing.json','everyday-needs'],['asking_help_timing.json','asking-help'],['plans_invitations_timing.json','plans-invitations'],['things_places_timing.json','things-places'],['amounts_sharing_timing.json','amounts-sharing'],['category_completion_timing.json',null]]) {
+ const timings = JSON.parse(fs.readFileSync(path.join(appDir, '..', 'outputs/conversation_player', file), 'utf8'));
+ for (const timing of timings) {
+  const scene = conversationScenes.find(scene => scene.id === (timing.id || `volume-01-scene-${String(timing.number).padStart(2, '0')}`));
+  assert.ok(scene, 'a checked scene must appear in the app');
+  assert.ok(!checkedSceneIds.has(scene.id), 'timing evidence must not duplicate a scene');
+  checkedSceneIds.add(scene.id);
+  assert.equal(scene.categoryId, categoryId || timing.categoryId);
+  assert.equal(scene.duration, timing.frames / (timing.sample_rate || 44100), 'duration must match decoded audio');
+  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(appDir, '..', 'audio', scene.audioPath))).digest('hex'), timing.audio_sha256, 'timings must describe the currently linked recording');
+  assert.deepEqual(Array.from(scene.turns, turn => turn.start), timing.turn_starts);
+  for (const turn of scene.turns.slice(1)) {
+    assert.ok(timing.pauses.some(([start, end]) => turn.start >= start && turn.start <= end), 'a speaker boundary must fall inside a measured pause');
+  }
+ }
+}
+const originalSceneIds = new Set([1,2,3,16,30].map(number => `volume-01-scene-${String(number).padStart(2, '0')}`));
+for (const scene of conversationScenes) {
+  assert.ok(originalSceneIds.has(scene.id) || checkedSceneIds.has(scene.id), `${scene.id} is missing timing evidence`);
+}
 for (const scene of bundleContext.window.CELAN_CONVERSATIONS) {
   assert.ok(fs.statSync(path.join(appDir, '..', 'audio', scene.audioPath)).size > 0, 'conversation recording is missing');
   const guide = fs.readFileSync(path.join(appDir, '..', 'audio', path.dirname(scene.audioPath), 'CELAN_AND_ENGLISH.md'), 'utf8');
+  const sourceNumber = Number(scene.id.match(/scene-(\d+)$/)[1]);
+  const sourceSection = [...guide.matchAll(/^## (\d+)\. [^\n]+\n([\s\S]*?)(?=^## |$(?![\s\S]))/gm)].find(match => Number(match[1]) === sourceNumber);
+  assert.ok(sourceSection, `${scene.id} must identify a section in its source guide`);
+  const sourceTurns = [...sourceSection[2].matchAll(/^\| ([^|]+?) \| `([^`]+)` \| (.*?) \|$/gm)].map(match => ({speaker:match[1], celan:match[2], english:match[3]}));
+  assert.deepEqual(Array.from(scene.turns, turn => ({speaker:turn.speaker, celan:turn.celan, english:turn.english})), sourceTurns, `${scene.id} must retain every source turn in order`);
   let end = 0;
   for (const turn of scene.turns) {
     assert.equal(turn.start, end, 'conversation timing has a gap or overlap');
@@ -104,8 +140,23 @@ assert.equal(entries.length,1499);
 assert.equal(senses.filter(row=>row.visible==='Yes').length,1571);
 assert.equal(examples.length,9278);
 assert.equal(grammar.rules.length,52);
-assert.equal(grammar.lessons.length,7);
+assert.equal(grammar.lessons.length,8);
 assert.equal(grammar.companions.length,1);
+const meaningRule=grammar.rules.find(row=>row.id==='GR-V1-0008');
+assert.equal(meaningRule.original_wording,'Celan terms prioritize relationships and qualities over rigid definitions. For example:','the source principle must remain intact');
+assert.equal(grammar.lessons[0].id,'LESSON-MEANING','the meaning lesson should open the chapter index');
+assert.equal(grammar.lessons[0].featuredRuleId,meaningRule.id,'the chapter must open the original expanded rule');
+assert.equal(meaningRule.lessonId,grammar.lessons[0].id);
+const meaningSections=JSON.parse(meaningRule.guideSections);
+const meaningText=JSON.stringify(meaningSections);
+for(const sourceId of ['PE-ER2-0078','PE-HLPS1-0011','PE-V4-0082','PE-V1-0006','PE-ER2-0013','PE-V1-0007']){
+  const example=examples.find(row=>row.entry_id===sourceId);
+  assert.ok(example,`missing teaching source ${sourceId}`);
+  assert.ok(meaningText.includes(example.celan_text)&&meaningText.includes(example.translation),`the lesson must use the current approved example and translation: ${sourceId}`);
+}
+const meaningPractice=meaningSections.flatMap(section=>section.practice||[]);
+assert.equal(meaningPractice.length,4);
+assert.ok(meaningPractice.every(item=>item.prompt&&item.answer),'practice questions need explanations');
 assert.equal(new Set(grammarRows.map(row=>`${row.record_type}:${row.id}`)).size,grammarRows.length,'duplicate grammar CSV record');
 for(const row of grammarRows){
   assert.ok(['rule','lesson','companion'].includes(row.record_type),'invalid grammar CSV row type');

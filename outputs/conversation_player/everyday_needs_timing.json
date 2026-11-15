@@ -1,0 +1,370 @@
+[
+  {
+    "number": 4,
+    "duration": 11.650612244897959,
+    "frames": 513792,
+    "pauses": [
+      [
+        0.0,
+        0.23
+      ],
+      [
+        1.92,
+        2.39
+      ],
+      [
+        4.58,
+        5.22
+      ],
+      [
+        6.91,
+        7.35
+      ],
+      [
+        9.59,
+        9.97
+      ],
+      [
+        11.41,
+        11.65
+      ]
+    ],
+    "decoded": "outputs/conversation_player/scene_04_decoded.wav",
+    "turn_starts": [
+      0,
+      2.29,
+      5.12,
+      7.25,
+      9.87
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "audio_sha256": "450e2d2507ca8637e765ea0b3ecf7813bb5add5c649a11981290d776a3536316",
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before next voiced span; internal sentence pauses retained within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "number": 5,
+    "duration": 14.36734693877551,
+    "frames": 633600,
+    "pauses": [
+      [
+        1.61,
+        2.16
+      ],
+      [
+        3.41,
+        3.73
+      ],
+      [
+        4.78,
+        5.09
+      ],
+      [
+        7.79,
+        8.14
+      ],
+      [
+        10.42,
+        10.84
+      ],
+      [
+        12.26,
+        12.54
+      ],
+      [
+        14.17,
+        14.36
+      ]
+    ],
+    "decoded": "outputs/conversation_player/scene_05_decoded.wav",
+    "turn_starts": [
+      0,
+      2.06,
+      4.99,
+      8.04,
+      10.74,
+      12.44
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "audio_sha256": "b389f2a1e096f51f308a2039e0fbb7e67c3f36d3f410ba5de9ed59c48e24aecc",
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before next voiced span; internal sentence pauses retained within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "number": 6,
+    "duration": 11.650612244897959,
+    "frames": 513792,
+    "pauses": [
+      [
+        0.0,
+        0.24
+      ],
+      [
+        2.25,
+        2.66
+      ],
+      [
+        5.26,
+        5.79
+      ],
+      [
+        7.68,
+        8.06
+      ],
+      [
+        10.21,
+        10.58
+      ],
+      [
+        11.38,
+        11.65
+      ]
+    ],
+    "decoded": "outputs/conversation_player/scene_06_decoded.wav",
+    "turn_starts": [
+      0,
+      2.56,
+      5.69,
+      7.96,
+      10.48
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "audio_sha256": "3d336d716a5d65b96d7b17fa6802ff573c3911183817f63b323ef31902c2e9f0",
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before next voiced span; internal sentence pauses retained within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "number": 7,
+    "duration": 11.96408163265306,
+    "frames": 527616,
+    "pauses": [
+      [
+        1.55,
+        1.96
+      ],
+      [
+        3.94,
+        4.39
+      ],
+      [
+        6.36,
+        6.83
+      ],
+      [
+        8.84,
+        9.25
+      ],
+      [
+        11.74,
+        11.96
+      ]
+    ],
+    "decoded": "outputs/conversation_player/scene_07_decoded.wav",
+    "turn_starts": [
+      0,
+      1.86,
+      4.29,
+      6.73,
+      9.15
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "audio_sha256": "87d177de5db34aff0fe6f4a841d5cc518b6f6dd4ca60fe92906baa304ae14a08",
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before next voiced span; internal sentence pauses retained within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "number": 20,
+    "duration": 6.922448979591837,
+    "frames": 305280,
+    "pauses": [
+      [
+        1.34,
+        1.68
+      ],
+      [
+        3.09,
+        3.5
+      ],
+      [
+        5.03,
+        5.36
+      ],
+      [
+        6.67,
+        6.92
+      ]
+    ],
+    "decoded": "outputs/conversation_player/scene_20_decoded.wav",
+    "turn_starts": [
+      0,
+      1.58,
+      3.4,
+      5.26
+    ],
+    "speakers": [
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "audio_sha256": "888b0258cb2e74ea0118e620aab26a4cf2d1666198120823d526723cc81c846d",
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before next voiced span; internal sentence pauses retained within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "number": 22,
+    "duration": 8.82938775510204,
+    "frames": 389376,
+    "pauses": [
+      [
+        0.0,
+        0.26
+      ],
+      [
+        2.23,
+        2.8
+      ],
+      [
+        4.35,
+        4.8
+      ],
+      [
+        6.61,
+        7.07
+      ],
+      [
+        8.61,
+        8.82
+      ]
+    ],
+    "decoded": "outputs/conversation_player/scene_22_decoded.wav",
+    "turn_starts": [
+      0,
+      2.7,
+      4.7,
+      6.97
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "audio_sha256": "823f9be73026d4b05d933fa21c083b8710b78f1a7deed3f361f6b72cf272a357",
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before next voiced span; internal sentence pauses retained within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "number": 24,
+    "duration": 9.482448979591837,
+    "frames": 418176,
+    "pauses": [
+      [
+        1.66,
+        2.06
+      ],
+      [
+        4.21,
+        4.76
+      ],
+      [
+        6.37,
+        6.68
+      ],
+      [
+        9.14,
+        9.48
+      ]
+    ],
+    "decoded": "outputs/conversation_player/scene_24_decoded.wav",
+    "turn_starts": [
+      0,
+      1.96,
+      4.66,
+      6.58
+    ],
+    "speakers": [
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "audio_sha256": "3f76cedf82be77b710850e57f9542491fa01c31964b4bd23616e9940ca839c18",
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before next voiced span; internal sentence pauses retained within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "number": 25,
+    "duration": 13.479183673469388,
+    "frames": 594432,
+    "pauses": [
+      [
+        1.49,
+        1.73
+      ],
+      [
+        3.44,
+        3.86
+      ],
+      [
+        5.88,
+        6.32
+      ],
+      [
+        9.36,
+        9.79
+      ],
+      [
+        11.1,
+        11.51
+      ],
+      [
+        13.28,
+        13.47
+      ]
+    ],
+    "decoded": "outputs/conversation_player/scene_25_decoded.wav",
+    "turn_starts": [
+      0,
+      3.76,
+      6.22,
+      9.69,
+      11.41
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "audio_sha256": "f0211debe456a0281dfef802f5ac48713f57cc05ace3f1f4c276098468945455",
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before next voiced span; internal sentence pauses retained within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  }
+]

@@ -1,0 +1,422 @@
+[
+  {
+    "id": "volume-01-scene-12",
+    "volume": 1,
+    "number": 12,
+    "audioPath": "conversations/volume_01/scene_12_take_01.mp3",
+    "duration": 9.404081632653062,
+    "frames": 414720,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        1.9,
+        2.37
+      ],
+      [
+        2.9,
+        3.11
+      ],
+      [
+        4.91,
+        5.3
+      ],
+      [
+        6.6,
+        7.02
+      ],
+      [
+        9.02,
+        9.4
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_01_scene_12_decoded.wav",
+    "audio_sha256": "bbea19751973b12f76f30b54a0d8778037ec0d4d64ee93362d486bdc8d1d0e4f",
+    "title": "Learn the song",
+    "turn_starts": [
+      0,
+      2.27,
+      5.2,
+      6.92
+    ],
+    "speakers": [
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "id": "volume-01-scene-13",
+    "volume": 1,
+    "number": 13,
+    "audioPath": "conversations/volume_01/scene_13_take_01.mp3",
+    "duration": 6.844081632653062,
+    "frames": 301824,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        1.31,
+        1.68
+      ],
+      [
+        2.86,
+        3.3
+      ],
+      [
+        4.72,
+        5.1
+      ],
+      [
+        6.64,
+        6.84
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_01_scene_13_decoded.wav",
+    "audio_sha256": "c09912dd698636c019283bc985944347f9103b63a1bb6dca2618f7a36fbfb84b",
+    "title": "Dance or play?",
+    "turn_starts": [
+      0,
+      1.58,
+      3.2,
+      5.0
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "id": "volume-01-scene-14",
+    "volume": 1,
+    "number": 14,
+    "audioPath": "conversations/volume_01/scene_14_take_01.mp3",
+    "duration": 10.187755102040816,
+    "frames": 449280,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.2
+      ],
+      [
+        1.83,
+        2.23
+      ],
+      [
+        3.93,
+        4.21
+      ],
+      [
+        6.07,
+        6.27
+      ],
+      [
+        7.73,
+        8.14
+      ],
+      [
+        9.96,
+        10.18
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_01_scene_14_decoded.wav",
+    "audio_sha256": "55fec94fb542509385610473046f5f054e6064c390bcbefa778091453a84d5d7",
+    "title": "Who will win?",
+    "turn_starts": [
+      0,
+      2.13,
+      4.11,
+      6.17,
+      8.04
+    ],
+    "speakers": [
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "id": "volume-02-scene-02",
+    "volume": 2,
+    "number": 2,
+    "audioPath": "conversations/volume_02/scene_02_vernacular_take_01.mp3",
+    "duration": 9.325714285714286,
+    "frames": 411264,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        2.41,
+        2.81
+      ],
+      [
+        3.5,
+        3.83
+      ],
+      [
+        4.38,
+        4.63
+      ],
+      [
+        5.77,
+        5.96
+      ],
+      [
+        7.39,
+        7.64
+      ],
+      [
+        9.13,
+        9.32
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_02_decoded.wav",
+    "audio_sha256": "2d2854d891f59f4318a6e5f04763ee81eef4a096fedcca30289a64593b7046f9",
+    "title": "Coming along",
+    "turn_starts": [
+      0,
+      2.71,
+      3.73,
+      4.53,
+      5.86,
+      7.54
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "id": "volume-02-scene-03",
+    "volume": 2,
+    "number": 3,
+    "audioPath": "conversations/volume_02/scene_03_vernacular_take_01.mp3",
+    "duration": 9.404081632653062,
+    "frames": 414720,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        2.05,
+        2.49
+      ],
+      [
+        4.36,
+        4.78
+      ],
+      [
+        5.65,
+        6.1
+      ],
+      [
+        7.84,
+        8.2
+      ],
+      [
+        9.09,
+        9.4
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_03_decoded.wav",
+    "audio_sha256": "83972602e0cb92ac80a4b625801771793be3814d48402a86508772ee8b5da3e2",
+    "title": "Not this afternoon",
+    "turn_starts": [
+      0,
+      2.39,
+      4.68,
+      6.0,
+      8.1
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "id": "volume-02-scene-04",
+    "volume": 2,
+    "number": 4,
+    "audioPath": "conversations/volume_02/scene_04_vernacular_take_01.mp3",
+    "duration": 12.120816326530612,
+    "frames": 534528,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.19
+      ],
+      [
+        1.99,
+        2.45
+      ],
+      [
+        3.57,
+        4.12
+      ],
+      [
+        6.48,
+        6.9
+      ],
+      [
+        8.75,
+        9.39
+      ],
+      [
+        11.86,
+        12.12
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_04_decoded.wav",
+    "audio_sha256": "be5192ab9ccda34f0792f5d1cc2c1f44d7b87088f46908cc5e37f045ee38df89",
+    "title": "A better time",
+    "turn_starts": [
+      0,
+      2.35,
+      4.02,
+      6.8,
+      9.29
+    ],
+    "speakers": [
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "id": "volume-02-scene-27",
+    "volume": 2,
+    "number": 27,
+    "audioPath": "conversations/volume_02/scene_27_vernacular_take_01.mp3",
+    "duration": 11.546122448979592,
+    "frames": 509184,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.18
+      ],
+      [
+        1.5,
+        1.95
+      ],
+      [
+        3.36,
+        3.94
+      ],
+      [
+        6.53,
+        6.93
+      ],
+      [
+        9.24,
+        9.62
+      ],
+      [
+        11.2,
+        11.54
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_27_decoded.wav",
+    "audio_sha256": "d6183a87fc8274a5ec2d178b6118659afedd4af09a361788de4ea3b081201668",
+    "title": "Let's sit",
+    "turn_starts": [
+      0,
+      1.85,
+      3.84,
+      6.83,
+      9.52
+    ],
+    "speakers": [
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "id": "volume-02-scene-30",
+    "volume": 2,
+    "number": 30,
+    "audioPath": "conversations/volume_02/scene_30_vernacular_take_01.mp3",
+    "duration": 12.826122448979591,
+    "frames": 565632,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        1.63,
+        2.2
+      ],
+      [
+        2.7,
+        3.2
+      ],
+      [
+        4.83,
+        5.18
+      ],
+      [
+        6.73,
+        7.26
+      ],
+      [
+        8.76,
+        9.09
+      ],
+      [
+        10.62,
+        11.03
+      ],
+      [
+        12.46,
+        12.82
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_30_decoded.wav",
+    "audio_sha256": "28322da0013a7a9360da5efb1b81e842da4f3950a14a7c686308059482abc986",
+    "title": "The walk home",
+    "turn_starts": [
+      0,
+      2.1,
+      3.1,
+      5.08,
+      7.16,
+      8.99
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  }
+]

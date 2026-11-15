@@ -98,10 +98,12 @@ const advance = time => { audio.currentTime = time; audio.emit('timeupdate'); };
   assert.equal(audio.src, null, 'the sample must not request audio on page load');
   assert.ok(get('conversationCollection').classList.contains('hidden'), 'categories are the entry point');
   const availableCategories = get('conversationCategories').querySelectorAll('[data-category]');
-  assert.equal(availableCategories.length, 1, 'only People and connection should be playable');
+  assert.deepEqual(availableCategories.map(button => button.dataset.category), ['people-connection', 'everyday-needs', 'asking-help', 'plans-invitations', 'things-places', 'amounts-sharing', 'clarifying-correcting'], 'all seven integrated collections should be playable');
+  assert.doesNotMatch(get('conversationCategories').innerHTML, /Start here|\d+ conversations|Not added yet/);
+  assert.match(get('conversationCategories').innerHTML, /Explore collection/);
   availableCategories[0].emit('click');
   assert.equal(get('conversationCollectionTitle').textContent, 'People and connection');
-  assert.equal(get('conversationSceneList').querySelectorAll('[data-scene]').length, 5);
+  assert.equal(get('conversationSceneList').querySelectorAll('[data-scene]').length, 10);
   assert.equal(audio.src, null, 'opening a collection must not preload recordings');
   const buttons = get('conversationTranscript').querySelectorAll('[data-turn]');
   buttons[1].emit('click');
@@ -161,7 +163,8 @@ const advance = time => { audio.currentTime = time; audio.emit('timeupdate'); };
   assert.match(get('conversationStatus').textContent, /could not play/);
   audio.failure = null;
   click('Loop');
-  for (const [index, scene] of window.CELAN_CONVERSATIONS.entries()) {
+  const peopleScenes = window.CELAN_CONVERSATIONS.filter(scene => scene.categoryId === 'people-connection');
+  for (const [index, scene] of peopleScenes.entries()) {
     get('conversationSceneList').querySelectorAll('[data-scene]')[index].emit('click');
     assert.equal(audio.paused, true, 'changing scenes stops the previous recording');
     assert.equal(audio.src, null, 'changing scenes leaves the next recording unloaded until Play');
@@ -174,7 +177,7 @@ const advance = time => { audio.currentTime = time; audio.emit('timeupdate'); };
     assert.equal(audio.playbackRate, .8, 'the learner pace survives scene changes');
   }
   click('Previous');
-  assert.equal(get('conversationTitle').textContent, 'This one is for you');
+  assert.equal(get('conversationTitle').textContent, peopleScenes.at(-2).title);
   get('conversationPicker').value = window.CELAN_CONVERSATIONS[2].id;
   get('conversationPicker').emit('change');
   assert.equal(get('conversationTitle').textContent, 'The teacher', 'the narrow-screen picker selects the same scenes as the sidebar');
@@ -186,7 +189,48 @@ const advance = time => { audio.currentTime = time; audio.emit('timeupdate'); };
   assert.equal(get('conversationCategories').classList.contains('hidden'), false);
   assert.ok(availableCategories[0].focused, 'keyboard focus returns to the available collection');
   availableCategories[0].emit('click');
-  for (let i=0;i<5;i++) click('Next');
+  for (let i=0;i<peopleScenes.length;i++) click('Next');
   assert.ok(get('conversationCollection').classList.contains('hidden'), 'the last Next returns to categories');
-  console.log('PASS: category entry, five scene/audio pairs, scene switching, lazy loading, seeks, highlighting, replay, loops, pace, English visibility, and error recovery.');
+  for (const categoryId of ['everyday-needs', 'asking-help', 'plans-invitations', 'things-places', 'amounts-sharing', 'clarifying-correcting']) {
+   availableCategories.find(button => button.dataset.category === categoryId).emit('click');
+   const collectionScenes = window.CELAN_CONVERSATIONS.filter(scene => scene.categoryId === categoryId);
+   assert.ok(collectionScenes.length >= 10, 'every collection has at least ten distinct scenes');
+   const category = window.CELAN_CONVERSATION_CATEGORIES.find(category => category.id === categoryId);
+   assert.equal(get('conversationCollectionTitle').textContent, category.title);
+   assert.equal(get('conversationSceneList').querySelectorAll('[data-scene]').length, collectionScenes.length);
+   for (const [index, scene] of collectionScenes.entries()) {
+    get('conversationSceneList').querySelectorAll('[data-scene]')[index].emit('click');
+    assert.equal(audio.src, null, 'new scenes stay unloaded until playback');
+    assert.equal(audio.paused, true);
+    assert.equal(get('conversationTitle').textContent, scene.title);
+    assert.equal(get('conversationTranscript').querySelectorAll('[data-turn]').length, scene.turns.length);
+    for (const speaker of new Set(scene.turns.map(turn => turn.speaker))) {
+      assert.ok(get('conversationSpeakers').innerHTML.includes(speaker), 'each recording has its own speaker legend');
+    }
+    const lastTurn = scene.turns.at(-1);
+    get('conversationTranscript').querySelectorAll('[data-turn]').at(-1).emit('click');
+    assert.ok(audio.src.endsWith(scene.audioPath));
+    assert.equal(audio.currentTime, lastTurn.start, 'each new scene can seek before loading metadata');
+    assert.equal(audio.playbackRate, .8);
+    for (const [turnIndex, turn] of scene.turns.entries()) {
+      advance(Math.min(turn.start + .01, turn.end - .001));
+      assert.equal(get('conversationTranscript').querySelectorAll('[data-turn]')[turnIndex].getAttribute('aria-current'), 'true', 'highlight follows every speaker, including three-person scenes');
+      assert.ok(get('conversationPosition').textContent.startsWith(`${turn.speaker} ·`));
+    }
+    get('conversationTranscript').querySelectorAll('[data-turn]')[0].emit('click');
+    click('Replay');
+    advance(scene.turns[0].end + .01);
+    assert.equal(audio.paused, true, 'line replay stops before the next speaker in each new recording');
+    assert.ok(audio.currentTime < scene.turns[0].end);
+   }
+   get('conversationPicker').value = collectionScenes[0].id;
+   get('conversationPicker').emit('change');
+   assert.equal(get('conversationTitle').textContent, collectionScenes[0].title);
+   for (let i=0;i<collectionScenes.length;i++) click('Next');
+   assert.ok(get('conversationCollection').classList.contains('hidden'), 'each collection returns to the category page after its last scene');
+  }
+  availableCategories[0].emit('click');
+  assert.equal(get('conversationTitle').textContent, 'Your name', 'switching collections restores the correct first scene');
+  assert.equal(audio.src, null);
+  console.log('PASS: seven collections, all scene/audio pairs, speaker legends and turn highlighting, cross-collection navigation, lazy loading, seeks, replay, loops, pace, English visibility, and error recovery.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

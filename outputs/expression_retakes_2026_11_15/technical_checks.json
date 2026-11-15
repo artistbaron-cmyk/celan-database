@@ -1,0 +1,35 @@
+[
+  {
+    "source_id": "EX-LC1C-0001",
+    "duration_seconds": 1.8808163265306121,
+    "sample_rate": 44100,
+    "channels": 1,
+    "frames": 82944,
+    "peak": 0.44000244140625,
+    "rms": 0.05532791693212118,
+    "technical_check": "Readable non-silent mono PCM; no full-scale clipping.",
+    "listening_review": "Pending user review."
+  },
+  {
+    "source_id": "EX-SRC-LX-V2-0218",
+    "duration_seconds": 1.7240816326530612,
+    "sample_rate": 44100,
+    "channels": 1,
+    "frames": 76032,
+    "peak": 0.73785400390625,
+    "rms": 0.09645916211152872,
+    "technical_check": "Readable non-silent mono PCM; no full-scale clipping.",
+    "listening_review": "Pending user review."
+  },
+  {
+    "source_id": "EX-SRC-LX-V2-0225",
+    "duration_seconds": 1.7240816326530612,
+    "sample_rate": 44100,
+    "channels": 1,
+    "frames": 76032,
+    "peak": 0.712158203125,
+    "rms": 0.11396250349693156,
+    "technical_check": "Readable non-silent mono PCM; no full-scale clipping.",
+    "listening_review": "Pending user review."
+  }
+]

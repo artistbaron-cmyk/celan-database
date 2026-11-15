@@ -1,0 +1,615 @@
+[
+  {
+    "id": "volume-01-scene-17",
+    "volume": 1,
+    "number": 17,
+    "audioPath": "conversations/volume_01/scene_17_take_01.mp3",
+    "duration": 11.075918367346938,
+    "frames": 488448,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        1.06,
+        1.49
+      ],
+      [
+        3.25,
+        3.61
+      ],
+      [
+        5.74,
+        6.19
+      ],
+      [
+        8.27,
+        8.66
+      ],
+      [
+        10.78,
+        11.07
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_01_scene_17_decoded.wav",
+    "audio_sha256": "0fc16b8f87c0a00582d1564395ecc192a9029d226803e2d31e57d5d0d57f072c",
+    "title": "Three seeds",
+    "turn_starts": [
+      0,
+      1.39,
+      3.51,
+      6.09,
+      8.56
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": []
+  },
+  {
+    "id": "volume-02-scene-12",
+    "volume": 2,
+    "number": 12,
+    "audioPath": "conversations/volume_02/scene_12_vernacular_take_01.mp3",
+    "duration": 11.96408163265306,
+    "frames": 527616,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.22
+      ],
+      [
+        2.11,
+        2.29
+      ],
+      [
+        3.25,
+        3.61
+      ],
+      [
+        5.37,
+        5.72
+      ],
+      [
+        7.03,
+        7.25
+      ],
+      [
+        8.65,
+        9.04
+      ],
+      [
+        10.23,
+        10.52
+      ],
+      [
+        11.69,
+        11.96
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_12_decoded.wav",
+    "audio_sha256": "0aa6048e30ad27f361b6aea6856c4b2b1234a28acc28053bed056a12a0489301",
+    "title": "Just a little water",
+    "turn_starts": [
+      0,
+      3.51,
+      5.62,
+      7.15,
+      8.94,
+      10.42
+    ],
+    "speakers": [
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": [
+      [
+        2.11,
+        2.29
+      ]
+    ]
+  },
+  {
+    "id": "volume-02-scene-14",
+    "volume": 2,
+    "number": 14,
+    "audioPath": "conversations/volume_02/scene_14_vernacular_take_01.mp3",
+    "duration": 13.714285714285714,
+    "frames": 604800,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.18
+      ],
+      [
+        1.66,
+        2.06
+      ],
+      [
+        2.84,
+        3.16
+      ],
+      [
+        4.13,
+        4.42
+      ],
+      [
+        5.71,
+        5.96
+      ],
+      [
+        7.05,
+        7.26
+      ],
+      [
+        10.45,
+        10.7
+      ],
+      [
+        13.51,
+        13.71
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_14_decoded.wav",
+    "audio_sha256": "aa90ae73bcbba506b016cb17f609f2d56ab1cdc1eda1aff2cd028c66bafd1020",
+    "title": "Three coins",
+    "turn_starts": [
+      0,
+      1.96,
+      3.06,
+      4.32,
+      5.86,
+      7.16,
+      10.6
+    ],
+    "speakers": [
+      "Toren",
+      "Varadan",
+      "Toren",
+      "Varadan",
+      "Toren",
+      "Varadan",
+      "Toren"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": []
+  },
+  {
+    "id": "volume-02-scene-20",
+    "volume": 2,
+    "number": 20,
+    "audioPath": "conversations/volume_02/scene_20_vernacular_take_01.mp3",
+    "duration": 12.277551020408163,
+    "frames": 541440,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        2.12,
+        2.52
+      ],
+      [
+        3.82,
+        4.22
+      ],
+      [
+        5.49,
+        5.81
+      ],
+      [
+        7.18,
+        7.63
+      ],
+      [
+        9.35,
+        9.63
+      ],
+      [
+        12.09,
+        12.27
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_20_decoded.wav",
+    "audio_sha256": "c638215287fb138bb44251b1f2581862e496c62adf27f84e16a5130a140b10ff",
+    "title": "The last bread",
+    "turn_starts": [
+      0,
+      2.42,
+      4.12,
+      5.71,
+      7.53,
+      9.53
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": []
+  },
+  {
+    "id": "volume-03-scene-04",
+    "volume": 3,
+    "number": 4,
+    "audioPath": "conversations/volume_03/scene_04_vernacular_take_01.mp3",
+    "duration": 19.408979591836733,
+    "frames": 855936,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        2.26,
+        2.63
+      ],
+      [
+        4.35,
+        4.84
+      ],
+      [
+        8.47,
+        8.8
+      ],
+      [
+        10.52,
+        10.94
+      ],
+      [
+        12.75,
+        13.11
+      ],
+      [
+        15.26,
+        15.66
+      ],
+      [
+        16.46,
+        16.67
+      ],
+      [
+        19.17,
+        19.4
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_03_scene_04_decoded.wav",
+    "audio_sha256": "eedb5d125c4f64c7442b8a6b7bcf1759bb1fb39fdaa32ebb48ae59b1167b83b9",
+    "title": "One for each",
+    "turn_starts": [
+      0,
+      2.53,
+      4.74,
+      8.7,
+      10.84,
+      13.01,
+      15.56
+    ],
+    "speakers": [
+      "Savi",
+      "Dalen",
+      "Savi",
+      "Dalen",
+      "Savi",
+      "Dalen",
+      "Savi"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": [
+      [
+        16.46,
+        16.67
+      ]
+    ]
+  },
+  {
+    "id": "volume-03-scene-07",
+    "volume": 3,
+    "number": 7,
+    "audioPath": "conversations/volume_03/scene_07_vernacular_take_01.mp3",
+    "duration": 13.871020408163265,
+    "frames": 611712,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        1.86,
+        2.29
+      ],
+      [
+        3.72,
+        4.06
+      ],
+      [
+        5.54,
+        6.04
+      ],
+      [
+        7.77,
+        8.08
+      ],
+      [
+        9.7,
+        9.95
+      ],
+      [
+        11.79,
+        12.06
+      ],
+      [
+        13.62,
+        13.87
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_03_scene_07_decoded.wav",
+    "audio_sha256": "8b6788364a9e511729d3890e873fcd254ce81f2f7206bba921b803713081b10c",
+    "title": "Half the water",
+    "turn_starts": [
+      0,
+      3.96,
+      7.98,
+      9.85,
+      11.96
+    ],
+    "speakers": [
+      "Dalen",
+      "Savi",
+      "Dalen",
+      "Savi",
+      "Dalen"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": [
+      [
+        1.86,
+        2.29
+      ],
+      [
+        5.54,
+        6.04
+      ]
+    ]
+  },
+  {
+    "id": "volume-03-scene-08",
+    "volume": 3,
+    "number": 8,
+    "audioPath": "conversations/volume_03/scene_08_vernacular_take_01.mp3",
+    "duration": 20.114285714285714,
+    "frames": 887040,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.2
+      ],
+      [
+        2.36,
+        2.69
+      ],
+      [
+        4.31,
+        4.75
+      ],
+      [
+        6.92,
+        7.28
+      ],
+      [
+        9.2,
+        9.64
+      ],
+      [
+        12.43,
+        12.72
+      ],
+      [
+        17.17,
+        17.48
+      ],
+      [
+        19.8,
+        20.11
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_03_scene_08_decoded.wav",
+    "audio_sha256": "e9da9df42a609318611e8c5d03f19662caecc0826482b3cd3faf77f7864eb426",
+    "title": "Keep a quarter",
+    "turn_starts": [
+      0,
+      2.59,
+      4.65,
+      7.18,
+      12.62,
+      17.38
+    ],
+    "speakers": [
+      "Meva",
+      "Savi",
+      "Meva",
+      "Savi",
+      "Meva",
+      "Savi"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": [
+      [
+        9.2,
+        9.64
+      ]
+    ]
+  },
+  {
+    "id": "volume-03-scene-28",
+    "volume": 3,
+    "number": 28,
+    "audioPath": "conversations/volume_03/scene_28_vernacular_take_01.mp3",
+    "duration": 25.31265306122449,
+    "frames": 1116288,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        3.66,
+        4.08
+      ],
+      [
+        6.91,
+        7.32
+      ],
+      [
+        9.96,
+        10.29
+      ],
+      [
+        12.71,
+        13.07
+      ],
+      [
+        15.03,
+        15.47
+      ],
+      [
+        18.4,
+        18.77
+      ],
+      [
+        19.13,
+        19.41
+      ],
+      [
+        20.92,
+        21.15
+      ],
+      [
+        23.01,
+        23.35
+      ],
+      [
+        25.09,
+        25.31
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_03_scene_28_decoded.wav",
+    "audio_sha256": "fdc860c37c4fbe18b454f04d3a4c2209798d40f7b8913ee6b36a5f9d7d0b8390",
+    "title": "At least five",
+    "turn_starts": [
+      0,
+      3.98,
+      7.22,
+      10.19,
+      12.97,
+      15.37,
+      18.67,
+      23.25
+    ],
+    "speakers": [
+      "Savi",
+      "Meva",
+      "Dalen",
+      "Meva",
+      "Dalen",
+      "Savi",
+      "Dalen",
+      "Meva"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": [
+      [
+        19.13,
+        19.41
+      ],
+      [
+        20.92,
+        21.15
+      ]
+    ]
+  },
+  {
+    "id": "volume-03-scene-29",
+    "volume": 3,
+    "number": 29,
+    "audioPath": "conversations/volume_03/scene_29_vernacular_take_01.mp3",
+    "duration": 22.517551020408163,
+    "frames": 993024,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        2.55,
+        3.0
+      ],
+      [
+        4.64,
+        5.18
+      ],
+      [
+        7.22,
+        7.73
+      ],
+      [
+        9.38,
+        9.79
+      ],
+      [
+        14.04,
+        14.45
+      ],
+      [
+        16.33,
+        16.67
+      ],
+      [
+        19.27,
+        19.61
+      ],
+      [
+        22.29,
+        22.51
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_03_scene_29_decoded.wav",
+    "audio_sha256": "f50da635df3f4d53541310fdb2e774c7586f64db3bc74c8c3f15fec14000ee0c",
+    "title": "No more than two",
+    "turn_starts": [
+      0,
+      2.9,
+      7.63,
+      9.69,
+      14.35,
+      16.57,
+      19.51
+    ],
+    "speakers": [
+      "Meva",
+      "Savi",
+      "Meva",
+      "Dalen",
+      "Meva",
+      "Savi",
+      "Meva"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": [
+      [
+        4.64,
+        5.18
+      ]
+    ]
+  }
+]

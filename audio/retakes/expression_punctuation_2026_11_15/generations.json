@@ -1,0 +1,44 @@
+[
+  {
+    "source_id": "EX-LC1C-0001",
+    "prompt": "dar dar",
+    "model_id": "eleven_v4",
+    "voice_id": "X4Lh5Ftnso6JSt25plzX",
+    "voice_name": "Braon",
+    "generation_id": "DGx1qOUANv4RgNwIHx7s",
+    "flow_id": "bt3TV4psJoVPIoBzZbLI",
+    "session_ids": [
+      "O5rvyK9WLg02ZJM95Nfd"
+    ],
+    "duration_secs": 1.84,
+    "staged_file": "audio/retakes/expression_punctuation_2026_11_15/EX-LC1C-0001 - Dar dar take 02.mp3"
+  },
+  {
+    "source_id": "EX-SRC-LX-V2-0218",
+    "prompt": "Aie! Aia!",
+    "model_id": "eleven_v4",
+    "voice_id": "X4Lh5Ftnso6JSt25plzX",
+    "voice_name": "Braon",
+    "generation_id": "1xrwDHp2az5sD33U36GR",
+    "flow_id": "6ULmaQjYoMQZy3knLoaF",
+    "session_ids": [
+      "t6dDIIduDdkWOKtB00PQ"
+    ],
+    "duration_secs": 1.68,
+    "staged_file": "audio/retakes/expression_punctuation_2026_11_15/EX-SRC-LX-V2-0218 - Aie or Aia take 02.mp3"
+  },
+  {
+    "source_id": "EX-SRC-LX-V2-0225",
+    "prompt": "Hur! Har!",
+    "model_id": "eleven_v4",
+    "voice_id": "X4Lh5Ftnso6JSt25plzX",
+    "voice_name": "Braon",
+    "generation_id": "iX5XVoRgN7W63MtoEnBz",
+    "flow_id": "HMr9StqDe2SEZWB5BbIH",
+    "session_ids": [
+      "X6hYpBeG6YGV45KD2F4T"
+    ],
+    "duration_secs": 1.68,
+    "staged_file": "audio/retakes/expression_punctuation_2026_11_15/EX-SRC-LX-V2-0225 - Hur or Har take 02.mp3"
+  }
+]

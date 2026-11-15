@@ -6,7 +6,7 @@ The app currently includes:
 
 - Dictionary
 - Expressions
-- Conversations (categories and five bilingual scenes in People and connection)
+- Conversations (seven collections with seventy bilingual scenes)
 - Grammar Guide
 - Phrase Builder
 
@@ -56,7 +56,13 @@ dictionary/index.html
 
 in a browser to use the current local app.
 
-Choose **Conversations**, then **People and connection**, to explore five scenes with Celan and English together. Each scene has a learning goal, and the current speaker's turn highlights as the recording plays. Select a line to jump to it, replay or loop a line, slow playback, or hide English for listening practice. The other six categories are shown without playable sets. See [conversation player notes](dictionary/CONVERSATIONS.md) for timing and scope.
+The five app views are available as horizontal tabs across the top. The theme switch stays at the upper right.
+
+The **Grammar Guide** opens on a compact chapter index. Choose a chapter, companion, or search result to open a dedicated reading page. **Back to grammar** restores the index, including its search and scroll position. Desktop and mobile use the same flow, with normal page scrolling. Long topic lists inside a lesson are expandable.
+
+**Expressions** is a phrasebook with situation buttons for greetings, conversation, reactions, care, indirect sayings, cultural voices, and strong language. Each card shows the existing Celan wording, English meaning, and a Listen control. **Use & tone** opens a dialog with pronunciation, usage, tone, literal meaning when recorded, and dictionary links. Close it or press Escape to return to the cards. Common greetings and responses appear first; twelve cards load at a time, with every expression accessible through Show more. A typed search covers all situations, while type and nation filters still apply. Clear filters restores the whole collection. Offensive and provisional wording labels remain visible.
+
+Choose **Conversations** to explore seventy scenes across **People and connection**, **Everyday needs**, **Asking for help**, **Plans and invitations**, **Finding things and places**, **Amounts and sharing**, and **Clarifying and correcting**, with Celan and English together. Each scene has a learning goal, and the current speaker's turn highlights as the recording plays. Select a line to jump to it, replay or loop a line, slow playback, or hide English for listening practice. Every category has at least ten conversations; ten is the minimum, rather than a limit. See [conversation player notes](dictionary/CONVERSATIONS.md) for timing and scope.
 
 The dictionary now shows **Listen** controls for recorded headwords, listed variants, examples, and expressions. Audio loads when you press a control. Keep the `dictionary/` and `audio/` folders together so the local links resolve. See [audio integration notes](dictionary/AUDIO_INTEGRATION.md) for catalog rebuilding, coverage, and hosting the files if the app is published.
 

@@ -1,0 +1,573 @@
+[
+  {
+    "id": "volume-01-scene-18",
+    "volume": 1,
+    "number": 18,
+    "audioPath": "conversations/volume_01/scene_18_take_01.mp3",
+    "duration": 9.874285714285714,
+    "frames": 435456,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.26
+      ],
+      [
+        2.46,
+        3.08
+      ],
+      [
+        5.12,
+        5.59
+      ],
+      [
+        7.76,
+        8.09
+      ],
+      [
+        9.64,
+        9.87
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_01_scene_18_decoded.wav",
+    "audio_sha256": "93c5440d1354e41f0d17139076f43bfdf7320fc023d718c94a9242076df317c9",
+    "title": "Under the tree",
+    "turn_starts": [
+      0,
+      2.98,
+      5.49,
+      7.99
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": []
+  },
+  {
+    "id": "volume-02-scene-05",
+    "volume": 2,
+    "number": 5,
+    "audioPath": "conversations/volume_02/scene_05_vernacular_take_01.mp3",
+    "duration": 11.154285714285715,
+    "frames": 491904,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        2.09,
+        2.5
+      ],
+      [
+        3.33,
+        3.79
+      ],
+      [
+        6.84,
+        7.22
+      ],
+      [
+        7.63,
+        7.86
+      ],
+      [
+        8.71,
+        9.0
+      ],
+      [
+        9.73,
+        9.97
+      ],
+      [
+        10.91,
+        11.15
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_05_decoded.wav",
+    "audio_sha256": "b2e8253e470f48f3a4d1d3a6d48e6758c18a40916460e6e3d318d9cf0deeaffe",
+    "title": "Which stall?",
+    "turn_starts": [
+      0,
+      2.4,
+      3.69,
+      7.12,
+      8.9,
+      9.87
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": [
+      [
+        7.63,
+        7.86
+      ]
+    ]
+  },
+  {
+    "id": "volume-02-scene-06",
+    "volume": 2,
+    "number": 6,
+    "audioPath": "conversations/volume_02/scene_06_vernacular_take_01.mp3",
+    "duration": 14.210612244897959,
+    "frames": 626688,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.19
+      ],
+      [
+        2.04,
+        2.56
+      ],
+      [
+        4.66,
+        5.15
+      ],
+      [
+        7.03,
+        7.53
+      ],
+      [
+        9.65,
+        10.04
+      ],
+      [
+        11.97,
+        12.18
+      ],
+      [
+        13.96,
+        14.21
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_06_decoded.wav",
+    "audio_sha256": "bf96a3601183e80acf6acbf5534b39ff0fc546287334e09f458414c44e629b5a",
+    "title": "The wrong door",
+    "turn_starts": [
+      0,
+      2.46,
+      5.05,
+      7.43,
+      9.94,
+      12.08
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": []
+  },
+  {
+    "id": "volume-02-scene-07",
+    "volume": 2,
+    "number": 7,
+    "audioPath": "conversations/volume_02/scene_07_vernacular_take_01.mp3",
+    "duration": 14.106122448979592,
+    "frames": 622080,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.19
+      ],
+      [
+        1.73,
+        1.95
+      ],
+      [
+        2.36,
+        2.59
+      ],
+      [
+        3.48,
+        3.96
+      ],
+      [
+        7.0,
+        7.46
+      ],
+      [
+        8.76,
+        9.24
+      ],
+      [
+        11.57,
+        12.03
+      ],
+      [
+        13.9,
+        14.1
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_07_decoded.wav",
+    "audio_sha256": "2fbf2907d225f8c4df097b31ceeaf116592e340efc9cf98edb0e7d1c4574be4e",
+    "title": "The missing knife",
+    "turn_starts": [
+      0,
+      3.86,
+      7.36,
+      9.14,
+      11.93
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": [
+      [
+        1.73,
+        1.95
+      ],
+      [
+        2.36,
+        2.59
+      ]
+    ]
+  },
+  {
+    "id": "volume-02-scene-21",
+    "volume": 2,
+    "number": 21,
+    "audioPath": "conversations/volume_02/scene_21_vernacular_take_01.mp3",
+    "duration": 14.680816326530612,
+    "frames": 647424,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.28
+      ],
+      [
+        0.94,
+        1.56
+      ],
+      [
+        2.98,
+        3.33
+      ],
+      [
+        3.72,
+        4.32
+      ],
+      [
+        6.13,
+        6.64
+      ],
+      [
+        6.91,
+        7.08
+      ],
+      [
+        8.87,
+        9.34
+      ],
+      [
+        10.1,
+        10.47
+      ],
+      [
+        12.42,
+        13.0
+      ],
+      [
+        13.7,
+        13.89
+      ],
+      [
+        14.43,
+        14.68
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_21_decoded.wav",
+    "audio_sha256": "14fc72c398de45ee4d13bfeac1101a27fd79d179fadca78aa5f89b2590327d97",
+    "title": "The road, not the bridge",
+    "turn_starts": [
+      0,
+      3.23,
+      6.54,
+      9.24,
+      12.9
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": [
+      [
+        0.94,
+        1.56
+      ],
+      [
+        3.72,
+        4.32
+      ],
+      [
+        6.91,
+        7.08
+      ],
+      [
+        10.1,
+        10.47
+      ],
+      [
+        13.7,
+        13.89
+      ]
+    ]
+  },
+  {
+    "id": "volume-03-scene-16",
+    "volume": 3,
+    "number": 16,
+    "audioPath": "conversations/volume_03/scene_16_vernacular_take_01.mp3",
+    "duration": 11.885714285714286,
+    "frames": 524160,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        2.02,
+        2.45
+      ],
+      [
+        4.24,
+        4.58
+      ],
+      [
+        5.91,
+        6.24
+      ],
+      [
+        8.03,
+        8.36
+      ],
+      [
+        11.52,
+        11.88
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_03_scene_16_decoded.wav",
+    "audio_sha256": "2015f449a1d0f49097301d7b3de6b827fdea95df517dc2136c6dfab3c9cba93a",
+    "title": "Behind the toolkit",
+    "turn_starts": [
+      0,
+      2.35,
+      4.48,
+      6.14,
+      8.26
+    ],
+    "speakers": [
+      "Savi",
+      "Dalen",
+      "Savi",
+      "Dalen",
+      "Savi"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": []
+  },
+  {
+    "id": "volume-03-scene-17",
+    "volume": 3,
+    "number": 17,
+    "audioPath": "conversations/volume_03/scene_17_vernacular_take_01.mp3",
+    "duration": 11.38938775510204,
+    "frames": 502272,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        2.41,
+        2.8
+      ],
+      [
+        3.42,
+        3.75
+      ],
+      [
+        5.89,
+        6.22
+      ],
+      [
+        8.86,
+        9.15
+      ],
+      [
+        11.13,
+        11.38
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_03_scene_17_decoded.wav",
+    "audio_sha256": "d65c97abf7d504f8b0352667162daf12de0bc5662dbee0c6633b8b0af376e832",
+    "title": "The one by you",
+    "turn_starts": [
+      0,
+      2.7,
+      3.65,
+      6.12,
+      9.05
+    ],
+    "speakers": [
+      "Savi",
+      "Meva",
+      "Savi",
+      "Meva",
+      "Savi"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": []
+  },
+  {
+    "id": "volume-03-scene-19",
+    "volume": 3,
+    "number": 19,
+    "audioPath": "conversations/volume_03/scene_19_vernacular_take_01.mp3",
+    "duration": 13.244081632653062,
+    "frames": 584064,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.21
+      ],
+      [
+        1.51,
+        1.95
+      ],
+      [
+        2.58,
+        3.13
+      ],
+      [
+        4.71,
+        5.01
+      ],
+      [
+        7.38,
+        7.79
+      ],
+      [
+        9.79,
+        10.17
+      ],
+      [
+        13.03,
+        13.24
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_03_scene_19_decoded.wav",
+    "audio_sha256": "191879895e28707458a4d35b910b6f66e3a904759e922de990cd5a13ce3d8619",
+    "title": "Whose left?",
+    "turn_starts": [
+      0,
+      1.85,
+      4.91,
+      7.69,
+      10.07
+    ],
+    "speakers": [
+      "Meva",
+      "Dalen",
+      "Meva",
+      "Dalen",
+      "Meva"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": [
+      [
+        2.58,
+        3.13
+      ]
+    ]
+  },
+  {
+    "id": "volume-03-scene-26",
+    "volume": 3,
+    "number": 26,
+    "audioPath": "conversations/volume_03/scene_26_vernacular_take_01.mp3",
+    "duration": 14.288979591836735,
+    "frames": 630144,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.21
+      ],
+      [
+        2.24,
+        2.67
+      ],
+      [
+        4.61,
+        5.11
+      ],
+      [
+        7.77,
+        8.19
+      ],
+      [
+        9.57,
+        9.89
+      ],
+      [
+        11.35,
+        11.67
+      ],
+      [
+        13.92,
+        14.28
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_03_scene_26_decoded.wav",
+    "audio_sha256": "1f8c236356f10af6eea00479893e1371e811d525bf09945d3b2047e93b307575",
+    "title": "How far from here?",
+    "turn_starts": [
+      0,
+      2.57,
+      5.01,
+      8.09,
+      9.79,
+      11.57
+    ],
+    "speakers": [
+      "Dalen",
+      "Meva",
+      "Dalen",
+      "Meva",
+      "Dalen",
+      "Meva"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending.",
+    "internal_pauses": []
+  }
+]

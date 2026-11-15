@@ -1,0 +1,334 @@
+[
+  {
+    "id": "volume-01-scene-23",
+    "volume": 1,
+    "number": 23,
+    "audioPath": "conversations/volume_01/scene_23_take_01.mp3",
+    "duration": 9.717551020408163,
+    "frames": 428544,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        1.64,
+        2.04
+      ],
+      [
+        3.26,
+        3.65
+      ],
+      [
+        5.6,
+        5.89
+      ],
+      [
+        7.37,
+        7.66
+      ],
+      [
+        9.44,
+        9.71
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_01_scene_23_decoded.wav",
+    "audio_sha256": "2824d375d366bfd6b63ac7a2768644f22b56fa43a830a5a98f7d8edff5926b00",
+    "title": "Two jobs in the kitchen",
+    "turn_starts": [
+      0,
+      1.94,
+      3.55,
+      5.79,
+      7.56
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "id": "volume-02-scene-08",
+    "volume": 2,
+    "number": 8,
+    "audioPath": "conversations/volume_02/scene_08_vernacular_take_01.mp3",
+    "duration": 8.986122448979591,
+    "frames": 396288,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.2
+      ],
+      [
+        2.19,
+        2.61
+      ],
+      [
+        4.45,
+        4.84
+      ],
+      [
+        6.22,
+        6.54
+      ],
+      [
+        7.24,
+        7.48
+      ],
+      [
+        8.78,
+        8.98
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_08_decoded.wav",
+    "audio_sha256": "64f56b811a787954303dc16d4166faa8da44674d5a6654fa9dd5975f1b7a90d2",
+    "title": "The awl",
+    "turn_starts": [
+      0,
+      2.51,
+      4.74,
+      6.44
+    ],
+    "speakers": [
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "id": "volume-02-scene-09",
+    "volume": 2,
+    "number": 9,
+    "audioPath": "conversations/volume_02/scene_09_vernacular_take_01.mp3",
+    "duration": 12.199183673469388,
+    "frames": 537984,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        1.93,
+        2.27
+      ],
+      [
+        4.42,
+        4.68
+      ],
+      [
+        6.28,
+        6.74
+      ],
+      [
+        8.68,
+        8.94
+      ],
+      [
+        9.78,
+        10.19
+      ],
+      [
+        11.95,
+        12.19
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_09_decoded.wav",
+    "audio_sha256": "040fb6aeb7b212f4865b28d14d42cf530f2730825dc4e449a8e415d61a12f23c",
+    "title": "The heavy end",
+    "turn_starts": [
+      0,
+      2.17,
+      4.58,
+      6.64,
+      8.84
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "id": "volume-02-scene-10",
+    "volume": 2,
+    "number": 10,
+    "audioPath": "conversations/volume_02/scene_10_vernacular_take_01.mp3",
+    "duration": 14.36734693877551,
+    "frames": 633600,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        2.14,
+        2.45
+      ],
+      [
+        4.42,
+        5.07
+      ],
+      [
+        6.8,
+        7.26
+      ],
+      [
+        9.71,
+        9.98
+      ],
+      [
+        12.57,
+        12.9
+      ],
+      [
+        13.26,
+        13.56
+      ],
+      [
+        13.99,
+        14.36
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_10_decoded.wav",
+    "audio_sha256": "f1f908db7e73eaeb86e8994007649c753db5ed60a1b96c6be4c2da523c64f75f",
+    "title": "Bring the bowls here",
+    "turn_starts": [
+      0,
+      2.35,
+      7.16,
+      9.88,
+      12.8,
+      13.46
+    ],
+    "speakers": [
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "id": "volume-02-scene-24",
+    "volume": 2,
+    "number": 24,
+    "audioPath": "conversations/volume_02/scene_24_vernacular_take_01.mp3",
+    "duration": 11.885714285714286,
+    "frames": 524160,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        2.28,
+        2.67
+      ],
+      [
+        5.29,
+        5.73
+      ],
+      [
+        7.2,
+        7.59
+      ],
+      [
+        9.82,
+        10.2
+      ],
+      [
+        11.58,
+        11.88
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_24_decoded.wav",
+    "audio_sha256": "c18e86d9bdb96597ae1a66f38978306492d9ea081e1b7849921ad8b52de830e1",
+    "title": "The chair",
+    "turn_starts": [
+      0,
+      2.57,
+      5.63,
+      7.49,
+      10.1
+    ],
+    "speakers": [
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  },
+  {
+    "id": "volume-02-scene-25",
+    "volume": 2,
+    "number": 25,
+    "audioPath": "conversations/volume_02/scene_25_vernacular_take_01.mp3",
+    "duration": 13.949387755102041,
+    "frames": 615168,
+    "sample_rate": 44100,
+    "pauses": [
+      [
+        0.0,
+        0.19
+      ],
+      [
+        1.62,
+        1.97
+      ],
+      [
+        2.06,
+        2.22
+      ],
+      [
+        3.52,
+        3.99
+      ],
+      [
+        5.76,
+        6.26
+      ],
+      [
+        8.81,
+        9.18
+      ],
+      [
+        11.2,
+        11.5
+      ],
+      [
+        11.96,
+        12.29
+      ],
+      [
+        13.69,
+        13.94
+      ]
+    ],
+    "decoded": "outputs/conversation_player/volume_02_scene_25_decoded.wav",
+    "audio_sha256": "d42ae0d041229721723512784dd5010e50f5ecf6f1910e6dfe409e02ad9f0d05",
+    "title": "The door",
+    "turn_starts": [
+      0,
+      1.87,
+      6.16,
+      9.08,
+      11.4
+    ],
+    "speakers": [
+      "Toren",
+      "Nara",
+      "Toren",
+      "Nara",
+      "Toren"
+    ],
+    "method": "10 ms RMS frames; silence below 0.006 for at least 160 ms. Turn starts 100 ms before the next voiced span; internal sentence pauses stay within the same turn.",
+    "review": "Waveform and written-script check complete; human listening review pending."
+  }
+]

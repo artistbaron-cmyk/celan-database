@@ -3,21 +3,23 @@
 <meta charset="utf-8">
 <title>Conversation timing check</title>
 <style>body{font:16px system-ui;margin:32px;max-width:1200px}svg{width:100%;height:140px}pre{white-space:pre-wrap}section{border-top:1px solid #ccc;padding-top:16px;margin-top:24px}</style>
-<h1>People and connection: recording timing</h1>
-<button id="decode">Analyze the five recordings</button>
+<h1>Integrated conversations: recording timing</h1>
+<button id="decode">Analyze the recordings</button>
 <p>Locate pauses in the existing recordings. Analysis stays in this browser.</p>
 <div id="recordings"></div>
 <pre id="result">Ready.</pre>
+<script src="../../dictionary/app_data/conversations.js"></script>
 <script>
-const scenes = [[1,'Your name'],[2,'My sister'],[3,'The teacher'],[16,'This one is for you'],[30,'A song before good night']];
-const path = n => n === 30 ? '../../audio/conversations/volume_01/scene_30_take_02.wav' : `../../audio/conversations/volume_01/scene_${String(n).padStart(2,'0')}_take_01.mp3`;
-document.getElementById('recordings').innerHTML = scenes.map(([n,title]) => `<section><h2>${title}</h2><audio controls src="${path(n)}"></audio><svg id="wave-${n}" viewBox="0 0 1200 140" aria-label="${title} waveform"></svg></section>`).join('');
+const scenes = window.CELAN_CONVERSATIONS || [];
+const path = scene => `../../audio/${scene.audioPath}`;
+document.getElementById('recordings').innerHTML = scenes.map(scene => `<section><h2>${scene.title}</h2><audio controls src="${path(scene)}"></audio><svg id="wave-${scene.id}" viewBox="0 0 1200 140" aria-label="${scene.title} waveform"></svg></section>`).join('');
 document.getElementById('decode').onclick = async () => {
   const ctx = new AudioContext();
   const results = [];
   try {
-    for (const [number,title] of scenes) {
-      const response = await fetch(path(number));
+    for (const scene of scenes) {
+      const {id,title} = scene;
+      const response = await fetch(path(scene));
       const audio = await ctx.decodeAudioData(await response.arrayBuffer());
       const samples = audio.getChannelData(0);
       const step = Math.round(audio.sampleRate * .01);
@@ -27,7 +29,7 @@ document.getElementById('decode').onclick = async () => {
         for(let j=i;j<Math.min(i+step,samples.length);j++) sum+=samples[j]*samples[j];
         levels.push(Math.sqrt(sum/step));
       }
-      document.getElementById(`wave-${number}`).innerHTML=levels.map((v,i)=>{const x=i/levels.length*1200,h=Math.min(60,v*350);return `<path d="M${x},${70-h}v${h*2}" stroke="#397977"/>`;}).join('');
+      document.getElementById(`wave-${id}`).innerHTML=levels.map((v,i)=>{const x=i/levels.length*1200,h=Math.min(60,v*350);return `<path d="M${x},${70-h}v${h*2}" stroke="#397977"/>`;}).join('');
       const pauses=[];
       let start=null;
       levels.forEach((v,i)=>{
@@ -60,7 +62,7 @@ document.getElementById('decode').onclick = async () => {
       let previous=0;
       for(const [a,b] of pauses){if(a-previous>.15)speech.push([+previous.toFixed(2),a,pitchBetween(previous,a)]);previous=b;}
       if(audio.duration-previous>.15)speech.push([previous,+audio.duration.toFixed(2),pitchBetween(previous,audio.duration)]);
-      results.push({number,title,duration:audio.duration,pauses,speech});
+      results.push({id,title,duration:audio.duration,pauses,speech});
     }
     document.getElementById('result').textContent=JSON.stringify(results,null,2);
   } catch(error) {document.getElementById('result').textContent=error.message;}

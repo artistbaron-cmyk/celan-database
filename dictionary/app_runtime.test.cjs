@@ -3,16 +3,49 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const elements=new Map();
-function element(){return {innerHTML:'',textContent:'',value:'',children:[],dataset:{},classList:{add(){},remove(){},toggle(){},contains(){return false}},append(){},appendChild(){},addEventListener(){},setAttribute(){},querySelectorAll(){return []},scrollIntoView(){}}}
-const document={documentElement:{dataset:{}},getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)},createElement:element,querySelector:element};
-const window={EMBEDDED_DATA:null,location:null,addEventListener(){},matchMedia(){return {matches:false}},requestAnimationFrame(fn){fn()}};
-const context=vm.createContext({console,window,document,setTimeout,clearTimeout});
+function element(){
+ const classes=new Set(),listeners={},attributes={};let markup='',queries=new Map();
+ return {textContent:'',value:'',children:[],dataset:{},
+  get innerHTML(){return markup},set innerHTML(value){markup=value;this.children=[];queries=new Map()},
+  classList:{add(name){classes.add(name)},remove(name){classes.delete(name)},toggle(name,on=!classes.has(name)){if(on)classes.add(name);else classes.delete(name)},contains(name){return classes.has(name)}},
+  append(...children){this.children.push(...children)},appendChild(child){this.children.push(child);return child},
+  addEventListener(type,fn){(listeners[type]||=[]).push(fn)},emit(type){for(const fn of [...(listeners[type]||[])])fn({target:this})},
+  setAttribute(name,value){attributes[name]=value},getAttribute(name){return attributes[name]??null},
+  contains(target){return this.children.some(child=>child===target||child.contains?.(target))||[...queries.values()].flat().some(child=>child===target||child.contains?.(target))},
+  querySelectorAll(selector){
+   if(!['[data-expression-moment]','[data-expression-open]','.audio-play'].includes(selector))return [];
+   if(queries.has(selector))return queries.get(selector);
+   const nodes=[];
+   for(const [tag] of markup.matchAll(/<button\b[^>]*>/g)){
+    if(selector==='.audio-play'?!/class="audio-play(?:\s|")/.test(tag):!tag.includes(selector.slice(1,-1)+'='))continue;
+    const node=element();
+    for(const [,name,value] of tag.matchAll(/([\w-]+)="([^"]*)"/g)){
+     node.setAttribute(name,value);
+     if(name.startsWith('data-'))node.dataset[name.slice(5).replace(/-([a-z])/g,(_,letter)=>letter.toUpperCase())]=value;
+    }
+    nodes.push(node);
+   }
+   queries.set(selector,nodes);return nodes;
+  },
+  scrollIntoView(){this.scrolls=(this.scrolls||0)+1},focus(){this.focused=true}};
+}
+const document={documentElement:{dataset:{}},getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)},createElement:element,querySelector(selector){return selector==='.rules-detail-panel'?this.getElementById('grammarReadingPanel'):element()}};
+let narrowScreen=false;
+const window={EMBEDDED_DATA:null,location:null,addEventListener(){},matchMedia(){return {matches:narrowScreen}},requestAnimationFrame(fn){fn()}};
+const playedAudio=[];
+class TestAudio {
+ constructor(){this.paused=true;this.listeners={};playedAudio.push(this)}
+ addEventListener(type,fn){(this.listeners[type]||=[]).push(fn)}
+ play(){this.paused=false;return Promise.resolve()}
+ pause(){this.paused=true}
+}
+const context=vm.createContext({console,window,document,setTimeout,clearTimeout,Audio:TestAudio});
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
 for(const [,src] of html.matchAll(/<script src="([^"]+)"/g)){
  const filename=path.resolve(__dirname,src.split('?')[0]);
  vm.runInContext(fs.readFileSync(filename,'utf8'),context,{filename});
 }
-vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMatch,renderDetail,renderRuleDetail,renderExpressionDetail,applyExpressionFilters,analyzeForgeTerm,buildPronunciation,displayUses,normalizeHeadword,setTheme}',context);
+vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMatch,renderDetail,renderRuleDetail,renderExpressionDetail,applyExpressionFilters,analyzeForgeTerm,buildPronunciation,displayUses,normalizeHeadword,setTheme,renderLessonStrip,renderCompanionStrip,applyRuleFilters,renderRuleSearchResults}',context);
 (async()=>{
  const api=context.appTest;
  assert.equal(document.documentElement.dataset.theme,'light');
@@ -80,6 +113,138 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.match(elements.get('ruleDetailView').innerHTML,/X: KH or KS anywhere/);
  assert.match(elements.get('ruleDetailView').innerHTML,/AI and OA/);
  assert.match(elements.get('ruleDetailView').innerHTML,/MB, ND, and NK at the start/);
+ // Grammar is a chapter index followed by a dedicated reading page on every screen.
+ elements.get('rulesViewBtn').emit('click');
+ const browser=document.getElementById('grammarBrowser');
+ const reader=document.getElementById('grammarReader');
+ assert.equal(browser.hidden,false);
+ assert.equal(reader.hidden,true,'the landing page shows chapters without a second pane');
+ const menu=elements.get('lessonStrip');
+ const lessonIds=[...menu.innerHTML.matchAll(/data-lesson-id="([^"]+)"/g)].map(match=>match[1]);
+ assert.equal(lessonIds[0],'LESSON-MEANING','meaning is the first grammar chapter');
+ const meaningButton=element();meaningButton.dataset.lessonId=lessonIds[0];
+ menu.querySelectorAll=()=>[meaningButton];api.renderLessonStrip();menu.querySelectorAll=()=>[];
+ meaningButton.emit('click');
+ assert.equal(api.state.selectedRuleId,'GR-V1-0008','the chapter opens the expanded original principle');
+ assert.equal(browser.hidden,true);assert.equal(reader.hidden,false);
+ const meaningHtml=elements.get('ruleDetailView').innerHTML;
+ assert.match(meaningHtml,/Relational and Poetic Focus/);
+ assert.match(meaningHtml,/My friend is a strong man\./);
+ assert.match(meaningHtml,/There is bread and water\./);
+ assert.equal([...meaningHtml.matchAll(/<details class="guide-answer">/g)].length,4,'exercise explanations stay closed until requested');
+ assert.match(meaningHtml,/data-headword="Ser"/,'learners can look up the words being taught');
+ const meaningRule=api.state.grammarRules.find(rule=>rule.id==='GR-V1-0008');
+ assert.ok(meaningRule.searchText.includes('person they are joking with'),'exercise explanations are searchable');
+ elements.get('grammarBack').emit('click');
+ assert.equal(browser.hidden,false);assert.equal(reader.hidden,true);
+ const lessonButton=element();lessonButton.dataset.lessonId=lessonIds[1];
+ menu.querySelectorAll=()=>[lessonButton];api.renderLessonStrip();menu.querySelectorAll=()=>[];
+ let restoredScroll;
+ window.scrollX=0;window.scrollY=180;
+ window.scrollTo=(x,y)=>{restoredScroll=[x,y];window.scrollX=x;window.scrollY=y};
+ lessonButton.emit('click');
+ assert.equal(browser.hidden,true,'the chapter list leaves the reading page');
+ assert.equal(reader.hidden,false);
+ assert.ok(reader.scrolls,'desktop selection opens the lesson at its beginning');
+ assert.ok(elements.get('ruleDetailView').focused,'keyboard focus follows the selected lesson');
+ assert.equal(api.state.grammarRules.find(rule=>rule.id===api.state.selectedRuleId).lessonId,lessonIds[1]);
+ const followRelatedTopic=()=>{
+  const current=api.state.grammarRules.find(rule=>rule.id===api.state.selectedRuleId);
+  const overview=api.state.grammarRules.find(rule=>rule.id===current.lessonId);
+  const relatedId=overview.childRuleIds.find(id=>id!==current.id);
+  assert.ok(relatedId);
+  const button=element();button.dataset.ruleId=relatedId;
+  const detail=elements.get('ruleDetailView');
+  detail.querySelectorAll=selector=>selector==='[data-rule-id]'?[button]:[];
+  api.renderRuleDetail(current);detail.querySelectorAll=()=>[];
+  assert.ok(detail.innerHTML.includes(`data-rule-id="${relatedId}"`));
+  button.emit('click');
+  assert.equal(api.state.selectedRuleId,relatedId);
+ };
+ window.scrollY=800;followRelatedTopic();
+ elements.get('grammarBack').emit('click');
+ assert.equal(browser.hidden,false);assert.equal(reader.hidden,true);
+ assert.deepEqual(restoredScroll,[0,180],'Back restores the index position after navigating within a lesson');
+ assert.ok(browser.focused,'Back returns keyboard focus to the chapter index');
+ narrowScreen=true;
+ const companionMenu=elements.get('companionStrip');
+ const companionId=companionMenu.innerHTML.match(/data-companion-id="([^"]+)"/)[1];
+ const companionButton=element();companionButton.dataset.companionId=companionId;
+ companionMenu.querySelectorAll=()=>[companionButton];api.renderCompanionStrip();companionMenu.querySelectorAll=()=>[];
+ companionButton.emit('click');
+ assert.equal(api.state.selectedRuleId,companionId);
+ assert.equal(browser.hidden,true);assert.equal(reader.hidden,false);
+ elements.get('grammarBack').emit('click');
+ assert.equal(browser.hidden,false);assert.equal(reader.hidden,true);
+ assert.equal(api.state.selectedRuleId,companionId,'returning to the index preserves the selected chapter');
+ narrowScreen=false;
+ const search=elements.get('ruleSearchInput');search.value=phoneticGuide.rule_name;
+ api.applyRuleFilters();
+ const result=element();result.dataset.ruleId=phoneticGuide.id;
+ const results=elements.get('ruleSearchResults');
+ results.querySelectorAll=()=>[result];api.renderRuleSearchResults();results.querySelectorAll=()=>[];
+ assert.ok(results.innerHTML.includes(`data-rule-id="${phoneticGuide.id}"`));
+ window.scrollY=120;result.emit('click');
+ assert.equal(reader.hidden,false);assert.equal(browser.hidden,true);
+ window.scrollY=700;followRelatedTopic();
+ assert.equal(search.value,phoneticGuide.rule_name,'in-lesson navigation preserves the index search');
+ elements.get('grammarBack').emit('click');
+ assert.equal(search.value,phoneticGuide.rule_name);
+ assert.equal(results.classList.contains('hidden'),false,'Back restores the filtered results');
+ assert.deepEqual(restoredScroll,[0,120]);
+ result.emit('click');elements.get('rulesViewBtn').emit('click');
+ assert.equal(browser.hidden,false);assert.equal(reader.hidden,true,'opening Grammar Guide returns to its chapter index');
+ search.value='';api.applyRuleFilters();
+ api.renderRuleDetail(phoneticGuide);
+ assert.match(elements.get('ruleDetailView').innerHTML,/<details class="guide-contents"><summary>On this page<\/summary>/,'long topic lists start collapsed');
+ // Browse a situation, listen from a card, and open context without losing the grid.
+ const expressionList=elements.get('expressionResultList');
+ const dialog=elements.get('expressionDialog');
+ dialog.showModal=()=>{dialog.open=true};dialog.close=()=>{if(dialog.open){dialog.open=false;dialog.emit('close')}};
+ const chooseMoment=id=>elements.get('expressionMoments').querySelectorAll('[data-expression-moment]').find(button=>button.dataset.expressionMoment===id).emit('click');
+ elements.get('expressionReset').emit('click');
+ assert.equal(expressionList.children.length,12,'the phrasebook starts with a small batch');
+ const firstCard=expressionList.children[0];
+ assert.match(firstCard.innerHTML,/Zhilva/,'a common hello leads the phrasebook');
+ firstCard.querySelectorAll('.audio-play')[0].emit('click');
+ assert.equal(playedAudio.at(-1).paused,false,'the card plays without opening a detail view');
+ assert.equal(dialog.open,undefined);
+ firstCard.querySelectorAll('[data-expression-open]')[0].emit('click');
+ assert.equal(dialog.open,true);
+ assert.match(elements.get('expressionDetailView').innerHTML,/Zhilva/);
+ elements.get('expressionDetailView').querySelectorAll('.audio-play')[0].emit('click');
+ elements.get('expressionClose').emit('click');
+ assert.equal(dialog.open,false);
+ assert.equal(playedAudio.at(-1).paused,true,'closing context stops audio started inside it');
+ elements.get('expressionLoadMore').emit('click');
+ assert.equal(expressionList.children.length,24);
+ assert.equal(expressionList.children[0],firstCard,'loading another batch preserves existing card controls');
+ chooseMoment('hello');
+ assert.ok(api.state.filteredExpressions.every(entry=>entry.expression_type==='Greeting or farewell'));
+ elements.get('expressionSearchInput').value="Lia‘ser";elements.get('expressionSearchInput').emit('input');
+ assert.equal(api.state.expressionMoment,'all','typing searches beyond the selected situation');
+ assert.ok(api.state.filteredExpressions.some(entry=>entry.celan_expression==="Lia'ser"));
+ chooseMoment('care');
+ assert.ok(api.state.filteredExpressions.some(entry=>entry.celan_expression==='Dro?'));
+ chooseMoment('culture');
+ elements.get('expressionNationFilter').value='Zarithan';elements.get('expressionNationFilter').emit('change');
+ assert.ok(api.state.filteredExpressions.length);
+ assert.ok(api.state.filteredExpressions.every(entry=>entry.expression_type!=='Slur'&&entry.origin_nation==='Zarithan'));
+ assert.ok(api.state.filteredExpressions.some(entry=>entry.celan_expression==='Krez an Ya!'),'cultural greetings belong alongside national sayings');
+ elements.get('expressionTypeFilter').value='Slur';elements.get('expressionTypeFilter').emit('change');
+ assert.equal(api.state.expressionMoment,'all','an explicit type choice can leave a situation collection');
+ assert.ok(expressionList.children.every(card=>card.innerHTML.includes('Offensive language')));
+ elements.get('expressionSearchInput').value='no-such-expression-xyz';elements.get('expressionSearchInput').emit('input');
+ assert.equal(expressionList.children.length,0);
+ assert.equal(elements.get('expressionEmptyState').classList.contains('hidden'),false);
+ elements.get('expressionReset').emit('click');
+ assert.equal(api.state.filteredExpressions.length,api.state.expressions.length);
+ while(api.state.expressionVisibleCount<api.state.filteredExpressions.length)elements.get('expressionLoadMore').emit('click');
+ assert.equal(expressionList.children.length,api.state.expressions.length,'every source expression remains reachable');
+ const cardIds=expressionList.children.map(card=>card.querySelectorAll('[data-expression-open]')[0].dataset.expressionOpen);
+ assert.equal(new Set(cardIds).size,api.state.expressions.length,'pagination never repeats an expression');
+ assert.ok(expressionList.children.every(card=>card.querySelectorAll('.audio-play').length===1),'every phrasebook card has its existing recording');
+ assert.equal(elements.get('expressionLoadMore').hidden,true);
  api.renderExpressionDetail(api.state.expressions[0]);
  assert.ok(elements.get('expressionDetailView').innerHTML.length>100);
  assert.match(elements.get('expressionDetailView').innerHTML,/class="audio-play"/);

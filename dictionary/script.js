@@ -70,6 +70,7 @@ function splitIds(ids) {
 
 const RESULT_BATCH_SIZE = 100;
 const EXAMPLE_PREVIEW_LIMIT = 2;
+const EXPRESSION_BATCH_SIZE = 12;
 // Start the refreshed palette in light mode, then remember the chosen appearance.
 const THEME_STORAGE_KEY = "celan-dictionary-theme-practice";
 
@@ -169,7 +170,10 @@ const state = {
   filteredRules: [],
   selectedId: null,
   selectedExpressionId: null,
+  expressionMoment: "all",
+  expressionVisibleCount: EXPRESSION_BATCH_SIZE,
   selectedRuleId: null,
+  grammarIndexScroll: { x: 0, y: 0 },
   activeLetter: "ALL",
   activeWordType: "ALL",
   searchMode: "all",
@@ -274,7 +278,8 @@ function grammarFromCsvRows(rows) {
       const sectionText = (item.guideSections || []).flatMap((section) => [
         section.title, section.body,
         ...(section.list || []).flatMap((point) =>
-          typeof point === "string" ? [point] : [point.title, point.copy])
+          typeof point === "string" ? [point] : [point.title, point.copy]),
+        ...(section.practice || []).flatMap((item) => [item.prompt, item.answer])
       ]);
       item.searchText = [item.rule_name, item.displayCategory, item.purpose,
         item.original_wording, item.examples,
@@ -370,6 +375,7 @@ function renderActiveView() {
   const rulesActive = state.activeView === "rules";
   const forgeActive = state.activeView === "forge";
   const conversationsActive = state.activeView === "conversations";
+  if (!expressionsActive) document.getElementById("expressionDialog")?.close?.();
   els.dictionaryView.classList.toggle("hidden", !dictionaryActive);
   els.expressionsView.classList.toggle("hidden", !expressionsActive);
   els.rulesView.classList.toggle("hidden", !rulesActive);
@@ -494,6 +500,60 @@ function buildExpressionEntries(expressionRows, lexiconRows, phraseRows) {
   })).sort((a, b) => (a.celan_expression || "").localeCompare(b.celan_expression || ""));
 }
 
+// These collections organize existing wording; they do not add new translations.
+const EXPRESSION_MOMENTS = [
+  { id: "all", label: "All expressions" },
+  { id: "hello", label: "Hello & goodbye" },
+  { id: "talking", label: "Keep talking" },
+  { id: "reacting", label: "React & respond" },
+  { id: "care", label: "Care & belonging" },
+  { id: "indirect", label: "Say it indirectly" },
+  { id: "culture", label: "Cultural voices" },
+  { id: "strong", label: "Strong language" }
+];
+const EXPRESSION_CARE_IDS = new Set([
+  "EX-LC1C-0002", "EX-LC1C-0004", "EX-LC1C-0005", "EX-LC1C-0006",
+  "EX-UHEI1-0002", "EX-APP-KADREN-0001"
+]);
+// Lead with useful greetings and quick responses, followed by the full collection.
+const EXPRESSION_STARTER_IDS = new Map([
+  "EX-SRC-LX-V2-0011", "EX-SRC-LX-V2-0012", "EX-SRC-LX-V2-0013",
+  "EX-SRC-LX-V2-0015", "EX-SRC-LX-V2-0016", "EX-SRC-LX-V3-0034",
+  "EX-LC1C-0001", "EX-SRC-LX-V3-0017", "EX-SRC-LX-V3-0018",
+  "EX-SRC-LX-V3-0019", "EX-LC1C-0005", "EX-UHEI1-0002"
+].map((id, index) => [id, index]));
+
+function expressionMomentId(entry) {
+  if (EXPRESSION_CARE_IDS.has(entry.expression_id)) return "care";
+  if (entry.expression_type === "Greeting or farewell") return "hello";
+  if (["Discourse expression", "Hesitation", "Colloquialism", "Affirmation"].includes(entry.expression_type)) return "talking";
+  if (["Interjection", "Expressive response"].includes(entry.expression_type)) return "reacting";
+  if (["Idiom", "Idiom or proverb"].includes(entry.expression_type)) return "indirect";
+  if (entry.expression_type === "National expression") return "culture";
+  if (["Oath or curse", "Slur"].includes(entry.expression_type)) return "strong";
+  return null;
+}
+
+function renderExpressionMoments() {
+  const nav = document.getElementById("expressionMoments");
+  if (!nav) return;
+  nav.innerHTML = EXPRESSION_MOMENTS.map(moment => `<button type="button" data-expression-moment="${moment.id}" aria-pressed="${state.expressionMoment === moment.id}">${escapeMarkup(moment.label)}</button>`).join("");
+  nav.querySelectorAll("[data-expression-moment]").forEach(button => {
+    button.addEventListener("click", () => {
+      state.expressionMoment = button.dataset.expressionMoment;
+      els.expressionSearchInput.value = "";
+      els.expressionTypeFilter.value = "ALL";
+      applyExpressionFilters();
+    });
+  });
+}
+
+function expressionAudioClip(entry) {
+  const standalone = !/\s/.test(entry.celan_expression.trim())
+    ? audioCatalog.headwords[normalizeHeadword(entry.celan_expression)] : null;
+  return audioCatalog.phrases[entry.expression_id] || standalone;
+}
+
 function renderExpressionFilters() {
   const populate = (select, values, allLabel) => {
     select.innerHTML = "";
@@ -506,50 +566,80 @@ function renderExpressionFilters() {
   };
   populate(els.expressionTypeFilter, [...new Set(state.expressions.map((entry) => entry.expression_type).filter(Boolean))].sort(), "All expression types");
   populate(els.expressionNationFilter, [...new Set(state.expressions.map((entry) => entry.origin_nation).filter(Boolean))].sort(), "All cultural origins");
+  renderExpressionMoments();
 }
 
 function applyExpressionFilters() {
   const query = normalizeExpressionSearch(els.expressionSearchInput.value);
   const type = els.expressionTypeFilter.value || "ALL";
   const nation = els.expressionNationFilter.value || "ALL";
+  // A typed search covers the full phrasebook, even after browsing a situation.
+  if (query) state.expressionMoment = "all";
   state.filteredExpressions = state.expressions.filter((entry) => {
+    if (state.expressionMoment === "culture") {
+      // A slur's nation can identify its target, rather than the speaker's voice.
+      if (!entry.origin_nation || entry.expression_type === "Slur") return false;
+    } else if (state.expressionMoment !== "all" && expressionMomentId(entry) !== state.expressionMoment) return false;
     if (type !== "ALL" && entry.expression_type !== type) return false;
     if (nation !== "ALL" && entry.origin_nation !== nation) return false;
     return !query || normalizeExpressionSearch(entry.searchText).includes(query);
-  });
+  }).sort((left, right) =>
+    (EXPRESSION_STARTER_IDS.get(left.expression_id) ?? EXPRESSION_STARTER_IDS.size) - (EXPRESSION_STARTER_IDS.get(right.expression_id) ?? EXPRESSION_STARTER_IDS.size)
+    || left.celan_expression.localeCompare(right.celan_expression));
+  state.expressionVisibleCount = EXPRESSION_BATCH_SIZE;
+  renderExpressionMoments();
   renderExpressionList();
 }
 
-function renderExpressionList() {
-  els.expressionResultList.innerHTML = "";
-  els.expressionResultCount.textContent = `${state.filteredExpressions.length} results`;
-  if (!state.filteredExpressions.length) {
-    const item = document.createElement("li");
-    item.textContent = "No expressions match these filters.";
-    els.expressionResultList.appendChild(item);
-    return;
-  }
-  state.filteredExpressions.forEach((entry) => {
-    const item = document.createElement("li");
-    const button = document.createElement("button");
-    button.className = entry.expression_id === state.selectedExpressionId ? "active" : "";
-    const kicker = document.createElement("span");
-    kicker.className = "expression-kicker";
-    kicker.textContent = [entry.expression_type, entry.origin_nation,
-      isProvisionalExpression(entry) ? "Provisional wording" : ""].filter(Boolean).join(" · ");
-    const term = document.createElement("span");
-    term.className = "term";
-    term.textContent = entry.celan_expression;
-    const meaning = document.createElement("span");
-    meaning.className = "sub";
-    meaning.textContent = entry.natural_meaning;
-    button.append(kicker, term, meaning);
-    button.addEventListener("click", () => {
-      state.selectedExpressionId = entry.expression_id;
-      renderExpressionList();
-      renderExpressionDetail(entry);
+function selectExpressionCard(id) {
+  state.selectedExpressionId = id;
+  for (const card of els.expressionResultList.children) {
+    const selected = card.dataset.expressionId === id;
+    card.classList.toggle("is-selected", selected);
+    card.querySelectorAll("[data-expression-open]").forEach(button => {
+      button.setAttribute("aria-current", selected ? "true" : "false");
     });
-    item.appendChild(button);
+  }
+}
+
+function renderExpressionList(appendFrom = 0) {
+  if (!appendFrom) {
+    if (activeAudioButton && els.expressionResultList.contains?.(activeAudioButton)) {
+      audioPlayer?.pause();
+      resetAudioButton();
+    }
+    els.expressionResultList.innerHTML = "";
+  }
+  const total = state.filteredExpressions.length;
+  const shown = Math.min(state.expressionVisibleCount, total);
+  els.expressionResultCount.textContent = shown < total ? `${shown} of ${total} expressions` : `${total} ${total === 1 ? "expression" : "expressions"}`;
+  els.expressionEmptyState.classList.toggle("hidden", total > 0);
+  const more = document.getElementById("expressionLoadMore");
+  if (more) more.hidden = shown >= total;
+  const reset = document.getElementById("expressionReset");
+  if (reset) reset.hidden = state.expressionMoment === "all" && !els.expressionSearchInput.value && ["", "ALL"].includes(els.expressionTypeFilter.value) && ["", "ALL"].includes(els.expressionNationFilter.value);
+  state.filteredExpressions.slice(appendFrom, shown).forEach((entry) => {
+    const item = document.createElement("li");
+    item.className = "expression-result-card";
+    item.dataset.expressionId = entry.expression_id;
+    item.classList.toggle("is-selected", entry.expression_id === state.selectedExpressionId);
+    item.addEventListener("click", () => selectExpressionCard(entry.expression_id));
+    item.innerHTML = `
+      <p class="expression-card-kicker">${escapeMarkup([entry.expression_type, entry.origin_nation].filter(Boolean).join(" · "))}</p>
+      <div class="expression-card-heading"><h3>${escapeMarkup(entry.celan_expression)}</h3>${audioButton(expressionAudioClip(entry), entry.celan_expression)}</div>
+      <p class="expression-card-meaning">${escapeMarkup(entry.natural_meaning)}</p>
+      ${entry.expression_type === "Slur" ? '<span class="expression-card-warning">Offensive language</span>' : ""}
+      ${isProvisionalExpression(entry) ? '<span class="expression-card-warning">Provisional wording</span>' : ""}
+      <button type="button" class="expression-open" data-expression-open="${escapeMarkup(entry.expression_id)}" aria-label="Use and tone for ${escapeMarkup(entry.celan_expression)}" aria-haspopup="dialog">Use &amp; tone <span aria-hidden="true">↗</span></button>`;
+    item.querySelectorAll("[data-expression-open]").forEach(button => {
+      button.setAttribute("aria-current", entry.expression_id === state.selectedExpressionId ? "true" : "false");
+      button.addEventListener("click", () => {
+        selectExpressionCard(entry.expression_id);
+        renderExpressionDetail(entry);
+        document.getElementById("expressionDialog")?.showModal?.();
+      });
+    });
+    attachAudioButtons(item);
     els.expressionResultList.appendChild(item);
   });
 }
@@ -565,29 +655,29 @@ function expressionHeadwords(entry) {
 function renderExpressionDetail(entry) {
   const isSlur = entry.expression_type === "Slur";
   const headwords = expressionHeadwords(entry);
-  const standaloneHeadword = !/\s/.test(entry.celan_expression.trim())
-    ? audioCatalog.headwords[normalizeHeadword(entry.celan_expression)] : null;
-  const expressionClip = audioCatalog.phrases[entry.expression_id] || standaloneHeadword;
+  const expressionClip = expressionAudioClip(entry);
   const tags = [entry.expression_type, entry.register, entry.origin_nation,
     isProvisionalExpression(entry) ? "Provisional wording" : ""]
     .filter(Boolean).map((value) => `<span class="expression-tag">${escapeMarkup(value)}</span>`).join("");
   els.expressionEmptyState.classList.add("hidden");
   els.expressionDetailView.classList.remove("hidden");
   els.expressionDetailView.innerHTML = `
-    <div class="entry-title-row"><h2 class="entry-word">${escapeMarkup(entry.celan_expression)}</h2>${audioButton(expressionClip, entry.celan_expression)}</div>
+    <div class="entry-title-row"><h2 id="expressionDetailHeading" class="entry-word">${escapeMarkup(entry.celan_expression)}</h2>${audioButton(expressionClip, entry.celan_expression)}</div>
     <p class="entry-pronunciation">${escapeMarkup(entry.pronunciation || "Pronunciation not available.")}</p>
     <div class="expression-meta">${tags}</div>
     ${isProvisionalExpression(entry) ? `<p class="expression-warning"><strong>Provisional wording:</strong> This Celan wording is still being reviewed.</p>` : ""}
     ${isSlur ? `<p class="expression-warning"><strong>Offensive language:</strong> This entry documents how national hostility appears in Celan. It should not be treated as neutral address.</p>` : ""}
     <div class="detail-grid">
-      <section class="card"><h3>Conventional meaning</h3><p>${escapeMarkup(entry.natural_meaning)}</p></section>
-      ${entry.social_context ? `<section class="card"><h3>Where it lives</h3><p>${escapeMarkup(entry.social_context)}</p></section>` : ""}
-      ${entry.tone_or_risk ? `<section class="card"><h3>Tone and boundaries</h3><p>${escapeMarkup(entry.tone_or_risk)}</p></section>` : ""}
+      <section class="card"><h3>What it means</h3><p>${escapeMarkup(entry.natural_meaning)}</p></section>
+      ${entry.social_context ? `<section class="card"><h3>When to use it</h3><p>${escapeMarkup(entry.social_context)}</p></section>` : ""}
+      ${entry.tone_or_risk ? `<section class="card"><h3>How it lands</h3><p>${escapeMarkup(entry.tone_or_risk)}</p></section>` : ""}
+      ${entry.literal_meaning ? `<section class="card"><h3>Behind the words</h3><p>${escapeMarkup(entry.literal_meaning)}</p></section>` : ""}
       ${headwords.length ? `<section class="card"><h3>Related dictionary words</h3><div class="expression-headwords">${headwords.map((headword) => `<button class="expression-headword-link" type="button" data-expression-headword="${escapeMarkup(headword)}">${escapeMarkup(headword)}</button>`).join("")}</div></section>` : ""}
     </div>
   `;
   els.expressionDetailView.querySelectorAll("[data-expression-headword]").forEach((button) => {
     button.addEventListener("click", () => {
+      document.getElementById("expressionDialog")?.close?.();
       state.activeView = "dictionary";
       renderActiveView();
       jumpToHeadword(button.dataset.expressionHeadword);
@@ -1563,9 +1653,10 @@ function renderLessonStrip() {
   const selected = state.grammarRules.find((rule) => rule.id === state.selectedRuleId);
   const activeLessonId = selected?.lessonId || state.selectedRuleId;
   els.lessonStrip.innerHTML = RULE_LESSONS.map((lesson) => `
-    <button class="lesson-card${activeLessonId === lesson.id ? " active" : ""}" type="button" data-lesson-id="${lesson.id}">
+    <button class="lesson-card${activeLessonId === lesson.id ? " active" : ""}" type="button" data-lesson-id="${lesson.id}" aria-controls="ruleDetailView" aria-current="${activeLessonId === lesson.id ? "page" : "false"}">
       <span class="lesson-card-title">${lesson.title}</span>
       <span class="lesson-card-copy">${lesson.description}</span>
+      <span class="grammar-card-action" aria-hidden="true">Read chapter →</span>
     </button>
   `).join("");
 
@@ -1574,29 +1665,47 @@ function renderLessonStrip() {
       state.selectedRuleId = resolveLessonSelection(btn.dataset.lessonId);
       renderLessonStrip();
       applyRuleFilters();
-      scrollRuleDetailIntoView();
+      openGrammarReader();
     });
   });
 }
 
-function scrollRuleDetailIntoView() {
-  if (!window.matchMedia("(max-width: 950px)").matches) return;
-  const target = els.ruleDetailView.classList.contains("hidden")
-    ? document.querySelector(".rules-detail-panel")
-    : els.ruleDetailView;
-  if (!target) return;
+function openGrammarReader() {
+  if (!els.rulesView.classList.contains("is-reading")) {
+    state.grammarIndexScroll = { x: window.scrollX || 0, y: window.scrollY || 0 };
+  }
+  els.rulesView.classList.add("is-reading");
+  document.getElementById("grammarBrowser").hidden = true;
+  document.getElementById("grammarReader").hidden = false;
   window.requestAnimationFrame(() => {
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("grammarReader").scrollIntoView({ behavior: "auto", block: "start" });
+    els.ruleDetailView.focus?.({ preventScroll: true });
   });
 }
+
+function showGrammarIndex(restoreScroll = true, focus = true) {
+  const wasReading = els.rulesView.classList.contains("is-reading");
+  els.rulesView.classList.remove("is-reading");
+  const browser = document.getElementById("grammarBrowser");
+  browser.hidden = false;
+  document.getElementById("grammarReader").hidden = true;
+  if (restoreScroll && wasReading) window.scrollTo?.(state.grammarIndexScroll.x, state.grammarIndexScroll.y);
+  if (focus) {
+    const selected = browser.querySelector?.(els.ruleSearchInput.value ? '.rule-result-card[aria-current="page"]' : '.lesson-card.active, .companion-card.active');
+    (selected || browser).focus?.({ preventScroll: true });
+  }
+}
+
+document.getElementById("grammarBack")?.addEventListener("click", () => showGrammarIndex());
 
 function renderCompanionStrip() {
   const selected = state.grammarRules.find((rule) => rule.id === state.selectedRuleId);
   const activeCompanionId = companionMeta(selected?.id) ? selected.id : null;
   els.companionStrip.innerHTML = RULE_COMPANIONS.map((page) => `
-    <button class="companion-card${activeCompanionId === page.id ? " active" : ""}" type="button" data-companion-id="${page.id}">
+    <button class="companion-card${activeCompanionId === page.id ? " active" : ""}" type="button" data-companion-id="${page.id}" aria-controls="ruleDetailView" aria-current="${activeCompanionId === page.id ? "page" : "false"}">
       <span class="lesson-card-title">${page.title}</span>
       <span class="lesson-card-copy">${page.description}</span>
+      <span class="grammar-card-action" aria-hidden="true">Read companion →</span>
     </button>
   `).join("");
 
@@ -1606,13 +1715,14 @@ function renderCompanionStrip() {
       renderLessonStrip();
       renderCompanionStrip();
       applyRuleFilters();
-      scrollRuleDetailIntoView();
+      openGrammarReader();
     });
   });
 }
 
 function renderRuleSearchResults() {
   const needle = (els.ruleSearchInput.value || "").trim();
+  document.getElementById("grammarBrowser")?.classList.toggle("has-search", Boolean(needle));
   if (!needle) {
     els.ruleSearchResults.classList.add("hidden");
     els.ruleSearchResults.innerHTML = "";
@@ -1629,7 +1739,7 @@ function renderRuleSearchResults() {
         ? `${fullPreview.slice(0, 160).replace(/\s+\S*$/, "")}…`
         : fullPreview;
       return `
-        <button class="rule-result-card" type="button" data-rule-id="${rule.id}">
+        <button class="rule-result-card" type="button" data-rule-id="${rule.id}" aria-controls="ruleDetailView" aria-current="${state.selectedRuleId === rule.id ? "page" : "false"}">
           <span class="rule-result-kicker">${companion?.title || lesson?.title || rule.displayCategory}</span>
           <span class="rule-result-title">${rule.rule_name}</span>
           <span class="rule-result-copy">${preview}</span>
@@ -1653,7 +1763,7 @@ function renderRuleSearchResults() {
       const selected = state.grammarRules.find((rule) => rule.id === state.selectedRuleId);
       if (selected) {
         renderRuleDetail(selected);
-        scrollRuleDetailIntoView();
+        openGrammarReader();
       }
     });
   });
@@ -1714,6 +1824,9 @@ function renderGuideSections(sections) {
         }
         return `<li class="guide-point"><span class="guide-point-title">${formatRuleText(item.title)}</span>${item.copy ? `<span class="guide-point-copy">${formatRuleText(item.copy)}</span>` : ""}</li>`;
       }).join("")}</ul>` : ""}
+      ${section.practice?.length ? `<ol class="rule-list guide-practice">${section.practice.map((item) => `
+        <li><p>${formatRuleText(item.prompt)}</p><details class="guide-answer"><summary>Show explanation</summary><p>${formatRuleText(item.answer)}</p></details></li>
+      `).join("")}</ol>` : ""}
     </section>
   `).join("");
 }
@@ -1764,7 +1877,7 @@ function renderRuleDetail(rule) {
   const exampleText = (rule.examples || "").replace(/\s*\[[A-Z]{2,3}-[A-Z0-9-]+\]/g, "").trim();
   const bodyText = getRuleBodyText(rule);
   const hasGuideSections = Array.isArray(rule.guideSections) && rule.guideSections.length > 0;
-  const isGuidePage = rule.id.startsWith("LESSON-") || rule.id.startsWith("RG-") || rule.id.startsWith("PAGE-");
+  const isGuidePage = hasGuideSections || rule.id.startsWith("LESSON-") || rule.id.startsWith("RG-") || rule.id.startsWith("PAGE-");
   const purposeText = isGenericRulePurpose(rule.purpose) ? "" : rule.purpose;
   const lesson = lessonMeta(rule.lessonId);
   const overview = state.grammarRules.find((entry) => entry.id === rule.lessonId);
@@ -1772,21 +1885,17 @@ function renderRuleDetail(rule) {
   const childRules = childIds.map((id) => state.grammarRules.find((entry) => entry.id === id)).filter(Boolean);
   const showAllChildren = rule.id === overview?.id || rule.id === lesson?.featuredRuleId;
   const sectionLinks = hasGuideSections && rule.guideSections.length > 3
-    ? `<nav class="guide-contents" aria-label="On this page"><span>On this page</span>${rule.guideSections.map((section, index) => `<button type="button" data-scroll-section="${index}">${formatRuleText(section.title)}</button>`).join("")}</nav>`
+    ? `<details class="guide-contents"><summary>On this page</summary><nav aria-label="On this page">${rule.guideSections.map((section, index) => `<button type="button" data-scroll-section="${index}">${formatRuleText(section.title)}</button>`).join("")}</nav></details>`
     : "";
 
   els.ruleEmptyState.classList.add("hidden");
   els.ruleDetailView.classList.remove("hidden");
   els.ruleDetailView.innerHTML = `
     <h2 class="entry-word">${rule.rule_name}</h2>
-    <p class="entry-kicker">${companionMeta(rule.id) ? "Advanced Companion" : (rule.id.startsWith("LESSON-") || rule.id.startsWith("RG-") ? "Lesson" : rule.displayCategory)}</p>
+    <p class="entry-kicker">${companionMeta(rule.id) ? "Advanced Companion" : (isGuidePage ? "Lesson" : rule.displayCategory)}</p>
     ${purposeText ? `<p class="entry-meta">${purposeText}</p>` : ""}
     ${lesson && !showAllChildren ? `<button class="rule-back-link" type="button" data-rule-id="${resolveLessonSelection(lesson.id)}">← ${lesson.title}</button>` : ""}
-    ${childRules.length && showAllChildren ? `<nav class="rule-topic-nav" aria-label="Rules in ${lesson?.title || "this lesson"}">
-      <h3>Explore this lesson</h3>
-      <div class="rule-child-links">${childRules.map((child) => `<button class="rule-child-link${child.id === rule.id ? " active" : ""}" type="button" data-rule-id="${child.id}">${child.rule_name}</button>`).join("")}</div>
-    </nav>` : ""}
-    ${childRules.length && !showAllChildren ? `<details class="rule-topic-nav rule-topic-nav--collapsed"><summary>More in ${lesson?.title || "this lesson"}</summary><div class="rule-child-links">${childRules.map((child) => `<button class="rule-child-link${child.id === rule.id ? " active" : ""}" type="button" data-rule-id="${child.id}">${child.rule_name}</button>`).join("")}</div></details>` : ""}
+    ${childRules.length ? `<details class="rule-topic-nav rule-topic-nav--collapsed"><summary>Topics in ${lesson?.title || "this lesson"}</summary><nav class="rule-child-links" aria-label="Rules in ${lesson?.title || "this lesson"}">${childRules.map((child) => `<button class="rule-child-link${child.id === rule.id ? " active" : ""}" type="button" data-rule-id="${child.id}">${child.rule_name}</button>`).join("")}</nav></details>` : ""}
     ${sectionLinks}
     <div class="detail-grid">
       <section class="card">
@@ -1818,9 +1927,13 @@ function renderRuleDetail(rule) {
   els.ruleDetailView.querySelectorAll("[data-rule-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.selectedRuleId = btn.dataset.ruleId;
-      els.ruleSearchInput.value = "";
-      applyRuleFilters();
-      scrollRuleDetailIntoView();
+      const selected = state.grammarRules.find(rule => rule.id === state.selectedRuleId);
+      if (!selected) return;
+      renderRuleDetail(selected);
+      renderLessonStrip();
+      renderCompanionStrip();
+      renderRuleSearchResults();
+      openGrammarReader();
     });
   });
   els.ruleDetailView.querySelectorAll("[data-scroll-section]").forEach((btn) => {
@@ -3130,8 +3243,32 @@ els.loadMoreResults.addEventListener("click", () => {
 });
 els.searchMode.addEventListener("change", () => setSearchMode(els.searchMode.value));
 els.expressionSearchInput?.addEventListener("input", applyExpressionFilters);
-els.expressionTypeFilter?.addEventListener("change", applyExpressionFilters);
+els.expressionTypeFilter?.addEventListener("change", () => {
+  state.expressionMoment = "all";
+  applyExpressionFilters();
+});
 els.expressionNationFilter?.addEventListener("change", applyExpressionFilters);
+document.getElementById("expressionReset")?.addEventListener("click", () => {
+  state.expressionMoment = "all";
+  els.expressionSearchInput.value = "";
+  els.expressionTypeFilter.value = "ALL";
+  els.expressionNationFilter.value = "ALL";
+  applyExpressionFilters();
+});
+document.getElementById("expressionLoadMore")?.addEventListener("click", () => {
+  const shown = Math.min(state.expressionVisibleCount, state.filteredExpressions.length);
+  state.expressionVisibleCount += EXPRESSION_BATCH_SIZE;
+  renderExpressionList(shown);
+});
+document.getElementById("expressionClose")?.addEventListener("click", () => {
+  document.getElementById("expressionDialog")?.close?.();
+});
+document.getElementById("expressionDialog")?.addEventListener("close", () => {
+  if (activeAudioButton && els.expressionDetailView.contains?.(activeAudioButton)) {
+    audioPlayer?.pause();
+    resetAudioButton();
+  }
+});
 els.wordTypeFilter?.addEventListener("change", () => {
   state.activeWordType = els.wordTypeFilter.value || "ALL";
   applyFilters();
@@ -3156,6 +3293,7 @@ els.conversationsViewBtn.addEventListener("click", () => {
 });
 els.rulesViewBtn.addEventListener("click", () => {
   state.activeView = "rules";
+  showGrammarIndex(false, false);
   renderActiveView();
 });
 els.forgeViewBtn.addEventListener("click", () => {
