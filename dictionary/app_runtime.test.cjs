@@ -15,7 +15,7 @@ for(const [,src] of html.matchAll(/<script src="([^"]+)"/g)){
 vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMatch,renderDetail,renderRuleDetail,renderExpressionDetail,applyExpressionFilters,analyzeForgeTerm,buildPronunciation,displayUses,normalizeHeadword,setTheme}',context);
 (async()=>{
  const api=context.appTest;
- assert.equal(document.documentElement.dataset.theme,'dark');
+ assert.equal(document.documentElement.dataset.theme,'light');
  api.setTheme('light');
  assert.equal(document.documentElement.dataset.theme,'light');
  assert.equal(elements.get('themeToggle').textContent,'☾ Dark');

@@ -43,6 +43,12 @@ Recorded in ElevenLabs Dialogue mode with Eleven v4. The performance input uses 
 | 27. My sister sings | [Listen](scene_27_take_01.mp3) |
 | 28. That joke | [Listen](scene_28_take_01.mp3) |
 | 29. The forgotten word | [Listen](scene_29_take_01.mp3) |
-| 30. A song before good night | [Listen](scene_30_take_01.mp3) |
+| 30. A song before good night | [Listen](scene_30_take_02.wav) |
 
 All 30 files passed a technical MP3 opening check; total runtime is about 5 minutes. These are first takes. Listen for pronunciation and performance before using them as final learner audio.
+
+## Scene 30 line replacement
+
+The app now uses `scene_30_take_02.wav`. Nara's fourth turn, “Lia. Aenthaelaen Inko.”, was re-recorded with Ayinde alone in Eleven v4 after a doubled voice was reported. The generation uses `[warm] Lia Aenthaelaen eenko`; it avoids the former `[joining]` cue. The downloaded single-line master is `scene_30_nara_line_04_take_02.mp3`.
+
+Only the 7.32–9.68 second slot was replaced. The replacement was level matched, faded over 5 ms at its edges, and padded with silence to fit that slot. The complete scene remains 12.434285714285714 seconds, so all turn boundaries remain valid. Outside that slot, the WAV samples equal the decoded original. The original MP3 is preserved. Technical checks passed; the new take still needs the user's listening review. Provenance and hashes are in `outputs/conversation_player/scene_30_retake_receipt.json` at the project root.

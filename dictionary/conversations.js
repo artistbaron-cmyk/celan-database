@@ -1,0 +1,300 @@
+(() => {
+  "use strict";
+  const scenes = window.CELAN_CONVERSATIONS || [];
+  const categories = window.CELAN_CONVERSATION_CATEGORIES || [];
+  let scene = scenes[0];
+  const byId = id => document.getElementById(`conversation${id}`);
+  const audio = byId("Audio");
+  if (!scene || !audio || typeof audio.play !== "function") return;
+
+  const transcript = byId("Transcript");
+  const playButton = byId("Play");
+  const seek = byId("Seek");
+  const loopButton = byId("Loop");
+  const status = byId("Status");
+  const categoryGrid = byId("Categories");
+  const collection = byId("Collection");
+  const sceneList = byId("SceneList");
+  const picker = byId("Picker");
+  let categoryId = scene.categoryId;
+  let turnButtons = [];
+  let sceneButtons = [];
+  const escape = text => String(text).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[ch]);
+  const clock = seconds => {
+    const whole = Math.floor(Math.max(0, seconds));
+    return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+  };
+  let frame = null;
+  let loopIndex = null;
+  let stopAt = null;
+  let pendingSeek = null;
+  let request = 0;
+  let wantsPlayback = false;
+  let lastPlaying = null;
+  const setText = (element, text) => {
+    if (element.textContent !== text) element.textContent = text;
+  };
+  const duration = () => Number.isFinite(audio.duration) ? audio.duration : scene.duration;
+  const turnAt = time => Math.max(0, scene.turns.findLastIndex(turn => time >= turn.start));
+  const position = () => pendingSeek ?? audio.currentTime;
+
+  const categoryScenes = () => scenes.filter(item => item.categoryId === categoryId);
+
+  function renderTranscript() {
+    transcript.innerHTML = scene.turns.map((turn, index) => `
+    <li class="conversation-turn">
+      <button type="button" class="conversation-turn-button" data-turn="${index}" aria-label="Play line ${index + 1}, ${escape(turn.speaker)}: ${escape(turn.celan)}">
+        <span class="conversation-speaker"><span class="speaker-dot speaker-dot--${turn.speaker.toLowerCase()}" aria-hidden="true"></span>${escape(turn.speaker)}</span>
+        <span><span class="conversation-celan">${escape(turn.celan)}</span><span class="conversation-english">${escape(turn.english)}</span></span>
+        <span class="conversation-line-icon" aria-hidden="true">▶</span>
+      </button>
+    </li>`).join("");
+    turnButtons = [...transcript.querySelectorAll("[data-turn]")];
+    turnButtons.forEach((button, index) => button.addEventListener("click", () => {
+      stopAt = null;
+      if (loopIndex !== null) loopIndex = index;
+      moveTo(scene.turns[index].start);
+      play();
+    }));
+  }
+
+  function showScene(id) {
+    const next = categoryScenes().find(item => item.id === id);
+    if (!next) return;
+    pause();
+    pendingSeek = null;
+    stopAt = null;
+    loopIndex = null;
+    audio.removeAttribute("src");
+    audio.load();
+    scene = next;
+    lastPlaying = null;
+    status.textContent = "";
+    byId("Title").textContent = scene.title;
+    byId("Situation").textContent = scene.situation;
+    byId("Goal").innerHTML = `<span>Practise</span> ${escape(scene.goal)}`;
+    byId("Speakers").innerHTML = [...new Set(scene.turns.map(turn => turn.speaker))].map(speaker => `<span><span class="speaker-dot speaker-dot--${speaker.toLowerCase()}" aria-hidden="true"></span>${escape(speaker)}</span>`).join("");
+    sceneButtons.forEach(button => {
+      const current = button.dataset.scene === id;
+      button.classList.toggle("active", current);
+      if (current) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+    picker.value = id;
+    const index = categoryScenes().findIndex(item => item.id === id);
+    byId("Previous").disabled = index === 0;
+    const following = categoryScenes()[index + 1];
+    byId("Next").textContent = following ? `Next: ${following.title} →` : "All categories →";
+    renderTranscript();
+    update();
+  }
+
+  function showCategory(id) {
+    const category = categories.find(item => item.id === id);
+    if (!category || !scenes.some(item => item.categoryId === id)) return;
+    categoryId = id;
+    byId("Intro").classList.add("hidden");
+    categoryGrid.classList.add("hidden");
+    collection.classList.remove("hidden");
+    byId("CollectionTitle").textContent = category.title;
+    byId("CollectionDescription").textContent = category.description;
+    sceneList.innerHTML = categoryScenes().map(item => `<button class="conversation-scene" type="button" data-scene="${escape(item.id)}" aria-controls="conversationTranscript"><span><strong>${escape(item.title)}</strong><small>${escape(item.focus)}</small></span><span aria-hidden="true">→</span></button>`).join("");
+    sceneButtons = [...sceneList.querySelectorAll("[data-scene]")];
+    sceneButtons.forEach(button => button.addEventListener("click", () => showScene(button.dataset.scene)));
+    picker.innerHTML = categoryScenes().map(item => `<option value="${escape(item.id)}">${escape(item.title)}</option>`).join("");
+    showScene(categoryScenes()[0].id);
+    byId("CollectionTitle").focus({preventScroll:true});
+  }
+
+  function showCategories(focus = false) {
+    pause();
+    stopAt = null;
+    loopIndex = null;
+    byId("Intro").classList.remove("hidden");
+    categoryGrid.classList.remove("hidden");
+    collection.classList.add("hidden");
+    if (focus) categoryGrid.querySelector("[data-category]")?.focus();
+  }
+
+  categoryGrid.innerHTML = categories.map(category => {
+    const count = scenes.filter(item => item.categoryId === category.id).length;
+    const content = `<span class="conversation-category-title">${escape(category.title)}</span><span class="conversation-category-copy">${escape(category.description)}</span>`;
+    return count ? `<button class="conversation-category" type="button" data-category="${escape(category.id)}" aria-controls="conversationCollection"><span class="conversation-category-eyebrow">Start here</span>${content}<span class="conversation-category-footer"><span>${count} conversations</span><span>Explore collection <span aria-hidden="true">→</span></span></span></button>` : `<article class="conversation-category conversation-category--upcoming" aria-label="${escape(category.title)}"><h3 class="conversation-category-title">${escape(category.title)}</h3><p class="conversation-category-copy">${escape(category.description)}</p><span class="conversation-category-status">Not added yet</span></article>`;
+  }).join("");
+  categoryGrid.querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => showCategory(button.dataset.category)));
+  byId("CategoriesBack").addEventListener("click", () => showCategories(true));
+  picker.addEventListener("change", () => showScene(picker.value));
+  byId("Previous").addEventListener("click", () => {
+    const index = categoryScenes().findIndex(item => item.id === scene.id);
+    if (index > 0) { showScene(categoryScenes()[index - 1].id); byId("Title").focus(); }
+  });
+  byId("Next").addEventListener("click", () => {
+    const index = categoryScenes().findIndex(item => item.id === scene.id);
+    const following = categoryScenes()[index + 1];
+    if (following) { showScene(following.id); byId("Title").focus(); }
+    else showCategories(true);
+  });
+
+  function update() {
+    const time = position();
+    const index = turnAt(time);
+    const playing = !audio.paused && !audio.ended;
+    // Keep the button's children stable while the audio clock advances, including
+    // between pointer-down and pointer-up when someone clicks Pause.
+    if (playing !== lastPlaying) {
+      playButton.innerHTML = `<span aria-hidden="true">${playing ? "❚❚" : "▶"}</span><span>${playing ? "Pause" : "Play"}</span>`;
+      playButton.setAttribute("aria-label", playing ? "Pause conversation" : "Play conversation");
+      lastPlaying = playing;
+    }
+    seek.max = String(duration());
+    seek.value = String(time);
+    seek.setAttribute("aria-valuetext", `${clock(time)} of ${clock(duration())}`);
+    setText(byId("Time"), `${clock(time)} / ${clock(duration())}`);
+    setText(byId("Position"), audio.ended ? "Finished" : `${scene.turns[index].speaker} · ${index + 1} / ${scene.turns.length}`);
+    setText(loopButton, loopIndex === null ? "Loop line" : `Looping line ${loopIndex + 1}`);
+    loopButton.setAttribute("aria-pressed", String(loopIndex !== null));
+    turnButtons.forEach((button, i) => {
+      button.classList.toggle("is-current", i === index);
+      button.classList.toggle("is-speaking", i === index && playing);
+      if (i === index) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+      setText(button.querySelector(".conversation-line-icon"), i === index && playing ? "♪" : "▶");
+    });
+  }
+
+  function ensureSource() {
+    if (audio.getAttribute("src")) return;
+    const base = (window.CELAN_AUDIO_BASE || "../audio").replace(/\/+$/, "");
+    audio.src = `${base}/${scene.audioPath}`;
+  }
+
+  function moveTo(time) {
+    ensureSource();
+    const target = Math.min(Math.max(0, time), duration());
+    pendingSeek = audio.readyState === 0 ? target : null;
+    audio.currentTime = target;
+    update();
+  }
+
+  function pause() {
+    wantsPlayback = false;
+    request++;
+    audio.pause();
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    update();
+  }
+
+  async function play() {
+    ensureSource();
+    wantsPlayback = true;
+    status.textContent = "";
+    const currentRequest = ++request;
+    try { await audio.play(); }
+    catch (error) {
+      if (currentRequest !== request || error.name === "AbortError") return;
+      wantsPlayback = false;
+      status.textContent = "The recording could not play. Check that the audio folder is beside the dictionary, then try Play again.";
+      update();
+    }
+  }
+
+  function checkBoundary() {
+    if (audio.paused || audio.seeking || pendingSeek !== null) return;
+    if (loopIndex !== null && audio.currentTime >= scene.turns[loopIndex].end) {
+      moveTo(scene.turns[loopIndex].start);
+    } else if (stopAt !== null && audio.currentTime >= stopAt) {
+      // Hold just inside the replayed turn so Replay line still targets that turn.
+      const end = stopAt;
+      stopAt = null;
+      pause();
+      moveTo(Math.max(0, end - .01));
+    }
+  }
+
+  function tick() {
+    frame = null;
+    checkBoundary();
+    update();
+    if (!audio.paused && !audio.ended) frame = requestAnimationFrame(tick);
+  }
+
+  playButton.addEventListener("click", () => {
+    if (!audio.paused) { pause(); return; }
+    stopAt = null;
+    if (audio.ended || position() >= duration() - .02) moveTo(loopIndex === null ? 0 : scene.turns[loopIndex].start);
+    play();
+  });
+  byId("Replay").addEventListener("click", () => {
+    const index = loopIndex ?? turnAt(position());
+    stopAt = loopIndex === null ? scene.turns[index].end : null;
+    moveTo(scene.turns[index].start);
+    play();
+  });
+  loopButton.addEventListener("click", () => {
+    loopIndex = loopIndex === null ? turnAt(position()) : null;
+    stopAt = null;
+    update();
+  });
+  seek.addEventListener("input", () => {
+    stopAt = null;
+    moveTo(Number(seek.value));
+    if (loopIndex !== null) loopIndex = turnAt(position());
+  });
+  function restart() {
+    stopAt = null;
+    if (loopIndex !== null) loopIndex = 0;
+    moveTo(0);
+  }
+  byId("Restart").addEventListener("click", restart);
+  byId("Speed").addEventListener("change", event => {
+    audio.playbackRate = Number(event.target.value);
+  });
+  byId("English").addEventListener("click", () => {
+    const hidden = transcript.classList.toggle("is-english-hidden");
+    byId("English").setAttribute("aria-pressed", String(!hidden));
+    byId("English").textContent = hidden ? "Show English" : "Hide English";
+  });
+  audio.addEventListener("loadedmetadata", () => {
+    if (!audio.getAttribute("src")) return;
+    if (pendingSeek !== null) {
+      const target = pendingSeek;
+      pendingSeek = null;
+      audio.currentTime = target;
+    }
+    // Apply the selected speed after loading, including a retry after an error.
+    audio.playbackRate = Number(byId("Speed").value);
+    update();
+  });
+  audio.addEventListener("play", () => {
+    // A queued end/play event must not restart a line after an intentional pause.
+    if (!wantsPlayback) { audio.pause(); return; }
+    if (frame === null) frame = requestAnimationFrame(tick);
+    update();
+  });
+  audio.addEventListener("pause", () => {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    update();
+  });
+  audio.addEventListener("timeupdate", () => { checkBoundary(); update(); });
+  audio.addEventListener("seeked", update);
+  audio.addEventListener("ended", () => {
+    if (loopIndex !== null && wantsPlayback) { moveTo(scene.turns[loopIndex].start); play(); }
+    else { wantsPlayback = false; stopAt = null; update(); }
+  });
+  audio.addEventListener("error", () => {
+    if (!audio.getAttribute("src")) return;
+    pendingSeek = null;
+    pause();
+    // Reset the source so the next Play retries the file rather than a failed element.
+    audio.removeAttribute("src");
+    audio.load();
+    status.textContent = "The recording is unavailable. Check that the audio folder is beside the dictionary, then try Play again.";
+  });
+  window.addEventListener("pagehide", pause);
+  window.CelanConversations = { pause, showCategories };
+  showCategories();
+})();

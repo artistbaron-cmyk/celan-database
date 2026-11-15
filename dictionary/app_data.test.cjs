@@ -16,11 +16,34 @@ assert.deepEqual(scripts, [
   './app_data/embedded_data.js',
   './app_data/audio_catalog.js',
   './app_data/phrase_builder_content.js',
-  './script.js'
+  './app_data/conversations.js',
+  './script.js',
+  './conversations.js'
 ]);
 const bundleContext = vm.createContext({window:{}});
 vm.runInContext(fs.readFileSync(path.join(dataDir,'embedded_data.js'),'utf8'),bundleContext);
 vm.runInContext(fs.readFileSync(path.join(dataDir,'audio_catalog.js'),'utf8'),bundleContext);
+vm.runInContext(fs.readFileSync(path.join(dataDir,'conversations.js'),'utf8'),bundleContext);
+const conversationScenes = bundleContext.window.CELAN_CONVERSATIONS;
+const conversationCategories = bundleContext.window.CELAN_CONVERSATION_CATEGORIES;
+assert.equal(conversationCategories.length, 7);
+assert.equal(new Set(conversationCategories.map(category => category.id)).size, conversationCategories.length);
+assert.equal(conversationScenes.length, 5, 'only the five People and connection conversations are in scope');
+assert.equal(new Set(conversationScenes.map(scene => scene.id)).size, 5);
+assert.ok(conversationScenes.every(scene => scene.categoryId === 'people-connection'));
+assert.deepEqual(Array.from(conversationScenes, scene => scene.title), ['Your name', 'My sister', 'The teacher', 'This one is for you', 'A song before good night']);
+for (const scene of bundleContext.window.CELAN_CONVERSATIONS) {
+  assert.ok(fs.statSync(path.join(appDir, '..', 'audio', scene.audioPath)).size > 0, 'conversation recording is missing');
+  const guide = fs.readFileSync(path.join(appDir, '..', 'audio', path.dirname(scene.audioPath), 'CELAN_AND_ENGLISH.md'), 'utf8');
+  let end = 0;
+  for (const turn of scene.turns) {
+    assert.equal(turn.start, end, 'conversation timing has a gap or overlap');
+    assert.ok(turn.end > turn.start, 'conversation timing is empty or reversed');
+    assert.ok(guide.includes(`| ${turn.speaker} | \`${turn.celan}\` | ${turn.english} |`), 'conversation text differs from its bilingual guide');
+    end = turn.end;
+  }
+  assert.equal(end, scene.duration, 'conversation timing extends past the recording');
+}
 const bundle = bundleContext.window.EMBEDDED_DATA;
 const audio = bundleContext.window.CELAN_AUDIO_CATALOG;
 const pendingAudio=JSON.parse(fs.readFileSync(path.join(appDir,'audio_pending.json'),'utf8'));

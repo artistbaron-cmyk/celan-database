@@ -5,6 +5,8 @@ This project contains the working Celan language database and local browser app.
 The app currently includes:
 
 - Dictionary
+- Expressions
+- Conversations (categories and five bilingual scenes in People and connection)
 - Grammar Guide
 - Phrase Builder
 
@@ -53,6 +55,8 @@ dictionary/index.html
 ```
 
 in a browser to use the current local app.
+
+Choose **Conversations**, then **People and connection**, to explore five scenes with Celan and English together. Each scene has a learning goal, and the current speaker's turn highlights as the recording plays. Select a line to jump to it, replay or loop a line, slow playback, or hide English for listening practice. The other six categories are shown without playable sets. See [conversation player notes](dictionary/CONVERSATIONS.md) for timing and scope.
 
 The dictionary now shows **Listen** controls for recorded headwords, listed variants, examples, and expressions. Audio loads when you press a control. Keep the `dictionary/` and `audio/` folders together so the local links resolve. See [audio integration notes](dictionary/AUDIO_INTEGRATION.md) for catalog rebuilding, coverage, and hosting the files if the app is published.
 

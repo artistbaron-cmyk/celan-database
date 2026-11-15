@@ -3,7 +3,7 @@
 **Objective:** Identify the action before its participants.
 
 **Source links:** [Grammar Guide](../../dictionary/app_data/grammar_guide.csv) · [Dictionary headwords](../../dictionary/app_data/dictionary_entries.csv) · [Dictionary examples](../../dictionary/app_data/dictionary_examples.csv) · [Expressions](../../dictionary/app_data/expressions_app.json).  
-**Grammar topics:** The Revised Celan Phonetic Guide, Action-First Sentence Structure. **Focus forms:** `Var`, `I`.
+**Grammar topics:** The Celan Phonetic Guide, Action-First Sentence Structure. **Focus forms:** `Var`, `I`.
 
 **Suggested session:** 3 minutes with models, 10 minutes practice, 8 minutes independent use, then a brief review.
 

@@ -56,7 +56,7 @@ async function readApp(){
 (async()=>{
   try{
     fs.cpSync(path.join(sourceDir,'app_data'),path.join(fixtureDir,'app_data'),{recursive:true});
-    for(const filename of ['index.html','script.js','build_embedded_data.js','export_dictionary_csv.js']){
+    for(const filename of ['index.html','script.js','conversations.js','build_embedded_data.js','export_dictionary_csv.js']){
       fs.copyFileSync(path.join(sourceDir,filename),path.join(fixtureDir,filename));
     }
     editCsv('dictionary_entries.csv',rows=>{

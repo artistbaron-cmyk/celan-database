@@ -70,7 +70,8 @@ function splitIds(ids) {
 
 const RESULT_BATCH_SIZE = 100;
 const EXAMPLE_PREVIEW_LIMIT = 2;
-const THEME_STORAGE_KEY = "celan-dictionary-theme";
+// Start the refreshed palette in light mode, then remember the chosen appearance.
+const THEME_STORAGE_KEY = "celan-dictionary-theme-practice";
 
 function setTheme(theme) {
   const light = theme === "light";
@@ -88,8 +89,8 @@ function wordTypeClass(type) {
   return `word-type--${String(type || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 }
 
-try { setTheme(localStorage.getItem(THEME_STORAGE_KEY) || "dark"); }
-catch (_) { setTheme("dark"); }
+try { setTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light"); }
+catch (_) { setTheme("light"); }
 document.getElementById("themeToggle")?.addEventListener("click", () => {
   setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
 });
@@ -118,6 +119,7 @@ function resetAudioButton() {
 }
 
 function playAudioButton(button) {
+  window.CelanConversations?.pause();
   if (!audioPlayer) {
     audioPlayer = new Audio();
     audioPlayer.addEventListener("ended", resetAudioButton);
@@ -181,10 +183,12 @@ const els = {
   expressionsViewBtn: document.getElementById("expressionsViewBtn"),
   rulesViewBtn: document.getElementById("rulesViewBtn"),
   forgeViewBtn: document.getElementById("forgeViewBtn"),
+  conversationsViewBtn: document.getElementById("conversationsViewBtn"),
   dictionaryView: document.getElementById("dictionaryView"),
   expressionsView: document.getElementById("expressionsView"),
   rulesView: document.getElementById("rulesView"),
   forgeView: document.getElementById("forgeView"),
+  conversationsView: document.getElementById("conversationsView"),
   searchInput: document.getElementById("searchInput"),
   loadMoreResults: document.getElementById("loadMoreResults"),
   searchMode: document.getElementById("searchMode"),
@@ -217,6 +221,7 @@ const els = {
   entryHistoryStatus: document.getElementById("entryHistoryStatus"),
   detailView: document.getElementById("detailView")
 };
+const entryEmptyMarkup = els.emptyState.innerHTML;
 
 async function loadCsv(path) {
   const embedded = window.EMBEDDED_DATA;
@@ -353,18 +358,33 @@ function renderWordTypeFilter() {
 }
 
 function renderActiveView() {
+  const titles = { dictionary: "Dictionary", expressions: "Expressions", conversations: "Conversations", rules: "Grammar Guide", forge: "Phrase Builder" };
+  const title = document.getElementById("workspaceTitle");
+  if (title) title.textContent = titles[state.activeView] || "Dictionary";
+  for (const view of Object.keys(titles)) {
+    const buttonId = { dictionary: "dictionaryViewBtn", expressions: "expressionsViewBtn", conversations: "conversationsViewBtn", rules: "rulesViewBtn", forge: "forgeViewBtn" }[view];
+    document.getElementById(buttonId)?.setAttribute("aria-current", view === state.activeView ? "page" : "false");
+  }
   const dictionaryActive = state.activeView === "dictionary";
   const expressionsActive = state.activeView === "expressions";
   const rulesActive = state.activeView === "rules";
   const forgeActive = state.activeView === "forge";
+  const conversationsActive = state.activeView === "conversations";
   els.dictionaryView.classList.toggle("hidden", !dictionaryActive);
   els.expressionsView.classList.toggle("hidden", !expressionsActive);
   els.rulesView.classList.toggle("hidden", !rulesActive);
   els.forgeView.classList.toggle("hidden", !forgeActive);
+  els.conversationsView.classList.toggle("hidden", !conversationsActive);
   els.dictionaryViewBtn.classList.toggle("active", dictionaryActive);
   els.expressionsViewBtn.classList.toggle("active", expressionsActive);
   els.rulesViewBtn.classList.toggle("active", rulesActive);
   els.forgeViewBtn.classList.toggle("active", forgeActive);
+  els.conversationsViewBtn.classList.toggle("active", conversationsActive);
+  if (!conversationsActive) window.CelanConversations?.pause();
+  else {
+    audioPlayer?.pause();
+    resetAudioButton();
+  }
 }
 
 function escapeMarkup(value) {
@@ -2661,6 +2681,7 @@ function entrySnapshot() {
 }
 
 function entryURL(target) {
+  if (state.activeView === "conversations") return "#conversations";
   return target ? `#${target.kind}=${encodeURIComponent(target.value)}` : window.location.pathname + window.location.search;
 }
 
@@ -2716,7 +2737,8 @@ function restoreEntry(snapshot) {
   } else {
     els.detailView.classList.add("hidden");
     els.emptyState.classList.remove("hidden");
-    els.emptyState.textContent = target ? "This word could not be found. Search the dictionary to continue." : "Select a term to view details.";
+    if (target) els.emptyState.textContent = "This word could not be found. Search the dictionary to continue.";
+    else els.emptyState.innerHTML = entryEmptyMarkup;
   }
   renderList();
   updateEntryNavigation();
@@ -2732,11 +2754,16 @@ function entryFromHash() {
 
 function initEntryNavigation() {
   if (!window.history || !window.location) return;
+  const conversationsRequested = window.location.hash === "#conversations";
   const saved = window.history.state;
   entryNavigation.index = saved?.celanEntry ? saved.index : 0;
   entryNavigation.last = saved?.celanEntry ? saved.last : 0;
   entryNavigation.ready = true;
   restoreEntry(saved?.celanEntry || { target: entryFromHash() });
+  if (conversationsRequested) {
+    state.activeView = "conversations";
+    renderActiveView();
+  }
   saveEntryHistory("replaceState");
   window.history.scrollRestoration = "manual";
   window.addEventListener("popstate", event => {
@@ -3120,6 +3147,11 @@ els.dictionaryViewBtn.addEventListener("click", () => {
 });
 els.expressionsViewBtn.addEventListener("click", () => {
   state.activeView = "expressions";
+  renderActiveView();
+});
+els.conversationsViewBtn.addEventListener("click", () => {
+  state.activeView = "conversations";
+  window.CelanConversations?.showCategories(true);
   renderActiveView();
 });
 els.rulesViewBtn.addEventListener("click", () => {

@@ -1,0 +1,192 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+// Drive media events explicitly to exercise boundary cases without real-time waits.
+class Element {
+  constructor() {
+    this.listeners = {};
+    this.attributes = {};
+    this.textContent = '';
+    this.value = '';
+    this.dataset = {};
+    this.innerHTML = '';
+    const classes = new Set();
+    this.classList = {
+      add: name => classes.add(name),
+      remove: name => classes.delete(name),
+      contains: name => classes.has(name),
+      toggle(name, force = !classes.has(name)) {
+        if (force) classes.add(name); else classes.delete(name);
+        return force;
+      }
+    };
+  }
+  set innerHTML(html) {
+    this.markup = html;
+    this.nodes = [...html.matchAll(/<button\b[^>]*data-(turn|scene|category)="([^"]+)"[^>]*>/g)].map(([,key,value]) => {
+      const node = new Element();
+      node.dataset[key] = value;
+      node.icon = new Element();
+      return node;
+    });
+  }
+  get innerHTML() { return this.markup; }
+  querySelectorAll(selector) {
+    const key = selector.match(/\[data-(\w+)\]/)?.[1];
+    return this.nodes.filter(node => node.dataset[key] !== undefined);
+  }
+  querySelector(selector) { return selector === '.conversation-line-icon' ? this.icon : this.querySelectorAll(selector)[0]; }
+  focus() { this.focused = true; }
+  addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
+  emit(type) { for (const fn of this.listeners[type] || []) fn({target:this}); }
+  setAttribute(key, value) { this.attributes[key] = value; }
+  getAttribute(key) { return this.attributes[key] ?? null; }
+  removeAttribute(key) { delete this.attributes[key]; }
+}
+class Media extends Element {
+  constructor() {
+    super();
+    this.paused = true;
+    this.ended = false;
+    this.currentTime = 0;
+    this.readyState = 0;
+    this.duration = NaN;
+  }
+  set src(value) { this.setAttribute('src', value); }
+  get src() { return this.getAttribute('src'); }
+  play() {
+    if (this.failure) return Promise.reject(this.failure);
+    if (this.readyState === 0) {
+      this.readyState = 4;
+      this.duration = window.CELAN_CONVERSATIONS.find(scene => this.src.endsWith(scene.audioPath)).duration - .000005;
+      this.emit('loadedmetadata');
+    }
+    this.paused = false;
+    this.ended = false;
+    this.emit('play');
+    return Promise.resolve();
+  }
+  pause() { this.paused = true; this.emit('pause'); }
+  load() { this.readyState = 0; this.duration = NaN; this.currentTime = 0; this.paused = true; this.ended = false; }
+}
+
+const elements = new Map();
+const get = id => {
+  if (!elements.has(id)) elements.set(id, new Element());
+  return elements.get(id);
+};
+const audio = new Media();
+elements.set('conversationAudio', audio);
+get('conversationSpeed').value = '1';
+const window = { addEventListener() {} };
+const frames = new Map();
+let nextFrame = 0;
+const context = vm.createContext({
+  window, document:{getElementById:get},
+  requestAnimationFrame(fn) { frames.set(++nextFrame, fn); return nextFrame; },
+  cancelAnimationFrame(id) { frames.delete(id); }
+});
+for (const file of ['app_data/conversations.js', 'conversations.js']) {
+  vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), context, {filename:file});
+}
+const click = name => get(`conversation${name}`).emit('click');
+const advance = time => { audio.currentTime = time; audio.emit('timeupdate'); };
+
+(async () => {
+  assert.equal(audio.src, null, 'the sample must not request audio on page load');
+  assert.ok(get('conversationCollection').classList.contains('hidden'), 'categories are the entry point');
+  const availableCategories = get('conversationCategories').querySelectorAll('[data-category]');
+  assert.equal(availableCategories.length, 1, 'only People and connection should be playable');
+  availableCategories[0].emit('click');
+  assert.equal(get('conversationCollectionTitle').textContent, 'People and connection');
+  assert.equal(get('conversationSceneList').querySelectorAll('[data-scene]').length, 5);
+  assert.equal(audio.src, null, 'opening a collection must not preload recordings');
+  const buttons = get('conversationTranscript').querySelectorAll('[data-turn]');
+  buttons[1].emit('click');
+  assert.equal(audio.currentTime, 2.67, 'selecting an unloaded turn must preserve its seek through metadata loading');
+  assert.equal(audio.paused, false);
+  assert.equal(buttons[1].getAttribute('aria-current'), 'true');
+  advance(6);
+  assert.equal(buttons[2].getAttribute('aria-current'), 'true', 'highlight follows audio, not the last clicked line');
+  click('Replay');
+  assert.equal(audio.currentTime, 5.25);
+  advance(8.8);
+  assert.equal(audio.paused, true, 'replaying one line stops before the following turn');
+  assert.ok(audio.currentTime < 8.77);
+  assert.equal(buttons[2].getAttribute('aria-current'), 'true');
+  buttons[1].emit('click');
+  click('Loop');
+  advance(5.26);
+  assert.equal(audio.currentTime, 2.67, 'loop returns to the selected turn');
+  assert.equal(audio.paused, false);
+  get('conversationSeek').value = '9';
+  get('conversationSeek').emit('input');
+  audio.ended = true;
+  audio.paused = true;
+  audio.emit('ended');
+  assert.equal(audio.currentTime, 8.77, 'seeking updates the loop target, including the last line');
+  assert.equal(audio.paused, false, 'the final turn loops even when the media ends before its nominal timestamp');
+  window.CelanConversations.pause();
+  audio.ended = true;
+  audio.emit('ended');
+  assert.equal(audio.paused, true, 'a queued end event must not restart a loop after a user or navigation pause');
+  click('Play');
+  click('Loop');
+  assert.equal(get('conversationLoop').getAttribute('aria-pressed'), 'false');
+  click('English');
+  assert.ok(get('conversationTranscript').classList.contains('is-english-hidden'));
+  assert.equal(audio.paused, false, 'translation visibility must not interrupt audio');
+  click('English');
+  assert.equal(get('conversationEnglish').textContent, 'Hide English');
+  get('conversationSpeed').value = '0.8';
+  get('conversationSpeed').emit('change');
+  assert.equal(audio.playbackRate, .8);
+  window.CelanConversations.pause();
+  assert.equal(audio.paused, true);
+  assert.equal(frames.size, 0, 'hidden playback must not leave an animation loop running');
+  audio.emit('error');
+  assert.match(get('conversationStatus').textContent, /unavailable/);
+  assert.equal(audio.src, null, 'a failed source must be reset for retry');
+  window.CELAN_AUDIO_BASE = '/custom/audio/';
+  click('Play');
+  assert.equal(audio.src, '/custom/audio/conversations/volume_01/scene_01_take_01.mp3');
+  assert.equal(get('conversationStatus').textContent, '');
+  assert.equal(audio.playbackRate, .8, 'speed survives source retry');
+  window.CelanConversations.pause();
+  audio.failure = new Error('Unsupported media');
+  click('Play');
+  await new Promise(setImmediate);
+  assert.match(get('conversationStatus').textContent, /could not play/);
+  audio.failure = null;
+  click('Loop');
+  for (const [index, scene] of window.CELAN_CONVERSATIONS.entries()) {
+    get('conversationSceneList').querySelectorAll('[data-scene]')[index].emit('click');
+    assert.equal(audio.paused, true, 'changing scenes stops the previous recording');
+    assert.equal(audio.src, null, 'changing scenes leaves the next recording unloaded until Play');
+    assert.equal(get('conversationLoop').getAttribute('aria-pressed'), 'false', 'a loop cannot carry into another recording');
+    assert.equal(get('conversationTitle').textContent, scene.title);
+    assert.ok(get('conversationGoal').innerHTML.includes(scene.goal));
+    assert.equal(get('conversationTranscript').querySelectorAll('[data-turn]').length, scene.turns.length);
+    click('Play');
+    assert.ok(audio.src.endsWith(scene.audioPath), 'each transcript must play its own recording');
+    assert.equal(audio.playbackRate, .8, 'the learner pace survives scene changes');
+  }
+  click('Previous');
+  assert.equal(get('conversationTitle').textContent, 'This one is for you');
+  get('conversationPicker').value = window.CELAN_CONVERSATIONS[2].id;
+  get('conversationPicker').emit('change');
+  assert.equal(get('conversationTitle').textContent, 'The teacher', 'the narrow-screen picker selects the same scenes as the sidebar');
+  click('Play');
+  click('CategoriesBack');
+  assert.equal(audio.paused, true, 'returning to categories stops the recording');
+  assert.equal(frames.size, 0);
+  assert.ok(get('conversationCollection').classList.contains('hidden'));
+  assert.equal(get('conversationCategories').classList.contains('hidden'), false);
+  assert.ok(availableCategories[0].focused, 'keyboard focus returns to the available collection');
+  availableCategories[0].emit('click');
+  for (let i=0;i<5;i++) click('Next');
+  assert.ok(get('conversationCollection').classList.contains('hidden'), 'the last Next returns to categories');
+  console.log('PASS: category entry, five scene/audio pairs, scene switching, lazy loading, seeks, highlighting, replay, loops, pace, English visibility, and error recovery.');
+})().catch(error => { console.error(error); process.exitCode = 1; });

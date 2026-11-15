@@ -1,0 +1,47 @@
+[
+  {
+    "duration": 10.18775,
+    "error": null,
+    "paused": false,
+    "source": "../audio/conversations/volume_01/scene_01_take_01.mp3",
+    "status": "",
+    "title": "Your name",
+    "turns": 4
+  },
+  {
+    "duration": 8.4375,
+    "error": null,
+    "paused": false,
+    "source": "../audio/conversations/volume_01/scene_02_take_01.mp3",
+    "status": "",
+    "title": "My sister",
+    "turns": 4
+  },
+  {
+    "duration": 9.482438,
+    "error": null,
+    "paused": false,
+    "source": "../audio/conversations/volume_01/scene_03_take_01.mp3",
+    "status": "",
+    "title": "The teacher",
+    "turns": 5
+  },
+  {
+    "duration": 7.62775,
+    "error": null,
+    "paused": false,
+    "source": "../audio/conversations/volume_01/scene_16_take_01.mp3",
+    "status": "",
+    "title": "This one is for you",
+    "turns": 4
+  },
+  {
+    "duration": 12.43425,
+    "error": null,
+    "paused": false,
+    "source": "../audio/conversations/volume_01/scene_30_take_01.mp3",
+    "status": "",
+    "title": "A song before good night",
+    "turns": 6
+  }
+]
