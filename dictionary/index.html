@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="https://use.typekit.net/ypy4ifv.css" />
   <link rel="stylesheet" href="./styles.css?v=20261115-conversations" />
   <link rel="stylesheet" href="./themes.css?v=20261016-list-spacing" />
-  <link rel="stylesheet" href="./conversations.css?v=20261115-compact-collections" />
+  <link rel="stylesheet" href="./conversations.css?v=20261115-mobile-navigation" />
   <link rel="stylesheet" href="./practice.css?v=20261115-meaning-lesson" />
 </head>
 <body>
@@ -150,8 +150,8 @@
             <p id="conversationStatus" class="conversation-status" role="status" aria-live="polite"></p>
           </div>
           <nav class="conversation-scene-navigation" aria-label="Conversations in this collection">
-            <button id="conversationPrevious" type="button" disabled>← Previous</button>
-            <button id="conversationNext" type="button">Next →</button>
+            <button id="conversationPrevious" type="button" aria-controls="conversationTitle conversationTranscript" disabled><span class="conversation-nav-label">← Previous</span><span id="conversationPreviousTitle" class="conversation-nav-title">First conversation</span></button>
+            <button id="conversationNext" type="button" aria-controls="conversationTitle conversationTranscript"><span id="conversationNextLabel" class="conversation-nav-label">Next →</span><span id="conversationNextTitle" class="conversation-nav-title"></span></button>
           </nav>
         </section>
       </div>
@@ -227,6 +227,6 @@
   <script src="./app_data/phrase_builder_content.js"></script>
   <script src="./app_data/conversations.js?v=20261115-ten-per-category"></script>
   <script src="./script.js?v=20261115-meaning-lesson"></script>
-  <script src="./conversations.js?v=20261115-everyday-needs"></script>
+  <script src="./conversations.js?v=20261115-mobile-navigation"></script>
 </body>
 </html>

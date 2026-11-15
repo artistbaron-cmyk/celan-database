@@ -127,7 +127,8 @@ Speaker colors follow the recorded voices: Toren and Savi use Lily (yellow); Nar
 - Hide or show English without interrupting playback.
 - Keep playback controls in reach while scrolling on a narrow screen.
 - Leaving Conversations pauses the recording. Dictionary clips and conversation audio do not overlap.
-- Choose a scene in the collection sidebar, use Previous/Next, or use the scene picker on a narrow screen.
+- Choose a scene in the collection sidebar, use Previous/Next, or use the scene picker on a narrow screen. On phones and tablets, large Previous/Next buttons stay at the bottom of the screen and show the adjacent conversation titles. The Next button is yellow; after the last scene it becomes All categories. Titles truncate visually when necessary, while accessible button labels retain the full titles.
+- The bottom navigation reserves space below the reader and accounts for the phone's safe area. Sticky playback controls sit above it, so the navigation does not cover the player. Changing conversations opens the new title and waits for Play.
 - Scene changes stop the previous recording, clear line loops, retain the selected speed and English visibility, and wait for Play before requesting the next MP3.
 - All categories returns to the landing page and stops playback. Choosing Conversations in the app navigation also opens the landing page.
 

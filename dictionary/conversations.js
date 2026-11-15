@@ -83,10 +83,16 @@
       else button.removeAttribute("aria-current");
     });
     picker.value = id;
-    const index = categoryScenes().findIndex(item => item.id === id);
-    byId("Previous").disabled = index === 0;
-    const following = categoryScenes()[index + 1];
-    byId("Next").textContent = following ? `Next: ${following.title} →` : "All categories →";
+    const currentScenes = categoryScenes();
+    const index = currentScenes.findIndex(item => item.id === id);
+    const previous = currentScenes[index - 1];
+    byId("Previous").disabled = !previous;
+    byId("PreviousTitle").textContent = previous?.title || "First conversation";
+    byId("Previous").setAttribute("aria-label", previous ? `Previous conversation: ${previous.title}` : "Previous conversation, first in this collection");
+    const following = currentScenes[index + 1];
+    byId("NextLabel").textContent = following ? "Next →" : "All categories →";
+    byId("NextTitle").textContent = following?.title || "Choose another collection";
+    byId("Next").setAttribute("aria-label", following ? `Next conversation: ${following.title}` : "All categories, choose another collection");
     renderTranscript();
     update();
   }

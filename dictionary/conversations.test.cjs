@@ -93,6 +93,17 @@ for (const file of ['app_data/conversations.js', 'conversations.js']) {
 }
 const click = name => get(`conversation${name}`).emit('click');
 const advance = time => { audio.currentTime = time; audio.emit('timeupdate'); };
+function assertNavigation(scene) {
+  const collection = window.CELAN_CONVERSATIONS.filter(item => item.categoryId === scene.categoryId);
+  const index = collection.findIndex(item => item.id === scene.id);
+  const previous = collection[index - 1], next = collection[index + 1];
+  assert.equal(get('conversationPrevious').disabled, !previous);
+  assert.equal(get('conversationPreviousTitle').textContent, previous?.title || 'First conversation');
+  assert.equal(get('conversationNextLabel').textContent, next ? 'Next →' : 'All categories →');
+  assert.equal(get('conversationNextTitle').textContent, next?.title || 'Choose another collection');
+  assert.equal(get('conversationNext').getAttribute('aria-label'), next ? `Next conversation: ${next.title}` : 'All categories, choose another collection');
+  assert.equal(get('conversationPicker').value, scene.id, 'visible navigation and the jump picker stay in sync');
+}
 
 (async () => {
   assert.equal(audio.src, null, 'the sample must not request audio on page load');
@@ -105,6 +116,14 @@ const advance = time => { audio.currentTime = time; audio.emit('timeupdate'); };
   assert.equal(get('conversationCollectionTitle').textContent, 'People and connection');
   assert.equal(get('conversationSceneList').querySelectorAll('[data-scene]').length, 10);
   assert.equal(audio.src, null, 'opening a collection must not preload recordings');
+  assertNavigation(window.CELAN_CONVERSATIONS[0]);
+  click('Next');
+  assert.equal(get('conversationTitle').textContent, 'My sister', 'Next works without opening the dropdown');
+  assert.equal(audio.src, null, 'navigation must not autoplay the next recording');
+  assertNavigation(window.CELAN_CONVERSATIONS[1]);
+  click('Previous');
+  assert.equal(get('conversationTitle').textContent, 'Your name');
+  assertNavigation(window.CELAN_CONVERSATIONS[0]);
   const buttons = get('conversationTranscript').querySelectorAll('[data-turn]');
   buttons[1].emit('click');
   assert.equal(audio.currentTime, 2.67, 'selecting an unloaded turn must preserve its seek through metadata loading');
@@ -170,6 +189,7 @@ const advance = time => { audio.currentTime = time; audio.emit('timeupdate'); };
     assert.equal(audio.src, null, 'changing scenes leaves the next recording unloaded until Play');
     assert.equal(get('conversationLoop').getAttribute('aria-pressed'), 'false', 'a loop cannot carry into another recording');
     assert.equal(get('conversationTitle').textContent, scene.title);
+    assertNavigation(scene);
     assert.ok(get('conversationGoal').innerHTML.includes(scene.goal));
     assert.equal(get('conversationTranscript').querySelectorAll('[data-turn]').length, scene.turns.length);
     click('Play');
@@ -203,6 +223,7 @@ const advance = time => { audio.currentTime = time; audio.emit('timeupdate'); };
     assert.equal(audio.src, null, 'new scenes stay unloaded until playback');
     assert.equal(audio.paused, true);
     assert.equal(get('conversationTitle').textContent, scene.title);
+    assertNavigation(scene);
     assert.equal(get('conversationTranscript').querySelectorAll('[data-turn]').length, scene.turns.length);
     for (const speaker of new Set(scene.turns.map(turn => turn.speaker))) {
       assert.ok(get('conversationSpeakers').innerHTML.includes(speaker), 'each recording has its own speaker legend');
