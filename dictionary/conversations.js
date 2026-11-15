@@ -16,6 +16,7 @@
   const collection = byId("Collection");
   const sceneList = byId("SceneList");
   const picker = byId("Picker");
+  const narrowScreen = window.matchMedia?.("(max-width: 950px)");
   let categoryId = scene.categoryId;
   let turnButtons = [];
   let sceneButtons = [];
@@ -41,6 +42,24 @@
   const position = () => pendingSeek ?? audio.currentTime;
 
   const categoryScenes = () => scenes.filter(item => item.categoryId === categoryId);
+
+  function closeBrowse() {
+    collection.classList.remove("is-browsing");
+    byId("BrowseToggle").setAttribute("aria-expanded", "false");
+    byId("BrowseToggle").textContent = "Browse";
+  }
+
+  function resetReadingOptions() {
+    byId("Context").open = !narrowScreen?.matches;
+    byId("PlaybackOptions").open = !narrowScreen?.matches;
+    // Move the actual element so keyboard and reading order match the layout.
+    const afterPlayer = byId(narrowScreen?.matches ? "TranscriptHelp" : "Navigation");
+    afterPlayer.before(byId("Player"));
+  }
+  narrowScreen?.addEventListener?.("change", () => {
+    resetReadingOptions();
+    closeBrowse();
+  });
 
   function renderTranscript() {
     transcript.innerHTML = scene.turns.map((turn, index) => `
@@ -70,6 +89,8 @@
     audio.removeAttribute("src");
     audio.load();
     scene = next;
+    closeBrowse();
+    resetReadingOptions();
     lastPlaying = null;
     status.textContent = "";
     byId("Title").textContent = scene.title;
@@ -95,6 +116,10 @@
     byId("Next").setAttribute("aria-label", following ? `Next conversation: ${following.title}` : "All categories, choose another collection");
     renderTranscript();
     update();
+    if (narrowScreen?.matches) {
+      byId("Title").focus({preventScroll:true});
+      byId("Title").scrollIntoView({block:"start"});
+    }
   }
 
   function showCategory(id) {
@@ -111,13 +136,14 @@
     sceneButtons.forEach(button => button.addEventListener("click", () => showScene(button.dataset.scene)));
     picker.innerHTML = categoryScenes().map(item => `<option value="${escape(item.id)}">${escape(item.title)}</option>`).join("");
     showScene(categoryScenes()[0].id);
-    byId("CollectionTitle").focus({preventScroll:true});
+    if (!narrowScreen?.matches) byId("CollectionTitle").focus({preventScroll:true});
   }
 
   function showCategories(focus = false) {
     pause();
     stopAt = null;
     loopIndex = null;
+    closeBrowse();
     byId("Intro").classList.remove("hidden");
     categoryGrid.classList.remove("hidden");
     collection.classList.add("hidden");
@@ -131,6 +157,12 @@
   }).join("");
   categoryGrid.querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => showCategory(button.dataset.category)));
   byId("CategoriesBack").addEventListener("click", () => showCategories(true));
+  byId("BrowseToggle").addEventListener("click", () => {
+    const open = collection.classList.toggle("is-browsing");
+    byId("BrowseToggle").setAttribute("aria-expanded", String(open));
+    byId("BrowseToggle").textContent = open ? "Close browse" : "Browse";
+    if (open) picker.focus();
+  });
   picker.addEventListener("change", () => showScene(picker.value));
   byId("Previous").addEventListener("click", () => {
     const index = categoryScenes().findIndex(item => item.id === scene.id);

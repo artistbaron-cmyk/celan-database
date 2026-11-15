@@ -27,7 +27,7 @@ function element(){
    }
    queries.set(selector,nodes);return nodes;
   },
-  scrollIntoView(){this.scrolls=(this.scrolls||0)+1},focus(){this.focused=true}};
+  before(element){this.beforeSibling=element},scrollIntoView(){this.scrolls=(this.scrolls||0)+1},focus(){this.focused=true}};
 }
 const document={documentElement:{dataset:{}},getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)},createElement:element,querySelector(selector){return selector==='.rules-detail-panel'?this.getElementById('grammarReadingPanel'):element()}};
 let narrowScreen=false;

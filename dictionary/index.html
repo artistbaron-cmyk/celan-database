@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="https://use.typekit.net/ypy4ifv.css" />
   <link rel="stylesheet" href="./styles.css?v=20261115-conversations" />
   <link rel="stylesheet" href="./themes.css?v=20261016-list-spacing" />
-  <link rel="stylesheet" href="./conversations.css?v=20261115-mobile-navigation" />
-  <link rel="stylesheet" href="./practice.css?v=20261115-meaning-lesson" />
+  <link rel="stylesheet" href="./conversations.css?v=20261115-mobile-reader" />
+  <link rel="stylesheet" href="./practice.css?v=20261115-mobile-reader" />
 </head>
 <body>
   <div class="bg"></div>
@@ -102,12 +102,13 @@
       <div id="conversationCategories" class="conversation-categories" aria-label="Conversation categories"></div>
       <section id="conversationCollection" class="hidden" aria-labelledby="conversationCollectionTitle">
         <header class="conversation-collection-header">
-          <button id="conversationCategoriesBack" class="conversation-back" type="button">← All categories</button>
+          <button id="conversationCategoriesBack" class="conversation-back" type="button">← Categories</button>
           <h3 id="conversationCollectionTitle" tabindex="-1">People and connection</h3>
           <p id="conversationCollectionDescription"></p>
+          <button id="conversationBrowseToggle" class="conversation-browse-toggle" type="button" aria-expanded="false" aria-controls="conversationBrowse">Browse</button>
         </header>
       <div class="conversation-layout">
-        <aside class="conversation-library" aria-label="Conversation library">
+        <aside id="conversationBrowse" class="conversation-library" aria-label="Conversation library">
           <h4>In this collection</h4>
           <div id="conversationSceneList" class="conversation-scene-list"></div>
           <label class="conversation-mobile-picker" for="conversationPicker">Choose a conversation
@@ -121,8 +122,11 @@
         <section class="panel conversation-reader" aria-labelledby="conversationTitle">
           <header class="conversation-header">
             <h4 id="conversationTitle" tabindex="-1">Your name</h4>
-            <p id="conversationSituation"></p>
-            <p id="conversationGoal" class="conversation-goal"></p>
+            <details id="conversationContext" class="conversation-context" open>
+              <summary>About this conversation</summary>
+              <p id="conversationSituation"></p>
+              <p id="conversationGoal" class="conversation-goal"></p>
+            </details>
             <div class="conversation-reader-tools">
               <span id="conversationSpeakers" class="conversation-speakers"></span>
               <button id="conversationEnglish" type="button" aria-pressed="true" aria-controls="conversationTranscript">Hide English</button>
@@ -130,7 +134,7 @@
           </header>
           <p id="conversationTranscriptHelp" class="conversation-transcript-help">Select a line to play from there.</p>
           <ol id="conversationTranscript" class="conversation-transcript" aria-label="Celan and English dialogue" aria-describedby="conversationTranscriptHelp"></ol>
-          <div class="conversation-player" aria-label="Conversation playback">
+          <div id="conversationPlayer" class="conversation-player" aria-label="Conversation playback">
             <audio id="conversationAudio" preload="none"></audio>
             <div class="conversation-player-main">
               <button id="conversationPlay" class="conversation-play" type="button" aria-label="Play conversation"><span aria-hidden="true">▶</span><span>Play</span></button>
@@ -139,6 +143,8 @@
                 <div class="conversation-progress-labels"><span id="conversationTime">0:00 / 0:10</span><span id="conversationPosition">4 speaker turns</span></div>
               </div>
             </div>
+            <details id="conversationPlaybackOptions" class="conversation-playback-options" open>
+            <summary>Replay, loop &amp; speed</summary>
             <div class="conversation-player-tools">
               <button id="conversationRestart" type="button">↶ Start over</button>
               <button id="conversationReplay" type="button">↻ Replay line</button>
@@ -147,9 +153,10 @@
                 <select id="conversationSpeed"><option value="0.65">0.65×</option><option value="0.8">0.8×</option><option value="1" selected>1×</option></select>
               </label>
             </div>
+            </details>
             <p id="conversationStatus" class="conversation-status" role="status" aria-live="polite"></p>
           </div>
-          <nav class="conversation-scene-navigation" aria-label="Conversations in this collection">
+          <nav id="conversationNavigation" class="conversation-scene-navigation" aria-label="Conversations in this collection">
             <button id="conversationPrevious" type="button" aria-controls="conversationTitle conversationTranscript" disabled><span class="conversation-nav-label">← Previous</span><span id="conversationPreviousTitle" class="conversation-nav-title">First conversation</span></button>
             <button id="conversationNext" type="button" aria-controls="conversationTitle conversationTranscript"><span id="conversationNextLabel" class="conversation-nav-label">Next →</span><span id="conversationNextTitle" class="conversation-nav-title"></span></button>
           </nav>
@@ -227,6 +234,6 @@
   <script src="./app_data/phrase_builder_content.js"></script>
   <script src="./app_data/conversations.js?v=20261115-ten-per-category"></script>
   <script src="./script.js?v=20261115-meaning-lesson"></script>
-  <script src="./conversations.js?v=20261115-mobile-navigation"></script>
+  <script src="./conversations.js?v=20261115-mobile-reader"></script>
 </body>
 </html>

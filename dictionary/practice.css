@@ -228,7 +228,7 @@ html[data-theme] .sense-block, html[data-theme] .word-type-chip { --type-text: v
   .word-type-row { grid-column: 1; grid-row: 3; justify-content: flex-start; max-width: none; margin-top: 6px; }
   .detail-panel { padding: 20px 16px; }
   .conversation-layout { grid-template-columns: 1fr; }
-  .conversation-player { border-radius: 0 0 18px 18px; }
+  .conversation-player { border-radius: 0; }
 }
 @media (max-width: 680px) {
   .app { display: block; margin: 10px; min-height: calc(100vh - 20px); border-radius: 18px; }

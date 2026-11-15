@@ -39,6 +39,8 @@ class Element {
   }
   querySelector(selector) { return selector === '.conversation-line-icon' ? this.icon : this.querySelectorAll(selector)[0]; }
   focus() { this.focused = true; }
+  before(element) { this.beforeSibling = element; }
+  scrollIntoView(options) { this.scrollOptions = options; this.scrolls = (this.scrolls || 0) + 1; }
   addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
   emit(type) { for (const fn of this.listeners[type] || []) fn({target:this}); }
   setAttribute(key, value) { this.attributes[key] = value; }
@@ -80,7 +82,9 @@ const get = id => {
 const audio = new Media();
 elements.set('conversationAudio', audio);
 get('conversationSpeed').value = '1';
-const window = { addEventListener() {} };
+let narrowScreen = false;
+let resizeHandler;
+const window = { addEventListener() {}, matchMedia() { return {get matches(){return narrowScreen},addEventListener(type,fn){if(type==='change')resizeHandler=fn}}; } };
 const frames = new Map();
 let nextFrame = 0;
 const context = vm.createContext({
@@ -253,5 +257,33 @@ function assertNavigation(scene) {
   availableCategories[0].emit('click');
   assert.equal(get('conversationTitle').textContent, 'Your name', 'switching collections restores the correct first scene');
   assert.equal(audio.src, null);
+  narrowScreen = true;
+  resizeHandler();
+  availableCategories[0].emit('click');
+  assert.equal(get('conversationContext').open, false, 'phone entry starts with background notes collapsed');
+  assert.equal(get('conversationPlaybackOptions').open, false, 'phone entry starts with compact playback');
+  assert.equal(get('conversationTranscriptHelp').beforeSibling, get('conversationPlayer'), 'phone playback sits before the dialogue in keyboard and reading order');
+  assert.ok(get('conversationTitle').scrolls, 'phone entry scrolls directly to the conversation');
+  assert.equal(get('conversationTitle').scrollOptions.block, 'start');
+  assert.equal(get('conversationBrowseToggle').getAttribute('aria-expanded'), 'false');
+  click('BrowseToggle');
+  assert.equal(get('conversationCollection').classList.contains('is-browsing'), true);
+  assert.equal(get('conversationBrowseToggle').getAttribute('aria-expanded'), 'true');
+  assert.ok(get('conversationPicker').focused, 'Browse reveals and focuses the jump picker');
+  click('Play');
+  get('conversationPicker').value = window.CELAN_CONVERSATIONS[1].id;
+  get('conversationPicker').emit('change');
+  assert.equal(get('conversationTitle').textContent, 'My sister');
+  assert.equal(audio.paused, true);
+  assert.equal(audio.src, null);
+  assert.equal(get('conversationCollection').classList.contains('is-browsing'), false, 'choosing a conversation returns to reading');
+  assert.equal(get('conversationBrowseToggle').getAttribute('aria-expanded'), 'false');
+  assertNavigation(window.CELAN_CONVERSATIONS[1]);
+  narrowScreen = false;
+  resizeHandler();
+  assert.equal(get('conversationContext').open, true, 'desktop keeps the background visible');
+  assert.equal(get('conversationPlaybackOptions').open, true, 'desktop keeps playback tools visible');
+  assert.equal(get('conversationNavigation').beforeSibling, get('conversationPlayer'), 'desktop restores the player below the dialogue');
+  click('CategoriesBack');
   console.log('PASS: seven collections, all scene/audio pairs, speaker legends and turn highlighting, cross-collection navigation, lazy loading, seeks, replay, loops, pace, English visibility, and error recovery.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

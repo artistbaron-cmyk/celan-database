@@ -125,10 +125,11 @@ Speaker colors follow the recorded voices: Toren and Savi use Lily (yellow); Nar
 - Replay one turn and stop, or enable Loop line to keep practising it.
 - Choose normal speed, 0.8×, or 0.65×.
 - Hide or show English without interrupting playback.
-- Keep playback controls in reach while scrolling on a narrow screen.
+- On phones, open directly at the conversation title. The compact player sits above the dialogue in normal page flow, so it does not float over the lines. Replay, loop, and speed controls expand on request.
 - Leaving Conversations pauses the recording. Dictionary clips and conversation audio do not overlap.
 - Choose a scene in the collection sidebar, use Previous/Next, or use the scene picker on a narrow screen. On phones and tablets, large Previous/Next buttons stay at the bottom of the screen and show the adjacent conversation titles. The Next button is yellow; after the last scene it becomes All categories. Titles truncate visually when necessary, while accessible button labels retain the full titles.
-- The bottom navigation reserves space below the reader and accounts for the phone's safe area. Sticky playback controls sit above it, so the navigation does not cover the player. Changing conversations opens the new title and waits for Play.
+- The bottom navigation reserves space below the reader and accounts for the phone's safe area. Changing conversations opens the new title and waits for Play.
+- On phones, the repeated workspace heading and long collection description are hidden while reading. A compact Categories/Browse row replaces the expanded collection header. Browse reveals the jump picker, then closes after a selection. Situation and learning goal remain available under About this conversation. Desktop keeps the sidebar, context, full playback tools, and player below the transcript.
 - Scene changes stop the previous recording, clear line loops, retain the selected speed and English visibility, and wait for Play before requesting the next MP3.
 - All categories returns to the landing page and stops playback. Choosing Conversations in the app navigation also opens the landing page.
 
