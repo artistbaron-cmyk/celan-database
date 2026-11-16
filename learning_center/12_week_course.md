@@ -1,5 +1,7 @@
 # Celan: a 12-week beginner course
 
+> **Earlier course outline.** The current scene-led beginner rebuild is [Celan: the guided immersion beginner course](GUIDED_IMMERSION_COURSE_V2.md). This outline and its linked packs remain as source drafts while the detailed rebuilt lessons are written.
+
 ## Course promise
 
 In twelve weeks, a new learner moves from hearing and arranging short Celan sentences to reading a short connected text and composing a controlled exchange. The course uses Celan's approved dictionary and learner-facing Grammar Guide as its authority. The existing [Week 1 lesson](week_01.md) supplies the opening sequence.

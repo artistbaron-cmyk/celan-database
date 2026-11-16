@@ -2,6 +2,8 @@
 
 **Project snapshot: 30 October 2026**
 
+> **Later course decision (15 November 2026):** The [guided immersion rebuild](GUIDED_IMMERSION_COURSE_V2.md) is now the current curriculum design. This briefing remains a record of the earlier project state and decisions.
+
 ## The decision in one paragraph
 
 We have the beginnings of a real Celan learning system: a grammar backbone, an approved dictionary, audio for words and examples, 36 written lesson packs, and 90 recorded everyday conversations. The 12 week course gives these pieces an order. Its purpose is to help a beginner *hear, understand, choose, and use* Celan in situations that mean something, while Ohnosha becomes a place worth knowing. The lesson packs are a teaching draft, not a locked curriculum. The next job is to connect the best material into a learner journey, test what people actually learn, and then build that journey into the existing app.

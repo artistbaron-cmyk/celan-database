@@ -1,5 +1,7 @@
 # The 36 Celan lesson packs
 
+> **Earlier lesson drafts.** The [guided immersion course rebuild](../GUIDED_IMMERSION_COURSE_V2.md) now defines the 36-lesson sequence. [Rebuilt detailed packs](../lessons_v2/README.md) are being authored from that sequence. This PDF and these files preserve the original grammar-first draft for comparison.
+
 [Download the complete PDF edition](CELAN_36_LESSON_PACKS.pdf). Rebuild it from the lesson Markdown files with `python3 learning_center/build_lesson_packs_pdf.py` from the project root.
 
 Three lessons per week. Each pack has two models from the approved Dictionary App, six practice items, an independent task, a hint, an answer guide, and links to the current app content.
