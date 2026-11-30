@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Week 1 · Meet a voice — Celan Learning Center</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="brand" aria-label="Celan, the language of Ohnosha">
+        <span class="brand-mark">Celan</span>
+        <span class="brand-sub">The language of Ohnosha</span>
+      </div>
+      <div class="header-center"><span class="header-dot"></span> Learning Center <span class="header-divider">/</span> Beginner course</div>
+      <button class="header-link" id="openWordsTop" type="button">Week 1 word bank <span aria-hidden="true">↗</span></button>
+    </header>
+
+    <main id="app" aria-live="polite"></main>
+
+    <footer class="site-footer">A local, interactive Week 1 interface draft · Celan and English shown together</footer>
+  </div>
+
+  <dialog id="wordDialog" class="word-dialog" aria-labelledby="wordDialogTitle">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow">Week 1 reference</span>
+        <h2 id="wordDialogTitle">Every word in the encounters</h2>
+        <p>All 22 distinct forms from the three conversations. Play a recorded word where available; otherwise hear it in the scene.</p>
+      </div>
+      <button class="icon-button close-dialog" type="button" aria-label="Close word bank">×</button>
+    </div>
+    <div class="word-filters" role="group" aria-label="Filter words by lesson">
+      <button type="button" data-filter="all" class="active">All</button>
+      <button type="button" data-filter="1A">1A · Names</button>
+      <button type="button" data-filter="1B">1B · Writing</button>
+      <button type="button" data-filter="1C">1C · Friend</button>
+    </div>
+    <div id="wordRows" class="word-rows"></div>
+  </dialog>
+
+  <audio id="sceneAudio" preload="metadata"></audio>
+  <audio id="wordAudio" preload="none"></audio>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 This is the standing voice reference for every narrated lesson in the 12 week beginner course. It fixes **who the guide is on the page**: their attention, manner, humor, teaching instincts, and relationship to the learner. **Nicola** is the chosen recording voice; her [ElevenLabs sample](reference/nicola_guide_voice_sample.mp3) is the sound reference. The [first episode](week_01_lesson_a_script.md) is the calibration sample for the writing.
 
+**Course-format clarification:** This is a self-paced course. The illustrated host supplied by the owner appears for welcome, weekly orientation, and closing; there is no live teacher or live session. The guide can still be heard in prerecorded lesson narration. Her avatar need not remain visible during the lesson's conversation, practice, or response. The [course source document](../12_WEEK_COURSE_SOURCE_DOCUMENT.md) records the current product decisions.
+
 ## The voice reference
 
 The supplied clip is labeled **“Nicola — Expressive and Engaging.”** Keep this exact sample with the course materials when writing and recording future episodes. The file is a voice reference, not a finished lesson. A listening pass against the sample should guide sentence length, pauses, warmth, and the amount of performance direction. Do not assign Nicola a nation, biography, or fixed accent in the script on the strength of a file label.

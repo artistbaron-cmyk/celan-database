@@ -4,6 +4,8 @@
 
 **Time:** about 20–25 minutes. **Audio:** [Volume 1, scene 9](../../audio/conversations/volume_01/scene_09_take_01.mp3). **Written source:** [Write it down](../everyday_conversations_volume_01.md#9-write-it-down). **Guide:** [The basic clause §3.1](../../docs/CELAN_MASTER_GRAMMAR_GUIDE.md#31-verbsubjectobject-as-the-default) and [instructions §5.2](../../docs/CELAN_MASTER_GRAMMAR_GUIDE.md#52-give-an-instruction-with-va).
 
+**Production companion:** [authored 1B guide script](../narrated_lessons/week_01_lesson_b_script.md), [weekly vocabulary](week_01_vocabulary.md), and [delayed review](week_01_review.md). The duration includes learner responses and replay; it remains an estimate for beginner testing.
+
 ## Enter the scene
 
 Nara has learned a new word. Toren wants it on the slate. Play the scene once and listen for the moment Toren asks Nara to act.

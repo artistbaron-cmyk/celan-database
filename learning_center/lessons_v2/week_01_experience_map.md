@@ -1,0 +1,24 @@
+# Week 1 · Experience and assembly map
+
+**Status:** revised editorial sequence, 16 November 2026. This map explains the intended learner rhythm; it is not a built app or verified audio timeline. Exact scene turn IDs and approximate cue points are in [the content manifest](week_01_content.json). All transcript lines come from the recorded Volume 1 scenes. Word highlighting below means a static text cue; no word-level audio synchronization is claimed.
+
+| Moment | What plays and appears | Learner action and wait | Support, repair, and continuation |
+| --- | --- | --- | --- |
+| Week entrance | Host W1 or W2, week identity, the meeting-to-slate-to-friend thread | Choose Start or the real saved next step | A return with no saved position offers the week route; no false resume claim. |
+| 1A first listen | Nicola 1, scene 1 full; text hidden initially | Identify who asked first after Nicola 2 | Replay and reveal names/close English on request. Wrong choice replays Toren's question and his name turn. Then Nicola 3 names the evidence. |
+| 1A useful turn | Nara's name answer and fixed name frame | Enter or privately say own name; wait before Nicola 6 | Any name accepted. Replay Nara, reveal the model, or skip. A skipped/private unassessed response does not trigger a success claim. |
+| 1A return | Toren's name answer, then full scene with canonical text available | Follow whose voice owns **I** | English can be revealed; finish with optional practice or continue. |
+| 1B unanswered request | Nicola 1, Toren scene 9 turn 1; Nara has not answered | Choose what Toren wants: write or show | Replay or reveal turn 1. Then expose the **Va** line. |
+| 1B central action | Nicola 3, Toren's instruction and Nara's report as choices | Choose the line that gets Nara writing; wait | On a swap, explain that the report describes Nara's action; replay and retry. Then play Nara's original response. |
+| 1B return | Nicola 4–9 around turns 1–4, with exact Celan and optional English | Hear action before person in Nara's answer; optional who-writes question | Word matching, sentence ordering, and full line labeling live in optional practice or repair. Continue to 1C. |
+| 1C first listen | Nicola 1, scene 8 full; leave silence after Toren's second answer | Notice what changes between his replies | Replay the two answers and reveal close English if needed. Nicola 2 responds only after a learner attempt or model request. |
+| 1C central action | Nara's first and second questions, each stopping before Toren | Supply **Ser.**, then the supplied friend line; wait at both pauses | The two real Toren answers are choices. A swap points to which question wanted the other line, then offers replay and retry. Play each character answer after the attempt. |
+| 1C return | Toren's second answer and Nara's acknowledgment, then full scene | Hear **ser** move from word to relationship | Pronoun and ordering work are optional practice or repair. No analysis of **-ka** is required. |
+| Vocabulary shelf | Reveal eight words when first useful, each with audio, meaning, and source turn | Hear it; hear it in scene; try again or save | The full reference table remains in [vocabulary](week_01_vocabulary.md). Opening/saving is not a mastery signal. |
+| Delayed return | Short prompts in [review](week_01_review.md), including scene 3 final line | Retrieve the taught move after time away | Replay and hints are available; first attempt and repair are distinct. No enforced calendar wait. |
+| Week closing experience | [Three-step draft](week_01_closing_experience.md) joins name, slate, and friend using recorded turns | Name response, instruction choice, two situated replies | The prototype is an editorial proposal. It has no new Celan and no approved game system. |
+| Weekly check and host close | [Six-item check](week_01_check.md), then W3 or W4 host closing | Respond, review evidence, choose replay or next week | Host wording follows assessed evidence. The five-of-six threshold remains provisional; no hard lock. |
+
+**Resume state for a future build:** save the week, lesson, moment key, current audio position within a scene, transcript/English reveal state, first attempt, support requested, repair attempt, and whether the learner deliberately continued. A resume should return to the current meaningful prompt with its audio replay available, rather than silently submitting an unfinished answer. These are implementation requirements, not a claim that progress persistence exists.
+
+**Pacing:** the earlier 20–25 minute lesson estimates are unproven. Time one assembled 1A lesson with a true beginner, including pauses and optional replays, before treating any duration as a target for the other 35 lessons. Extra practice belongs in a separate area; do not expand Nicola's speech to fill an estimate.

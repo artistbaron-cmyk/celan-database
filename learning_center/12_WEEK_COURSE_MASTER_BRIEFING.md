@@ -2,6 +2,8 @@
 
 **Project snapshot: 30 October 2026**
 
+> **Current handoff:** Read the [12-week course source document](12_WEEK_COURSE_SOURCE_DOCUMENT.md) for decisions through 16 November 2026, including the self-paced format, host avatar, weekly experience, vocabulary section, rejected mock-up, and production status. This briefing is an earlier snapshot.
+
 > **Later course decision (15 November 2026):** The [guided immersion rebuild](GUIDED_IMMERSION_COURSE_V2.md) is now the current curriculum design. This briefing remains a record of the earlier project state and decisions.
 
 ## The decision in one paragraph

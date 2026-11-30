@@ -1,0 +1,878 @@
+{
+  "schemaVersion": 1,
+  "weekId": "celan-w01",
+  "title": "Meet a voice",
+  "authoredDate": "2026-11-16",
+  "status": "Authored content package; owner/editorial review, guide recording, course-context listening review, and beginner pilot pending",
+  "scope": "Content and verified existing asset references; no Learning Center UI, progress system, account rollout, or playable encounter implemented",
+  "sourceAuthority": {
+    "product": "learning_center/12_WEEK_COURSE_SOURCE_DOCUMENT.md",
+    "curriculum": "learning_center/GUIDED_IMMERSION_COURSE_V2.md",
+    "language": [
+      "docs/CELAN_MASTER_GRAMMAR_GUIDE.md",
+      "dictionary/app_data/dictionary_entries.csv",
+      "dictionary/app_data/dictionary_senses.csv"
+    ],
+    "guide": "learning_center/narrated_lessons/GUIDE_PERSONALITY.md"
+  },
+  "skills": [
+    {
+      "id": "celan-skill-i-sound",
+      "description": "Connect written I to ee; optional spoken practice is not automatically assessed"
+    },
+    {
+      "id": "celan-skill-speaker-reference",
+      "description": "Identify whose turn it is and whom I refers to in that turn"
+    },
+    {
+      "id": "celan-skill-name-response",
+      "description": "Use the fixed name pattern with a personal name and greet the addressee"
+    },
+    {
+      "id": "celan-skill-action-before-person",
+      "description": "Identify the action before its doer in the supplied writing lines"
+    },
+    {
+      "id": "celan-skill-va-instruction",
+      "description": "Choose the attested Va instruction rather than the report"
+    },
+    {
+      "id": "celan-skill-situated-reply",
+      "description": "Choose or retrieve the known reply that fits the supplied question"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "celan-w01-a",
+      "title": "A name offered",
+      "sceneId": "volume-01-scene-01",
+      "packPath": "learning_center/lessons_v2/week_01_lesson_a.md",
+      "scriptPath": "learning_center/narrated_lessons/week_01_lesson_a_script.md",
+      "scriptStatus": "Existing pilot",
+      "skillIds": [
+        "celan-skill-i-sound",
+        "celan-skill-speaker-reference",
+        "celan-skill-name-response"
+      ]
+    },
+    {
+      "id": "celan-w01-b",
+      "title": "Hear the action",
+      "sceneId": "volume-01-scene-09",
+      "packPath": "learning_center/lessons_v2/week_01_lesson_b.md",
+      "scriptPath": "learning_center/narrated_lessons/week_01_lesson_b_script.md",
+      "scriptStatus": "New authored recording draft",
+      "skillIds": [
+        "celan-skill-action-before-person",
+        "celan-skill-va-instruction"
+      ]
+    },
+    {
+      "id": "celan-w01-c",
+      "title": "The first small exchange",
+      "sceneId": "volume-01-scene-08",
+      "packPath": "learning_center/lessons_v2/week_01_lesson_c.md",
+      "scriptPath": "learning_center/narrated_lessons/week_01_lesson_c_script.md",
+      "scriptStatus": "New authored recording draft",
+      "skillIds": [
+        "celan-skill-situated-reply",
+        "celan-skill-speaker-reference"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "volume-01-scene-01",
+      "categoryId": "people-connection",
+      "title": "Your name",
+      "focus": "Greetings and names",
+      "goal": "Greet someone and exchange names.",
+      "situation": "Nara and Toren meet for the first time.",
+      "audioPath": "conversations/volume_01/scene_01_take_01.mp3",
+      "duration": 10.187755102040816,
+      "turns": [
+        {
+          "speaker": "Toren",
+          "start": 0,
+          "end": 2.67,
+          "celan": "Zhilva. Ra aen Ya kelrin-ya?",
+          "english": "Hello. Will you tell me your name?",
+          "ordinal": 1,
+          "id": "volume-01-scene-01-turn-01",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Nara",
+          "start": 2.67,
+          "end": 5.25,
+          "celan": "Aen I kelrin-ian: Nara.",
+          "english": "I'm Nara.",
+          "ordinal": 2,
+          "id": "volume-01-scene-01-turn-02",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Toren",
+          "start": 5.25,
+          "end": 8.77,
+          "celan": "Nara? Aen I kelrin-ian: Toren.",
+          "english": "Nara? I'm Toren.",
+          "ordinal": 3,
+          "id": "volume-01-scene-01-turn-03",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Nara",
+          "start": 8.77,
+          "end": 10.187755102040816,
+          "celan": "Zhilva, Toren.",
+          "english": "Hello, Toren.",
+          "ordinal": 4,
+          "id": "volume-01-scene-01-turn-04",
+          "englishFormat": "plain"
+        }
+      ],
+      "sourcePath": "dictionary/app_data/conversations.js",
+      "writtenSourcePath": "learning_center/everyday_conversations_volume_01.md",
+      "courseUse": "lesson-anchor",
+      "audioFilePath": "audio/conversations/volume_01/scene_01_take_01.mp3",
+      "audioSha256": "f57cb532289ce4a7d14268ec3a9517e1317406cddc8c81b63752e27806e97a42",
+      "audioStatus": "Existing first take; course-context listening review pending",
+      "cueStatus": "Existing approximate app turn cues; not newly listening-approved"
+    },
+    {
+      "id": "volume-01-scene-03",
+      "categoryId": "people-connection",
+      "title": "The teacher",
+      "focus": "Respectful address",
+      "goal": "Greet a teacher respectfully and ask permission.",
+      "situation": "Nara greets an elder teacher and asks to use the writing slate.",
+      "audioPath": "conversations/volume_01/scene_03_take_01.mp3",
+      "duration": 9.482448979591837,
+      "turns": [
+        {
+          "speaker": "Nara",
+          "start": 0,
+          "end": 1.55,
+          "celan": "Zhilva, Liorinen.",
+          "english": "Hello, honored teacher.",
+          "ordinal": 1,
+          "id": "volume-01-scene-03-turn-01",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Liorin",
+          "start": 1.55,
+          "end": 2.93,
+          "celan": "Zhilva, Nara.",
+          "english": "Hello, Nara.",
+          "ordinal": 2,
+          "id": "volume-01-scene-03-turn-02",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Nara",
+          "start": 2.93,
+          "end": 5.77,
+          "celan": "Ra keldoraen I kelrin-ian an kelpral?",
+          "english": "May I write my name on the slate?",
+          "ordinal": 3,
+          "id": "volume-01-scene-03-turn-03",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Liorin",
+          "start": 5.77,
+          "end": 7.49,
+          "celan": "Lia. Va keldoraen Ya.",
+          "english": "Yes. Write it.",
+          "ordinal": 4,
+          "id": "volume-01-scene-03-turn-04",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Nara",
+          "start": 7.49,
+          "end": 9.482448979591837,
+          "celan": "Keldoraen I kelrin-ian.",
+          "english": "I'm writing my name.",
+          "ordinal": 5,
+          "id": "volume-01-scene-03-turn-05",
+          "englishFormat": "plain"
+        }
+      ],
+      "sourcePath": "dictionary/app_data/conversations.js",
+      "writtenSourcePath": "learning_center/everyday_conversations_volume_01.md",
+      "courseUse": "review-transfer-only",
+      "audioFilePath": "audio/conversations/volume_01/scene_03_take_01.mp3",
+      "audioSha256": "3f6d3158794a7f907cfa5a7e75b6f9d8e3dc70fa4153517156c46a97f9602ccc",
+      "audioStatus": "Existing first take; course-context listening review pending",
+      "cueStatus": "Existing approximate app turn cues; not newly listening-approved"
+    },
+    {
+      "id": "volume-01-scene-08",
+      "categoryId": "people-connection",
+      "title": "A first word",
+      "focus": "Learning a word together",
+      "goal": "Ask what a word means and connect it with a friendship.",
+      "situation": "Nara points to a word on the slate. Toren explains it through their friendship.",
+      "audioPath": "conversations/volume_01/scene_08_take_01.mp3",
+      "duration": 9.482448979591837,
+      "turns": [
+        {
+          "speaker": "Nara",
+          "start": 0,
+          "end": 2.92,
+          "celan": "Ra rinaen kel deni mu?",
+          "english": "What is this word?",
+          "ordinal": 1,
+          "id": "volume-01-scene-08-turn-01",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Toren",
+          "start": 2.92,
+          "end": 4.21,
+          "celan": "Ser.",
+          "english": "Friend.",
+          "ordinal": 2,
+          "id": "volume-01-scene-08-turn-02",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Nara",
+          "start": 4.21,
+          "end": 6,
+          "celan": "Ra rinaen ser mu?",
+          "english": "What is a friend?",
+          "ordinal": 3,
+          "id": "volume-01-scene-08-turn-03",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Toren",
+          "start": 6,
+          "end": 8.25,
+          "celan": "Rinaen I Ya-ka ser.",
+          "english": "I'm your friend.",
+          "ordinal": 4,
+          "id": "volume-01-scene-08-turn-04",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Nara",
+          "start": 8.25,
+          "end": 9.482448979591837,
+          "celan": "Lia'ser.",
+          "english": "I see.",
+          "ordinal": 5,
+          "id": "volume-01-scene-08-turn-05",
+          "englishFormat": "plain"
+        }
+      ],
+      "sourcePath": "dictionary/app_data/conversations.js",
+      "writtenSourcePath": "learning_center/everyday_conversations_volume_01.md",
+      "courseUse": "lesson-anchor",
+      "audioFilePath": "audio/conversations/volume_01/scene_08_take_01.mp3",
+      "audioSha256": "93c5665a311195cd43cb2f84e89b4088b2cb6b0ce5fe7edfdcba2420bc5af955",
+      "audioStatus": "Existing first take; course-context listening review pending",
+      "cueStatus": "Existing approximate app turn cues; not newly listening-approved"
+    },
+    {
+      "id": "volume-01-scene-09",
+      "categoryId": "asking-help",
+      "title": "Write it down",
+      "focus": "Help with writing",
+      "goal": "Ask someone to write a word and check that it can be seen.",
+      "situation": "Toren asks Nara to put the new word on a slate.",
+      "audioPath": "conversations/volume_01/scene_09_take_01.mp3",
+      "duration": 8.907755102040817,
+      "turns": [
+        {
+          "speaker": "Toren",
+          "start": 0,
+          "end": 3.3,
+          "celan": "Va keldoraen Ya kel deni an kelpral.",
+          "english": "Write this word on the slate.",
+          "ordinal": 1,
+          "id": "volume-01-scene-09-turn-01",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Nara",
+          "start": 3.3,
+          "end": 5.94,
+          "celan": "Keldoraen I ser an kelpral.",
+          "english": "I'm writing **ser** on the slate.",
+          "ordinal": 2,
+          "id": "volume-01-scene-09-turn-02",
+          "englishFormat": "markdown"
+        },
+        {
+          "speaker": "Toren",
+          "start": 5.94,
+          "end": 7.47,
+          "celan": "Ra shalaen Ya kel?",
+          "english": "Can you see the word?",
+          "ordinal": 3,
+          "id": "volume-01-scene-09-turn-03",
+          "englishFormat": "plain"
+        },
+        {
+          "speaker": "Nara",
+          "start": 7.47,
+          "end": 8.907755102040817,
+          "celan": "Lia. Shalaen I.",
+          "english": "Yes. I see it.",
+          "ordinal": 4,
+          "id": "volume-01-scene-09-turn-04",
+          "englishFormat": "plain"
+        }
+      ],
+      "sourcePath": "dictionary/app_data/conversations.js",
+      "writtenSourcePath": "learning_center/everyday_conversations_volume_01.md",
+      "courseUse": "lesson-anchor",
+      "audioFilePath": "audio/conversations/volume_01/scene_09_take_01.mp3",
+      "audioSha256": "33ccce6d66c68a68732e4f8a671f0ab288a36a83782f7d071acb90cc9eee88d5",
+      "audioStatus": "Existing first take; course-context listening review pending",
+      "cueStatus": "Existing approximate app turn cues; not newly listening-approved"
+    }
+  ],
+  "coreVocabulary": [
+    {
+      "id": "celan-w01-vocab-zhilva",
+      "headwordId": "zhilva",
+      "dictionaryHeadword": "Zhilva",
+      "celan": "Zhilva",
+      "meaningHere": "Hello",
+      "senseId": "zhilva-s1",
+      "dictionaryMeaning": "General \"Hello\"",
+      "pronunciation": "/zheelvah/",
+      "pronunciationSourcePath": "dictionary/app_data/dictionary_entries.csv",
+      "introducedIn": "celan-w01-a",
+      "reusedIn": [],
+      "evidence": {
+        "sceneId": "volume-01-scene-01",
+        "turnId": "volume-01-scene-01-turn-04"
+      },
+      "audio": {
+        "catalogKey": "zhilva",
+        "catalogPath": "headwords/volume_001/HW-zhilva%20-%20Zhilva.mp3",
+        "filePath": "audio/headwords/volume_001/HW-zhilva - Zhilva.mp3",
+        "sha256": "745dc29254af379ceacbf3a7ae6f07b9b736cb752c33137fd1a89909440056ce",
+        "manifestPath": "audio/headwords/volume_001/manifest.csv",
+        "manifestReviewStatus": "Approved by user",
+        "courseContextListeningReview": "pending"
+      },
+      "selectionStatus": "Authored Week 1 selection; owner/editorial review pending"
+    },
+    {
+      "id": "celan-w01-vocab-i",
+      "headwordId": "i",
+      "dictionaryHeadword": "I",
+      "celan": "I",
+      "meaningHere": "I / me; the speaker",
+      "senseId": "i-s1",
+      "dictionaryMeaning": "I / Me (1st Person Singular)",
+      "pronunciation": "/ee/",
+      "pronunciationSourcePath": "dictionary/app_data/dictionary_entries.csv",
+      "introducedIn": "celan-w01-a",
+      "reusedIn": [],
+      "evidence": {
+        "sceneId": "volume-01-scene-01",
+        "turnId": "volume-01-scene-01-turn-02"
+      },
+      "audio": {
+        "catalogKey": "i",
+        "catalogPath": "headwords/volume_001/HW-i%20-%20I.mp3",
+        "filePath": "audio/headwords/volume_001/HW-i - I.mp3",
+        "sha256": "04cdddbb59a6cb93abac0d3812a4379e51f8a3f6381cf6316fe1b428d6120912",
+        "manifestPath": "audio/headwords/volume_001/manifest.csv",
+        "manifestReviewStatus": "Approved by user",
+        "courseContextListeningReview": "pending"
+      },
+      "selectionStatus": "Authored Week 1 selection; owner/editorial review pending"
+    },
+    {
+      "id": "celan-w01-vocab-ya",
+      "headwordId": "ya",
+      "dictionaryHeadword": "Ya",
+      "celan": "Ya",
+      "meaningHere": "You; the person addressed",
+      "senseId": "ya-s1",
+      "dictionaryMeaning": "You (2nd Person Singular)",
+      "pronunciation": "/yah/",
+      "pronunciationSourcePath": "dictionary/app_data/dictionary_entries.csv",
+      "introducedIn": "celan-w01-a",
+      "reusedIn": [],
+      "evidence": {
+        "sceneId": "volume-01-scene-01",
+        "turnId": "volume-01-scene-01-turn-01"
+      },
+      "audio": {
+        "catalogKey": "ya",
+        "catalogPath": "headwords/volume_001/HW-ya%20-%20Ya.mp3",
+        "filePath": "audio/headwords/volume_001/HW-ya - Ya.mp3",
+        "sha256": "db7376ef65da140c9f8ff2d67749b0fdaf42cf8f3d8381804e2ecdeefc6419e6",
+        "manifestPath": "audio/headwords/volume_001/manifest.csv",
+        "manifestReviewStatus": "Approved by user",
+        "courseContextListeningReview": "pending"
+      },
+      "selectionStatus": "Authored Week 1 selection; owner/editorial review pending"
+    },
+    {
+      "id": "celan-w01-vocab-va",
+      "headwordId": "va",
+      "dictionaryHeadword": "Va",
+      "celan": "Va",
+      "meaningHere": "Opens a direct instruction",
+      "senseId": "va-s1",
+      "dictionaryMeaning": "Imperatives (Commands) start with Va",
+      "pronunciation": "/vah/",
+      "pronunciationSourcePath": "dictionary/app_data/dictionary_entries.csv",
+      "introducedIn": "celan-w01-b",
+      "reusedIn": [],
+      "evidence": {
+        "sceneId": "volume-01-scene-09",
+        "turnId": "volume-01-scene-09-turn-01"
+      },
+      "audio": {
+        "catalogKey": "va",
+        "catalogPath": "headwords/volume_008/HW-va%20-%20Va.mp3",
+        "filePath": "audio/headwords/volume_008/HW-va - Va.mp3",
+        "sha256": "6fa8e2a9bfc8da53ccd39d89208af55bdc535c707c2042a01d388634034dc7e4",
+        "manifestPath": "audio/headwords/volume_008/manifest.csv",
+        "manifestReviewStatus": "Approved by user",
+        "courseContextListeningReview": "pending"
+      },
+      "selectionStatus": "Authored Week 1 selection; owner/editorial review pending"
+    },
+    {
+      "id": "celan-w01-vocab-keldoraen",
+      "headwordId": "keldoraen",
+      "dictionaryHeadword": "Keldoraen",
+      "celan": "keldoraen",
+      "meaningHere": "Write / inscribe",
+      "senseId": "keldoraen-s2",
+      "dictionaryMeaning": "To write or inscribe visible language on a surface",
+      "pronunciation": "/kehl-doh-rah-ehn/",
+      "pronunciationSourcePath": "dictionary/app_data/dictionary_entries.csv",
+      "introducedIn": "celan-w01-b",
+      "reusedIn": [],
+      "evidence": {
+        "sceneId": "volume-01-scene-09",
+        "turnId": "volume-01-scene-09-turn-02"
+      },
+      "audio": {
+        "catalogKey": "keldoraen",
+        "catalogPath": "headwords/volume_003/HW-keldoraen%20-%20Keldoraen.mp3",
+        "filePath": "audio/headwords/volume_003/HW-keldoraen - Keldoraen.mp3",
+        "sha256": "b6677d24f44d3d17075aab8e19d63a6f2e62396103daeee578870244aee32a9f",
+        "manifestPath": "audio/headwords/volume_003/manifest.csv",
+        "manifestReviewStatus": "Approved by user",
+        "courseContextListeningReview": "pending"
+      },
+      "selectionStatus": "Authored Week 1 selection; owner/editorial review pending"
+    },
+    {
+      "id": "celan-w01-vocab-ser",
+      "headwordId": "ser",
+      "dictionaryHeadword": "Ser",
+      "celan": "ser",
+      "meaningHere": "Friend",
+      "senseId": "ser-s1",
+      "dictionaryMeaning": "Friend / Ally",
+      "pronunciation": "/ser/",
+      "pronunciationSourcePath": "dictionary/app_data/dictionary_entries.csv",
+      "introducedIn": "celan-w01-b",
+      "reusedIn": [
+        "celan-w01-c"
+      ],
+      "evidence": {
+        "sceneId": "volume-01-scene-08",
+        "turnId": "volume-01-scene-08-turn-02"
+      },
+      "audio": {
+        "catalogKey": "ser",
+        "catalogPath": "headwords/volume_001/HW-ser%20-%20Ser.mp3",
+        "filePath": "audio/headwords/volume_001/HW-ser - Ser.mp3",
+        "sha256": "b26812741a9651a0f562178659a5c40ce7eef7dbe462cd87b7fe61defbeb9225",
+        "manifestPath": "audio/headwords/volume_001/manifest.csv",
+        "manifestReviewStatus": "Approved by user",
+        "courseContextListeningReview": "pending"
+      },
+      "selectionStatus": "Authored Week 1 selection; owner/editorial review pending"
+    },
+    {
+      "id": "celan-w01-vocab-kel",
+      "headwordId": "kel",
+      "dictionaryHeadword": "Kel",
+      "celan": "kel",
+      "meaningHere": "Word",
+      "senseId": "kel-s3",
+      "dictionaryMeaning": "Word / spoken or written unit",
+      "pronunciation": "/kehl/",
+      "pronunciationSourcePath": "dictionary/app_data/dictionary_entries.csv",
+      "introducedIn": "celan-w01-b",
+      "reusedIn": [],
+      "evidence": {
+        "sceneId": "volume-01-scene-09",
+        "turnId": "volume-01-scene-09-turn-03"
+      },
+      "audio": {
+        "catalogKey": "kel",
+        "catalogPath": "headwords/volume_002/HW-kel%20-%20Kel.mp3",
+        "filePath": "audio/headwords/volume_002/HW-kel - Kel.mp3",
+        "sha256": "6c0bb732bf268b686442b28b1e1dfd295755cf28964468f0451af9961ff73523",
+        "manifestPath": "audio/headwords/volume_002/manifest.csv",
+        "manifestReviewStatus": "Approved by user",
+        "courseContextListeningReview": "pending"
+      },
+      "selectionStatus": "Authored Week 1 selection; owner/editorial review pending"
+    },
+    {
+      "id": "celan-w01-vocab-kelpral",
+      "headwordId": "kelpral",
+      "dictionaryHeadword": "Kelpral",
+      "celan": "kelpral",
+      "meaningHere": "Writing slate / tablet; the slate here",
+      "senseId": "kelpral-s1",
+      "dictionaryMeaning": "A writing slate or tablet; a reusable flat object used to hold written, calculated, drawn, or displayed information",
+      "pronunciation": "/kehl-prahl/",
+      "pronunciationSourcePath": "dictionary/app_data/dictionary_entries.csv",
+      "introducedIn": "celan-w01-b",
+      "reusedIn": [],
+      "evidence": {
+        "sceneId": "volume-01-scene-09",
+        "turnId": "volume-01-scene-09-turn-02"
+      },
+      "audio": {
+        "catalogKey": "kelpral",
+        "catalogPath": "headwords/volume_004/HW-kelpral%20-%20Kelpral.mp3",
+        "filePath": "audio/headwords/volume_004/HW-kelpral - Kelpral.mp3",
+        "sha256": "a9a7082b6e23a37e5e23debbf95c2c7bea7b3ba6114ce5b87da23d8ff2ad5f9a",
+        "manifestPath": "audio/headwords/volume_004/manifest.csv",
+        "manifestReviewStatus": "Approved by user",
+        "courseContextListeningReview": "pending"
+      },
+      "selectionStatus": "Authored Week 1 selection; owner/editorial review pending"
+    }
+  ],
+  "responseCards": [
+    {
+      "id": "celan-w01-card-name",
+      "evidence": {
+        "sceneId": "volume-01-scene-01",
+        "turnId": "volume-01-scene-01-turn-02"
+      },
+      "adaptation": "Change only the personal name",
+      "independentGrammarGenerationRequired": false
+    },
+    {
+      "id": "celan-w01-card-greeting",
+      "evidence": {
+        "sceneId": "volume-01-scene-01",
+        "turnId": "volume-01-scene-01-turn-04"
+      },
+      "adaptation": "Change only the addressed personal name",
+      "independentGrammarGenerationRequired": false
+    },
+    {
+      "id": "celan-w01-card-instruction",
+      "evidence": {
+        "sceneId": "volume-01-scene-09",
+        "turnId": "volume-01-scene-09-turn-01"
+      },
+      "adaptation": "None; use the supplied scene line",
+      "independentGrammarGenerationRequired": false
+    },
+    {
+      "id": "celan-w01-card-friend",
+      "evidence": {
+        "sceneId": "volume-01-scene-08",
+        "turnId": "volume-01-scene-08-turn-04"
+      },
+      "adaptation": "None; use the supplied scene line",
+      "independentGrammarGenerationRequired": false
+    }
+  ],
+  "review": {
+    "path": "learning_center/lessons_v2/week_01_review.md",
+    "hardWaitRequired": false,
+    "returns": [
+      {
+        "id": "celan-w01-review-01",
+        "suggestedWhen": "Before 1B after time away from 1A",
+        "sceneIds": [
+          "volume-01-scene-01"
+        ]
+      },
+      {
+        "id": "celan-w01-review-02",
+        "suggestedWhen": "At a later visit after 1C",
+        "itemIds": [
+          "celan-w01-review-02-01",
+          "celan-w01-review-02-02",
+          "celan-w01-review-02-03",
+          "celan-w01-review-02-04"
+        ],
+        "transferEvidence": {
+          "sceneId": "volume-01-scene-03",
+          "turnId": "volume-01-scene-03-turn-05"
+        },
+        "sceneIds": [
+          "volume-01-scene-03",
+          "volume-01-scene-08",
+          "volume-01-scene-09",
+          "volume-01-scene-01"
+        ]
+      }
+    ]
+  },
+  "check": {
+    "id": "celan-w01-check",
+    "path": "learning_center/lessons_v2/week_01_check.md",
+    "items": [
+      {
+        "id": "celan-w01-check-01",
+        "prompt": "Who asks for a name first?",
+        "skillIds": [
+          "celan-skill-speaker-reference"
+        ],
+        "stimulus": {
+          "sceneId": "volume-01-scene-01",
+          "play": "full",
+          "transcriptInitiallyVisible": false
+        },
+        "accepted": {
+          "type": "person",
+          "values": [
+            "Toren"
+          ]
+        },
+        "answerEvidence": [
+          {
+            "sceneId": "volume-01-scene-01",
+            "turnId": "volume-01-scene-01-turn-01"
+          },
+          {
+            "sceneId": "volume-01-scene-01",
+            "turnId": "volume-01-scene-01-turn-03"
+          }
+        ],
+        "detailsPath": "learning_center/lessons_v2/week_01_check.md",
+        "feedbackTiming": "after-all-six-submitted",
+        "spokenAssessment": "self-checked or unassessed unless a capable human assessor is available"
+      },
+      {
+        "id": "celan-w01-check-02",
+        "prompt": "Which written word is pronounced ee?",
+        "skillIds": [
+          "celan-skill-i-sound"
+        ],
+        "stimulus": {
+          "sceneId": "volume-01-scene-01",
+          "turnId": "volume-01-scene-01-turn-02",
+          "play": "none",
+          "showCelan": true,
+          "showEnglish": false
+        },
+        "accepted": {
+          "type": "whole-token",
+          "values": [
+            "I"
+          ]
+        },
+        "assessmentBasis": "Written sound-to-spelling recognition; spoken production needs separate observation",
+        "answerEvidence": [
+          {
+            "sceneId": "volume-01-scene-01",
+            "turnId": "volume-01-scene-01-turn-02"
+          }
+        ],
+        "detailsPath": "learning_center/lessons_v2/week_01_check.md",
+        "feedbackTiming": "after-all-six-submitted",
+        "spokenAssessment": "self-checked or unassessed unless a capable human assessor is available"
+      },
+      {
+        "id": "celan-w01-check-03",
+        "prompt": "This is Nara’s turn. Which word names the action, and who does it?",
+        "skillIds": [
+          "celan-skill-action-before-person",
+          "celan-skill-speaker-reference"
+        ],
+        "stimulus": {
+          "sceneId": "volume-01-scene-09",
+          "turnId": "volume-01-scene-09-turn-02",
+          "play": "none",
+          "showCelan": true,
+          "showEnglish": false,
+          "speakerContext": "Nara"
+        },
+        "accepted": {
+          "type": "two-part",
+          "action": "Keldoraen",
+          "person": "Nara",
+          "pronoun": "I",
+          "allRequiredForItemCredit": true
+        },
+        "answerEvidence": [
+          {
+            "sceneId": "volume-01-scene-09",
+            "turnId": "volume-01-scene-09-turn-02"
+          }
+        ],
+        "detailsPath": "learning_center/lessons_v2/week_01_check.md",
+        "feedbackTiming": "after-all-six-submitted",
+        "spokenAssessment": "self-checked or unassessed unless a capable human assessor is available"
+      },
+      {
+        "id": "celan-w01-check-04",
+        "prompt": "Which opening marks Toren’s instruction: Va or Ra?",
+        "skillIds": [
+          "celan-skill-va-instruction"
+        ],
+        "stimulus": {
+          "sceneId": "volume-01-scene-09",
+          "play": "full",
+          "transcriptInitiallyVisible": false
+        },
+        "accepted": {
+          "type": "whole-token",
+          "values": [
+            "Va"
+          ]
+        },
+        "answerEvidence": [
+          {
+            "sceneId": "volume-01-scene-09",
+            "turnId": "volume-01-scene-09-turn-01"
+          }
+        ],
+        "detailsPath": "learning_center/lessons_v2/week_01_check.md",
+        "feedbackTiming": "after-all-six-submitted",
+        "spokenAssessment": "self-checked or unassessed unless a capable human assessor is available"
+      },
+      {
+        "id": "celan-w01-check-05",
+        "prompt": "Answer in Celan with Toren’s one-word answer.",
+        "skillIds": [
+          "celan-skill-situated-reply"
+        ],
+        "stimulus": {
+          "sceneId": "volume-01-scene-08",
+          "turnId": "volume-01-scene-08-turn-01",
+          "play": "turn-only",
+          "stopBeforeNextTurn": true,
+          "transcriptInitiallyVisible": false
+        },
+        "accepted": {
+          "type": "fixed-reply",
+          "values": [
+            "Ser."
+          ],
+          "ignoreCaseAndTerminalPunctuation": true
+        },
+        "choiceSupport": {
+          "values": [
+            "Ser.",
+            "Lia'ser."
+          ],
+          "countsAs": "supported-recognition"
+        },
+        "answerEvidence": [
+          {
+            "sceneId": "volume-01-scene-08",
+            "turnId": "volume-01-scene-08-turn-02"
+          }
+        ],
+        "detailsPath": "learning_center/lessons_v2/week_01_check.md",
+        "feedbackTiming": "after-all-six-submitted",
+        "spokenAssessment": "self-checked or unassessed unless a capable human assessor is available"
+      },
+      {
+        "id": "celan-w01-check-06",
+        "prompt": "Toren asks your name. Give your name in the pattern you learned, then greet Toren.",
+        "skillIds": [
+          "celan-skill-name-response"
+        ],
+        "stimulus": {
+          "sceneId": "volume-01-scene-01",
+          "turnId": "volume-01-scene-01-turn-01",
+          "play": "turn-only",
+          "stopBeforeNextTurn": true,
+          "transcriptInitiallyVisible": false
+        },
+        "accepted": {
+          "type": "personal-name-frame",
+          "template": "Aen I kelrin-ian: [learner name]. Zhilva, Toren.",
+          "anyPersonalName": true,
+          "requiredFixedWordsInOrder": [
+            "Aen",
+            "I",
+            "kelrin-ian",
+            "Zhilva",
+            "Toren"
+          ],
+          "ignore": [
+            "case",
+            "repeated-whitespace",
+            "optional-colon-comma-full-stops",
+            "ordinary-versus-typographic-hyphen"
+          ],
+          "doNotIgnore": [
+            "fixed-word-substitution",
+            "missing-greeting",
+            "wrong-fixed-word-order"
+          ],
+          "parserStatus": "Editorial acceptance policy; no automated parser implemented"
+        },
+        "patternRevealCountsAs": "supported-construction",
+        "answerEvidence": [
+          {
+            "sceneId": "volume-01-scene-01",
+            "turnId": "volume-01-scene-01-turn-02"
+          },
+          {
+            "sceneId": "volume-01-scene-01",
+            "turnId": "volume-01-scene-01-turn-04"
+          }
+        ],
+        "detailsPath": "learning_center/lessons_v2/week_01_check.md",
+        "feedbackTiming": "after-all-six-submitted",
+        "spokenAssessment": "self-checked or unassessed unless a capable human assessor is available"
+      }
+    ],
+    "provisionalPilotThreshold": {
+      "correct": 5,
+      "of": 6,
+      "requiredItemId": "celan-w01-check-06",
+      "validationStatus": "unvalidated; not a product gate"
+    },
+    "hardWeekLock": false,
+    "retainFirstAttemptAndRepairSeparately": true,
+    "privateSpeechAutomaticallyScored": false,
+    "skippedOrUnassessedMeans": "incomplete; no invented score"
+  },
+  "hostScriptPath": "learning_center/narrated_lessons/week_01_orientation_and_closing_script.md",
+  "weeklyEncounterStatus": "Fresh-situation playable encounter remains a proposal; the closing experience uses only attested existing scenes",
+  "pendingBeforeRelease": [
+    "Owner/editorial review of new content and vocabulary selection",
+    "Record Nicola guide segments",
+    "Listen-check guide pronunciation, character performances, replay cuts, and course transitions",
+    "Import owner-approved host art and obtain final UI reference for visual implementation",
+    "Assemble the Week 1 experience in the existing app",
+    "Pilot timing, feedback, accessibility, and retention with true beginners"
+  ],
+  "closingExperience": {
+    "id": "celan-w01-closing-experience-prototype",
+    "path": "learning_center/lessons_v2/week_01_closing_experience.md",
+    "status": "Authored interaction prototype; game format and new Celan dialogue remain unapproved",
+    "sourceSceneIds": [
+      "volume-01-scene-01",
+      "volume-01-scene-09",
+      "volume-01-scene-08"
+    ]
+  },
+  "experienceMapPath": "learning_center/lessons_v2/week_01_experience_map.md"
+}

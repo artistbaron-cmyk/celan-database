@@ -2,6 +2,8 @@
 
 **Course rebuild · 15 November 2026**
 
+> **Product and experience decisions through 16 November 2026:** See the [course source document](12_WEEK_COURSE_SOURCE_DOCUMENT.md). This file remains the curriculum map for the 12-week teaching sequence and 36 lessons.
+
 ## The course in one sentence
 
 Over twelve weeks, a beginner learns to understand and use Celan by hearing people mean something, discovering the language move that makes it possible, practicing that move, and learning why Celan sometimes chooses a different shape from English.

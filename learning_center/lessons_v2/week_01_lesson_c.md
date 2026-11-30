@@ -4,6 +4,8 @@
 
 **Time:** about 20–25 minutes. **Audio:** [Volume 1, scene 8](../../audio/conversations/volume_01/scene_08_take_01.mp3). **Written source:** [A first word](../everyday_conversations_volume_01.md#8-a-first-word). **Guide:** [Questions §5.1](../../docs/CELAN_MASTER_GRAMMAR_GUIDE.md#51-ask-with-ra), [the basic clause §3](../../docs/CELAN_MASTER_GRAMMAR_GUIDE.md#3-the-basic-clause), and [possession §8](../../docs/CELAN_MASTER_GRAMMAR_GUIDE.md#8-possession-and-relationship).
 
+**Production companion:** [authored 1C guide script](../narrated_lessons/week_01_lesson_c_script.md), [weekly vocabulary](week_01_vocabulary.md), [delayed review](week_01_review.md), and [weekly check](week_01_check.md). The duration includes learner responses and replay; it remains an estimate for beginner testing.
+
 ## Enter the scene
 
 Nara points to a word on the slate. Toren's answer becomes personal. Play the full scene once. Before reading, decide whether Toren is giving only a dictionary answer or also saying something about their relationship.
