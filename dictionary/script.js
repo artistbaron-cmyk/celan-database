@@ -103,6 +103,7 @@ const appHeadwords = new Map();
 const audioCatalog = window.CELAN_AUDIO_CATALOG || {headwords: {}, variants: {}, phrases: {}};
 const audioBase = (window.CELAN_AUDIO_BASE || "../audio").replace(/\/+$/, "");
 let audioPlayer = null;
+let activeAudioSource = null;
 let activeAudioButton = null;
 
 function audioButton(clip, label, compact = false) {
@@ -138,7 +139,12 @@ function playAudioButton(button) {
   button.classList.add("is-playing");
   button.textContent = "❚❚";
   button.setAttribute("aria-label", "Pause audio");
-  audioPlayer.src = `${audioBase}/${button.dataset.audioPath}`;
+  const nextSource = `${audioBase}/${button.dataset.audioPath}`;
+  if (activeAudioSource === nextSource) audioPlayer.currentTime = 0;
+  else {
+    audioPlayer.src = nextSource;
+    activeAudioSource = nextSource;
+  }
   audioPlayer.play().catch(() => {
     if (activeAudioButton === button) {
       resetAudioButton();
@@ -223,6 +229,8 @@ const els = {
   entryBack: document.getElementById("entryBack"),
   entryForward: document.getElementById("entryForward"),
   entryHistoryStatus: document.getElementById("entryHistoryStatus"),
+  dictionaryDetailPanel: document.getElementById("dictionaryDetailPanel"),
+  mobileResultsBack: document.getElementById("mobileResultsBack"),
   detailView: document.getElementById("detailView")
 };
 const entryEmptyMarkup = els.emptyState.innerHTML;
@@ -2371,8 +2379,10 @@ function renderList(appendFrom = 0) {
     if (types.length) btn.appendChild(typeRow);
     btn.onclick = () => {
       navigateEntry({ kind: "word", value: group.id }, () => {
+        const listScroll = els.resultList.scrollTop;
         state.selectedId = group.id;
         renderList();
+        els.resultList.scrollTop = listScroll;
         renderDetail(group);
       });
     };
@@ -2847,7 +2857,9 @@ function restoreEntry(snapshot) {
     els.emptyState.classList.add("hidden");
     els.detailView.classList.remove("hidden");
     els.detailView.innerHTML = `<h2>${escapeMarkup(target.value)}</h2><p>Root or morpheme</p><p>${escapeMarkup(root?.meaning || 'No standalone word entry is recorded for this root.')}</p>`;
+    showMobileDictionaryDetail();
   } else {
+    els.dictionaryView.classList.remove("mobile-detail-open");
     els.detailView.classList.add("hidden");
     els.emptyState.classList.remove("hidden");
     if (target) els.emptyState.textContent = "This word could not be found. Search the dictionary to continue.";
@@ -2857,6 +2869,17 @@ function restoreEntry(snapshot) {
   updateEntryNavigation();
   window.scrollTo?.(snapshot.scrollX || 0, snapshot.scrollY || 0);
 }
+
+function showMobileDictionaryDetail() {
+  if (!window.matchMedia?.("(max-width: 950px)")?.matches) return;
+  els.dictionaryView.classList.add("mobile-detail-open");
+  els.dictionaryDetailPanel.scrollIntoView?.({ block: "start" });
+}
+
+els.mobileResultsBack?.addEventListener("click", () => {
+  els.dictionaryView.classList.remove("mobile-detail-open");
+  els.dictionaryView.scrollIntoView?.({ block: "start" });
+});
 
 function entryFromHash() {
   const match = /^#(word|root)=(.*)$/.exec(window.location.hash);
@@ -2933,6 +2956,7 @@ function openWordFamily(rootTerm) {
     els.emptyState.classList.add("hidden");
     els.detailView.classList.remove("hidden");
     els.detailView.innerHTML = `<h2>${escapeMarkup(rootTerm)}</h2><p>Root or morpheme</p><p>${escapeMarkup(root?.meaning || 'No standalone word entry is recorded for this root.')}</p>`;
+    showMobileDictionaryDetail();
   }
 }
 
@@ -3148,6 +3172,7 @@ function renderDetail(group) {
     });
   });
   attachAudioButtons(els.detailView);
+  showMobileDictionaryDetail();
 }
 
 async function init() {

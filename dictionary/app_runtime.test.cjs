@@ -66,6 +66,13 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
    api.renderDetail(group);
    assert.match(elements.get('detailView').innerHTML,/class="sentence-example"/);
  }
+ narrowScreen=true;
+ api.renderDetail(api.findBestLexiconMatch('Dren'));
+ assert.equal(elements.get('dictionaryView').classList.contains('mobile-detail-open'),true,'a mobile selection opens the word directly');
+ assert.ok(elements.get('dictionaryDetailPanel').scrolls,'the selected word comes into view');
+ elements.get('mobileResultsBack').emit('click');
+ assert.equal(elements.get('dictionaryView').classList.contains('mobile-detail-open'),false,'the mobile back control restores results');
+ narrowScreen=false;
  for(const id of ['GR-DQL1-0001','GR-DQL1-0002','GR-DQL1-0003']){
    const rule=api.state.grammarRules.find(rule=>rule.id===id);
    assert.ok(rule,'new grammar must load: '+id);

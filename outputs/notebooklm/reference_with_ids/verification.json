@@ -1,0 +1,77 @@
+{
+  "snapshot_date": "2026-12-03",
+  "counts": {
+    "headwords": 1499,
+    "visible_senses": 1571,
+    "current_example_placements": 9273,
+    "historical_example_placements_excluded": 5,
+    "optional_variants": 210,
+    "grammar_records": 61,
+    "canon_expressions": 107,
+    "provisional_expressions_excluded": 1,
+    "conversations": 70,
+    "conversation_turns": 360
+  },
+  "validation": "Passed coverage assertions",
+  "inputs": {
+    "dictionary_entries.csv": "153acd3586e48cba602ce1f97a4f390fc8b0380d17f1a42b576181018d0318dd",
+    "dictionary_senses.csv": "32066a9e68d4a4418869eb0c605bb8845b1198f4fc2ec7fcf93c7e2cc46e9254",
+    "dictionary_examples.csv": "19751a788184bbfdd6da7a2d2f2e68f039c7b27754b0743c834e8274bdb71873",
+    "dictionary_families.json": "2cdc039b7dba50abf69b73473a906b224d8af04d2bf1cf82f2dd732b40fe66e3",
+    "grammar_guide.csv": "0af5a3c1530ba689d7ac1e0ebb2b26f94fbde938b850c1077c050dccec14e815",
+    "expressions_app.json": "26a94ab5cb4d59b8060cb90d74919cb405409cd02e324d19d43c75c599fcf7ca",
+    "conversations.js": "fbedb2e4872fefd3c8c4e90e30a4e2a81a5b1cc00a514dc39a3bec385d9ceed2"
+  },
+  "outputs": {
+    "00_Source_Guide.md": {
+      "bytes": 2016,
+      "words": 274,
+      "sha256": "538750773a3572dbaef5dd17bb700d28d402101f766667c9161cd57a5bec67e0"
+    },
+    "01_Grammar_and_Pronunciation.md": {
+      "bytes": 69204,
+      "words": 10364,
+      "sha256": "fbe92fdb11a033b09657fbb8a2179f3b74171e132c62abe0788ba8bb049b4343"
+    },
+    "02_Dictionary_01.md": {
+      "bytes": 518107,
+      "words": 67814,
+      "sha256": "5f3ea881192007185d6ecce928c92925c04b72ee0b9a79456f2d03378583d34c"
+    },
+    "03_Dictionary_02.md": {
+      "bytes": 403850,
+      "words": 52745,
+      "sha256": "30e1fcd22afa70f51c4e7c53a4b990cd7139a95d273b44195c9bb4d550d64d4a"
+    },
+    "04_Dictionary_03.md": {
+      "bytes": 327595,
+      "words": 41270,
+      "sha256": "70c220972ff4a427f76ebd07fb537177e6a474c6b606a7f90d83ce409d6c5447"
+    },
+    "05_Dictionary_04.md": {
+      "bytes": 440006,
+      "words": 57602,
+      "sha256": "c1da3b3a5bc6437b5813267fe523139f8ad2048213ebf3b32a32fa4001c3a427"
+    },
+    "06_Dictionary_05.md": {
+      "bytes": 357610,
+      "words": 46076,
+      "sha256": "43579a901a512d3dc7941390464e1236466e66116fac0079bb19b0f1cf3aebc1"
+    },
+    "07_Dictionary_06.md": {
+      "bytes": 330984,
+      "words": 41276,
+      "sha256": "221225b0b7a31757b24afe24deb7502075cddcbb9bb735fb168a8bb60bf58aed"
+    },
+    "08_Expressions_and_Usage.md": {
+      "bytes": 52115,
+      "words": 5983,
+      "sha256": "dea772e08055258d53ac4313d76d5950cdc900de3dbbc24cbc2141ada119770c"
+    },
+    "09_Conversations.md": {
+      "bytes": 49765,
+      "words": 8422,
+      "sha256": "bff1cea3c7b8e116e8533f63cf53549effc259d646cbcfdf03c9f46f83873b10"
+    }
+  }
+}

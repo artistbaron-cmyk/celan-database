@@ -168,3 +168,27 @@ html[data-theme="light"] .word-type--measure, html[data-theme="light"] .word-typ
   .view-switcher { gap: 3px; }
   .example-list { grid-template-columns: 1fr; }
 }
+
+.mobile-results-back { display: none; }
+@media (max-width: 950px) {
+  #dictionaryView.mobile-detail-open > .controls,
+  #dictionaryView.mobile-detail-open > .search-help,
+  #dictionaryView.mobile-detail-open > .az-bar,
+  #dictionaryView.mobile-detail-open .list-panel { display: none; }
+  #dictionaryView.mobile-detail-open .layout { display: block; }
+  #dictionaryView.mobile-detail-open .detail-panel { min-height: 0; }
+  #dictionaryView.mobile-detail-open .mobile-results-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0 0 16px;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--blue);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #dictionaryView .mobile-results-back:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+}

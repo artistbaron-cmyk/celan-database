@@ -6,7 +6,7 @@
   <title>Ohnosha Celan Dictionary</title>
   <link rel="stylesheet" href="https://use.typekit.net/ypy4ifv.css" />
   <link rel="stylesheet" href="./styles.css?v=20261115-conversations" />
-  <link rel="stylesheet" href="./themes.css?v=20261016-list-spacing" />
+  <link rel="stylesheet" href="./themes.css?v=20261206-mobile-entry" />
   <link rel="stylesheet" href="./conversations.css?v=20261115-mobile-reader" />
   <link rel="stylesheet" href="./practice.css?v=20261115-mobile-reader" />
 </head>
@@ -57,7 +57,8 @@
           <button id="loadMoreResults" class="load-more-results" type="button" hidden>Load more</button>
         </aside>
 
-        <section class="panel detail-panel">
+        <section id="dictionaryDetailPanel" class="panel detail-panel">
+          <button id="mobileResultsBack" class="mobile-results-back" type="button">← Back to results</button>
           <nav class="entry-navigation" aria-label="Word history">
             <button id="entryBack" type="button" disabled>← Back</button>
             <button id="entryForward" type="button" disabled>Forward →</button>
@@ -233,7 +234,7 @@
   <script src="./app_data/audio_catalog.js?v=20261115-expression-retakes"></script>
   <script src="./app_data/phrase_builder_content.js"></script>
   <script src="./app_data/conversations.js?v=20261115-ten-per-category"></script>
-  <script src="./script.js?v=20261115-meaning-lesson"></script>
+  <script src="./script.js?v=20261206-mobile-entry"></script>
   <script src="./conversations.js?v=20261115-mobile-reader"></script>
 </body>
 </html>
