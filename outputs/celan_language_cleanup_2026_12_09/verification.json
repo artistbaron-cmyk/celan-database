@@ -1,0 +1,20 @@
+{
+  "dictionary_entries.csv": "1499 records retained; id, headword, pronunciation, source_entry_ids unchanged",
+  "dictionary_senses.csv": "1662 records retained; headword_id, sense_id, word_type, visible unchanged",
+  "dictionary_examples.csv": "9278 records retained; headword_id, entry_id, celan_text, translation, sense_id unchanged",
+  "meanings": "Only Vrak dialect classification removed; lexical definition retained. Other senses unchanged.",
+  "current_content_scan": "No retired names in 94 current text files, including app offline bundle and both current Markdown folders.",
+  "notebooklm": "All ten ZIP sources match current Markdown and contain no retired names.",
+  "counts": {
+    "headwords": 1499,
+    "visible_senses": 1571,
+    "current_example_placements": 9273,
+    "historical_example_placements_excluded": 5,
+    "optional_variants": 210,
+    "grammar_records": 61,
+    "canon_expressions": 107,
+    "provisional_expressions_excluded": 1,
+    "conversations": 70,
+    "conversation_turns": 360
+  }
+}

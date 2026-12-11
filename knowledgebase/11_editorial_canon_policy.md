@@ -16,13 +16,15 @@ Technical consistency fixes may align search, exports, and supporting files with
 
 Preserve the source record, but do not allow known AI artifacts, outdated names, or corrected spellings to keep reproducing as current canon.
 
-## Arvan and Trerran — Regional Dialects of Celan
+## One Shared Language — National Expression Within Celan
 
-Status: Approved by the creator, 2026-10-30.
+Status: Approved by the creator, 2026-12-09. Supersedes the 2026-10-30 regional-dialect decision.
 
-Celan is the shared language of Ohnosha. Arvan names its northern regional dialect, especially associated with Nivveil and Valkeldor; Trerran names its southern regional dialect, especially associated with Zarithan and Jasara. Speakers share Celan’s core grammar and can generally understand one another. Regional pronunciation, rhythm, expressions, and some vocabulary may differ.
+Celan is the shared language of Ohnosha. The former named dialect framework is retired entirely from current lore, language descriptions, teaching materials, and exports. Do not revive it as separate languages, regional dialects, historical lore, or replacement named varieties. National pronunciation choices, rhythm, imagery, expressions, and usage may be described directly within Celan where established; this does not create separate linguistic identities or new pronunciation rules.
 
-Arvan and Trerran are not separate languages in current canon. National cultural voice describes a community's expressive preferences and remains distinct from dialect. The exact pronunciation differences are not established by this decision. Older source wording that calls Arvan and Trerran languages remains preserved as source history, with this decision governing current use.
+Existing vocabulary, spellings, and meanings remain. Thaar is an accepted alternate spelling of Thar; Vrak is an unsegmented Celan primitive meaning gone, missing, depleted, or contextually dry. Neither requires a dialect label. Former dialect-origin and familiarity classifications are removed from current presentation. Retell the relevant national material in terms of Celan and each nation's established cultural practices.
+
+Pre-change wording is preserved only as project source history in `dictionary/source_history/language_framework_before_2026_12_09/` and original source witnesses. It is superseded evidence, not an in-world language history or a source for new lore. NotebookLM and other current-canon exports must exclude that archival framework.
 
 When a conflict exists between an older source form and a human-approved editorial decision, the database should use the approved editorial decision as the current working canon while keeping the older source traceable through notes, source references, or potential tension records.
 
@@ -853,7 +855,7 @@ Status: Approved and applied locally.
 
 All seventeen previously pending derivations are settled by the user's explicit confirmations, recorded in `outputs/dictionary_review/integration/confirmed_derivations.json`. These decisions concern the listed words' internal histories and do not automatically promote all components to productive roots or universal suffix rules. The approved historical spellings Zhivor and Theren remain primary.
 
-Serilin specifically and primarily means sister / female sibling in everyday Celan. Its Ser + -il + -in history does not broaden its dictionary meaning to generic kin or sibling. Em is unrelated to Emil; the cognition verb Varin is unrelated to the marine component in Jekvarin. Vrak is an unsegmented Trerran dialect primitive. Evan does not create a productive e- prefix, Shena does not create universal noun-forming -a, and Shenakar's historical akar is not promoted to a productive root.
+Serilin specifically and primarily means sister / female sibling in everyday Celan. Its Ser + -il + -in history does not broaden its dictionary meaning to generic kin or sibling. Em is unrelated to Emil; the cognition verb Varin is unrelated to the marine component in Jekvarin. Vrak is an unsegmented Celan primitive. Evan does not create a productive e- prefix, Shena does not create universal noun-forming -a, and Shenakar's historical akar is not promoted to a productive root.
 
 The detailed Vorkaral derivation is Vor + Kar + nominal agent -al; retain the separate continuous verbal -al. Varral uses agent/practitioner -ral while independent Ral retains its caretaker/watcher sense. The two functions of -il are recorded in Shalil and Serilin, and the shared soft-flow -rel in Velkrel and Khumrel, without unrestricted new derivative creation.
 

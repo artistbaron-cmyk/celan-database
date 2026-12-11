@@ -391,238 +391,134 @@
 ### CC-V3-0006: Language Use Overview
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Overview
-- Page number: 17
-- Culture or context: National language use
+- Current section: Language Use Across the Nations of Ohnosha > Language Use Overview
+- Culture or context: National expression within Celan
 - Canon status: Canon
-- Original wording: Celan is the dominant language across Ohnosha, serving as the universal tongue for communication, trade, and diplomacy. However, regional languages like Arvan and Trerran persist in more remote or culturally distinct areas, reflecting the unique landscapes and traditions of their speakers.
-- Related entry IDs: 
-- Relationship type: 
-- Potential tension ID: 
+- Current wording: Celan is the shared language across Ohnosha, used in everyday life, communication, trade, and diplomacy. Nations retain their established cultural voices within Celan.
 - Review status: Approved
-- Review reason: 
-- Notes: Current canon (2026-10-30): Arvan and Trerran are regional dialects of Celan, not separate languages. Original wording retained as source history.
+- Review reason:
+- Notes: Creator-approved editorial retelling, 2026-12-09. Supersedes the former language classification; exact earlier wording remains in the pre-change source-history archive.
 
 ### CC-V3-0007: Verdalris
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Language Familiarity by Nation
-- Page number: 18
-- Culture or context: Language familiarity by nation
+- Current section: Language Use Across the Nations of Ohnosha > Verdalris
+- Culture or context: National expression within Celan
 - Canon status: Canon
-- Original wording:
-
-  Nation: Verdalris
-  Primary Language: Celan
-  Familiarity with Arvan: Low to Moderate
-  Familiarity with Trerran: Low
-  Notes: Celan used with nature and balance metaphors.
-- Related entry IDs: 
-- Relationship type: 
-- Potential tension ID: 
+- Current wording: Verdalris uses Celan with nature and balance metaphors.
 - Review status: Approved
-- Review reason: 
-- Notes: Current canon (2026-10-30): Arvan and Trerran are regional dialects of Celan, not separate languages. Original wording retained as source history.
+- Review reason:
+- Notes: Creator-approved editorial retelling, 2026-12-09. Supersedes the former language classification; exact earlier wording remains in the pre-change source-history archive.
 
 ### CC-V3-0008: Mechuma
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Language Familiarity by Nation
-- Page number: 18
-- Culture or context: Language familiarity by nation
+- Current section: Language Use Across the Nations of Ohnosha > Mechuma
+- Culture or context: National expression within Celan
 - Canon status: Canon
-- Original wording:
-
-  Nation: Mechuma
-  Primary Language: Celan
-  Familiarity with Arvan: Low
-  Familiarity with Trerran: Moderate
-  Notes: Appreciates Trerran's efficiency for trade and engineering.
-- Related entry IDs: 
-- Relationship type: 
-- Potential tension ID: 
+- Current wording: Mechuma uses Celan for everyday life, trade, and engineering, valuing practical and precise expression.
 - Review status: Approved
-- Review reason: 
-- Notes: Current canon (2026-10-30): Arvan and Trerran are regional dialects of Celan, not separate languages. Original wording retained as source history.
+- Review reason:
+- Notes: Creator-approved editorial retelling, 2026-12-09. Supersedes the former language classification; exact earlier wording remains in the pre-change source-history archive.
 
 ### CC-V3-0009: Pelagae
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Language Familiarity by Nation
-- Page number: 18
-- Culture or context: Language familiarity by nation
+- Current section: Language Use Across the Nations of Ohnosha > Pelagae
+- Culture or context: National expression within Celan
 - Canon status: Canon
-- Original wording:
-
-  Nation: Pelagae
-  Primary Language: Celan
-  Familiarity with Arvan: Moderate
-  Familiarity with Trerran: Low
-  Notes: Celan is fluid and poetic, reflecting oceanic life.
-- Related entry IDs: 
-- Relationship type: 
-- Potential tension ID: 
+- Current wording: Pelagaean Celan expression is fluid and poetic, reflecting oceanic life.
 - Review status: Approved
-- Review reason: 
-- Notes: Current canon (2026-10-30): Arvan and Trerran are regional dialects of Celan, not separate languages. Original wording retained as source history.
+- Review reason:
+- Notes: Creator-approved editorial retelling, 2026-12-09. Supersedes the former language classification; exact earlier wording remains in the pre-change source-history archive.
 
 ### CC-V3-0010: Nivveil
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Language Familiarity by Nation
-- Page number: 18
-- Culture or context: Language familiarity by nation
+- Current section: Language Use Across the Nations of Ohnosha > Nivveil
+- Culture or context: National expression within Celan
 - Canon status: Canon
-- Original wording:
-
-  Nation: Nivveil
-  Primary Language: Arvan
-  Familiarity with Arvan: High
-  Familiarity with Trerran: Very Low
-  Notes: Arvan is native, used daily and in rituals; Celan also spoken.
-- Related entry IDs: 
-- Relationship type: 
-- Potential tension ID: 
+- Current wording: Nivveil uses Celan in everyday life, rituals, and communication with other nations.
 - Review status: Approved
-- Review reason: 
-- Notes: Current canon (2026-10-30): Arvan and Trerran are regional dialects of Celan, not separate languages. Original wording retained as source history.
+- Review reason:
+- Notes: Creator-approved editorial retelling, 2026-12-09. Supersedes the former language classification; exact earlier wording remains in the pre-change source-history archive.
 
 ### CC-V3-0011: Valkeldor
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Language Familiarity by Nation
-- Page number: 18
-- Culture or context: Language familiarity by nation
+- Current section: Language Use Across the Nations of Ohnosha > Valkeldor
+- Culture or context: National expression within Celan
 - Canon status: Canon
-- Original wording:
-
-  Nation: Valkeldor
-  Primary Language: Arvan & Celan
-  Familiarity with Arvan: High
-  Familiarity with Trerran: Low
-  Notes: Arvan for rituals and warrior oaths; Celan for practical use.
-- Related entry IDs: 
-- Relationship type: 
-- Potential tension ID: 
+- Current wording: Valkeldor uses Celan in practical life, rituals, and warrior oaths.
 - Review status: Approved
-- Review reason: 
-- Notes: Current canon (2026-10-30): Arvan and Trerran are regional dialects of Celan, not separate languages. Original wording retained as source history.
+- Review reason:
+- Notes: Creator-approved editorial retelling, 2026-12-09. Supersedes the former language classification; exact earlier wording remains in the pre-change source-history archive.
 
 ### CC-V3-0012: Zarithan
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Language Familiarity by Nation
-- Page number: 18
-- Culture or context: Language familiarity by nation
+- Current section: Language Use Across the Nations of Ohnosha > Zarithan
+- Culture or context: National expression within Celan
 - Canon status: Canon
-- Original wording:
-
-  Nation: Zarithan
-  Primary Language: Trerran
-  Familiarity with Arvan: Low
-  Familiarity with Trerran: High
-  Notes: Trerran is native, used for all life aspects; Celan for trade.
-- Related entry IDs: 
-- Relationship type: 
-- Potential tension ID: 
+- Current wording: Zarithan uses Celan in everyday life, oral traditions, survival, and trade.
 - Review status: Approved
-- Review reason: 
-- Notes: Current canon (2026-10-30): Arvan and Trerran are regional dialects of Celan, not separate languages. Original wording retained as source history.
+- Review reason:
+- Notes: Creator-approved editorial retelling, 2026-12-09. Supersedes the former language classification; exact earlier wording remains in the pre-change source-history archive.
 
 ### CC-V3-0013: Jasara
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Language Familiarity by Nation
-- Page number: 18
-- Culture or context: Language familiarity by nation
+- Current section: Language Use Across the Nations of Ohnosha > Jasara
+- Culture or context: National expression within Celan
 - Canon status: Canon
-- Original wording:
-
-  Nation: Jasara
-  Primary Language: Celan & Trerran
-  Familiarity with Arvan: Low
-  Familiarity with Trerran: High
-  Notes: Trerran used daily; Celan for broader communication.
-- Related entry IDs: 
-- Relationship type: 
-- Potential tension ID: 
+- Current wording: Jasara uses Celan in everyday life, official matters, and broader communication.
 - Review status: Approved
-- Review reason: 
-- Notes: Current canon (2026-10-30): Arvan and Trerran are regional dialects of Celan, not separate languages. Original wording retained as source history.
+- Review reason:
+- Notes: Creator-approved editorial retelling, 2026-12-09. Supersedes the former language classification; exact earlier wording remains in the pre-change source-history archive.
 
 ### CC-V3-0014: Marakor
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Language Familiarity by Nation
-- Page number: 18
-- Culture or context: Language familiarity by nation
+- Current section: Language Use Across the Nations of Ohnosha > Marakor
+- Culture or context: National expression within Celan
 - Canon status: Canon
-- Original wording:
-
-  Nation: Marakor
-  Primary Language: Celan
-  Familiarity with Arvan: Moderate
-  Familiarity with Trerran: Low
-  Notes: Celan is dominant; some northern Arvan influence.
-- Related entry IDs: 
-- Relationship type: 
-- Potential tension ID: 
+- Current wording: Marakor uses Celan in everyday life and communication with other nations.
 - Review status: Approved
-- Review reason: 
-- Notes: Current canon (2026-10-30): Arvan and Trerran are regional dialects of Celan, not separate languages. Original wording retained as source history.
+- Review reason:
+- Notes: Creator-approved editorial retelling, 2026-12-09. Supersedes the former language classification; exact earlier wording remains in the pre-change source-history archive.
 
-### CC-V3-0015: Comparison Between Celan, Arvan, and Trerran
+### CC-V3-0015: National Expression Within Celan
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Comparison Between Celan, Arvan, and Trerran
-- Page number: 18-19
-- Culture or context: Language comparison
+- Current section: Language Use Across the Nations of Ohnosha > National Expression Within Celan
+- Culture or context: National expression within Celan
 - Canon status: Canon
-- Original wording:
-
-  Feature / Celan / Arvan / Trerran
-  Primary Regions / Universal across Ohnosha / Northern mountainous regions (Nivveil, Valkeldor) / Southern desert regions (Zarithan, Jasara)
-  Phonetic Style / Clear, practical with some fluidity / Poetic, flowing, musical / Harsh, direct, guttural
-  Common Uses / Daily communication, trade, diplomacy / Rituals, oaths, philosophical discussions / Day-to-day survival, oral traditions
-  Cultural Themes / Clarity, practicality, balance / Mysticism, nature connection, survival / Resilience, resourcefulness, practicality
-  Typical Phrases / Practical and metaphorical / Poetic and spiritually infused / Minimalist and action-focused
-  Language Quality / Straightforward and efficient / Mystical and lyrical / Tough and direct
-- Related entry IDs: 
-- Relationship type: 
-- Potential tension ID: 
+- Current wording: The nations share Celan. Their cultural voices may emphasize different imagery, rhythms, registers, and expressive preferences; these do not establish named dialects, separate grammars, or automatic pronunciation rules.
 - Review status: Approved
-- Review reason: 
-- Notes: Current canon (2026-10-30): Arvan and Trerran are regional dialects of Celan, not separate languages. Original wording retained as source history.
+- Review reason:
+- Notes: Creator-approved editorial retelling, 2026-12-09. Supersedes the former language classification; exact earlier wording remains in the pre-change source-history archive.
 
-### CC-V3-0016: Arvan: The Language of the North
+### CC-V3-0016: Celan in Northern National Traditions
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Arvan: The Language of the North
-- Page number: 19
-- Culture or context: Regional language
+- Current section: Language Use Across the Nations of Ohnosha > Celan in Northern National Traditions
+- Culture or context: National expression within Celan
 - Canon status: Canon
-- Original wording: Overview: Arvan is primarily spoken in the northern and mountainous regions of Ohnosha. The language is poetic and mystically infused, with phrases that emphasize the harsh but awe-inspiring landscapes of the cold north, as well as the people's deep connection to nature and cosmic forces.
-- Related entry IDs: 
-- Relationship type: 
-- Potential tension ID: 
+- Current wording: Nivveil and Valkeldor use Celan in their distinct traditions. Describe each nation through its established practices, including Nivveilian ritual life and Valkeldorian warrior oaths, rather than a shared named dialect.
 - Review status: Approved
-- Review reason: 
-- Notes: Current canon (2026-10-30): Arvan and Trerran are regional dialects of Celan, not separate languages. Original wording retained as source history.
+- Review reason:
+- Notes: Creator-approved editorial retelling, 2026-12-09. Supersedes the former language classification; exact earlier wording remains in the pre-change source-history archive.
 
-### CC-V3-0017: Trerran: The Language of the South
+### CC-V3-0017: Celan in Desert National Traditions
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Trerran: The Language of the South
-- Page number: 20
-- Culture or context: Regional language
+- Current section: Language Use Across the Nations of Ohnosha > Celan in Desert National Traditions
+- Culture or context: National expression within Celan
 - Canon status: Canon
-- Original wording: Overview: Trerran is spoken in the southern desert regions of Ohnosha. It is a harsh, direct language with clipped consonants and a focus on practicality and survival in the barren, often unforgiving landscapes.
-- Related entry IDs: 
-- Relationship type: 
-- Potential tension ID: 
+- Current wording: Zarithan and Jasara use Celan in their distinct traditions. Zarithan expression draws on survival and oral storytelling; Jasaran expression draws on water stewardship and inherited cycles. These cultural descriptions do not create a separate named dialect.
 - Review status: Approved
-- Review reason: 
-- Notes: Current canon (2026-10-30): Arvan and Trerran are regional dialects of Celan, not separate languages. Original wording retained as source history.
+- Review reason:
+- Notes: Creator-approved editorial retelling, 2026-12-09. Supersedes the former language classification; exact earlier wording remains in the pre-change source-history archive.
 
 ### CC-V3-0018: Updated Regional Summary Table
 

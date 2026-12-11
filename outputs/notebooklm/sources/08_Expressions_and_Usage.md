@@ -1,6 +1,6 @@
 # Celan Expressions and Usage
 
-Snapshot: 2026-12-03. Source: current Celan Dictionary App content.
+Snapshot: 2026-12-09. Source: current Celan Dictionary App content.
 
 Recorded expressions, idioms, interjections, register, literal meaning, and cultural usage.
 

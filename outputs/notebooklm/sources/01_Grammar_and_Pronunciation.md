@@ -1,6 +1,6 @@
 # Celan Grammar and Pronunciation
 
-Snapshot: 2026-12-03. Source: current Celan Dictionary App content.
+Snapshot: 2026-12-09. Source: current Celan Dictionary App content.
 
 Current lessons, rules, and companion pages. Cross-references use readable rule titles.
 

@@ -1,0 +1,70 @@
+{
+  "decision_date": "2026-12-09",
+  "changes": [
+    {
+      "file": "dictionary/app_data/dictionary_entries.csv",
+      "before_sha256": "153acd3586e48cba602ce1f97a4f390fc8b0380d17f1a42b576181018d0318dd",
+      "after_sha256": "e4c2f4c5bdea90cf684436905cf4c81fe88cab739311e0530d06d27a4b4d231d"
+    },
+    {
+      "file": "dictionary/app_data/dictionary_senses.csv",
+      "before_sha256": "32066a9e68d4a4418869eb0c605bb8845b1198f4fc2ec7fcf93c7e2cc46e9254",
+      "after_sha256": "1983518d0a33a681741bf4162cf23b03a5517353c70a80d8ff0d38661e727eab"
+    },
+    {
+      "file": "dictionary/app_data/dictionary_examples.csv",
+      "before_sha256": "19751a788184bbfdd6da7a2d2f2e68f039c7b27754b0743c834e8274bdb71873",
+      "after_sha256": "7bb1e099a12c9309a3ce0d5f7a6ede2bb86e9bcfd2ac43c69ee50a71b271f0b6"
+    },
+    {
+      "file": "dictionary/app_data/dictionary_families.json",
+      "before_sha256": "2cdc039b7dba50abf69b73473a906b224d8af04d2bf1cf82f2dd732b40fe66e3",
+      "after_sha256": "606549c0dc2a3c33c39222c9c779df528f6e99faf716975bd1030dba795953ac"
+    },
+    {
+      "file": "knowledgebase/11_editorial_canon_policy.md",
+      "before_sha256": "0d1ddef97ce7fcf2eaa25e47a86bdf1e7123f7a2e91cfd62d06b4148ca831d57",
+      "after_sha256": "d7b11cd2cb83f76adf8499805c0eb08b136ae0c460930d0160155fc742a2a905"
+    },
+    {
+      "file": "docs/celan_language_design_lineage.md",
+      "before_sha256": "ad5fc4fc04dfd1929cfef778007e7b30dd973213cc6b1d31ab937eac6d0f8e70",
+      "after_sha256": "cf938079c0e53be8e90f57533a109cba8cb6f5fa8f06382e7d90076a8e4074ef"
+    },
+    {
+      "file": "OHNOSHA_COMPREHENSIVE_WORLD_OVERVIEW.md",
+      "before_sha256": "280af2ad53828aecddfe68814fddd8b21d8b5678bfd619a378f4bcd821794164",
+      "after_sha256": "e74eea46a992d82305701031ff873e20693992be5b389d12e6e521ac3a7c83e8"
+    },
+    {
+      "file": "knowledgebase/05_culture_and_context.md",
+      "before_sha256": "8b9737de0101f93c9651fb32e17c1ae1c5eb8acc5d4692d463dae64a83faf05d",
+      "after_sha256": "00e8c5a15100eb70dfa45788dd554ea144809463d0441a7604548b11e6e9b883"
+    },
+    {
+      "file": "knowledgebase/06_phrases_and_examples.md",
+      "before_sha256": "56e13b3ba1c5af288341280db954fda552582ba107c179461a75e09382d4f2f9",
+      "after_sha256": "e91cc891e7d4d622fcd9d453971dfb96d03fc1b8984a86997fd861691e8fafe4"
+    },
+    {
+      "file": "knowledgebase/07_potential_tensions.md",
+      "before_sha256": "3b5e7c2a8ecc40d15e570361de7a2ac08797f9550fa498a441443bf23707e887",
+      "after_sha256": "abc98de5aceb012fd87f3e9a922045ee44b43075974086550624e4fab2936bb1"
+    },
+    {
+      "file": "knowledgebase/01_source_volumes.md",
+      "before_sha256": "d66ff0b3fb9860d04680a3ff4e06882d398c709c15321ce97d171deee52e3f07",
+      "after_sha256": "987fef6d28b4fcda12797d845b8d3d957d318dc895effa0bff274d082279a25a"
+    },
+    {
+      "file": "phrase_builder/phrasebank/phrasebank.csv",
+      "before_sha256": "0283d2695e7c2e31f713e79d7f47523450bc982fcba64de3ab2644873bb1f168",
+      "after_sha256": "a763ccb078a1d7f9a7c45bffd097fa82574df3bbcb53ba0b4c7d72fb07b28557"
+    },
+    {
+      "file": "outputs/notebooklm/build_pack.py",
+      "before_sha256": "e317e1369d395e27c83d8dcee135f986504dd1d9179f3885ba062ec24090f57e",
+      "after_sha256": "e6e0a1b8a23755a26239d1195ad1d53743487c5d97b20230a85843143de79877"
+    }
+  ]
+}

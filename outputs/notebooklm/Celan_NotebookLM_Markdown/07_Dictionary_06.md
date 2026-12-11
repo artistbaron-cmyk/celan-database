@@ -1,6 +1,6 @@
 # Celan Dictionary 6 — Vekaen to Zunesh
 
-Snapshot: 2026-12-03. Source: current Celan Dictionary App content.
+Snapshot: 2026-12-09. Source: current Celan Dictionary App content.
 
 All visible meanings are included. Examples marked related or teaching are not ordinary standalone usage. Meaning links are preserved only where recorded.
 
@@ -4508,21 +4508,17 @@ English: I exit the building through the door.
 
 **Pronunciation:** /vrahk/
 
-### Meaning 1: Gone / Missing / Depleted / Dry (Trerran dialect)
+### Meaning 1: Gone / Missing / Depleted / Dry
 
 **Word type:** Adjective
 
-**Usage:** Trerran predicate describing something gone, missing, or depleted. Dry is a contextual extension.
+**Usage:** Describes something gone, missing, or depleted. Dry is a contextual extension.
 
-**Derivation:** Trerran desert dialect word; unsegmented primitive.
-
-**Nation of origin:** Trerra
-
-**National usage:** Dialect use for severe scarcity or absence.
+**Derivation:** Unsegmented Celan primitive.
 
 ### Recorded examples
 
-**direct; sentence; meaning: Gone / Missing / Depleted / Dry (Trerran dialect) (Adjective)**
+**direct; sentence; meaning: Gone / Missing / Depleted / Dry (Adjective)**
 
 rinaen shena vrak.
 

@@ -1,5 +1,5 @@
 {
-  "snapshot_date": "2026-12-03",
+  "snapshot_date": "2026-12-09",
   "counts": {
     "headwords": 1499,
     "visible_senses": 1571,
@@ -14,71 +14,64 @@
   },
   "validation": "Passed coverage assertions",
   "inputs": {
-    "dictionary_entries.csv": "153acd3586e48cba602ce1f97a4f390fc8b0380d17f1a42b576181018d0318dd",
-    "dictionary_senses.csv": "32066a9e68d4a4418869eb0c605bb8845b1198f4fc2ec7fcf93c7e2cc46e9254",
-    "dictionary_examples.csv": "19751a788184bbfdd6da7a2d2f2e68f039c7b27754b0743c834e8274bdb71873",
-    "dictionary_families.json": "2cdc039b7dba50abf69b73473a906b224d8af04d2bf1cf82f2dd732b40fe66e3",
+    "dictionary_entries.csv": "e4c2f4c5bdea90cf684436905cf4c81fe88cab739311e0530d06d27a4b4d231d",
+    "dictionary_senses.csv": "1983518d0a33a681741bf4162cf23b03a5517353c70a80d8ff0d38661e727eab",
+    "dictionary_examples.csv": "7bb1e099a12c9309a3ce0d5f7a6ede2bb86e9bcfd2ac43c69ee50a71b271f0b6",
+    "dictionary_families.json": "606549c0dc2a3c33c39222c9c779df528f6e99faf716975bd1030dba795953ac",
     "grammar_guide.csv": "0af5a3c1530ba689d7ac1e0ebb2b26f94fbde938b850c1077c050dccec14e815",
     "expressions_app.json": "26a94ab5cb4d59b8060cb90d74919cb405409cd02e324d19d43c75c599fcf7ca",
     "conversations.js": "fbedb2e4872fefd3c8c4e90e30a4e2a81a5b1cc00a514dc39a3bec385d9ceed2"
   },
   "outputs": {
     "00_Source_Guide.md": {
-      "bytes": 2304,
-      "words": 311,
-      "sha256": "5b4ca015d220d46696ddc89fc9790ce3d983d2c0a10db7b9d5bbd3b1e136408e"
+      "bytes": 2376,
+      "words": 326,
+      "sha256": "d67cd2b17e13d3ae2882e7ca67fe0238a6eae6003890a67a331ead1fb153051d"
     },
     "01_Grammar_and_Pronunciation.md": {
       "bytes": 68292,
       "words": 10334,
-      "sha256": "f01a5245d4a346499fdf8060d870d01676167167403d72450e145b173a1d8c3a"
+      "sha256": "871658c60f437f10d09d15d118cca186368a683d450834281bfabb3f7360192a"
     },
     "02_Dictionary_01.md": {
       "bytes": 472113,
       "words": 62156,
-      "sha256": "f770c09908a59e616281f8d766d2d46f27fb78a31a5d94159cc4137235474dc4"
+      "sha256": "c54d3edfaffa0fa11ef1d8a22f4996340803db5c0c9dd786e519cf2b34f34953"
     },
     "03_Dictionary_02.md": {
       "bytes": 366149,
       "words": 48149,
-      "sha256": "6a39535587486035d40d8afc863237b87b12fe1fcfd6214bbf9ae320dec18b12"
+      "sha256": "bf6a5ccd272154483acc9e244f5dcbcf32d0a25bd82de34f2dc2957c350d032e"
     },
     "04_Dictionary_03.md": {
       "bytes": 298185,
       "words": 37728,
-      "sha256": "c4d2600cfac3cf946a24164f2744cfef955025fc5ea98ef8bb0078610502f4d6"
+      "sha256": "244f5c572e9f62aac06d51b8a7b0d7c222d04cd3d986e3953c0a2a50201da4c9"
     },
     "05_Dictionary_04.md": {
       "bytes": 398564,
       "words": 52526,
-      "sha256": "e132a241eeb14f7f3341b22cd677670c8f5778243f6be290aeb1a351c0fc6c59"
+      "sha256": "af69a38623f88866b8411179f5ca2e2e0e8a77f873fd1e1faeb08decf177b3d8"
     },
     "06_Dictionary_05.md": {
-      "bytes": 325186,
-      "words": 42163,
-      "sha256": "a5fc2e9f1150c80a9b2fa51f575912b1dd543b690b5d424275531b87d45ef5ed"
+      "bytes": 325180,
+      "words": 42162,
+      "sha256": "f10cad3cc1c72947d7ea3466189c1254e6f2ac3f767a3681d1b9caa0528de1e5"
     },
     "07_Dictionary_06.md": {
-      "bytes": 303187,
-      "words": 37954,
-      "sha256": "9598fe6d04ee7c71f292de60f4b1ef5e7689f8dd177e2811c56adc4985b75709"
+      "bytes": 303014,
+      "words": 37932,
+      "sha256": "12cbebd7f332cb2244cc37d1111f41ad58e1ddd76ae1af6b22c9b76214c407a3"
     },
     "08_Expressions_and_Usage.md": {
       "bytes": 48242,
       "words": 5662,
-      "sha256": "fb674e59dddc90bab941bf10234e2be882decc70ac005787cf1aef8386f99a1c"
+      "sha256": "2c726db01231ed8ac949bf875a94cac504140cdf26b7c1119b60204f2abb7bd1"
     },
     "09_Conversations.md": {
       "bytes": 47385,
       "words": 8212,
-      "sha256": "65d57105a22f93c7d79287167b15fd52cae6f1fc71e577ad3d2a2675d06523d3"
+      "sha256": "6e25bd23cae2829d07f85212841959ecc8ace84b3598ec8da506838b672bed29"
     }
-  },
-  "reading_edition_checks": {
-    "internal_ids_removed": true,
-    "original_language_and_pronunciations_preserved": true,
-    "counts_unchanged": true,
-    "app_source_hashes_unchanged": true,
-    "zip_matches_sources": true
   }
 }

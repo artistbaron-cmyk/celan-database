@@ -191,7 +191,7 @@ Preserve first. Cross-link second. Flag third. Never resolve unless the source i
 | Cultural & Ritual Expressions | Extracted | `lexicon.csv`; `potential_tensions.csv` | Tentative ritual-noun wording flagged as source ambiguity. |
 | Core Emotion Verbs | Extracted | `lexicon.csv`; `phrases_and_examples.csv`; `potential_tensions.csv` | Hypothetical or not-yet-defined grammar notes flagged. |
 | Idioms/Proverbs | Extracted | `phrases_and_examples.csv` | Idioms preserved with source meanings and themes. |
-| Language Use Across the Nations of Ohnosha | Extracted | `culture_and_context.csv`; `phrases_and_examples.csv`; `lexicon.csv`; `potential_tensions.csv` | Language familiarity, Arvan/Trerran, national rituals, and regional summary preserved. |
+| Language Use Across the Nations of Ohnosha | Extracted | `culture_and_context.csv`; `phrases_and_examples.csv`; `lexicon.csv`; `potential_tensions.csv` | National rituals and regional context; the former language-classification material is superseded and preserved only in source history. |
 | Slurs for each of the eight nations | Extracted | `lexicon.csv`; `culture_and_context.csv`; `potential_tensions.csv` | Source describes slurs as proposed; flagged as source ambiguity. |
 | Sample Phrases and Sentences | Extracted | `phrases_and_examples.csv` | General and national sample phrases preserved. |
 | Numbering System and Basic Math in Celan | Extracted | `grammar_rules.csv`; `lexicon.csv`; `roots_and_morphology.csv`; `phrases_and_examples.csv`; `culture_and_context.csv` | Numbering/math rules, base numbers, numeric prefixes, and examples preserved. |

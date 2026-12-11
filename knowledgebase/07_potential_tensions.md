@@ -804,17 +804,17 @@
 - Source section: Language Use Across the Nations of Ohnosha
 - Page number: 18-20
 - Related source volume: Volume 3: Culture, Context, and Advanced Expression
-- Related source section: Language Familiarity / Arvan / Trerran
+- Related source section: National expression within Celan
 - Issue type: Related usage
 - Canon status: Canon
-- Original wording: Arvan / Trerran regional language use
-- Description: Resolved: Arvan and Trerran are regional dialects of Celan. Older separate-language wording is preserved as source history.
+- Current wording: Shared Celan and national expression
+- Description: Resolved 2026-12-09: the former named dialect framework is retired entirely. Celan is shared across the nations; established national expression remains within Celan. Earlier wording is archived source history only.
 - Related entry IDs: CC-V3-0006; CC-V3-0015; CC-V3-0016; CC-V3-0017
 - Relationship type: related usage
 - Potential tension ID: PT-V3-0018
 - Review status: Approved
 - Review reason:
-- Notes: Approved by the creator 2026-10-30; see Editorial Canon Policy.
+- Notes: Superseded by the creator decision of 2026-12-09; see Editorial Canon Policy.
 
 ## Volume 4: Expansion, Tangible Lexicon, Modality, and National Speech
 

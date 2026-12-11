@@ -1,6 +1,6 @@
 # Celan Dictionary 1 — -aen to Eshpralor
 
-Snapshot: 2026-12-03. Source: current Celan Dictionary App content.
+Snapshot: 2026-12-09. Source: current Celan Dictionary App content.
 
 All visible meanings are included. Examples marked related or teaching are not ordinary standalone usage. Meaning links are preserved only where recorded.
 

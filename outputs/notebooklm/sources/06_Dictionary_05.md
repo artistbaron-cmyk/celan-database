@@ -1,6 +1,6 @@
 # Celan Dictionary 5 — Shalil to Vek
 
-Snapshot: 2026-12-03. Source: current Celan Dictionary App content.
+Snapshot: 2026-12-09. Source: current Celan Dictionary App content.
 
 All visible meanings are included. Examples marked related or teaching are not ordinary standalone usage. Meaning links are preserved only where recorded.
 
@@ -8204,7 +8204,7 @@ English: I use the pestle in the mortar.
 
 **Aliases / alternate spellings:** Thaar
 
-**Headword usage note:** Thaar is the approved Arvan regional spelling of Thar (heart / emotional core).
+**Headword usage note:** Thaar is an accepted alternate spelling of Thar (heart / emotional core).
 
 ### Meaning 1: Heart / inner self
 

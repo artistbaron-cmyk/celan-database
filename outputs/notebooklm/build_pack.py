@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import re
+import shutil
 from pathlib import Path
 import subprocess
 import zipfile
@@ -12,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
 SOURCES = OUT / 'sources'
 APP = ROOT / 'dictionary/app_data'
-DATE = '2026-12-03'
+DATE = '2026-12-09'
 RULE_TITLES = {}
 INTERNAL_ID = re.compile(r'\b(?:LX|PE|EX|RM|DM|XR|GR|RG|LESSON|PAGE|ED|PT|DUP|SP)(?:-[A-Za-z0-9]+)+\b')
 
@@ -163,7 +164,7 @@ vm.runInNewContext(code+';globalThis.result=rows;',ctx);process.stdout.write(JSO
     write('09_Conversations.md', 'Celan Conversations', body)
     write('00_Source_Guide.md','Celan — Source Guide', '''These sources reproduce the current Dictionary App, the creator-established authority for Celan. The preserved source volumes, historical CSVs, proposals, and earlier master grammar are not substitutes for this current app snapshot.
 
-Celan is the shared language of Ohnosha. Arvan is its northern regional dialect, especially associated with Nivveil and Valkeldor; Trerran is its southern regional dialect, especially associated with Zarithan and Jasara. They share Celan's core grammar. National cultural voice is distinct from dialect. This framing follows the approved 2026-10-30 decision in knowledgebase/11_editorial_canon_policy.md.
+Celan is the shared language of Ohnosha. The nations express their distinct cultures within Celan through established imagery, rhythm, register, pronunciation choices, and usage. The former named dialect framework is retired entirely under the creator's 2026-12-09 decision. Do not infer separate languages, named dialects, or fixed regional sound rules. Existing accepted words and alternate spellings remain Celan without their former dialect labels.
 
 Use the grammar source for pronunciation alternatives and productive constructions. Dictionary pronunciations give recorded readings; the grammar describes other accepted readings. Keep capital letters, apostrophes, hyphens, and attached forms as written. An optional variant belongs to the same word and meaning; it is not a new headword.
 
@@ -171,7 +172,7 @@ Dictionary entries retain separate word types and meanings. A word-level example
 
 Expressions preserve distinctions between natural and literal meaning, register, and tone. Conversations retain recorded natural English translations. Historical examples, hidden senses, and provisional expressions are excluded from this main upload pack. Unrecorded pronunciations and new translations have not been invented.
 
-Internal database IDs have been removed from this reading edition. References use word names, meaning descriptions, rule titles, and conversation titles. Grammatical markers remain unchanged. The original export with IDs is preserved separately for tracing corrections.
+Internal database IDs have been removed from this reading edition. References use word names, meaning descriptions, rule titles, and conversation titles. Grammatical markers remain unchanged. Earlier exports are archived separately for tracing corrections and must not be used as current lore.
 
 When answering from these sources, cite the word, meaning, rule title, expression, or conversation title where useful. Distinguish recorded language from a proposed sentence or an inference. If the sources do not establish a form or rule, say so.
 ''')
@@ -182,6 +183,14 @@ When answering from these sources, cite the word, meaning, rule title, expressio
     assert coverage['example_placements'] + len(historical) == len(examples)
     inputs = ['dictionary_entries.csv','dictionary_senses.csv','dictionary_examples.csv','dictionary_families.json','grammar_guide.csv','expressions_app.json','conversations.js']
     files = sorted(SOURCES.glob('*.md'))
+    for file in files:
+        assert not re.search(r'\b(?:Arvan|Trerran|Trerra)\b', file.read_text(), re.I), f'Retired language classification in {file.name}'
+        assert not INTERNAL_ID.search(file.read_text()), f'Internal ID in {file.name}'
+    # Keep the existing extracted download folder aligned with the current ZIP.
+    extracted = OUT / 'Celan_NotebookLM_Markdown'
+    if extracted.is_dir():
+        for file in files:
+            shutil.copy2(file, extracted / file.name)
     report = {'snapshot_date':DATE,'counts':counts,'validation':'Passed coverage assertions','inputs':{f:hashlib.sha256((APP/f).read_bytes()).hexdigest() for f in inputs},'outputs':{f.name:{'bytes':f.stat().st_size,'words':len(f.read_text().split()),'sha256':hashlib.sha256(f.read_bytes()).hexdigest()} for f in files}}
     (OUT/'verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     (OUT/'excluded_material.json').write_text(json.dumps({'historical_examples':historical,'provisional_expressions':provisional},ensure_ascii=False,indent=2)+'\n')
@@ -192,7 +201,7 @@ When answering from these sources, cite the word, meaning, rule title, expressio
 
 Prepared {DATE} from current Dictionary App sources. Upload the **10 Markdown files in `sources/`** together to one notebook. The ZIP contains the same ten files; extract it to access them.
 
-This reading edition removes internal database IDs. Meaning-specific examples name the meaning, and grammar references use rule titles. All grammatical markers are preserved. The original export with IDs is retained in `reference_with_ids/` for tracing corrections; upload the clean edition only.
+This reading edition removes internal database IDs. Meaning-specific examples name the meaning, and grammar references use rule titles. All grammatical markers are preserved. The original export with IDs is retained in `reference_with_ids/` as superseded project history; it also predates the 2026-12-09 language-framework retirement. Upload the current clean edition only.
 
 Start with `00_Source_Guide.md`, then grammar, all six dictionary parts, expressions, and conversations. Dictionary parts follow alphabetical order and keep each headword together with all its visible meanings and examples.
 

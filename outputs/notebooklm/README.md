@@ -1,8 +1,8 @@
 # Celan Markdown pack for NotebookLM
 
-Prepared 2026-12-03 from current Dictionary App sources. Upload the **10 Markdown files in `sources/`** together to one notebook. The ZIP contains the same ten files; extract it to access them.
+Prepared 2026-12-09 from current Dictionary App sources. Upload the **10 Markdown files in `sources/`** together to one notebook. The ZIP contains the same ten files; extract it to access them.
 
-This reading edition removes internal database IDs. Meaning-specific examples name the meaning, and grammar references use rule titles. All grammatical markers are preserved. The original export with IDs is retained in `reference_with_ids/` for tracing corrections; upload the clean edition only.
+This reading edition removes internal database IDs. Meaning-specific examples name the meaning, and grammar references use rule titles. All grammatical markers are preserved. The original export with IDs is retained in `reference_with_ids/` as superseded project history; it also predates the 2026-12-09 language-framework retirement. Upload the current clean edition only.
 
 Start with `00_Source_Guide.md`, then grammar, all six dictionary parts, expressions, and conversations. Dictionary parts follow alphabetical order and keep each headword together with all its visible meanings and examples.
 

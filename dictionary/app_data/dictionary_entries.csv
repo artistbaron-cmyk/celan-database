@@ -25,7 +25,7 @@ terra,Terra,/tehr-rah/,Yes,LX-V2-0001; LX-V2-0073; LX-V4-0108; XR-terra,{},null,
 dren,Dren,/drehn/,Yes,LX-V2-0002; LX-V2-0068; LX-V3-0011; XR-dren,{},null,
 shal,Shal,/shahl/,Yes,LX-V2-0003; LX-V2-0069; LX-V4-0101; XR-shal,{},null,
 krez,Krez,/krehz/,Yes,LX-V2-0004; LX-V2-0070; LX-V4-0105; XR-krez,{},null,
-thar,Thar,/thahr/,Yes,LX-V2-0007; LX-V2-0057; LX-V4-0115; XR-thar,"{""aliases"":[""Thaar""],""usageNote"":""Thaar is the approved Arvan regional spelling of Thar (heart / emotional core).""}",null,
+thar,Thar,/thahr/,Yes,LX-V2-0007; LX-V2-0057; LX-V4-0115; XR-thar,"{""aliases"":[""Thaar""],""usageNote"":""Thaar is an accepted alternate spelling of Thar (heart / emotional core).""}",null,
 vethor,Vethor,/vehthohr/,,LX-V2-0009; LX-V2-0067; LX-V4-0117,{},null,
 shara,Shara,/shah-rah/,Yes,LX-V2-0010; XR-shara,{},null,
 zhilva,Zhilva,/zheelvah/,,LX-V2-0011,{},null,
@@ -1326,7 +1326,7 @@ em,Em,/ehm/,,LX-DR1-0010,{},"{""origins"":[],""nationalUses"":[],""derivations""
 varin,Varin,/vah-reen/,,LX-DR1-0011,{},"{""origins"":[],""nationalUses"":[],""derivations"":[""Independent cognition verb. No etymological connection to the marine component with matching spelling in Jekvarin.""],""variants"":[]}",Dictionary Review 1
 shena,Shena,/sheh-nah/,,LX-DR1-0012,{},"{""origins"":[],""nationalUses"":[],""derivations"":[""Established individual noun formation from Shen measure/currency. This does not establish -a as a universal noun-forming suffix.""],""variants"":[]}",Dictionary Review 1
 nkathal,Nkathal,/nkah-thahl/,,LX-DR1-0013,{},"{""origins"":[],""nationalUses"":[],""derivations"":[""Nk endurance/hidden strength + Thal balance; approved grief meaning.""],""variants"":[]}",Dictionary Review 1
-vrak,Vrak,/vrahk/,,LX-DR1-0014,{},"{""origins"":[""Trerra""],""nationalUses"":[""Dialect use for severe scarcity or absence.""],""derivations"":[""Trerran desert dialect word; unsegmented primitive.""],""variants"":[]}",Dictionary Review 1
+vrak,Vrak,/vrahk/,,LX-DR1-0014,{},"{""origins"":[],""nationalUses"":[],""derivations"":[""Unsegmented Celan primitive.""],""variants"":[]}",Dictionary Review 1
 theren,Theren,/theh-rehn/,,LX-DR1-0015,{},"{""origins"":[],""nationalUses"":[],""derivations"":[""Ter dwelling/home place + -en collective or settlement place; the approved euphonic aspiration in this word changes Ter to Ther-. This does not replace honorific -en.""],""variants"":[]}",Dictionary Review 1
 serilin,Serilin,/seh-ree-leen/,,LX-DR1-0016,{},"{""origins"":[],""nationalUses"":[],""derivations"":[""Ser friend/kin + -il affectionate kinship diminutive + -in individual participant. The dedicated everyday meaning is sister/female sibling; the components do not broaden the headword to generic kin or sibling.""],""variants"":[{""form"":""serilín"",""pronunciation"":""/seh-ree-leen/""}]}",Dictionary Review 1
 aelin,Aelin,/ah-eh-leen/,,LX-DR1-0017,{},"{""origins"":[],""nationalUses"":[],""derivations"":[""Ael young/growing + -in individual participant.""],""variants"":[]}",Dictionary Review 1

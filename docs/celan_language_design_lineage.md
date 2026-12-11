@@ -403,11 +403,11 @@ Contact can reduce complexity in one area while creating or relocating it elsewh
 
 The Haitian example belongs to the history of forced colonial contact, plantation displacement, resistance, and eventual nationhood surrounding the Haitian Revolution. It is an analogy for language formation under violent social rupture, not a claim that the Revolution itself created Haitian Creole or that all creoles share one history.
 
-## 4.4 Arvan and Trerran
+## 4.4 One Shared Language, National Expression
 
-Celan is the shared language of Ohnosha. Arvan names its northern regional dialect, especially associated with Nivveil and Valkeldor; Trerran names its southern regional dialect, especially associated with Zarithan and Jasara. Speakers share Celan’s core grammar and can generally understand one another. Regional pronunciation, rhythm, expressions, and some vocabulary may differ.
+Celan is the shared language of Ohnosha. Its nations express their cultures through established choices of imagery, rhythm, register, pronunciation, and vocabulary. Describe those choices directly as uses of Celan, without dividing the nations into named dialect groups.
 
-The names identify regional varieties of Celan, not separate languages. A national cultural voice is a different layer: it describes how a community tends to express itself in Celan and does not by itself establish a dialect rule. Specific sound differences remain open for future audio-led documentation. Older source references to Arvan and Trerran as separate languages are preserved as source history, superseded by the current editorial canon decision.
+The creator retired the former named dialect framework on 2026-12-09. That framework does not belong in current lore or language teaching. Existing accepted words and alternate spellings remain Celan; their old dialect classifications do not. Specific national sound patterns require evidence and are not established by cultural descriptions alone.
 
 ---
 
@@ -601,7 +601,7 @@ These questions do not weaken the five-pillar framework. Answering them will mak
 2. How do Bounce, Boom Bap, Amapiano, and Afrofuturist Trap map individually onto stress, repetition, breath, cadence, or register?
 3. Is `Tl- / Tla-` intended as `/tl/`, `/tɬ/`, or a nationally variable realization?
 4. Which pre-Day-One languages directly contributed to early Celan?
-5. Which repeatable pronunciation and lexical differences distinguish Arvan and Trerran Celan in recorded speech?
+5. Which repeatable national pronunciation and usage choices are supported by recorded Celan speech?
 6. How many generations passed between emergency contact Celan and native acquisition?
 7. Which Celan forms are deliberate real-world lexical homages, as distinct from typological inspirations?
 8. Do national voices differ in stress, speech rate, vowel duration, or only in euphony, vocabulary, metaphor, and pragmatics?

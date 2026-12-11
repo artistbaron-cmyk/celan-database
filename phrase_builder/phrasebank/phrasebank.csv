@@ -1,7 +1,7 @@
 english_phrase,celan_phrase,literal_sense,function,tone,dialect,cultural_voice,notes,source_support,needs_form_review
-May peace be on your path.,vael vaar an shara-ya.,May-be Peace at path-your.,Blessing of journey.,Subjunctive / Hopeful,Arvan,,,PE-V4-0005,
+May peace be on your path.,vael vaar an shara-ya.,May-be Peace at path-your.,Blessing of journey.,Subjunctive / Hopeful,,,,PE-V4-0005,
 Let the light guide you.,shal lorin ser.,Light guides with.,Spiritual guidance.,Reverent,,Jasaran,,PE-V3-0106,
-The heavens light the heart.,dral shal thaar.,The Heavens light the heart.,Invoking cosmic protection.,Prayerful,Arvan,,,PE-V3-0081,
+The heavens light the heart.,dral shal thaar.,The Heavens light the heart.,Invoking cosmic protection.,Prayerful,,,,PE-V3-0081,
 I seek peace in the balance of time.,vaar I thal nor.,Peace I from-balance time.,Personal well-wishing.,Philosophical,,Nivveilian,,PE-V3-0105,
 I feel relief in the light.,vaar'kelaen I an Shal.,Relief-feel I at Light.,Spiritual affirmation.,Peaceful,,Verdalrisian,,PE-V3-0069,
 Go in strength and balance!,va var kalor thal!,Command go strength-place balance!,Parting blessing.,Empowering,,Valkeldorian,,PE-V3-0110,
@@ -11,7 +11,7 @@ Do you speak the price of the food?,ra aen ya belshen velrin?,Question speak you
 Where is the market?,ra var evan emil dren?,Question goes market food water?,Navigation.,Direct,,Jasaran,,PE-V3-0142,
 Do you worry about the future?,ra rethaen ya nor Varash?,Question worry you at Future?,Emotional inquiry.,Concerned,,Pelagaean,,PE-V3-0062,
 Is there a hidden enemy?,ra var rathvethor an Verdor?,Question goes hidden-enemy at Forest?,Safety assessment.,Alert,,Valkeldorian,Normalized to fused canon form from source example.,PE-V2-0041,
-I yearn for the Sanctuary.,Theraen La Shalor.,Yearn-verb I at Light-place.,Expressing deep desire.,Spiritual,Arvan,,Aligned to direct canon source wording; English prompt remains a nearby first-person variant.,PE-V3-0053; LX-V3-0090,
+I yearn for the Sanctuary.,Theraen La Shalor.,Yearn-verb I at Light-place.,Expressing deep desire.,Spiritual,,,Aligned to direct canon source wording; English prompt remains a nearby first-person variant.,PE-V3-0053; LX-V3-0090,
 I am terrified!,fahaen I ar!,Darkness-verb I intensely!,Extreme fear.,Urgent,,Zarithan,,PE-V3-0009,
 The elder grieves for history.,nkathalaen velar Rathor.,Sadness-verb elder History.,Expressing grief.,Somber,,Marakorian,,PE-V3-0059,
 I love freedom.,ohmaen I sharaka.,Connection-verb I freedom.,Stating values.,Affirming,,Verdalrisian,,PE-V4-0071,

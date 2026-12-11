@@ -1,6 +1,6 @@
 # Celan Conversations
 
-Snapshot: 2026-12-03. Source: current Celan Dictionary App content.
+Snapshot: 2026-12-09. Source: current Celan Dictionary App content.
 
 Current app dialogues. English lines are the recorded natural translations; no new translations or pronunciations have been inferred.
 

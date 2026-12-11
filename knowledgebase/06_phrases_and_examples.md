@@ -4121,10 +4121,10 @@
 ### PE-V3-0081: Dral shal thaar.
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Arvan Common Phrases
+- Current section: Language Use Across the Nations of Ohnosha > Common Phrases
 - Page number: 19-20
 - Translation: The stars guide the heart.
-- Example type: Arvan dialect phrase
+- Example type: Celan phrase
 - Analysis: Often said as a prayer or blessing before journeys, invoking cosmic guidance.
 - Canon status: Canon
 - Related entry IDs: 
@@ -4137,10 +4137,10 @@
 ### PE-V3-0082: Thal morl ser, thal dral var.
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Arvan Common Phrases
+- Current section: Language Use Across the Nations of Ohnosha > Common Phrases
 - Page number: 19-20
 - Translation: Balance the mountain, balance the sky.
-- Example type: Arvan dialect phrase
+- Example type: Celan phrase
 - Analysis: Reflects the need for equilibrium between the physical world and the spiritual or mystical world.
 - Canon status: Canon
 - Related entry IDs: 
@@ -4153,10 +4153,10 @@
 ### PE-V3-0083: Kal thar, morl lorin ser.
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Arvan Common Phrases
+- Current section: Language Use Across the Nations of Ohnosha > Common Phrases
 - Page number: 19-20
 - Translation: Strength of heart, the mountain guides us.
-- Example type: Arvan dialect phrase
+- Example type: Celan phrase
 - Analysis: A warrior's phrase, spoken to inspire courage and strength.
 - Canon status: Canon
 - Related entry IDs: 
@@ -4169,10 +4169,10 @@
 ### PE-V3-0084: Vrak dren ka.
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Trerran Common Phrases
+- Current section: Language Use Across the Nations of Ohnosha > Common Phrases
 - Page number: 19-20
 - Translation: The water is gone.
-- Example type: Trerran dialect phrase
+- Example type: Celan phrase
 - Analysis: Often used to indicate trouble or scarcity in the harsh desert environment.
 - Canon status: Canon
 - Related entry IDs: 
@@ -4185,10 +4185,10 @@
 ### PE-V3-0085: Kal var morl.
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Trerran Common Phrases
+- Current section: Language Use Across the Nations of Ohnosha > Common Phrases
 - Page number: 19-20
 - Translation: Strength comes from stone.
-- Example type: Trerran dialect phrase
+- Example type: Celan phrase
 - Analysis: A reminder of the need to be strong and unyielding.
 - Canon status: Canon
 - Related entry IDs: 
@@ -4201,10 +4201,10 @@
 ### PE-V3-0086: Shal nor kal ser.
 
 - Source volume: Volume 3: Culture, Context, and Advanced Expression
-- Source section: Language Use Across the Nations of Ohnosha > Trerran Common Phrases
+- Current section: Language Use Across the Nations of Ohnosha > Common Phrases
 - Page number: 19-20
 - Translation: Light gives strength to the people.
-- Example type: Trerran dialect phrase
+- Example type: Celan phrase
 - Analysis: Expresses the idea that the sun, though harsh, also provides energy necessary to survive.
 - Canon status: Canon
 - Related entry IDs: 
