@@ -1,5 +1,9 @@
 # Celan Language Engine | Offline Phrase Builder
 
+**Phrase Builder development** · [Start with the working roadmap](roadmap.md) for current decisions, the next experiment and verification.
+
+Read the [design philosophy](design-philosophy.md) for the reasoning behind the engine, Baron’s creative examples and the boundaries of contemporary canon.
+
 15 December 2026 · Offline Phrase Builder · First integrated version
 
 **The first success is a learner changing one part of a thought and seeing exactly what that changes in Celan.** Start with “I am hungry.” Change the speaker, ask the question, then deny it. This tests three reusable operations in a familiar setting. It also tests whether the learner can trust the answer.
@@ -20,7 +24,7 @@ The English parser handles a bounded vocabulary of action frames and state words
 
 ## Verification
 
-Run `node dictionary/app_runtime.test.cjs` from the project root. It loads [the engine checks](../../dictionary/phrase_engine_checks.cjs) using the app’s offline content. The tests check source retrieval and exercise 96 subject, action, time and polarity combinations, 34 focused constructions, unsupported inputs, audio and speaker selection.
+Run `node dictionary/app_runtime.test.cjs` from the project root. It loads [the engine checks](../../dictionary/phrase_engine_checks.cjs) using the app’s offline content. The tests check source retrieval and exercise 96 subject, action, time and polarity combinations, 49 focused constructions, unsupported inputs, audio and speaker selection.
 
 Of 57 baseline inputs, the first result was documented for 25, constructed for 28, and withheld for four. This measures responses on a diagnostic set, not independent accuracy. Third-person naming, a negated desire, asking for clock time, and wanting someone else to leave tomorrow need more evidence or a broader parser. Unsupported combinations can include other verbs, unrestricted names, time phrases, relative clauses, ambiguity in modal scope, and unlicensed stacking. Preserve these limits until reviewed patterns cover them.
 

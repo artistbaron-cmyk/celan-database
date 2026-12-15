@@ -35,6 +35,21 @@ module.exports=function checkLanguageEngine(analyze,entries){
     assert.ok(forms.includes(expected),english+' → '+forms.join(' / ')+' (expected '+expected+')');
   }
   const pairs=[
+    ['Who are your friends?','ra rinaen serin-ya ri?'],
+    ['Who is my friend?','ra rinaen ser-ian ri?'],
+    ['Who are our friends?','ra rinaen Ilin-ka serin ri?'],
+    ["let's go home",'Vael var Inko an teremil.'],
+    ["let's go home",'Vael var Ilin an teremil.'],
+    ['Let’s not go to the market tomorrow','Vael ver var Inko an evan nor shalkinn.'],
+    ['Let us play','Vael dovaen Ilin.'],
+    ['Will you be my friend?','ra nor-rinaen Ya ser-ian?'],
+    ['Will you be at home?','ra nor-rinaen Ya an teremil?'],
+    ['I won’t be hungry tomorrow','ver nor-rinaen I emilrav nor shalkinn.'],
+    ['Trust me','va seraen Ya I!'],
+    ['Don’t trust him','va ver seraen Ya La!'],
+    ['Who do you trust?','ra seraen Ya ri?'],
+    ['Do you trust my friends?','ra seraen Ya serin-ian?'],
+    ['My friend trusted me','tha-seraen ser-ian I.'],
     ['My name is Ana-María O’Neal.','Aen I kelrin-ian: Ana-María O’Neal.'],
     ["I'm Kora",'Aen I kelrin-ian: Kora.'],
     ['I am hungry','rinaen I emilrav.'],
@@ -65,6 +80,8 @@ module.exports=function checkLanguageEngine(analyze,entries){
     ['How far is the village from the shop?','ra rinaen theren arin thal eshvan sha?']
   ];
   for(const pair of pairs)check(...pair);
+  assert.deepEqual(Array.from(analyze("Let's go home").choices,c=>c.person),['Inko','Ilin']);
+  assert.equal(analyze('Will you be my friend?').choices.length,1);
   let combinations=0;
   for(const [subject,person] of [['I','I'],['my friend','ser-ian'],['the child','felka'],['we two','Inko']]){
     for(const [verb,word,obj,noun] of [['drink','drenaen','water','dren'],['carry','vekaen','the rope','zhirin'],['open','kaxaraen','the door','vorkor'],['eat','velaen','bread','morlak']]){
@@ -77,7 +94,7 @@ module.exports=function checkLanguageEngine(analyze,entries){
       }
     }
   }
-  for(const input of ['1/0','I will go home yesterday','I went home tomorrow','I drink water upside down',
+  for(const input of ['1/0','Let’s go home yesterday','Let’s went home','Trust me completely','Will you be my friend forever?','I will go home yesterday','I went home tomorrow','I drink water upside down',
     'My name is Baron and I am tired','Do not go away next week','I am going to the market on Monday',
     'I am not going to the market in a spaceship','I cannot drink water','I am writing my name tomorrow morning']){
     assert.equal(analyze(input).choices.length,0,input);

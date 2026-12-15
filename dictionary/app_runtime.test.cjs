@@ -55,6 +55,14 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  api.setTheme('dark');
  for(let i=0;i<100&&!api.state.groupedEntries.length;i++)await new Promise(resolve=>setTimeout(resolve,50));
  assert.equal(api.state.groupedEntries.length,1502);
+ if(process.argv.includes('--everyday-audit')){
+   const entries=api.state.groupedEntries;
+   const examples=entries.flatMap(e=>Object.values(e.canonicalExamples).flat());
+   const {analyze}=context.createCelanEngine({entries,examples,grammar:api.state.grammarRules,expressions:api.state.expressions,scenes:[]});
+   const report=require('./phrase_everyday_audit.cjs')(api.analyzeForgeTerm,window.CELAN_CONVERSATIONS,analyze);
+   console.log(JSON.stringify(report));
+   return;
+ }
  for(const [term,pronunciation,search] of [
    ['Nevu','/neh-voo/','near'],['Arin','/ah-reen/','far'],
    ['Mbetu','/m-beh-too/','at least'],['Senu','/seh-noo/','at most']

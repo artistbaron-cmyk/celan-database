@@ -81,6 +81,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
   verb('velaen','eat eats ate eating','optional');
   verb('shalaen-s2','see sees saw seeing','object');
   verb('ohmaen','love loves loved loving','object');
+  verb('seraen','trust trusts trusted trusting','object');
   verb('mbaen','help helps helped helping','object');
   verb('tal','give gives gave giving','object');
   verb('korinaen','hold holds held holding','object');
@@ -113,7 +114,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     lamp:'shalkor',stall:'eshvan',bowl:'drenvor',cup:'drenvor',rope:'zhirin',toolkit:'karvek',coin:'shena',coins:'shena',door:'vorkor',peace:'vaar',day:'kinn',
     'truth tea':'lianfel','warm desert tea':'phelmorin',truth:'lian',wound:'aivkor'
   };
-  const personal=new Set('kelrin ser shara thar korin lianor lorinshal kelvor doran belkor trakor serilin'.split(' '));
+  const personal=new Set('kelrin ser serin shara thar korin lianor lorinshal kelvor doran belkor trakor serilin'.split(' '));
   const places=new Set('teremil evan varthas theren eshvan morl terlin khum dren'.split(' '));
   const pronouns={i:['I'],we:['Ilin','Inko','Imen'],'we two':['Inko'],'the two of us':['Inko'],
     you:['Ya','Yako','Yalin'],'you two':['Yako'],'you all':['Yalin'],he:['La'],she:['La'],
@@ -145,6 +146,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const stem=sense.entry.id;
     let text=stem;
     const ids=[id], laws=[];
+    if(stem==='serin')laws.push('GR-V2-0001');
     if(det==='this'){text+=' deni';ids.push('deni-s1');}
     else if(['the','a','an'].includes(det))laws.push('GR-V2-0004');
     else if(det){
@@ -177,9 +179,11 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     return has(pro,input)?node(pro[input],[sid(pro[input].toLowerCase())],['GR-V1-0006'],
       input==='you'?'Addressing one person.':input==='us'?'Us includes the listener.':''):noun(input);
   }
+  function pronoun(p){
+    return node(p,[sid(p.toLowerCase())],['GR-V1-0006','GR-V4-0005'],meanings[p]||'');
+  }
   function subject(input){
-    if(has(pronouns,input))return pronouns[input].map(p=>node(p,[sid(p.toLowerCase())],
-      ['GR-V1-0006','GR-V4-0005'],meanings[p]||''));
+    if(has(pronouns,input))return pronouns[input].map(pronoun);
     const n=noun(input);
     return n?[n]:[];
   }
@@ -194,10 +198,12 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const focus=take(/^(how far|what time|why|where|when|how|what|who)\s+/);
     const wh=focus==='what time'?'when':focus;
     const polite=take(/^(please)\b,?\s+/);
+    const suggestion=!!take(/^(let's|let us)\s+/);
+    if(suggestion&&(wh||questionMark||polite))return null;
     const auxPattern=/^(am|are|is|was|were|will|can|must|may|do|does|did|have|has)\s+/;
     const negativeCommand=/^do not \S+/.test(rest)&&verbs.get(rest.split(' ')[2])?.form===0;
     const inverted=!negativeCommand&&take(auxPattern);
-    const command=negativeCommand||(!inverted&&!wh&&verbs.get(rest.split(' ')[0])?.form===0);
+    const command=negativeCommand||(!suggestion&&!inverted&&!wh&&verbs.get(rest.split(' ')[0])?.form===0);
     if(command&&(wh||questionMark)||polite&&!command)return null;
     let aux=inverted||'', negative=!!take(/^(not)\s+/);
     if(negativeCommand){take(/^(do not)\s+/);negative=true;}
@@ -210,7 +216,10 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(wh==='when'&&time)return null;
     let who='',subjects=[];
     const missingSubject=wh==='who'&&(!inverted||['is','was','will'].includes(inverted))&&verbs.has(rest.split(' ')[0]);
-    if(missingSubject)subjects=[node('')];
+    if(suggestion){
+      if(inverted||command||time==='yesterday'||verbs.get(rest.split(' ')[0])?.form!==0)return null;
+      subjects=['Inko','Ilin'].map(pronoun);
+    }else if(missingSubject)subjects=[node('')];
     else if(!command){
       const tokens=rest.split(' ');
       for(let n=Math.min(5,tokens.length-(inverted?0:1));n>0;n--){
@@ -221,22 +230,22 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
         }
       }
       if(!who)return null;
-      if(rest==='@location')return null;
-      if(wh==='where'&&!rest&&['is','are','am','was','were'].includes(aux))rest='@location';
       if(!inverted)aux=take(auxPattern);
       if(!negative)negative=!!take(/^(not)\s+/);
     }else subjects=[node('')];
     const question=!!(inverted||wh||questionMark);
-    const be=['is','am','are','was','were'].includes(aux);
+    const finiteBe=['is','am','are','was','were'].includes(aux);
     const habitual=!!take(/^(usually|habitually)\s+/);
     const perfect=aux==='has'||aux==='have';
     const still=!!take(/^(still)\s+/);
     if(negative&&rest.startsWith('not '))return null;
+    const be=finiteBe||(aux==='will'&&!!take(/^(be)(?:\s+|$)/));
+    const openQuestion=be&&!rest&&['where','who','what'].includes(wh);
     if(wh==='where'&&rest==='headed'&&be)rest='going';
-    if(!rest || (negative&&!aux&&!negativeCommand))return null;
+    if((!rest&&!openQuestion)||(negative&&!aux&&!negativeCommand&&!suggestion))return null;
     let tense=aux==='will'?'future':['did','was','were'].includes(aux)?'past':'present';
     let modal=has(modes,aux)?aux:'';
-    if(!modal&&!be&&!command&&take(/^(wants? to)\s+/))modal='want to';
+    if(!modal&&!be&&!command&&!suggestion&&take(/^(wants? to)\s+/))modal='want to';
     let token=rest.split(' ')[0], verb=verbs.get(token);
     if(perfect){
       const participles={gone:'go',seen:'see',made:'make',drunk:'drink',eaten:'eat',slept:'sleep',held:'hold',written:'write',bought:'buy',given:'give'};
@@ -272,7 +281,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if((habitual||perfect)&&(ongoing||tense!=='present'||modal||state||still||habitual&&perfect))return null;
     if(negative&&modal)return {unresolved:'Does the negative apply to the action or to the desire, ability or obligation? I can’t reliably express that distinction yet.'};
     if(ongoing&&tense!=='present')return null;
-    return {subjects,who,missingSubject,verb,complement,question,command,polite,wh,tense,negative,still,
+    return {subjects,suggestion,openQuestion,who,missingSubject,verb,complement,question,command,polite,wh,tense,negative,still,
       ongoing,planned,modal,state,time,timeWord,rest,habitual,perfect};
   }
 
@@ -283,16 +292,20 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const frame=(c.complement||c.verb).frame;
     const stateWords={sick:'maveth',ill:'maveth',hungry:'emilrav',thirsty:'drorav',tired:'felkal',good:'vaareth',cold:'veleth',bright:'shaleth'};
     if(c.state==='state'){
+      if(c.openQuestion)return {parts,outer,laws};
+      if(['who','what'].includes(c.wh))return null;
       if(has(stateWords,rest)){
         const id=stateWords[rest];
         return {parts:[node(id,[sid(id)])],outer,laws};
       }
       if(/^(a|an|the|my|your|our|his|her|their) /.test(rest)){
         const role=noun(rest);
-        if(role&&['ser','liorin','felka','kadron','azron','serilin'].includes(role.stem))
+        if(role&&['ser','serin','liorin','felka','kadron','azron','serilin'].includes(role.stem)){
+          // A singular role resolves English “you” to one listener.
+          if(c.who==='you')c.subjects=role.stem==='serin'?['Yako','Yalin'].map(pronoun):[pronoun('Ya')];
           return {parts:[role],outer,laws};
+        }
       }
-      if(rest==='@location'&&c.wh==='where')return {parts,outer,laws};
       const feelings={embarrassed:'miraen',happy:'vialaen',joyful:'vialaen',lonely:'ravohmaen',anxious:'fahrethaen'};
       if(has(feelings,rest)){
         c.verb={sense:sid(feelings[rest]),frame:'state'};
@@ -337,6 +350,8 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       if(!['optional','object'].includes(frame)||c.state==='passive')return null;
       const obj=object(head);
       if(!obj||c.wh==='what'||(c.wh==='who'&&!c.missingSubject))return null;
+      // Explicit addressee before a pronoun object, as in PE-UHEI1-0014.
+      if(c.command&&!obj.stem)c.subjects=[pronoun('Ya')];
       parts.push(obj);
     }else if(frame==='object'&&c.state!=='passive'&&(c.missingSubject||!['what','who'].includes(c.wh)))return null;
     if(!c.missingSubject&&['what','who'].includes(c.wh)&&!['object','optional'].includes(frame))return null;
@@ -368,18 +383,18 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const prefix={future:'nor-',past:'tha-',present:''}[c.tense];
     const action=prefix+predicate+(c.ongoing?'al':c.perfect?'ath':c.habitual?'as':'');
     const passive=c.state==='passive';
-    const front=join(c.command?'va':c.question?'ra':'',c.negative?'ver':'');
+    const front=join(c.suggestion?'Vael':c.command?'va':c.question?'ra':'',c.negative?'ver':'');
     const time=c.timeWord?'nor '+c.timeWord:'';
     const tail=c.wh==='how far'?'sha':tails[c.wh];
     const all=[...parts,...outer];
     const tags=unique(['RG-VSO',...laws,...all.flatMap(n=>n.laws),
-      (c.command||c.question)&&'RG-QUESTIONS-COMMANDS',c.negative&&'GR-V1-0015',
+      c.suggestion&&'GR-V4-0003',(c.command||c.question)&&'RG-QUESTIONS-COMMANDS',c.negative&&'GR-V1-0015',
       c.wh&&'GR-SIP1-0001',(prefix||c.perfect||c.habitual)&&'GR-V1-0014',c.ongoing&&'GR-DR1-0003',
       passive&&'GR-V4-0004',c.modal&&'GR-V4-0002',time&&'RG-PREPOSITIONS',secondary&&'GR-DR1-0002']);
     const ids=unique([c.verb.sense,c.ongoing&&'-al-s1',c.habitual&&'-as-s1',c.perfect&&'-ath-s1',
       prefix==='tha-'&&'tha--s1',prefix==='nor-'&&'nor--s2',c.complement?.sense,...all.flatMap(n=>n.ids),
       c.timeWord&&(c.timeWord==='aenor'?'aenor-s2':sid(c.timeWord)),time&&'nor-s2',c.negative&&'ver-s1',c.still&&'nethnor-s1',
-      c.question&&'ra-s1',c.command&&'va-s1',passive&&'nor-ka-s1',tail&&(c.wh==='how far'?'sha-s2':sid(tail)),
+      c.suggestion&&'vael-s1',c.question&&'ra-s1',c.command&&'va-s1',passive&&'nor-ka-s1',tail&&(c.wh==='how far'?'sha-s2':sid(tail)),
       c.modal&&({must:'belshara-s3',can:'lianeth-s1',may:'rethlian-s1','want to':'thar-ka-s1'})[c.modal]]);
     const end=c.question?'?':c.command?'!':'.';
     const forms=[];
@@ -390,15 +405,17 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
         c.still&&'nethnor',time);
       function emit(early,implicit){
         const text=join(front,action,early&&secondary,actor,!early&&secondary,middle,finish,!implicit&&tail)+end;
-        const note=join(person.note,...all.map(n=>n.note),secondary&&(early?
+        const note=join(!c.command&&person.note,...all.map(n=>n.note),secondary&&(early?
           'The two actions come together before the subject.':'The subject follows the first action.'),
+          c.command&&person.text==='Ya'&&'Ya names the person you’re speaking to.',
+          c.suggestion&&'Vael invites the listener to join in.',
           c.wh&&(implicit?'Use only when context makes “'+c.wh+'” clear.':'The ending '+tail+' asks “'+c.wh+'”.'),
           c.planned&&'This reads as a plan for tomorrow.');
         forms.push({text,note,person:c.subjects.length>1?person.text:'',rules:unique([...tags,...person.laws]),senseIds:unique([...ids,...person.ids])});
       }
       emit(false,false);
       if(secondary)emit(true,false);
-      if(tail&&!c.missingSubject&&c.wh!=='how far'&&!secondary&&c.subjects.length===1)emit(false,true);
+      if(tail&&!(c.openQuestion&&c.wh!=='where')&&!c.missingSubject&&c.wh!=='how far'&&!secondary&&c.subjects.length===1)emit(false,true);
     }
     return forms;
   }
@@ -419,7 +436,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const conjunction=/^(.+) (and|or) (.+)$/.exec(key);
     if(!condition&&!conjunction)return [];
     const clauses=[condition?.[1]||conjunction[1],condition?.[2]||conjunction[3]].map(s=>parseClause(s,false));
-    if(clauses.some(c=>!c||c.unresolved||c.question||c.command))return [];
+    if(clauses.some(c=>!c||c.unresolved||c.question||c.command||c.suggestion))return [];
     const [a,b]=clauses.map(compose);
     if(!a.length||!b.length||a.length>3||b.length>3)return [];
     const pairs=a.flatMap((first,i)=>b.filter((second,j)=>clauses[0].who!==clauses[1].who||i===j).map(second=>[first,second]));
@@ -502,7 +519,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     }
     if(choices.length){
       const different=clause?.subjects?.length>1 && choices.every(x=>x.person);
-      const title=different?(clause.verb.sense==='var-s1'?'Who’s going?':'Who do you mean?'):
+      const title=clause?.suggestion&&different?'Who are you inviting?':different?(clause.verb.sense==='var-s1'?'Who’s going?':'Who do you mean?'):
         choices.length>1?'Compare the wording':choices[0].source?choices[0].source.label:'In Celan';
       const guidance=clause?.polite?'This wording is a direct command. It does not include the courtesy of “please”.':
         different?'Choose the reading that fits the people involved.':

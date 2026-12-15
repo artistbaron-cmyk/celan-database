@@ -1,5 +1,7 @@
 # CELAN Database
 
+**Phrase Builder development** · [Start with the working roadmap](docs/celan_engine/roadmap.md) for current decisions, the next experiment and verification.
+
 This project contains the working Celan language database and local browser app.
 
 The app currently includes:
