@@ -1,0 +1,140 @@
+<!doctype html><html lang="en" data-theme="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Word Pop · Long words</title>
+<link rel="stylesheet" href="../dictionary/styles.css"><link rel="stylesheet" href="../dictionary/themes.css"><link rel="stylesheet" href="../dictionary/practice.css">
+<style>
+.view-switcher{pointer-events:none}.board{position:relative;height:clamp(370px,58vh,670px);background:var(--reading);border:1px solid var(--reading-line);border-radius:18px;text-align:center;overflow:hidden}
+.prompt{margin:24px 0 0;color:var(--blue)}strong{display:block;font:italic 42px Georgia;margin-top:3px}
+.bubble{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:clamp(80px,20vw,140px);aspect-ratio:1;background:var(--card);border:1px solid var(--reading-line);border-radius:50%;font-size:clamp(18px,3vw,26px);letter-spacing:-.025em}
+.stats{display:flex;align-items:center;gap:16px;font-size:13px}.lives{letter-spacing:3px;color:var(--ink)}.stats b{font-weight:500;background:var(--sun);color:var(--sun-ink);border-radius:20px;padding:4px 12px}
+footer{text-align:center;padding:16px;color:var(--muted);font-size:12px}
+ 
+.board{background:linear-gradient(165deg,var(--surface),transparent 68%),var(--reading);isolation:isolate}
+.board:before,.board:after{content:"";position:absolute;z-index:-1;width:120%;height:58%;border-radius:50%;background:#98d2f038;left:-38%;bottom:-36%;transform:rotate(6deg)}
+.board:after{left:18%;bottom:-40%;transform:rotate(-9deg);background:#70bce839}
+strong{font:500 42px/1.15 "Avenir Next",sans-serif;letter-spacing:-.04em}
+strong:after{content:"";display:block;width:62px;border-bottom:5px solid var(--sun);border-radius:50%;margin:3px auto}
+.bubble{cursor:pointer;color:var(--ink);padding:0;width:min(26%,15vh,150px);aspect-ratio:1;min-height:0;border:2px solid #ffffffb0;background:radial-gradient(ellipse at 30% 17%,#ffffff94,transparent 22%),radial-gradient(circle at 45% 42%,var(--card) 26%,var(--reading) 74%,#98d2f0);box-shadow:inset -4px -8px 16px #70bce844,0 10px 18px #34596718;animation:rise 12s linear infinite;font-weight:500}
+.bubble:before{content:"";position:absolute;inset:8%;border-radius:50%;border-top:3px solid #ffffffb8;transform:rotate(-32deg)}
+.bubble:hover,.bubble:focus-visible,.board.hold .bubble{animation-play-state:paused}
+.bubble:hover{border-color:var(--sun)}
+@keyframes rise{from{top:88%}to{top:calc(114px + var(--diameter) / 2)}}
+.spark{position:absolute;pointer-events:none;background:var(--sun);width:9px;height:9px;border-radius:50%}
+.board i{position:absolute;border:1px solid #91cfe999;border-radius:50%;background:#ffffff1a;pointer-events:none}
+.app{width:min(100%,clamp(320px,54svh,460px));min-height:0;margin:12px auto}
+.app-header{grid-template-columns:1fr auto;padding:10px 16px;gap:0}
+.app-header .theme-toggle{grid-column:2;grid-row:1}
+.top .brand-mark{font-size:23px;min-height:36px;padding:6px 13px;border-radius:11px}
+.app-header .top p,.app-header .view-switcher{display:none}
+.app-workspace{padding:0 12px}
+.workspace-header{min-height:48px;margin:0;border:0}
+.stats{gap:10px}
+.board{height:clamp(360px,calc(100svh - 176px),790px);container-type:inline-size;--diameter:min(28cqw,13svh,118px)}
+.bubble{width:var(--diameter);font-size:clamp(17px,5.5cqw,23px)}
+footer{padding:10px 0}
+@media(max-width:480px){
+ .app{width:100%;margin:0;border:0;border-radius:0}
+ .app-header{border-radius:0}
+ .board{height:max(360px,calc(100svh - 148px - env(safe-area-inset-bottom)))}
+}
+@media(prefers-reduced-motion:reduce){.bubble{animation:none}}
+
+.board{container-type:size}
+.board .bubble{
+ width:max-content;max-width:80%;min-width:min(114px,39cqw);
+ height:clamp(54px,15cqh,96px);aspect-ratio:auto;
+ padding:0 clamp(16px,7cqw,34px);white-space:nowrap;
+ border-radius:50%;font-size:clamp(17px,5.6cqw,23px);
+ animation:float-up 8s linear infinite;
+}
+.board:has(.bubble:hover) .bubble,.board:has(.bubble:focus-visible) .bubble,.board.hold .bubble{animation-play-state:paused}
+@keyframes float-up{from{margin-top:5cqh}to{margin-top:calc(112px - 36cqh)}}
+@media(prefers-reduced-motion:reduce){.board .bubble{animation:none}}
+</style><body><main class="app">
+    <header class="app-header">
+    <div class="top">
+      <h1 class="brand-mark">Celan</h1>
+      <p>The language of Ohnosha</p>
+    </div>
+
+    <nav class="view-switcher" aria-label="Dictionary views">
+      <button id="dictionaryViewBtn"  type="button">Dictionary</button>
+      <button id="expressionsViewBtn" type="button">Expressions</button>
+      <button id="conversationsViewBtn" type="button" aria-controls="conversationsView">Conversations</button>
+      <button id="rulesViewBtn" type="button">Grammar Guide</button>
+      <button id="forgeViewBtn" type="button">Phrase Builder</button>
+    <button class="active">Word Pop</button></nav>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">Dark</button>
+    </header>
+<section class="app-workspace"><div class="workspace-header"><h2>Word Pop</h2><div class="stats"><span>Practice</span><b>0 pts</b><span class="lives">✦</span></div></div>
+<div class="board"><p class="prompt">Pop the word for</p><strong>hailstorm</strong>
+</div><footer aria-live="polite">Tap a bubble to hear the word.</footer></section></main>
+<script src="../dictionary/app_data/audio_catalog.js"></script>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.disabled=true)
+const toggle=document.querySelector('#themeToggle')
+toggle.onclick=()=>{
+ const root=document.documentElement
+ const dark=root.dataset.theme==='light'
+ root.dataset.theme=dark?'dark':'light'
+ toggle.textContent=dark?'Light':'Dark'
+ toggle.ariaLabel='Switch to '+toggle.textContent+' theme'
+}
+const board=document.querySelector('.board'), note=document.querySelector('footer'), audio=new Audio()
+const words={Drenalor:'rain',Eshvelaneth:'hailstorm',Lorzhirthalshan:'to export'}
+let target='Eshvelaneth', score=0, busy=false
+for(let i=0;i<17;i++){
+ const dot=document.createElement('i')
+ const size=6+i*11%22
+ dot.style.cssText='left:'+((i*37+3)%97)+'%;top:'+(34+i*23%65)+'%;width:'+size+'px;height:'+size+'px'
+ board.append(dot)
+}
+function round(){
+ const pool=Object.keys(words)
+ for(let i=0;i<3;i++){
+  const word=pool.splice(Math.floor(Math.random()*pool.length),1)[0]
+  const b=document.createElement('button')
+  b.className='bubble'
+  b.textContent=word
+  b.style.cssText='left:'+ [44,58,46][i]+'%;top:'+ [44,65,86][i]+'%'
+  b.onclick=()=>choose(b,word)
+  board.append(b)
+ }
+}
+function choose(b,word){
+ if(busy)return
+ busy=true
+ board.classList.add('hold')
+ const correct=target===word
+ note.textContent=word+' · '+words[word]+(correct?'   +100':'   Try again')
+ audio.src='../audio/'+window.CELAN_AUDIO_CATALOG.headwords[word.toLowerCase()].path
+ audio.play().catch(()=>{})
+ b.style.borderColor=correct?'var(--sun)':'#ff9094'
+ if(correct){
+  score+=100
+  document.querySelector('.stats b').textContent=score+' pts'
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   for(let i=0;i<14;i++){
+    const p=document.createElement('span')
+    p.className='spark'
+    p.style.left=b.offsetLeft+'px'
+    p.style.top=b.offsetTop+'px'
+    board.append(p)
+    const angle=i*Math.PI/7, r=b.offsetWidth*(i%2?.85:.62)
+    p.animate([{transform:'scale(1)'},{transform:'translate('+r*Math.cos(angle)+'px,'+r*Math.sin(angle)+'px) scale(.2)',opacity:0}],550).onfinish=()=>p.remove()
+   }
+   b.animate([{scale:'1'},{scale:'1.08'},{scale:'0',opacity:0}],{duration:180,fill:'forwards'})
+  }else b.style.background='var(--accent-soft)'
+ }
+ setTimeout(()=>{
+  if(correct){
+   const choices=Object.keys(words).filter(w=>w!==target)
+   target=choices[Math.floor(Math.random()*2)]
+   document.querySelector('.board strong').textContent=words[target]
+   board.querySelectorAll('button').forEach(el=>el.remove())
+   round()
+  }else b.style.borderColor=''
+  busy=false
+  board.classList.remove('hold')
+ },1200)
+}
+round()
+</script></body></html>

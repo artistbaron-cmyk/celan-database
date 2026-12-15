@@ -371,11 +371,11 @@ function renderWordTypeFilter() {
 }
 
 function renderActiveView() {
-  const titles = { dictionary: "Dictionary", expressions: "Expressions", conversations: "Conversations", rules: "Grammar Guide", forge: "Phrase Builder" };
+  const titles = { pop: "Word Pop", dictionary: "Dictionary", expressions: "Expressions", conversations: "Conversations", rules: "Grammar Guide", forge: "Phrase Builder" };
   const title = document.getElementById("workspaceTitle");
   if (title) title.textContent = titles[state.activeView] || "Dictionary";
   for (const view of Object.keys(titles)) {
-    const buttonId = { dictionary: "dictionaryViewBtn", expressions: "expressionsViewBtn", conversations: "conversationsViewBtn", rules: "rulesViewBtn", forge: "forgeViewBtn" }[view];
+    const buttonId = { pop: "popViewBtn", dictionary: "dictionaryViewBtn", expressions: "expressionsViewBtn", conversations: "conversationsViewBtn", rules: "rulesViewBtn", forge: "forgeViewBtn" }[view];
     document.getElementById(buttonId)?.setAttribute("aria-current", view === state.activeView ? "page" : "false");
   }
   const dictionaryActive = state.activeView === "dictionary";
@@ -394,8 +394,12 @@ function renderActiveView() {
   els.rulesViewBtn.classList.toggle("active", rulesActive);
   els.forgeViewBtn.classList.toggle("active", forgeActive);
   els.conversationsViewBtn.classList.toggle("active", conversationsActive);
+  const playing = state.activeView === "pop";
+  document.getElementById("popView").classList.toggle("hidden", !playing);
+  document.getElementById("popViewBtn").classList.toggle("active", playing);
+  window.WordPop?.activate(playing);
   if (!conversationsActive) window.CelanConversations?.pause();
-  else {
+  if (playing || conversationsActive) {
     audioPlayer?.pause();
     resetAudioButton();
   }
@@ -2804,6 +2808,7 @@ function entrySnapshot() {
 }
 
 function entryURL(target) {
+  if (state.activeView === "pop") return "#word-pop";
   if (state.activeView === "conversations") return "#conversations";
   return target ? `#${target.kind}=${encodeURIComponent(target.value)}` : window.location.pathname + window.location.search;
 }
@@ -2896,8 +2901,8 @@ function initEntryNavigation() {
   entryNavigation.last = saved?.celanEntry ? saved.last : 0;
   entryNavigation.ready = true;
   restoreEntry(saved?.celanEntry || { target: entryFromHash() });
-  if (conversationsRequested) {
-    state.activeView = "conversations";
+  if (conversationsRequested || window.location.hash === "#word-pop") {
+    state.activeView = conversationsRequested ? "conversations" : "pop";
     renderActiveView();
   }
   saveEntryHistory("replaceState");
@@ -3319,6 +3324,10 @@ els.conversationsViewBtn.addEventListener("click", () => {
 els.rulesViewBtn.addEventListener("click", () => {
   state.activeView = "rules";
   showGrammarIndex(false, false);
+  renderActiveView();
+});
+document.getElementById("popViewBtn").addEventListener("click", () => {
+  state.activeView = "pop";
   renderActiveView();
 });
 els.forgeViewBtn.addEventListener("click", () => {

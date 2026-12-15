@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./themes.css?v=20261206-mobile-entry" />
   <link rel="stylesheet" href="./conversations.css?v=20261115-mobile-reader" />
   <link rel="stylesheet" href="./practice.css?v=20261115-mobile-reader" />
+  <link rel="stylesheet" href="./word-pop.css">
 </head>
 <body>
   <div class="bg"></div>
@@ -25,6 +26,7 @@
       <button id="conversationsViewBtn" type="button" aria-controls="conversationsView">Conversations</button>
       <button id="rulesViewBtn" type="button">Grammar Guide</button>
       <button id="forgeViewBtn" type="button">Phrase Builder</button>
+      <button id="popViewBtn" type="button" aria-controls="popView">Word Pop</button>
     </nav>
     <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">☾ Dark</button>
     </header>
@@ -32,6 +34,7 @@
     <div class="app-workspace">
     <header class="workspace-header"><h2 id="workspaceTitle">Dictionary</h2></header>
 
+    <section id="popView" class="hidden" aria-label="Word Pop"></section>
     <section id="dictionaryView">
       <section class="controls">
         <select id="searchMode" aria-label="Search direction">
@@ -234,7 +237,9 @@
   <script src="./app_data/audio_catalog.js?v=20261115-expression-retakes"></script>
   <script src="./app_data/phrase_builder_content.js"></script>
   <script src="./app_data/conversations.js?v=20261115-ten-per-category"></script>
-  <script src="./script.js?v=20261206-mobile-entry"></script>
+  <script src="./word-pop-data.js"></script>
+  <script src="./word-pop.js"></script>
+  <script src="./script.js?v=20261214-word-pop"></script>
   <script src="./conversations.js?v=20261115-mobile-reader"></script>
 </body>
 </html>

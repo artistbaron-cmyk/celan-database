@@ -1,0 +1,29 @@
+<!doctype html><html lang="en" data-theme="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Word Pop · Style preview</title>
+<link rel="stylesheet" href="../dictionary/styles.css"><link rel="stylesheet" href="../dictionary/themes.css"><link rel="stylesheet" href="../dictionary/practice.css">
+<style>
+.view-switcher{pointer-events:none}.board{position:relative;height:clamp(370px,58vh,670px);background:var(--reading);border:1px solid var(--reading-line);border-radius:18px;text-align:center;overflow:hidden}
+.prompt{margin:24px 0 0;color:var(--blue)}strong{display:block;font:italic 42px Georgia;margin-top:3px}
+.bubble{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:clamp(80px,20vw,140px);aspect-ratio:1;background:var(--card);border:1px solid var(--reading-line);border-radius:50%;font-size:clamp(18px,3vw,26px);letter-spacing:-.025em}
+.stats{display:flex;align-items:center;gap:16px;font-size:13px}.lives{letter-spacing:3px;color:var(--ink)}.stats b{font-weight:500;background:var(--sun);color:var(--sun-ink);border-radius:20px;padding:4px 12px}
+footer{text-align:center;padding:16px;color:var(--muted);font-size:12px}
+</style><body><main class="app">
+    <header class="app-header">
+    <div class="top">
+      <h1 class="brand-mark">Celan</h1>
+      <p>The language of Ohnosha</p>
+    </div>
+
+    <nav class="view-switcher" aria-label="Dictionary views">
+      <button id="dictionaryViewBtn"  type="button">Dictionary</button>
+      <button id="expressionsViewBtn" type="button">Expressions</button>
+      <button id="conversationsViewBtn" type="button" aria-controls="conversationsView">Conversations</button>
+      <button id="rulesViewBtn" type="button">Grammar Guide</button>
+      <button id="forgeViewBtn" type="button">Phrase Builder</button>
+    <button class="active">Word Pop</button></nav>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="true">Dark</button>
+    </header>
+<section class="app-workspace"><div class="workspace-header"><h2>Word Pop</h2><div class="stats"><span>Level 1</span><b>300 pts</b><span class="lives">♥♥♥</span></div></div>
+<div class="board"><p class="prompt">Pop the word for</p><strong>water</strong>
+<span class="bubble" style="left:21%;top:48%">Krez</span><span class="bubble" style="left:50%;top:76%">Dren</span><span class="bubble" style="left:79%;top:59%">Ser</span></div>
+<footer>Style preview · Switch themes above to compare light and dark.</footer></section></main>
+<script>document.querySelectorAll('nav button').forEach(b=>b.disabled=true);const toggle=document.querySelector('#themeToggle');toggle.onclick=()=>{const root=document.documentElement;const dark=root.dataset.theme==='light';root.dataset.theme=dark?'dark':'light';toggle.textContent=dark?'Light':'Dark';toggle.ariaLabel='Switch to '+toggle.textContent+' theme'}</script></body></html>

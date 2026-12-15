@@ -18,6 +18,8 @@ assert.deepEqual(scripts, [
   './app_data/audio_catalog.js',
   './app_data/phrase_builder_content.js',
   './app_data/conversations.js',
+  './word-pop-data.js',
+  './word-pop.js',
   './script.js',
   './conversations.js'
 ]);
