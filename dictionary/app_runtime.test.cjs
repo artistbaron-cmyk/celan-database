@@ -203,7 +203,25 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.equal(browser.hidden,false);assert.equal(reader.hidden,true,'opening Grammar Guide returns to its chapter index');
  search.value='';api.applyRuleFilters();
  api.renderRuleDetail(phoneticGuide);
- assert.match(elements.get('ruleDetailView').innerHTML,/<details class="guide-contents"><summary>On this page<\/summary>/,'long topic lists start collapsed');
+ const guide=elements.get('ruleDetailView');
+ assert.match(guide.innerHTML,/class="grammar-outline"/);
+ assert.doesNotMatch(guide.innerHTML,/class="guide-contents"|Topics in /);
+ for(const rule of api.state.grammarRules.filter(r=>r.id!=='LESSON-PRONUNCIATION')){
+   api.renderRuleDetail(rule);
+   assert.ok(guide.innerHTML.includes('id="grammar-'+rule.id+'"'),rule.id);
+   const ids=[...guide.innerHTML.matchAll(/id="grammar-([^"]+)"/g)].map(m=>m[1]);
+   assert.equal(ids.length,new Set(ids).size,'chapter anchors must be unique');
+   for(const [,key] of guide.innerHTML.matchAll(/data-jump="([^"]+)"/g))assert.ok(ids.includes(key),key);
+ }
+ for(const [query,id] of [['ra','RG-QUESTIONS-COMMANDS'],['word order','RG-VSO'],['pronounce X','RG-PRONUNCIATION'],['plural','GR-V2-0001']]){
+   search.value=query;api.applyRuleFilters();
+   assert.equal(api.state.filteredRules[0].id,id,query);
+ }
+ const jump=document.getElementById('grammarJump');
+ jump.value='RG-PRONUNCIATION-2';
+ jump.emit('change');
+ assert.ok(document.getElementById('grammar-RG-PRONUNCIATION-2').scrolls);
+ search.value='';api.applyRuleFilters();
  // Browse a situation, listen from a card, and open context without losing the grid.
  const expressionList=elements.get('expressionResultList');
  const dialog=elements.get('expressionDialog');

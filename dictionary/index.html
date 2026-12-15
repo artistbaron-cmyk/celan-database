@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./practice.css?v=20261115-mobile-reader" />
   <link rel="stylesheet" href="./word-pop.css">
   <link rel="stylesheet" href="./rush.css?v=2">
+  <link rel="stylesheet" href="./grammar.css">
 </head>
 <body>
   <div class="bg"></div>
@@ -195,27 +196,24 @@
 
     <section id="rulesView" class="hidden">
       <section id="grammarBrowser" class="grammar-browser" aria-label="Grammar chapter index" tabindex="-1">
-      <header class="grammar-intro">
-        <div class="forge-head">
-          <p>Choose a chapter, or search for a specific topic.</p>
+        <div class="guide-search">
+          <label for="ruleSearchInput">Find a grammar topic</label>
+          <input id="ruleSearchInput" type="search" placeholder="Try “plural”, “pronounce X” or “word order”" />
         </div>
-      </header>
-        <section class="controls rules-controls">
-          <label class="rule-search-label" for="ruleSearchInput">Search grammar</label>
-          <input id="ruleSearchInput" type="search" placeholder="Search grammar…" />
-        </section>
+        <nav id="chapterIndex" aria-label="Chapters"></nav>
         <section id="ruleSearchResults" class="panel rule-results hidden" aria-label="Grammar search results"></section>
         <div class="grammar-lesson-menu">
-        <h3 class="grammar-menu-title">Chapters</h3>
-        <div id="lessonStrip" class="lesson-strip"></div>
-        <div class="companion-block">
-          <h3>Advanced Companion</h3>
-          <div id="companionStrip" class="companion-strip"></div>
-        </div>
+          <div>
+            <div id="lessonStrip" class="lesson-strip"></div>
+            <div id="companionStrip" class="companion-strip"></div>
+          </div>
         </div>
       </section>
       <section id="grammarReader" class="rules-stage" aria-label="Selected grammar lesson" hidden>
-        <button id="grammarBack" class="grammar-back" type="button">← Back to grammar</button>
+        <div class="grammar-toolbar">
+          <button id="grammarBack" class="grammar-back" type="button">← All topics</button>
+          <select id="grammarJump" aria-label="Jump to a topic in this chapter"></select>
+        </div>
         <section class="panel detail-panel rules-detail-panel">
           <div id="ruleEmptyState" class="empty">
             Choose a lesson to begin.
@@ -264,7 +262,7 @@
   <script src="./word-pop-data.js"></script>
   <script src="./word-pop.js"></script>
   <script src="./rush.js?v=2"></script>
-  <script src="./script.js?v=20261214-games"></script>
+  <script src="./script.js?v=20261214-grammar"></script>
   <script src="./conversations.js?v=20261115-mobile-reader"></script>
 </body>
 </html>

@@ -1670,35 +1670,149 @@ function buildLessonOverviewEntries(rules) {
   });
 }
 
-function renderLessonStrip() {
-  const selected = state.grammarRules.find((rule) => rule.id === state.selectedRuleId);
-  const activeLessonId = selected?.lessonId || state.selectedRuleId;
-  els.lessonStrip.innerHTML = RULE_LESSONS.map((lesson) => `
-    <button class="lesson-card${activeLessonId === lesson.id ? " active" : ""}" type="button" data-lesson-id="${lesson.id}" aria-controls="ruleDetailView" aria-current="${activeLessonId === lesson.id ? "page" : "false"}">
-      <span class="lesson-card-title">${lesson.title}</span>
-      <span class="lesson-card-copy">${lesson.description}</span>
-      <span class="grammar-card-action" aria-hidden="true">Read chapter →</span>
-    </button>
-  `).join("");
+// Each chapter starts with a small observation learners can test for themselves.
+// A numeric link addresses a section in the chapter overview. Rule IDs open full rules.
+const grammarStarts = {
+  "GR-V1-0008": {
+    sample:"ser", question:"Can one word mean “friend,” “with” and “and”?",
+    answer:"Yes. Look at what ser connects. It can name a person, show who comes along, or join two things.",
+    links:[["How does context change a word?",1],["How do I describe a friend?",2],["Try a reading exercise",6]]
+  },
+  "RG-PRONUNCIATION": {
+    sample:"Wek", question:"Would you say wehk or vehk?",
+    answer:"Both work. Try a soft English w, then bring your teeth to your lower lip for a firmer v.",
+    links:[["How do I pronounce X?",2],["What sounds can AE make?",4],["How do sounds flow together?",10]]
+  },
+  "LESSON-SENTENCE-SHAPE": {
+    sample:"var I an dren.", question:"Why does “I go to the water” start with var?",
+    answer:"Celan usually puts the action first. Read it in three beats.  var (go) · I (the speaker) · an dren (to the water).",
+    links:[["What comes first in a sentence?","RG-VSO","vso word order sentence structure"],["How do I ask a question or give a command?","RG-QUESTIONS-COMMANDS","ra va imperative questions commands"],["When do I use a question ending?","GR-SIP1-0001","mu nu zhe sha lo ri what when why how where who question endings"],["How do I say something happened yesterday?","GR-V1-0014","past tense future tense continuous"]]
+  },
+  "LESSON-WORD-BUILDING": {
+    sample:"Morl + Dren", question:"What do mountain and water make together?",
+    answer:"Morldren means waterfall. The two roots give you a clue. The dictionary tells you what the whole word means.",
+    links:[["How do roots fit together?",1],["How do I make a plural?","GR-V2-0001"],["What does -eth do?",4]]
+  },
+  "LESSON-POSSESSION-RELATION": {
+    sample:"doran-ian", question:"Which part tells you whose torso it is?",
+    answer:"The ending -ian means my. Here it comes after the body part, so doran-ian means my torso.",
+    links:[["How do I say my or your?",1],["When does the owner come first?",2],["How do I describe place and time?","RG-PREPOSITIONS"]]
+  },
+  "LESSON-NUMBER-MEASURE": {
+    sample:"tenar unar", question:"If tenar is ten and unar is one, what number is this?",
+    answer:"Eleven. Here the smaller number follows ten and adds to it.",
+    links:[["How do I count to ten?",0],["How do I build larger numbers?",2],["How do I say a fraction?","GR-FRAC-0001"]]
+  },
+  "LESSON-GENDER-ADDRESS-SOCIAL": {
+    sample:"Li-Ser", question:"What changes when you add Li- to Ser?",
+    answer:"You are still addressing a friend. Li- adds respect to the way you address them.",
+    links:[["Which pronoun do I use?","GR-V1-0006"],["How do I show respect?",3],["How does Celan express gender?",1]]
+  },
+  "LESSON-WRITING-CONVENTIONS": {
+    sample:"var I an dren.", question:"Why is the second word capitalized?",
+    answer:"The pronoun I keeps its capital. An ordinary verb like var can begin a sentence in lowercase.",
+    links:[["Do sentences start with a capital?",1],["What about names and titles?",3],["How can capitals show emphasis?",4]]
+  },
+  "PAGE-CULTURAL-VOICE": {
+    sample:"One language, eight nations", question:"Can the same word sound different across Ohnosha?",
+    answer:"Yes. Some speakers smooth the sounds together. Others keep the consonants distinct. Listen for the difference in rhythm.",
+    links:[["What changes between cultures?",1],["Explore the eight national voices",2],["How does it sound in practice?",3]]
+  }
+};
 
-  els.lessonStrip.querySelectorAll(".lesson-card").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.selectedRuleId = resolveLessonSelection(btn.dataset.lessonId);
-      renderLessonStrip();
-      applyRuleFilters();
-      openGrammarReader();
-    });
+function grammarChapter(rule) {
+  const mainId = resolveLessonSelection(rule.lessonId) || rule.id;
+  const main = state.grammarRules.find(r => r.id === mainId) || rule;
+  const overview = state.grammarRules.find(r => r.id === rule.lessonId);
+  const ids = new Set([main.id, ...(overview?.childRuleIds || [])]);
+  // Include new rules even before the chapter's curated ordering is updated.
+  if (rule.lessonId) {
+    for (const item of viewerRuleEntries()) if (item.lessonId === rule.lessonId) ids.add(item.id);
+  }
+  return [...ids].map(id => state.grammarRules.find(r => r.id === id)).filter(Boolean);
+}
+
+function grammarTargets(chapter) {
+  return chapter.flatMap((item,i) => [
+    {key:item.id, label:i ? item.rule_name : "Chapter overview", rule:item},
+    ...(item.guideSections || []).map((section,j)=>({
+      key:item.id+"-"+j, label:section.title.replaceAll("`",""), rule:item, section:true
+    }))
+  ]);
+}
+
+function selectGrammarTopic(id, target=id) {
+  const rule = state.grammarRules.find(item=>item.id===id);
+  if (!rule) return;
+  state.selectedRuleId=id;
+  const mainId = resolveLessonSelection(rule.lessonId) || rule.id;
+  renderRuleDetail(rule);
+  openGrammarReader(target===mainId ? null : target);
+}
+
+function renderLessonStrip() {
+  const all=[...RULE_LESSONS,...RULE_COMPANIONS];
+  document.getElementById("chapterIndex").innerHTML=`<label for="chapterJump">Go to chapter</label>
+    <select id="chapterJump"><option value="">All chapters</option>${all.map(item=>`<option value="${resolveLessonSelection(item.id)}">${item.title}</option>`).join("")}</select>`;
+  document.getElementById("chapterJump").addEventListener("change",e=>{
+    const id=e.target.value;
+    e.target.value="";
+    if(id)selectGrammarTopic(id);
+  });
+  els.lessonStrip.innerHTML=RULE_LESSONS.map(renderGrammarGroup).join("");
+  bindGrammarGroup(els.lessonStrip,".lesson-card");
+}
+
+function renderGrammarGroup(lesson,i){
+  const id=resolveLessonSelection(lesson.id);
+  const start=grammarStarts[id];
+  const companion=companionMeta(id);
+  const attrs=companion?`class="companion-card" data-companion-id="${id}"`:`class="lesson-card" data-lesson-id="${lesson.id}"`;
+  return `<section class="grammar-group">
+    <h3><button type="button" ${attrs}>
+      <span class="guide-number">${String(i+1).padStart(2,"0")}</span>
+      <span>${lesson.title}<small>${start?.sample||lesson.description}</small></span>
+      <span aria-hidden="true">→</span>
+    </button></h3>
+    <div>${(start?.links||[]).map(([label,key])=>`<button type="button" data-topic="${typeof key==="number"?id:key}" data-jump="${typeof key==="number"?id+"-"+key:key}">${label}</button>`).join("")}</div>
+  </section>`;
+}
+
+function bindGrammarGroup(list,selector){
+  list.querySelectorAll(selector).forEach(btn=>{
+    btn.addEventListener("click",()=>selectGrammarTopic(btn.dataset.companionId || resolveLessonSelection(btn.dataset.lessonId)));
+  });
+  list.querySelectorAll("[data-topic]").forEach(btn=>{
+    if(btn.dataset.topic)btn.addEventListener("click",()=>selectGrammarTopic(btn.dataset.topic,btn.dataset.jump));
   });
 }
 
-function openGrammarReader() {
+function jumpGrammar(key) {
+  const destination = document.getElementById("grammar-"+key);
+  if(!destination)return;
+  document.getElementById("grammarJump").value="";
+  els.ruleDetailView.querySelectorAll("[data-jump]").forEach(btn=>{
+    if(btn.dataset.jump===key)btn.setAttribute("aria-current","location");
+    else btn.removeAttribute("aria-current");
+  });
+  destination.scrollIntoView?.({block:"start"});
+  destination.focus?.({preventScroll:true});
+}
+document.getElementById("grammarJump").addEventListener("change",event=>jumpGrammar(event.target.value));
+
+function openGrammarReader(target) {
   if (!els.rulesView.classList.contains("is-reading")) {
+    state.grammarTrigger = document.activeElement;
     state.grammarIndexScroll = { x: window.scrollX || 0, y: window.scrollY || 0 };
   }
   els.rulesView.classList.add("is-reading");
   document.getElementById("grammarBrowser").hidden = true;
   document.getElementById("grammarReader").hidden = false;
   window.requestAnimationFrame(() => {
+    if(target) {
+      jumpGrammar(target);
+      return;
+    }
     document.getElementById("grammarReader").scrollIntoView({ behavior: "auto", block: "start" });
     els.ruleDetailView.focus?.({ preventScroll: true });
   });
@@ -1713,32 +1827,15 @@ function showGrammarIndex(restoreScroll = true, focus = true) {
   if (restoreScroll && wasReading) window.scrollTo?.(state.grammarIndexScroll.x, state.grammarIndexScroll.y);
   if (focus) {
     const selected = browser.querySelector?.(els.ruleSearchInput.value ? '.rule-result-card[aria-current="page"]' : '.lesson-card.active, .companion-card.active');
-    (selected || browser).focus?.({ preventScroll: true });
+    (state.grammarTrigger?.isConnected && browser.contains(state.grammarTrigger) ? state.grammarTrigger : selected || browser).focus?.({ preventScroll: true });
   }
 }
 
 document.getElementById("grammarBack")?.addEventListener("click", () => showGrammarIndex());
 
 function renderCompanionStrip() {
-  const selected = state.grammarRules.find((rule) => rule.id === state.selectedRuleId);
-  const activeCompanionId = companionMeta(selected?.id) ? selected.id : null;
-  els.companionStrip.innerHTML = RULE_COMPANIONS.map((page) => `
-    <button class="companion-card${activeCompanionId === page.id ? " active" : ""}" type="button" data-companion-id="${page.id}" aria-controls="ruleDetailView" aria-current="${activeCompanionId === page.id ? "page" : "false"}">
-      <span class="lesson-card-title">${page.title}</span>
-      <span class="lesson-card-copy">${page.description}</span>
-      <span class="grammar-card-action" aria-hidden="true">Read companion →</span>
-    </button>
-  `).join("");
-
-  els.companionStrip.querySelectorAll(".companion-card").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.selectedRuleId = btn.dataset.companionId;
-      renderLessonStrip();
-      renderCompanionStrip();
-      applyRuleFilters();
-      openGrammarReader();
-    });
-  });
+  els.companionStrip.innerHTML=RULE_COMPANIONS.map((item,i)=>renderGrammarGroup(item,i+RULE_LESSONS.length)).join("");
+  bindGrammarGroup(els.companionStrip,".companion-card");
 }
 
 function renderRuleSearchResults() {
@@ -1754,15 +1851,17 @@ function renderRuleSearchResults() {
     .map((rule) => {
       const lesson = lessonMeta(rule.lessonId);
       const companion = companionMeta(rule.id);
-      const fullPreview = (isGenericRulePurpose(rule.purpose) ? getRuleBodyText(rule) : rule.purpose || getRuleBodyText(rule))
+      const key=state.grammarMatches.get(rule.id);
+      const section=typeof key==="number" ? rule.guideSections[key] : null;
+      const fullPreview = (section?.body || (isGenericRulePurpose(rule.purpose) ? getRuleBodyText(rule) : rule.purpose || getRuleBodyText(rule)))
         .replace(/`/g, "").replace(/\s+/g, " ").trim();
       const preview = fullPreview.length > 160
         ? `${fullPreview.slice(0, 160).replace(/\s+\S*$/, "")}…`
         : fullPreview;
       return `
-        <button class="rule-result-card" type="button" data-rule-id="${rule.id}" aria-controls="ruleDetailView" aria-current="${state.selectedRuleId === rule.id ? "page" : "false"}">
+        <button class="rule-result-card" type="button" data-rule-id="${rule.id}" data-jump="${section?rule.id+"-"+key:rule.id}" aria-controls="ruleDetailView" aria-current="${state.selectedRuleId === rule.id ? "page" : "false"}">
           <span class="rule-result-kicker">${companion?.title || lesson?.title || rule.displayCategory}</span>
-          <span class="rule-result-title">${rule.rule_name}</span>
+          <span class="rule-result-title">${formatRuleText(section?.title||rule.rule_name)}</span>
           <span class="rule-result-copy">${preview}</span>
         </button>
       `;
@@ -1777,15 +1876,7 @@ function renderRuleSearchResults() {
 
   els.ruleSearchResults.querySelectorAll(".rule-result-card").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.selectedRuleId = btn.dataset.ruleId;
-      renderLessonStrip();
-      renderCompanionStrip();
-      renderRuleSearchResults();
-      const selected = state.grammarRules.find((rule) => rule.id === state.selectedRuleId);
-      if (selected) {
-        renderRuleDetail(selected);
-        openGrammarReader();
-      }
+      selectGrammarTopic(btn.dataset.ruleId,btn.dataset.jump);
     });
   });
 }
@@ -1793,24 +1884,31 @@ function renderRuleSearchResults() {
 function applyRuleFilters() {
   const needle = (els.ruleSearchInput.value || "").trim().toLowerCase();
   const visibleEntries = viewerRuleEntries();
-  state.filteredRules = visibleEntries.filter((rule) => !needle || rule.searchText.includes(needle));
-  state.filteredRules.sort((a, b) => (a.rule_name || "").localeCompare(b.rule_name || ""));
-
-  const selectionPool = needle ? state.filteredRules : visibleEntries;
-  const selected = selectionPool.find((rule) => rule.id === state.selectedRuleId)
-    || (needle ? selectionPool[0] : visibleEntries.find((rule) => rule.id === "RG-PRONUNCIATION") || visibleEntries[0]);
-  state.selectedRuleId = selected?.id || null;
-
+  const query=needle.replace(/[?!.]+$/,"").trim();
+  const priority=new Map();
+  state.grammarMatches=priority;
+  for(const [id,chapter] of Object.entries(grammarStarts)){
+    for(const [title,key,aliases=""] of chapter.links){
+      if(query && ((" "+aliases+" ").includes(" "+query+" ") || (query.length>2 && title.toLowerCase().includes(query)))){
+        priority.set(typeof key==="number"?id:key,key);
+      }
+    }
+  }
+  const wholeWord=query && /^[a-z]{1,3}$/.test(query)?new RegExp("\\b"+query+"\\b"):null;
+  state.filteredRules=visibleEntries.filter(rule=>priority.has(rule.id) || (wholeWord?wholeWord.test(rule.searchText):rule.searchText.includes(query)));
+  const rank=r=>priority.has(r.id)?0:r.rule_name.toLowerCase().includes(query)?1:2;
+  state.filteredRules.sort((a,b)=>rank(a)-rank(b)||a.rule_name.localeCompare(b.rule_name));
+  for(const rule of state.filteredRules){
+    if(!query || priority.has(rule.id) || !rule.guideSections?.length)continue;
+    const matches=text=>wholeWord?wholeWord.test(text):text.includes(query);
+    let index=rule.guideSections.findIndex(section=>matches(section.title.toLowerCase()));
+    if(index<0)index=rule.guideSections.findIndex(section=>matches(JSON.stringify(section).toLowerCase()));
+    if(index>=0)priority.set(rule.id,index);
+  }
   renderRuleSearchResults();
-  renderLessonStrip();
-  renderCompanionStrip();
-
-  if (selected) {
-    renderRuleDetail(selected);
-  } else {
-    els.ruleEmptyState.classList.remove("hidden");
-    els.ruleDetailView.classList.add("hidden");
-    els.ruleDetailView.innerHTML = "";
+  if(!els.lessonStrip.innerHTML){
+    renderLessonStrip();
+    renderCompanionStrip();
   }
 }
 
@@ -1834,9 +1932,9 @@ function renderRuleBody(text) {
   return `<ul class="rule-list">${lines.map((line) => `<li>${formatRuleText(line)}</li>`).join("")}</ul>`;
 }
 
-function renderGuideSections(sections) {
+function renderGuideSections(sections,ruleId) {
   return sections.map((section, index) => `
-    <section class="guide-section" id="guide-section-${index}">
+    <section class="guide-section" id="grammar-${ruleId}-${index}" tabindex="-1">
       <h4>${formatRuleText(section.title)}</h4>
       ${section.body ? `<p>${formatRuleText(section.body)}</p>` : ""}
       ${section.list?.length ? `<ul class="rule-list">${section.list.map((item) => {
@@ -1893,77 +1991,48 @@ function findHeadwordsForSourceIds(ids) {
 }
 
 function renderRuleDetail(rule) {
-  const relatedIds = splitIds(rule.related_entry_ids).filter((id) => /^(LX|RM|DM|DX|XR)-/i.test(id));
-  const relatedHeadwords = rule.relatedHeadwords?.length ? rule.relatedHeadwords : findHeadwordsForSourceIds(relatedIds);
-  const exampleText = (rule.examples || "").replace(/\s*\[[A-Z]{2,3}-[A-Z0-9-]+\]/g, "").trim();
-  const bodyText = getRuleBodyText(rule);
-  const hasGuideSections = Array.isArray(rule.guideSections) && rule.guideSections.length > 0;
-  const isGuidePage = hasGuideSections || rule.id.startsWith("LESSON-") || rule.id.startsWith("RG-") || rule.id.startsWith("PAGE-");
-  const purposeText = isGenericRulePurpose(rule.purpose) ? "" : rule.purpose;
-  const lesson = lessonMeta(rule.lessonId);
-  const overview = state.grammarRules.find((entry) => entry.id === rule.lessonId);
-  const childIds = overview?.childRuleIds || [];
-  const childRules = childIds.map((id) => state.grammarRules.find((entry) => entry.id === id)).filter(Boolean);
-  const showAllChildren = rule.id === overview?.id || rule.id === lesson?.featuredRuleId;
-  const sectionLinks = hasGuideSections && rule.guideSections.length > 3
-    ? `<details class="guide-contents"><summary>On this page</summary><nav aria-label="On this page">${rule.guideSections.map((section, index) => `<button type="button" data-scroll-section="${index}">${formatRuleText(section.title)}</button>`).join("")}</nav></details>`
-    : "";
-
+  const chapter=grammarChapter(rule);
+  const targets=grammarTargets(chapter);
+  const start=grammarStarts[chapter[0].id];
+  const jump=document.getElementById("grammarJump");
+  jump.innerHTML='<option value="" disabled>Jump to topic…</option>'+targets.map(t=>
+    `<option value="${t.key}">${t.section?'  · ':''}${escapeMarkup(t.label)}</option>`).join("");
+  jump.value="";
   els.ruleEmptyState.classList.add("hidden");
   els.ruleDetailView.classList.remove("hidden");
-  els.ruleDetailView.innerHTML = `
-    <h2 class="entry-word">${rule.rule_name}</h2>
-    <p class="entry-kicker">${companionMeta(rule.id) ? "Advanced Companion" : (isGuidePage ? "Lesson" : rule.displayCategory)}</p>
-    ${purposeText ? `<p class="entry-meta">${purposeText}</p>` : ""}
-    ${lesson && !showAllChildren ? `<button class="rule-back-link" type="button" data-rule-id="${resolveLessonSelection(lesson.id)}">← ${lesson.title}</button>` : ""}
-    ${childRules.length ? `<details class="rule-topic-nav rule-topic-nav--collapsed"><summary>Topics in ${lesson?.title || "this lesson"}</summary><nav class="rule-child-links" aria-label="Rules in ${lesson?.title || "this lesson"}">${childRules.map((child) => `<button class="rule-child-link${child.id === rule.id ? " active" : ""}" type="button" data-rule-id="${child.id}">${child.rule_name}</button>`).join("")}</nav></details>` : ""}
-    ${sectionLinks}
-    <div class="detail-grid">
-      <section class="card">
-        <h3>${companionMeta(rule.id) ? "How This Companion Works" : (isGuidePage ? "How This Lesson Works" : "What This Rule Does")}</h3>
-        ${hasGuideSections ? renderGuideSections(rule.guideSections) : renderRuleBody(bodyText)}
-      </section>
-      ${exampleText ? `
-      <section class="card">
-        <h3>Examples</h3>
-        ${renderRuleBody(exampleText)}
-      </section>
-      ` : ""}
-      ${relatedHeadwords.length ? `
-      <section class="card">
-        <h3>Related words</h3>
-        <p class="family-line">${renderFamilyLinks(relatedHeadwords, "data-headword")}</p>
-      </section>
-      ` : ""}
-    </div>
-  `;
-
-  els.ruleDetailView.querySelectorAll(".family-link").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.activeView = "dictionary";
+  els.ruleDetailView.innerHTML=`
+    <nav class="grammar-outline" aria-label="In this chapter">
+      <h3>${lessonMeta(rule.lessonId)?.title || companionMeta(rule.id)?.title || "In this chapter"}</h3>
+      ${targets.map(t=>`<button type="button" data-rule-id="${t.rule.id}" data-jump="${t.key}" class="${t.section?'subtopic':''}">${escapeMarkup(t.label)}</button>`).join("")}
+    </nav>
+    <div class="grammar-text">${chapter.map((item,i)=>{
+      const words=item.relatedHeadwords?.length?item.relatedHeadwords:findHeadwordsForSourceIds(splitIds(item.related_entry_ids).filter(id=>/^(LX|RM|DM|DX|XR)-/i.test(id)));
+      const examples=(item.examples || "").replace(/\s*\[[A-Z]{2,3}-[A-Z0-9-]+\]/g,"").trim();
+      const body=getRuleBodyText(item);
+      const purpose=isGenericRulePurpose(item.purpose)||body===item.purpose?"":item.purpose;
+      return `<section class="grammar-topic" id="grammar-${item.id}" tabindex="-1">
+        <h${i?3:2}>${item.rule_name}</h${i?3:2}>
+        ${!i&&start?`<div class="guide-try"><strong>${start.sample}</strong><p>${start.question}</p><details><summary>Show explanation</summary><p>${start.answer}</p></details></div>`:""}
+        ${purpose?`<p class="grammar-purpose">${formatRuleText(purpose)}</p>`:""}
+        ${item.guideSections?.length?renderGuideSections(item.guideSections,item.id):renderRuleBody(body)}
+        ${examples?`<div class="grammar-examples"><h4>Examples</h4>${renderRuleBody(examples)}</div>`:""}
+        ${words.length?`<h4>Related words</h4><p class="family-line">${renderFamilyLinks(words,"data-headword")}</p>`:""}
+      </section>`;
+    }).join("")}</div>`;
+  els.ruleDetailView.querySelectorAll(".family-link").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      state.activeView="dictionary";
       renderActiveView();
       jumpToHeadword(btn.dataset.headword);
     });
   });
-  els.ruleDetailView.querySelectorAll("[data-rule-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.selectedRuleId = btn.dataset.ruleId;
-      const selected = state.grammarRules.find(rule => rule.id === state.selectedRuleId);
-      if (!selected) return;
-      renderRuleDetail(selected);
-      renderLessonStrip();
-      renderCompanionStrip();
-      renderRuleSearchResults();
-      openGrammarReader();
-    });
-  });
-  els.ruleDetailView.querySelectorAll("[data-scroll-section]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      els.ruleDetailView.querySelector(`#guide-section-${btn.dataset.scrollSection}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  els.ruleDetailView.querySelectorAll("[data-rule-id]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      state.selectedRuleId=btn.dataset.ruleId;
+      jumpGrammar(btn.dataset.jump || btn.dataset.ruleId);
     });
   });
 }
-
 function useSortRank(use) {
   const type = (use.type || "").toLowerCase();
   const ranks = {
