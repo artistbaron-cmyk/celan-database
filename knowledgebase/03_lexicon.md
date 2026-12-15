@@ -1,5 +1,7 @@
 # Lexicon
 
+See [Relative Days 1](../docs/celan_engine/days.md) for Vethkinn (yesterday), Thalkinn (today) and Shalkinn (tomorrow), added 15 December 2026.
+
 ## Volume 1: Fundamentals
 
 ### LX-V1-0001: I

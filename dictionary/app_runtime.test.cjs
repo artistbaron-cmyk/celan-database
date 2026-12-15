@@ -13,10 +13,10 @@ function element(){
   setAttribute(name,value){attributes[name]=value},getAttribute(name){return attributes[name]??null},
   contains(target){return this.children.some(child=>child===target||child.contains?.(target))||[...queries.values()].flat().some(child=>child===target||child.contains?.(target))},
   querySelectorAll(selector){
-   if(!['[data-expression-moment]','[data-expression-open]','.audio-play'].includes(selector))return [];
+   if(!['[data-person]','[data-reading]','[data-try-phrase]','[data-valley]','[data-valley-open]','[data-expression-moment]','[data-expression-open]','.audio-play'].includes(selector))return [];
    if(queries.has(selector))return queries.get(selector);
    const nodes=[];
-   for(const [tag] of markup.matchAll(/<button\b[^>]*>/g)){
+   for(const [tag] of markup.matchAll(/<(?:button|article)\b[^>]*>/g)){
     if(selector==='.audio-play'?!/class="audio-play(?:\s|")/.test(tag):!tag.includes(selector.slice(1,-1)+'='))continue;
     const node=element();
     for(const [,name,value] of tag.matchAll(/([\w-]+)="([^"]*)"/g)){
@@ -54,7 +54,7 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.equal(elements.get('themeToggle').textContent,'☾ Dark');
  api.setTheme('dark');
  for(let i=0;i<100&&!api.state.groupedEntries.length;i++)await new Promise(resolve=>setTimeout(resolve,50));
- assert.equal(api.state.groupedEntries.length,1499);
+ assert.equal(api.state.groupedEntries.length,1502);
  for(const [term,pronunciation,search] of [
    ['Nevu','/neh-voo/','near'],['Arin','/ah-reen/','far'],
    ['Mbetu','/m-beh-too/','at least'],['Senu','/seh-noo/','at most']
@@ -294,8 +294,8 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.ok(api.state.rootLookup.length>0);
  assert.ok(api.state.forgeParts.length>0);
  const visibleCount=api.state.groupedEntries.reduce((count,group)=>count+group.englishSenses.length,0);
- assert.equal(visibleCount,1571);
- assert.equal(api.state.groupedEntries.reduce((count,group)=>count+api.displayUses(group).length,0),1571);
+ assert.equal(visibleCount,1574);
+ assert.equal(api.state.groupedEntries.reduce((count,group)=>count+api.displayUses(group).length,0),1574);
  const senseIds=new Set();
  for(const group of api.state.groupedEntries){
    const visible=api.displayUses(group);
@@ -331,7 +331,7 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
      }
    }
  }
- assert.equal(senseIds.size,1571);
+ assert.equal(senseIds.size,1574);
  api.renderDetail(api.findBestLexiconMatch('Aenor'));
  let page=elements.get('detailView').innerHTML;
  assert.match(api.findBestLexiconMatch('Aenor').searchText,/breath/,'search must include visible word parts');
@@ -456,5 +456,97 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  api.renderRuleDetail(phoneticGuide);
  assert.match(elements.get('ruleDetailView').innerHTML,/Vokathal/);
  assert.doesNotMatch(elements.get('ruleDetailView').innerHTML,/Vokathar|an euphonic choice/);
+ require('./phrase_engine_checks.cjs')(api.analyzeForgeTerm,api.state.groupedEntries);
+ const phrase=elements.get('forgeOutput');
+ const demo=elements.get('forgeSamples').querySelectorAll('[data-try-phrase]');
+ assert.equal(demo.length,10);
+ demo.find(button=>button.dataset.tryPhrase==='Are we going home?').emit('click');
+ assert.match(phrase.innerHTML,/Who’s going/);
+ const pickPerson=phrase.querySelectorAll('[data-person]');
+ const readings=phrase.querySelectorAll('[data-reading]');
+ assert.equal(readings.length,3);
+ pickPerson.find(b=>b.dataset.person==='Inko').emit('click');
+ assert.deepEqual(readings.filter(card=>!card.hidden).map(card=>card.dataset.reading),['Inko']);
+ pickPerson.find(b=>b.dataset.person==='all').emit('click');
+ assert.ok(readings.every(card=>!card.hidden));
+ for(const person of ['Ilin','Inko','Imen']){
+   assert.ok(phrase.innerHTML.includes('ra varal '+person+' an teremil?'));
+ }
+ assert.equal(api.analyzeForgeTerm('are we going home').choices.length,3);
+ assert.equal(api.analyzeForgeTerm('Are we two going home?').choices[0].text,'ra varal Inko an teremil?');
+ demo.find(button=>button.dataset.tryPhrase==='Are we going home tomorrow?').emit('click');
+ for(const p of ['Ilin','Inko','Imen'])assert.ok(phrase.innerHTML.includes('ra nor-var '+p+' an teremil nor shalkinn?'));
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ demo.find(button=>button.dataset.tryPhrase==='My name is Baron.').emit('click');
+ assert.match(phrase.innerHTML,/Aen I kelrin-ian: Baron\./);
+ assert.match(phrase.innerHTML,/Built from rules/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ assert.equal(api.analyzeForgeTerm('I go to the water?').choices[0].text,'ra var I an dren?');
+ for(const lens of ['pelagaean','zarithan','verdalrisian','jasaran','nivveilian','valkeldorian','marakorian','mechuman']){
+   elements.get('forgeCultureSelect').value=lens;
+   demo.find(button=>button.dataset.tryPhrase==='Where are you going?').emit('click');
+   assert.match(phrase.innerHTML,/· Grammar Guide/,lens);
+   demo.find(button=>button.dataset.tryPhrase==='Are we going home?').emit('click');
+   assert.match(phrase.innerHTML,/Showing shared Celan/);
+ }
+ elements.get('forgeCultureSelect').value='neutral';
+ demo.find(button=>button.dataset.tryPhrase==='Where does the friend go?').emit('click');
+ assert.match(phrase.innerHTML,/ra var ser lo\?/);
+ assert.match(phrase.innerHTML,/ra var ser\?/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,2);
+ phrase.querySelectorAll('.audio-play')[0].emit('click');
+ assert.ok(playedAudio.some(player=>player.src?.includes('SIP1-0009')));
+ phrase.querySelectorAll('[data-try-phrase]')[1].emit('click');
+ assert.match(phrase.innerHTML,/ra var ser nu\?/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ assert.match(phrase.innerHTML,/Built from rules/);
+ demo.find(button=>button.dataset.tryPhrase==='Where are you going?').emit('click');
+ assert.match(phrase.innerHTML,/ra varal Ya lo\?/);
+ demo.find(button=>button.dataset.tryPhrase==='I go to the water.').emit('click');
+ assert.match(phrase.innerHTML,/var I var dren/);
+ phrase.querySelectorAll('[data-try-phrase]')[3].emit('click');
+ assert.match(phrase.innerHTML,/ver var I dren/);
+ for(const question of ['Where','When','Why','How']){
+   for(const subject of ['do I go','do you go','do we go','does the friend go','am I going','are you going','are we going','is the friend going']){
+     const result=api.analyzeForgeTerm(question+' '+subject+'?');
+     assert.equal(result.choices.length,/you|we/.test(subject)?3:2,subject);
+     assert.ok(result.choices.every(c=>c.source||c.rules.every(id=>api.state.grammarRules.some(r=>r.id===id))));
+   }
+ }
+ for(const input of ['I go to the water.',"I don't go to the water.","I’ll go to the water.",'Where does the friend go?', 'There is grief in my heart.', 'The tea strengthens with water.', 'The porridge strengthens with water.']){
+   const result=api.analyzeForgeTerm(input);
+   assert.equal(result.choices.length,input==='I go to the water.'?3:2,input);
+   assert.ok(result.choices.every(c=>c.source&&(c.note||c.source.label==='Grammar Guide')),input);
+ }
+ assert.match(api.analyzeForgeTerm('Where does the friend go tomorrow?').choices[0].text,/nor shalkinn lo/);
+ assert.match(api.analyzeForgeTerm('Where is my friend going tomorrow?').choices[0].text,/ser-ian nor shalkinn lo/);
+ const field=elements.get('forgeInput'),lens=elements.get('forgeCultureSelect');
+ for(const value of ['neutral','zarithan','valkeldorian']){
+   lens.value=value;
+   field.value='Please go away';
+   lens.emit('change');
+   assert.doesNotMatch(phrase.innerHTML,/\brath\b/);
+   assert.match(phrase.innerHTML,/courtesy/);
+ }
+ field.value='Do not go away';lens.emit('change');
+ assert.match(phrase.innerHTML,/va ver var thal I!/);
+ field.value='I want to see you';lens.emit('change');
+ assert.match(phrase.innerHTML,/thar-ka/);
+ field.value='I do not want to see you';lens.emit('change');
+ assert.doesNotMatch(phrase.innerHTML,/thar-ka|compare-line/);
+ field.value='I went to the market yesterday.';lens.emit('change');
+ assert.equal(phrase.querySelectorAll('.audio-play').length,1);
+ field.value='My name is <em>Una</em>';lens.emit('change');
+ assert.doesNotMatch(phrase.innerHTML,/<em>|kelrin-ian/);
+ lens.value='neutral';
+ const valley=elements.get('emptyState');
+ assert.equal(valley.querySelectorAll('[data-valley]').length,5);
+ for(const spot of valley.querySelectorAll('[data-valley]')){
+   spot.emit('click');
+   assert.equal(valley.querySelectorAll('[data-valley-open]')[0].dataset.valleyOpen,spot.dataset.valley);
+   assert.equal(valley.querySelectorAll('.audio-play').length,1);
+ }
+ valley.querySelectorAll('[data-valley-open]')[0].emit('click');
+ assert.equal(api.state.selectedId,'lun');
  console.log('PASS: approved sources load and dictionary lookup, family links, examples, grammar, expressions, and Phrase Builder inputs remain available.');
 })().catch(error=>{console.error(error);process.exit(1)});

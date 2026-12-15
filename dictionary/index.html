@@ -14,13 +14,22 @@
   <link rel="stylesheet" href="./flow.css?v=4">
   <link rel="stylesheet" href="./grammar.css">
   <link rel="stylesheet" href="./expressions.css">
+  <link rel="stylesheet" href="./discovery.css?v=4">
 </head>
 <body>
   <div class="bg"></div>
   <main class="app">
     <header class="app-header">
     <div class="top">
-      <h1 class="brand-mark">Celan</h1>
+      <h1 class="brand-mark" aria-label="Celan">
+        <svg id="celanLogo" viewBox="90 355 1084 334" fill="#ffce00" aria-hidden="true">
+          <path d="M258.22,633.03l17.49,2.15-30.54,38.14c-51.79-11.24-99.28-46.94-122.82-96.67l-20.4-43.11,14.76-12.42c-11.14-66.36,50.84-129.54,116.17-154.97,2.91,21.61,16.87,28.56,38.53,40.02-28.93,13.33-54.45,23.31-73.96,45.52-37.72,42.94-36.12,103.37,4.77,143.71,15.83,15.62,35.89,27.88,55.98,37.63h0Z"/>
+          <path d="M461.93,629.62l-.28,47.53-56.77-3.97c-90.94-12.13-149.77-100.41-124.48-187.62,12.53-43.21,38.7-78.5,78.63-98.18,36.4-17.94,62.31-.71,97.38-13.09l2.53,44.12c-72.47-8.38-121.12,19.31-138.2,86.57l135.55-1.72.37,40.21-134.79,2.7c12.74,61.63,72.86,95.42,140.07,83.44Z"/>
+          <path d="M669.56,630.82l-13.16,31.61c-1.6,3.85-9.28,9.38-13.87,9.42l-141.16,1.25,2.47-55.33.1-203.51-3.66-36.8,48.71-1.8-4.3,39.02-.05,218.43,89.85-.05c11.35,0,20.83-14.29,30.88-14,2.76.08,5.44,8.74,4.18,11.77Z"/>
+          <path d="M923.35,672.59l-41.52,2.25c-3.03.16-7.96-10.14-8.58-14.3-43.93-31.91-101.56-31.11-146.05-2.51l-8.04,16.41-44.62-1.36,109.59-298.14c9.44-4.48,21.96-5,31.32-1.12l90.54,249.49,17.35,49.28ZM863.26,613.19l-64.72-178.37-65.05,180.58c44.88-15.68,84.52-14.44,129.78-2.21ZM794.23,539.5c12.76-3.24,24.31,8.59,25.63,20.08,1.29,11.32-8.95,26.12-23.01,24.51-9.52-1.09-17.44-11.44-18.15-19.16-.97-10.57,4.54-22.63,15.53-25.43Z"/>
+          <path d="M1161.74,377.96l-2.23,24.71.03,268.42-39.25,2.88-124-202.92-2.75,136.91,4.35,62.99-49.05,1.47,2.88-37.57.04-205.65-2.41-48.65,33.71-4.61c4.67-.64,9.61,11,11.94,14.75l120.74,194.6c2.28-61.5,4.98-117.33,1.08-175.51l-1.97-29.42,46.87-2.41h0Z"/>
+        </svg>
+      </h1>
       <p>The language of Ohnosha</p>
     </div>
 
@@ -103,11 +112,7 @@
             <button id="entryForward" type="button" disabled>Forward →</button>
             <span id="entryHistoryStatus" role="status" aria-live="polite"></span>
           </nav>
-          <div id="emptyState" class="empty">
-            <span class="empty-symbol" aria-hidden="true">c.</span>
-            <h2>Every word opens a world.</h2>
-            <p>Choose a word from the lexicon.<br>Explore its meaning, hear its sound, and see it in use.</p>
-          </div>
+          <div id="emptyState" class="empty"></div>
           <article id="detailView" class="hidden"></article>
         </section>
       </section>
@@ -161,7 +166,19 @@
 
     <section id="conversationsView" class="hidden" aria-label="Conversations">
       <div id="conversationIntro" class="conversation-intro">
-        <p>Choose a part of everyday life to practise in Celan.</p>
+        <div class="scene-feature">
+          <div>
+            <span class="discover-label" id="conversationFeatureLabel"></span>
+            <h3 id="conversationFeatureTitle"></h3>
+            <p id="conversationFeatureLine"></p>
+            <div class="discover-actions">
+              <button type="button" id="conversationFeaturePlay">▶ Listen</button>
+              <button type="button" id="conversationFeatureNext">Another scene →</button>
+            </div>
+          </div>
+          <img id="conversationFeatureArt" src="./conversation-doors.svg" alt="" width="340" height="210">
+        </div>
+        <h3 class="discover-heading">Choose a collection</h3>
       </div>
       <div id="conversationCategories" class="conversation-categories" aria-label="Conversation categories"></div>
       <section id="conversationCollection" class="hidden" aria-labelledby="conversationCollectionTitle">
@@ -261,13 +278,13 @@
     <section id="forgeView" class="hidden">
       <section class="forge" aria-label="Phrase Builder">
         <div class="forge-head">
-          <h2>Phrase Builder</h2>
-          <p>Start from what you want to say, choose a cultural lens if you want one, and let Celan shape the phrasing.</p>
+          <h2>How would you say it?</h2>
+          <p>Build a sentence offline. Compare wordings, hear recorded examples and explore the grammar.</p>
         </div>
         <form id="forgeForm" class="forge-controls">
           <div class="forge-grid">
-            <input id="forgeInput" type="search" placeholder="Try a phrase like I miss home, walk gently with me, or get this jerk out of my face, please..." />
-            <select id="forgeCultureSelect" aria-label="Cultural lens">
+            <input id="forgeInput" type="search" aria-label="English sentence or Celan word" maxlength="400" placeholder="My name is…" />
+            <select id="forgeCultureSelect" aria-label="National voice">
               <option value="neutral">Neutral Celan</option>
               <option value="verdalrisian">Verdalrisian</option>
               <option value="pelagaean">Pelagaean</option>
@@ -280,26 +297,25 @@
             </select>
           </div>
           <div class="forge-actions">
-            <button id="forgeSubmitBtn" type="submit">Send</button>
+            <button id="forgeSubmitBtn" type="submit">Build phrase</button>
           </div>
         </form>
-        <div id="forgeOutput" class="forge-output">
-          Type a phrase, press send, and the builder will shape it into Celan.
-        </div>
+        <div id="forgeSamples" aria-label="Try a sentence"></div>
+        <div id="forgeOutput" class="forge-output" aria-live="polite"></div>
       </section>
     </section>
     </div>
   </main>
-  <script src="./app_data/embedded_data.js?v=20261214-kadren"></script>
-  <script src="./app_data/audio_catalog.js?v=20261115-expression-retakes"></script>
-  <script src="./app_data/phrase_builder_content.js"></script>
+  <script src="./app_data/embedded_data.js?v=20261215-relative-days"></script>
+  <script src="./app_data/audio_catalog.js?v=20261215-relative-days-audio"></script>
+  <script src="./app_data/phrase_builder_content.js?v=4"></script>
   <script src="./app_data/conversations.js?v=20261115-ten-per-category"></script>
   <script src="./word-pop-data.js"></script>
   <script src="./game-voice.js"></script>
   <script src="./word-pop.js?v=2"></script>
   <script src="./rush.js?v=3"></script>
   <script src="./flow.js?v=6"></script>
-  <script src="./script.js?v=20261215-flow"></script>
-  <script src="./conversations.js?v=20261115-mobile-reader"></script>
+  <script src="./script.js?v=20261215-engine"></script>
+  <script src="./conversations.js?v=20261215-discovery"></script>
 </body>
 </html>

@@ -122,7 +122,7 @@
     }
   }
 
-  function showCategory(id) {
+  function showCategory(id, selectedId) {
     const category = categories.find(item => item.id === id);
     if (!category || !scenes.some(item => item.categoryId === id)) return;
     categoryId = id;
@@ -135,7 +135,7 @@
     sceneButtons = [...sceneList.querySelectorAll("[data-scene]")];
     sceneButtons.forEach(button => button.addEventListener("click", () => showScene(button.dataset.scene)));
     picker.innerHTML = categoryScenes().map(item => `<option value="${escape(item.id)}">${escape(item.title)}</option>`).join("");
-    showScene(categoryScenes()[0].id);
+    showScene(selectedId || categoryScenes()[0].id);
     if (!narrowScreen?.matches) byId("CollectionTitle").focus({preventScroll:true});
   }
 
@@ -150,11 +150,43 @@
     if (focus) categoryGrid.querySelector("[data-category]")?.focus();
   }
 
+  const icons = {
+    "people-connection":"M3 20v-2a6 6 0 0 1 12 0v2M9 4a3 3 0 1 0 .01 0M16 5a3 3 0 0 1 0 6m1 2q5 1 5 7",
+    "everyday-needs":"M3 8h15v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7ZM18 9h1a3 3 0 0 1 0 6h-1M8 2v3m5-3v3",
+    "asking-help":"M2 14h4l3-2h6a2 2 0 0 1 0 4h-4m5 0 4-3q4-1 2 2l-6 5H8l-6-2M12 10C1 4 10 0 12 5c3-5 10-1 0 5Z",
+    "plans-invitations":"M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4M9 15l2 2 4-4",
+    "things-places":"M12 22S4 14 4 10a8 8 0 1 1 16 0q0 4-8 12ZM12 7a3 3 0 1 0 .01 0",
+    "amounts-sharing":"M12 3v18M4 6h16M4 6l-3 9h6L4 6Zm16 0-3 9h6l-3-9ZM8 21h8",
+    "clarifying-correcting":"M3 3h18v14H9l-6 5ZM9 8a3 3 0 1 1 5 2l-2 1m0 3v.1"
+  };
+  const icon = path=>`<svg class="scene-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>`;
+  let feature=scenes.find(item=>item.id==='volume-02-scene-06') || scenes[0];
+  function renderFeature(){
+    byId('FeatureTitle').textContent=feature.title;
+    byId('FeatureLine').textContent=feature.situation;
+    byId('FeatureLabel').textContent='Listen in · '+clock(Math.round(feature.duration));
+    byId('FeatureArt').src=feature.id==='volume-02-scene-06'?'./conversation-doors.svg':'./conversation-chat.svg';
+  }
+  function playScene(item){
+    showCategory(item.categoryId,item.id);
+    play();
+  }
+  renderFeature();
+  byId('FeatureNext').addEventListener('click',()=>{
+    feature=scenes[(scenes.indexOf(feature)+1)%scenes.length];
+    renderFeature();
+  });
+  byId('FeaturePlay').addEventListener('click',()=>playScene(feature));
   categoryGrid.innerHTML = categories.map(category => {
     const count = scenes.filter(item => item.categoryId === category.id).length;
-    const content = `<span class="conversation-category-title">${escape(category.title)}</span><span class="conversation-category-copy">${escape(category.description)}</span>`;
-    return count ? `<button class="conversation-category" type="button" data-category="${escape(category.id)}" aria-controls="conversationCollection">${content}<span class="conversation-category-footer"><span>Explore collection <span aria-hidden="true">→</span></span></span></button>` : `<article class="conversation-category conversation-category--upcoming" aria-label="${escape(category.title)}"><h3 class="conversation-category-title">${escape(category.title)}</h3><p class="conversation-category-copy">${escape(category.description)}</p><span class="conversation-category-status">Not added yet</span></article>`;
+    const content = `${icon(icons[category.id]||icons["people-connection"])}<span class="conversation-category-title">${escape(category.title)}</span><span class="conversation-category-copy">${escape(category.description)}</span>`;
+    return count ? `<button class="conversation-category" type="button" data-category="${escape(category.id)}" aria-controls="conversationCollection">${content}<span class="conversation-category-footer"><span class="scene-sr">Explore collection</span><span aria-hidden="true">→</span></span></button>` : `<article class="conversation-category conversation-category--upcoming" aria-label="${escape(category.title)}"><h3 class="conversation-category-title">${escape(category.title)}</h3><p class="conversation-category-copy">${escape(category.description)}</p><span class="conversation-category-status">Not added yet</span></article>`;
   }).join("");
+  categoryGrid.innerHTML+=`<button type="button" class="conversation-category scene-shuffle" id="conversationShuffle">
+    ${icon("M3 6h3q3 0 6 6t6 6h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3")}
+    <span class="conversation-category-title">Surprise me</span>
+    <span class="conversation-category-copy">Play a conversation from any collection.</span></button>`;
+  byId("Shuffle").addEventListener("click",()=>playScene(scenes[Math.floor(Math.random()*scenes.length)]));
   categoryGrid.querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => showCategory(button.dataset.category)));
   byId("CategoriesBack").addEventListener("click", () => showCategories(true));
   byId("BrowseToggle").addEventListener("click", () => {

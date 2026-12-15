@@ -184,8 +184,7 @@ const state = {
   activeWordType: "ALL",
   searchMode: "all",
   activeView: "dictionary",
-  forgeLastSubmitted: "",
-  forgeIsLoading: false
+  forgeLastSubmitted: ""
 };
 
 const els = {
@@ -233,7 +232,40 @@ const els = {
   mobileResultsBack: document.getElementById("mobileResultsBack"),
   detailView: document.getElementById("detailView")
 };
-const entryEmptyMarkup = els.emptyState.innerHTML;
+let valleyWord = 'lun';
+function renderWordValley() {
+  const labels = ['kreznyel','morl','verdor','morldren','lun'];
+  const words = window.wordPopDecks[0].words.filter(w=>labels.includes(w.word.toLowerCase()));
+  const selected = words.find(w=>w.word.toLowerCase()===valleyWord);
+  const group = appHeadwords.get(valleyWord);
+  if (!selected || !group) return;
+  els.emptyState.innerHTML = `
+    <div class="word-discovery">
+      <span class="discover-label">Explore the valley</span>
+      <div class="valley-title">
+        <h2>${escapeMarkup(displayHeadword(group))}</h2>
+        ${audioButton(audioCatalog.headwords[group.id],displayHeadword(group))}
+      </div>
+      <div class="valley-gloss" aria-live="polite">${escapeMarkup(selected.hint)} <span>${escapeMarkup(group.pronunciation)}</span></div>
+      <button class="valley-open" type="button" data-valley-open="${group.id}">View full entry ↗</button>
+      <div class="valley-map" role="group" aria-label="Choose a word to hear it">
+        ${words.map(w=>{
+          const id=w.word.toLowerCase();
+          return `<button type="button" data-valley="${id}" aria-pressed="${id===group.id}">${escapeMarkup(w.word)}</button>`;
+        }).join('')}
+      </div>
+    </div>`;
+  attachAudioButtons(els.emptyState);
+  els.emptyState.querySelectorAll('[data-valley-open]').forEach(b=>b.addEventListener('click',()=>jumpToHeadword(group.id)));
+  els.emptyState.querySelectorAll('[data-valley]').forEach(b=>b.addEventListener('click',()=>{
+    valleyWord=b.dataset.valley;
+    renderWordValley();
+    const target=[...els.emptyState.querySelectorAll('[data-valley]')].find(el=>el.dataset.valley===valleyWord);
+    target?.focus({preventScroll:true});
+    const listen=els.emptyState.querySelectorAll('.audio-play')[0];
+    if(listen)playAudioButton(listen);
+  }));
+}
 
 async function loadCsv(path) {
   const embedded = window.EMBEDDED_DATA;
@@ -785,10 +817,6 @@ function cleanAlpha(term) {
   return (term || "").toLowerCase().replace(/[^a-z]/g, "");
 }
 
-function normalizeForge(term) {
-  return cleanAlpha(term || "");
-}
-
 function titleCase(value) {
   return value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
 }
@@ -1067,426 +1095,135 @@ function uniqueStrings(values) {
   return Array.from(new Set(values.filter(Boolean)));
 }
 
-function collectForgeParts(groupedEntries, roots) {
-  const partMap = new Map();
-
-  function addPart(term, meta) {
-    const raw = (term || "").trim();
-    const normalized = normalizeForge(raw);
-    if (!raw || normalized.length < 2) return;
-    if (!partMap.has(normalized)) {
-      partMap.set(normalized, {
-        normalized,
-        forms: new Set(),
-        labels: new Set(),
-        meanings: new Set(),
-        sourceIds: new Set()
-      });
-    }
-    const bucket = partMap.get(normalized);
-    bucket.forms.add(raw);
-    if (meta.label) bucket.labels.add(meta.label);
-    if (meta.meaning) bucket.meanings.add(meta.meaning);
-    if (meta.sourceId) bucket.sourceIds.add(meta.sourceId);
-  }
-
-  groupedEntries.forEach((group) => {
-    const hasRootWord = group.uses.some((use) => use.rootWord);
-    const suffixLike = /^[-']/.test(group.term);
-    const prefixLike = /-$/.test(group.term);
-    if (!hasRootWord && !suffixLike && !prefixLike) return;
-    const primaryMeaning = (group.uses[0]?.meaning || "").trim();
-    let label = "";
-    if (suffixLike) label = "Suffix";
-    else if (prefixLike) label = "Prefix";
-    else if (hasRootWord) label = "Root Word";
-    addPart(group.term, {
-      label,
-      meaning: primaryMeaning,
-      sourceId: group.entries.map((entry) => entry.entry_id).join("; ")
-    });
-  });
-
-  roots.forEach((row) => {
-    const term = (row.root_or_morpheme || "").trim();
-    if (!term || term === "Fah- / Vethor-") return;
-    let label = row.type || "";
-    if (/suffix/i.test(label)) label = "Suffix";
-    else if (/prefix/i.test(label)) label = "Prefix";
-    else if (isFamilyAnchorType(label)) label = "Root Word";
-    addPart(term, {
-      label,
-      meaning: row.meaning_or_function || "",
-      sourceId: row.entry_id || ""
-    });
-  });
-
-  return Array.from(partMap.values())
-    .map((part) => ({
-      normalized: part.normalized,
-      forms: Array.from(part.forms),
-      labels: Array.from(part.labels),
-      meanings: Array.from(part.meanings),
-      sourceIds: Array.from(part.sourceIds)
-    }))
-    .sort((a, b) => b.normalized.length - a.normalized.length);
-}
-
-function segmentForgeTerm(rawTerm, parts) {
-  const normalized = normalizeForge(rawTerm);
-  if (!normalized) return { covered: 0, tokens: [] };
-  const tokens = [];
-  let index = 0;
-
-  while (index < normalized.length) {
-    const match = parts.find((part) => normalized.startsWith(part.normalized, index));
-    if (!match) {
-      tokens.push({
-        type: "Unknown",
-        text: normalized.slice(index, index + 1),
-        meaning: ""
-      });
-      index += 1;
-      continue;
-    }
-    tokens.push({
-      type: match.labels[0] || "Known Part",
-      text: match.forms[0] || match.normalized,
-      meaning: match.meanings[0] || "",
-      sourceIds: match.sourceIds
-    });
-    index += match.normalized.length;
-  }
-
-  const covered = tokens.filter((token) => token.type !== "Unknown").reduce((sum, token) => sum + normalizeForge(token.text).length, 0);
-  return { covered, tokens };
-}
-
-function findParallelForms(rawTerm) {
-  const normalized = normalizeForge(rawTerm);
-  if (!normalized) return [];
-  return state.groupedEntries
-    .filter((group) => normalizeForge(group.term) === normalized && normalizeHeadword(group.term) !== normalizeHeadword(rawTerm))
-    .map((group) => group.term);
-}
-
-function tokenizeMeaningQuery(value) {
-  const stopwords = new Set([
-    "a", "an", "the", "to", "of", "and", "or", "for", "with", "from", "in", "on",
-    "at", "my", "your", "their", "our", "his", "her", "is", "are", "be", "that",
-    "this", "get", "out", "please"
-  ]);
-  return (value || "")
-    .toLowerCase()
-    .replace(/[^a-z\s'-]/g, " ")
-    .split(/\s+/)
-    .map((token) => token.trim())
-    .filter(Boolean)
-    .filter((token) => !stopwords.has(token));
-}
-
-function normalizeMeaningToken(token) {
-  const raw = (token || "").toLowerCase().trim();
-  if (!raw) return "";
-  if (raw.endsWith("ies") && raw.length > 3) return `${raw.slice(0, -3)}y`;
-  if (raw.endsWith("s") && !raw.endsWith("ss") && raw.length > 3) return raw.slice(0, -1);
-  return raw;
-}
-
-function findExactCanonSupport(tokens) {
-  const support = new Map();
-  const wanted = new Set(tokens.map((token) => normalizeMeaningToken(token)).filter(Boolean));
-  if (!wanted.size) return support;
-
-  state.groupedEntries.forEach((group) => {
-    group.uses.forEach((use) => {
-      const words = `${use.meaning || ""} ${use.usage || ""}`
-        .toLowerCase()
-        .replace(/[^a-z\s]/g, " ")
-        .split(/\s+/)
-        .map((word) => normalizeMeaningToken(word))
-        .filter(Boolean);
-      words.forEach((word) => {
-        if (wanted.has(word) && !support.has(word)) {
-          support.set(word, {
-            term: group.term,
-            use
-          });
-        }
-      });
-    });
-  });
-
-  return support;
-}
-
-function scoreMeaningMatch(tokens, text) {
-  const haystack = (text || "").toLowerCase();
-  if (!haystack) return 0;
-  let score = 0;
-  tokens.forEach((token) => {
-    if (haystack.includes(token)) {
-      score += haystack.includes(` ${token} `) ? 3 : 2;
-    }
-  });
-  return score;
-}
-
-function findCanonMeaningMatches(query, tokens) {
-  const scored = state.groupedEntries.map((group) => {
-    const useScores = group.uses.map((use) => {
-      const score = scoreMeaningMatch(tokens, `${use.meaning} ${use.usage || ""}`);
-      return { use, score };
-    });
-    const bestUse = useScores.sort((a, b) => b.score - a.score)[0];
-    const phraseBoost = scoreMeaningMatch(tokens, group.searchText || "");
-    const total = (bestUse?.score || 0) + phraseBoost;
-    return {
-      group,
-      use: bestUse?.use || null,
-      score: total
-    };
-  }).filter((item) => item.score > 0);
-
-  return scored
-    .sort((a, b) => b.score - a.score || a.group.term.localeCompare(b.group.term))
-    .slice(0, 6);
-}
-
-function findMeaningParts(tokens) {
-  return state.forgeParts
-    .map((part) => {
-      const meaningText = part.meanings.join(" ; ").toLowerCase();
-      const score = scoreMeaningMatch(tokens, meaningText);
-      return {
-        ...part,
-        score
-      };
-    })
-    .filter((part) => part.score > 0)
-    .sort((a, b) => {
-      const labelA = partPriority(a.labels[0] || "");
-      const labelB = partPriority(b.labels[0] || "");
-      return b.score - a.score || labelA - labelB || a.forms[0].localeCompare(b.forms[0]);
-    })
-    .slice(0, 8);
-}
-
-function partPriority(label) {
-  const text = (label || "").toLowerCase();
-  if (text.includes("root")) return 1;
-  if (text.includes("prefix")) return 2;
-  if (text.includes("suffix")) return 3;
-  return 4;
-}
-
-function displayPartMeaning(part) {
-  return part.meanings[0] || "";
-}
-
-function combinePartForms(left, right) {
-  const leftForm = (left || "").replace(/-+$/g, "").replace(/^'+|'+$/g, "");
-  const rightForm = (right || "").replace(/^-+/g, "").replace(/^'+|'+$/g, "");
-  if (!leftForm || !rightForm) return "";
-  return `${leftForm}${rightForm}`;
-}
-
-function buildMeaningIdeas(parts) {
-  const roots = parts.filter((part) => (part.labels[0] || "").toLowerCase().includes("root"));
-  const ideas = [];
-  for (let i = 0; i < roots.length; i += 1) {
-    for (let j = i + 1; j < roots.length; j += 1) {
-      const first = roots[i];
-      const second = roots[j];
-      const suggestion = combinePartForms(first.forms[0], second.forms[0]);
-      if (!suggestion) continue;
-      ideas.push({
-        suggestion: suggestion.charAt(0).toUpperCase() + suggestion.slice(1),
-        breakdown: `${first.forms[0]} + ${second.forms[0]}`,
-        meaning: `${displayPartMeaning(first)} + ${displayPartMeaning(second)}`
-      });
-      if (ideas.length >= 4) return ideas;
-    }
-  }
-  return ideas;
-}
-
-function selectedCultureLens() {
-  return CULTURAL_LENSES[els.forgeCultureSelect?.value || "neutral"] || CULTURAL_LENSES.neutral;
-}
-
-function analyzeForgeTerm(rawTerm, culture) {
-  const query = (rawTerm || "").trim();
-  if (!query) return null;
-
-  const tokens = tokenizeMeaningQuery(query);
-  const exactCanonSupport = findExactCanonSupport(tokens);
-
-  const phrasePlan = phrasePlanForIntent(query, culture, exactCanonSupport, tokens);
-  if (phrasePlan) {
-    return {
-      mode: "phrase",
-      query,
-      phrasePlan,
-      canonMatches: findCanonMeaningMatches(query, tokens),
-      exactCanonSupport
-    };
-  }
-
-  const intent = detectPhraseIntent(query);
-  const retrievalPacks = collectRetrievalPacks(intent, query, tokens);
-  const retrievalFallback = buildRetrievalFallback(query, culture, intent, retrievalPacks);
-  if (retrievalFallback) {
-    return {
-      mode: "retrieval-help",
-      query,
-      retrievalFallback,
-      canonMatches: findCanonMeaningMatches(query, tokens),
-      exactCanonSupport
-    };
-  }
-
-  const exactHeadword = state.groupedEntries.find((group) => normalizeHeadword(group.term) === normalizeHeadword(query));
-  if (exactHeadword) {
-    return {
-      mode: "headword",
-      query,
-      exact: exactHeadword,
-      parallelForms: findParallelForms(query),
-      segmentation: segmentForgeTerm(query, state.forgeParts)
-    };
-  }
-
-  const canonMatches = findCanonMeaningMatches(query, tokens);
-  const partMatches = findMeaningParts(tokens);
-  const buildIdeas = buildMeaningIdeas(partMatches);
-
-  return {
-    mode: "meaning",
-    query,
-    tokens,
-    canonMatches,
-    partMatches,
-    buildIdeas
-  };
+let phraseEngine;
+function analyzeForgeTerm(rawTerm) {
+  const raw=(rawTerm||'').trim();
+  if(!raw)return null;
+  const result=phraseEngine.analyze(raw);
+  if(result.choices.length)return result;
+  const group=appHeadwords.get(raw.toLowerCase());
+  if(!group)return result;
+  return {mode:'comparison',title:'Dictionary',variations:[],choices:group.englishSenses.map(s=>({
+    text:group.term,note:s.type+' · '+s.meaning,source:{label:'Dictionary',entry_id:s.senseId,headword:group.id}
+  }))};
 }
 
 function renderForgeIdle() {
-  els.forgeOutput.textContent = "Type a phrase, press send, and the builder will shape it into Celan.";
+  els.forgeOutput.textContent='Choose an example or type your own sentence. Open a result to see the words and grammar behind it.';
 }
 
-function renderForgeLoading() {
-  els.forgeOutput.innerHTML = `
-    <div class="forge-panel">
-      <span class="forge-subhead">Working</span>
-      <div class="forge-block">Celan is shaping the phrase in the background...</div>
-    </div>
-  `;
+function nationalVoiceNote(lens,choices) {
+  const guide=state.grammarRules.find(rule=>rule.id==='PAGE-CULTURAL-VOICE');
+  const voices=guide?.guideSections?.find(s=>s.title==='Cultural Voice in Practice')?.list||[];
+  const direction=['where are you going','where do you go','where are you headed'].includes(phraseKey(state.forgeLastSubmitted));
+  const selected=voices.find(v=>v.title.toLowerCase()===lens);
+  if(direction){
+    const list=selected?[selected]:voices;
+    return `<details class="national-notes" ${selected?'open':''}><summary>${selected?escapeMarkup(selected.title)+' · Grammar Guide':'Compare all eight national voices'}</summary>
+      <p>These examples change the image, address or even the question. Read the English before using one.</p>
+      ${list.map(v=>`<p><strong>${escapeMarkup(v.title)}</strong><br>${formatRuleText(escapeMarkup(v.copy))}</p>`).join('')}</details>`;
+  }
+  if(!selected)return '';
+  if(choices.some(c=>c.source?.nation&&selected.title.toLowerCase().startsWith(c.source.nation.toLowerCase())))return '';
+  const profile=guide.guideSections.flatMap(section=>section.list||[]).find(item=>item.title?.startsWith(selected.title+' ('));
+  const context=profile?`<details><summary>${escapeMarkup(profile.title)}</summary><p>${formatRuleText(escapeMarkup(profile.copy))}</p></details>`:'';
+  return '<p class="voice-limit">Showing shared Celan. No verified '+escapeMarkup(selected.title)+' version for this wording.</p>'+context;
+}
+
+function renderComparison({choices,variations,title,explanation}) {
+  const lens=els.forgeCultureSelect.value;
+  const labels={Ilin:'Including you',Imen:'Without you',Inko:'Just us two',Ya:'One listener',Yako:'Two listeners',Yalin:'A group',La:'One person',Lako:'Two people',Lalin:'A group'};
+  const people=[...new Set(choices.map(c=>c.person).filter(Boolean))];
+  const picker=people.length>1?`<div class="forge-people" role="group" aria-label="Choose who you mean">
+    ${people.map(person=>`<button type="button" aria-pressed="false" data-person="${person}">${labels[person]}</button>`).join('')}
+    <button type="button" data-person="all" aria-pressed="true">Compare all</button></div>`:'';
+  els.forgeOutput.innerHTML=`
+    <h3 class="compare-title">${escapeMarkup(title)}</h3>
+    ${explanation?'<p>'+escapeMarkup(explanation)+'</p>':''}
+    ${variations.length?`<div class="forge-switches">${variations.map(({label,query})=>
+      `<button type="button" data-try-phrase="${escapeMarkup(query)}" aria-pressed="${phraseKey(query)===phraseKey(state.forgeLastSubmitted)}">${escapeMarkup(label)}</button>`).join('')}</div>`:''}
+    ${picker}
+    ${choices.map(({text,note,source,rules,senseIds,basis,person})=>{
+      const id=source?.clipId;
+      const expression=source?.label==='Expression'&&state.expressions.find(e=>e.expression_id===id);
+      const clip=expression?expressionAudioClip(expression):source?.headword?audioCatalog.headwords[source.headword]:
+        id&&(audioCatalog.phrases[id]||audioCatalog.phrases[audioCatalog.exampleAliases?.[id]]);
+      const evidence=source?[source.entry_id,source.translation,source.nation].filter(Boolean):
+        [basis,...rules.map(id=>state.grammarRules.find(r=>r.id===id)?.rule_name||id)].filter(Boolean);
+      const words=(senseIds||[]).map(id=>phraseEngine.senses.get(id)).filter(Boolean);
+      return `<article class="forge-panel" data-reading="${person||''}">
+        <span class="phrase-proof ${source?'documented':''}">${escapeMarkup(source?.label||'Built from rules')}</span>
+        <div class="compare-line"><strong>${escapeMarkup(text)}</strong>${audioButton(clip,text)}</div>
+        ${note?`<p>${escapeMarkup(note)}</p>`:''}
+        <details><summary>${source?'Source':'Words and grammar used'}</summary>
+        ${words.map(s=>`<div><b>${escapeMarkup(s.entry.term)}</b> · ${escapeMarkup(s.meaning)}</div>`).join('')}
+        <p>${escapeMarkup(evidence.join(' · '))}</p></details>
+      </article>`;
+    }).join('')}
+    ${nationalVoiceNote(lens,choices)}`;
+  const buttons=els.forgeOutput.querySelectorAll('[data-person]');
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    const chosen=button.dataset.person;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    els.forgeOutput.querySelectorAll('[data-reading]').forEach(card=>{
+      card.hidden=chosen!=='all'&&card.dataset.reading!==chosen;
+    });
+  }));
+  attachAudioButtons(els.forgeOutput);
+  bindPhraseChoices(els.forgeOutput);
 }
 
 function renderForge() {
-  const raw = (state.forgeLastSubmitted || "").trim();
-  const culture = selectedCultureLens();
-  if (!raw) {
-    renderForgeIdle();
-    return;
-  }
-  const analysis = analyzeForgeTerm(raw, culture);
-  if (!analysis) {
-    renderForgeIdle();
-    return;
-  }
-
-  const blocks = [];
-  const pushPanel = (title, body) => {
-    blocks.push(`<div class="forge-panel"><span class="forge-subhead">${title}</span>${body}</div>`);
-  };
-  if (analysis.mode === "phrase") {
-    const plan = analysis.phrasePlan;
-    const explanationBits = [plan.why, plan.culturalNote];
-    const retrievalSummary = summarizeRetrievalPacks(plan.retrievalPacks);
-    if (retrievalSummary) {
-      explanationBits.push(retrievalSummary);
-    }
-    if (plan.wordSense?.length) {
-      explanationBits.push(`Key words: ${plan.wordSense.map((line) => line.replace(/`/g, "")).join(" • ")}`);
-    }
-    if (plan.alternate) {
-      explanationBits.push(`Alternate turn: ${plan.alternate.replace(/`/g, "")}`);
-    }
-    if (analysis.canonMatches?.length) {
-      explanationBits.push(`Canon footing nearby: ${analysis.canonMatches.slice(0, 3).map((item) => item.group.term).join(", ")}`);
-    }
-
-    pushPanel("Translation", `<div class="forge-phrase">${formatRuleText(plan.celan)}</div>`);
-    pushPanel("Explanation", explanationBits.map((bit) => `<div class="forge-block">${formatRuleText(bit)}</div>`).join(""));
-  } else if (analysis.mode === "retrieval-help") {
-    const help = analysis.retrievalFallback;
-    const explanationBits = [...help.explanation, help.culturalNote];
-    if (help.examples?.length) {
-      explanationBits.push(`Closest support examples: ${help.examples.map((example) => `${example.celan} (${example.english})`).join(" • ")}`);
-    }
-    pushPanel("Translation", `<div class="forge-phrase">${formatRuleText(help.headline)}</div>`);
-    pushPanel("Explanation", explanationBits.map((bit) => `<div class="forge-block">${formatRuleText(bit)}</div>`).join(""));
-  } else if (analysis.mode === "headword") {
-    const types = uniqueStrings(analysis.exact.uses.map((use) => use.type));
-    const meanings = uniqueStrings(analysis.exact.uses.map((use) => use.meaning)).slice(0, 4);
-    pushPanel("Translation", `<div class="forge-phrase">${formatRuleText(analysis.exact.term)}</div>`);
-    const explanationBits = [
-      "This word already exists in the current Celan dictionary, so the builder does not need to invent a new phrasing first.",
-      `Known as: ${types.join(", ") || "Dictionary entry"}`,
-      `Meaning: ${meanings.join(" / ")}`
-    ];
-    if (analysis.parallelForms.length) {
-      explanationBits.push(`Parallel forms: ${analysis.parallelForms.join(", ")}`);
-    }
-    const knownTokens = analysis.segmentation.tokens.filter((token) => token.type !== "Unknown");
-    if (knownTokens.length) {
-      explanationBits.push(`Known parts: ${knownTokens.map((token) => `${token.text}${token.meaning ? ` (${token.type}: ${token.meaning})` : ` (${token.type})`}`).join(" + ")}`);
-    }
-    pushPanel("Explanation", explanationBits.map((bit) => `<div class="forge-block">${formatRuleText(bit)}</div>`).join(""));
-  } else {
-    pushPanel("Translation", `<div class="forge-phrase">I do not have a clean Celan phrasing for this yet.</div>`);
-    const explanationBits = [
-      "Right now the builder does not understand this phrase well enough to give you a trustworthy line. I hid the old parts-dump so it does not pretend otherwise."
-    ];
-    if (analysis.canonMatches.length) {
-      explanationBits.push(`Closest footing nearby: ${analysis.canonMatches.slice(0, 3).map((item) => {
-        const meaning = item.use?.meaning || item.group.preview || "";
-        return `${item.group.term}${meaning ? ` (${meaning})` : ""}`;
-      }).join(" • ")}`);
-    }
-    if (analysis.buildIdeas.length) {
-      explanationBits.push(`Possible direction later: ${analysis.buildIdeas.slice(0, 2).map((idea) => `${idea.suggestion} (${idea.meaning})`).join(" • ")}`);
-    } else {
-      explanationBits.push("Try a shorter emotional core or a simpler action first while we teach the builder more phrase types.");
-    }
-    pushPanel("Explanation", explanationBits.map((bit) => `<div class="forge-block">${formatRuleText(bit)}</div>`).join(""));
-  }
-
-  els.forgeOutput.innerHTML = blocks.join("");
+  const result=analyzeForgeTerm(state.forgeLastSubmitted);
+  if(!result)return renderForgeIdle();
+  if(result.mode==='comparison')return renderComparison(result);
+  els.forgeOutput.innerHTML='<div class="forge-panel"><p>'+escapeMarkup(result.message)+'</p>'+
+    (result.alternatives||[]).map(line=>`<button type="button" data-try-phrase="${escapeMarkup(line)}">${escapeMarkup(line)}</button>`).join('')+'</div>';
+  bindPhraseChoices(els.forgeOutput);
 }
 
-async function submitForge() {
-  const raw = (els.forgeInput.value || "").trim();
-  state.forgeLastSubmitted = raw;
-  if (!raw) {
-    renderForgeIdle();
-    return;
+function submitForge() {
+  if (activeAudioButton && els.forgeOutput.contains(activeAudioButton)) {
+    audioPlayer.pause();
+    resetAudioButton();
   }
-  state.forgeIsLoading = true;
-  if (els.forgeSubmitBtn) {
-    els.forgeSubmitBtn.disabled = true;
-    els.forgeSubmitBtn.textContent = "Working...";
-  }
-  renderForgeLoading();
-  await new Promise((resolve) => window.setTimeout(resolve, 150));
+  state.forgeLastSubmitted=els.forgeInput.value.trim();
   renderForge();
-  state.forgeIsLoading = false;
-  if (els.forgeSubmitBtn) {
-    els.forgeSubmitBtn.disabled = false;
-    els.forgeSubmitBtn.textContent = "Send";
-  }
+}
+
+function bindPhraseChoices(container) {
+  container.querySelectorAll('[data-try-phrase]').forEach(button=>button.addEventListener('click',()=>{
+    els.forgeInput.value=button.dataset.tryPhrase;
+    const examples=button.closest?.('#forgeSamples details');
+    if(examples){examples.open=false;els.forgeInput.focus?.({preventScroll:true});}
+    submitForge();
+    if(container===els.forgeOutput){
+      const selected=[...container.querySelectorAll('[data-try-phrase]')].find(el=>el.dataset.tryPhrase===button.dataset.tryPhrase);
+      selected?.focus({preventScroll:true});
+    }
+  }));
+}
+
+function initPhraseBuilder(examples) {
+  phraseEngine=createCelanEngine({entries:state.groupedEntries,examples,grammar:state.grammarRules,expressions:state.expressions,scenes:window.CELAN_CONVERSATIONS||[]});
+  const samples=document.getElementById('forgeSamples');
+  const lines=['Where does the friend go?', 'Where are you going?', 'I go to the water.',
+    'There is grief in my heart.', 'The tea strengthens with water.', 'Are we going home?', 'My name is Baron.',
+    'Are we going home tomorrow?', 'I try to make the hearth.', 'Are you hungry?'];
+  const button=line=>`<button type="button" data-try-phrase="${escapeMarkup(line)}">${escapeMarkup(line)}</button>`;
+  const start=[6,7,1];
+  samples.innerHTML=start.map(i=>button(lines[i])).join('')+
+    '<details><summary>More examples</summary><div class="extra-phrases">'+lines.filter((_,i)=>!start.includes(i)).map(button).join('')+'</div></details>';
+  bindPhraseChoices(samples);
+  els.forgeCultureSelect.addEventListener('change',()=>{if(els.forgeInput.value.trim())submitForge();});
+  els.forgeInput.addEventListener('input',()=>{
+    if(state.forgeLastSubmitted!==els.forgeInput.value.trim()){
+      if(activeAudioButton&&els.forgeOutput.contains(activeAudioButton)){audioPlayer.pause();resetAudioButton();}
+      state.forgeLastSubmitted='';
+      renderForgeIdle();
+    }
+  });
+  renderForgeIdle();
 }
 
 function buildRulePreview(rule) {
@@ -2462,6 +2199,7 @@ function applyFilters() {
   state.visibleResultCount = RESULT_BATCH_SIZE;
   const q = normalizeHeadword(els.searchInput.value);
   const selectedType = state.activeWordType;
+  els.dictionaryView.classList.toggle("is-filtering",Boolean(q || selectedType!=="ALL" || state.activeLetter!=="ALL"));
   state.filtered = state.groupedEntries.filter((group) => {
     if (state.searchMode !== "english" && state.activeLetter !== "ALL") {
       const starts = azBucket(group.term) === state.activeLetter;
@@ -3011,7 +2749,7 @@ function restoreEntry(snapshot) {
     els.detailView.classList.add("hidden");
     els.emptyState.classList.remove("hidden");
     if (target) els.emptyState.textContent = "This word could not be found. Search the dictionary to continue.";
-    else els.emptyState.innerHTML = entryEmptyMarkup;
+    else renderWordValley();
   }
   renderList();
   updateEntryNavigation();
@@ -3038,7 +2776,7 @@ function entryFromHash() {
 
 function initEntryNavigation() {
   if (!window.history || !window.location) return;
-  const requested = new Map([["#games","games"],["#flow","flow"],["#rush","rush"],["#word-pop","pop"],["#conversations","conversations"]]).get(window.location.hash);
+  const requested = new Map([["#forge","forge"],["#games","games"],["#flow","flow"],["#rush","rush"],["#word-pop","pop"],["#conversations","conversations"]]).get(window.location.hash);
   const saved = window.history.state;
   entryNavigation.index = saved?.celanEntry ? saved.index : 0;
   entryNavigation.last = saved?.celanEntry ? saved.last : 0;
@@ -3406,7 +3144,8 @@ async function init() {
   applyFilters();
   applyExpressionFilters();
   applyRuleFilters();
-  renderForgeIdle();
+  initPhraseBuilder(examples);
+  if (!window.history || !window.location) renderWordValley();
   initEntryNavigation();
 }
 

@@ -23,16 +23,23 @@ def distinct(rows, field):
 
 def main():
     recorded_texts = set()
+    recorded_by_id = {}
     for manifest in sorted(AUDIO.glob("volume_???/manifest.csv")):
         for row in read_csv(manifest):
             if row["audio_file"].lstrip().startswith("ERROR_"):
                 continue
             recorded_texts.add(row["celan_text"].strip().casefold())
+            recorded_by_id[row["source_id"]] = row["celan_text"].strip().casefold()
 
     source_by_id = {row["entry_id"]: row for row in read_csv(SOURCES)}
     missing = defaultdict(list)
     for row in read_csv(EXAMPLES):
         text = row["celan_text"].strip()
+        # PE-SP2C-0033 has a typographic apostrophe in the recording manifest.
+        # Allow punctuation normalization only for the same recorded source.
+        recorded = recorded_by_id.get(row["entry_id"], "")
+        if recorded.replace("‘", "'").replace("’", "'") == text.casefold().replace("‘", "'").replace("’", "'"):
+            continue
         if text and text.casefold() not in recorded_texts:
             missing[text.casefold()].append(row)
 

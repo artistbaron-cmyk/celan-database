@@ -1,0 +1,645 @@
+[
+  {
+    "group": "Original check",
+    "english": "My name is Baron",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Original check",
+    "english": "Her name is Nova",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Original check",
+    "english": "I am Baron",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Original check",
+    "english": "What is your name?",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Original check",
+    "english": "Do you speak your name?",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "ra aen Ya kelrin-ya?",
+        "evidence": "PE-V4-0076"
+      }
+    ]
+  },
+  {
+    "group": "Original check",
+    "english": "Are we going home?",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "ra varal Ilin an teremil?",
+        "evidence": [
+          "RG-VSO",
+          "RG-QUESTIONS-COMMANDS",
+          "GR-DR1-0003",
+          "GR-V4-0005"
+        ]
+      },
+      {
+        "text": "ra varal Inko an teremil?",
+        "evidence": [
+          "RG-VSO",
+          "RG-QUESTIONS-COMMANDS",
+          "GR-DR1-0003",
+          "GR-V4-0005"
+        ]
+      },
+      {
+        "text": "ra varal Imen an teremil?",
+        "evidence": [
+          "RG-VSO",
+          "RG-QUESTIONS-COMMANDS",
+          "GR-DR1-0003",
+          "GR-V4-0005"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Original check",
+    "english": "Are we going home tomorrow?",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Original check",
+    "english": "We are going home",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "varal Ilin an teremil.",
+        "evidence": [
+          "RG-VSO",
+          "GR-DR1-0003",
+          "GR-V4-0005"
+        ]
+      },
+      {
+        "text": "varal Inko an teremil.",
+        "evidence": [
+          "RG-VSO",
+          "GR-DR1-0003",
+          "GR-V4-0005"
+        ]
+      },
+      {
+        "text": "varal Imen an teremil.",
+        "evidence": [
+          "RG-VSO",
+          "GR-DR1-0003",
+          "GR-V4-0005"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Original check",
+    "english": "We are not going home",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Original check",
+    "english": "I am going to the water",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "Varal I dren.",
+        "evidence": "PE-V1-0020"
+      }
+    ]
+  },
+  {
+    "group": "Original check",
+    "english": "I am going to the market",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Original check",
+    "english": "My friend is going home",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Original check",
+    "english": "I go to the water",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "var I an dren.",
+        "evidence": "PE-V1-0001"
+      },
+      {
+        "text": "var I var dren.",
+        "evidence": "PE-V1-0039"
+      }
+    ]
+  },
+  {
+    "group": "Original check",
+    "english": "I go without water",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Original check",
+    "english": "Where are you going?",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "ra varal Ya lo?",
+        "evidence": [
+          "RG-QUESTIONS-COMMANDS",
+          "GR-SIP1-0001",
+          "GR-V1-0006",
+          "GR-DR1-0003"
+        ]
+      },
+      {
+        "text": "ra varal Ya?",
+        "evidence": [
+          "RG-QUESTIONS-COMMANDS",
+          "GR-SIP1-0001",
+          "GR-V1-0006",
+          "GR-DR1-0003"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Original check",
+    "english": "Why are we going home?",
+    "mode": "unsupported-question",
+    "outputs": []
+  },
+  {
+    "group": "Original check",
+    "english": "Where are you going tomorrow?",
+    "mode": "unsupported-question",
+    "outputs": []
+  },
+  {
+    "group": "Original check",
+    "english": "I am hungry",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "rinaen I emilrav.",
+        "evidence": "PE-DSL1-0069"
+      }
+    ]
+  },
+  {
+    "group": "Original check",
+    "english": "Are you hungry?",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Original check",
+    "english": "My water",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "I-ka dren",
+        "evidence": "PE-V1-0003"
+      }
+    ]
+  },
+  {
+    "group": "Original check",
+    "english": "Our meal",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "Ilin-ka emil",
+        "evidence": "PE-V1-0005"
+      }
+    ]
+  },
+  {
+    "group": "Original check",
+    "english": "I am not hungry",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Intent and scope",
+    "english": "Go away",
+    "mode": "phrase",
+    "outputs": [
+      {
+        "text": "va var thal I.",
+        "evidence": "unverified scenario"
+      }
+    ]
+  },
+  {
+    "group": "Intent and scope",
+    "english": "Please go away",
+    "mode": "phrase",
+    "outputs": [
+      {
+        "text": "va var thal I.",
+        "evidence": "unverified scenario"
+      }
+    ]
+  },
+  {
+    "group": "Intent and scope",
+    "english": "Do not go away",
+    "mode": "phrase",
+    "outputs": [
+      {
+        "text": "va var thal I.",
+        "evidence": "unverified scenario"
+      }
+    ]
+  },
+  {
+    "group": "Intent and scope",
+    "english": "I do not want to see you",
+    "mode": "phrase",
+    "outputs": [
+      {
+        "text": "Shalaen I thar-ka ya.",
+        "evidence": "unverified scenario"
+      }
+    ]
+  },
+  {
+    "group": "Intent and scope",
+    "english": "I want to see you",
+    "mode": "phrase",
+    "outputs": [
+      {
+        "text": "Shalaen I thar-ka ya.",
+        "evidence": "unverified scenario"
+      }
+    ]
+  },
+  {
+    "group": "Intent and scope",
+    "english": "What time is it?",
+    "mode": "phrase",
+    "outputs": [
+      {
+        "text": "I do not have a settled current-time line yet.",
+        "evidence": "unverified scenario"
+      }
+    ]
+  },
+  {
+    "group": "Intent and scope",
+    "english": "What time do we go home?",
+    "mode": "phrase",
+    "outputs": [
+      {
+        "text": "I do not have a settled current-time line yet.",
+        "evidence": "unverified scenario"
+      }
+    ]
+  },
+  {
+    "group": "Intent and scope",
+    "english": "Where is my path?",
+    "mode": "phrase",
+    "outputs": [
+      {
+        "text": "ra var ya?",
+        "evidence": "unverified scenario"
+      }
+    ]
+  },
+  {
+    "group": "Intent and scope",
+    "english": "I want you to go away tomorrow",
+    "mode": "phrase",
+    "outputs": [
+      {
+        "text": "va var thal I.",
+        "evidence": "unverified scenario"
+      }
+    ]
+  },
+  {
+    "group": "Intent and scope",
+    "english": "I am hungry?",
+    "mode": "unsupported-question",
+    "outputs": []
+  },
+  {
+    "group": "Intent and scope",
+    "english": "I am hungry!",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "rinaen I emilrav.",
+        "evidence": "PE-DSL1-0069"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "My name is Ana-María",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "My name is O’Neal",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "My name is May",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "Are we two going home?",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "ra varal Inko an teremil?",
+        "evidence": [
+          "RG-VSO",
+          "RG-QUESTIONS-COMMANDS",
+          "GR-DR1-0003",
+          "GR-V4-0005"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "Are you two going home?",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "ra varal Yako an teremil?",
+        "evidence": [
+          "RG-VSO",
+          "RG-QUESTIONS-COMMANDS",
+          "GR-DR1-0003",
+          "GR-V4-0005"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "Are they going home?",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "ra varal Lalin an teremil?",
+        "evidence": [
+          "RG-VSO",
+          "RG-QUESTIONS-COMMANDS",
+          "GR-DR1-0003",
+          "GR-V4-0005"
+        ]
+      },
+      {
+        "text": "ra varal Lako an teremil?",
+        "evidence": [
+          "RG-VSO",
+          "RG-QUESTIONS-COMMANDS",
+          "GR-DR1-0003",
+          "GR-V4-0005"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "Is she going home?",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "ra varal La an teremil?",
+        "evidence": [
+          "RG-VSO",
+          "RG-QUESTIONS-COMMANDS",
+          "GR-DR1-0003",
+          "GR-V4-0005"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "I went to the water.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "tha-var I dren.",
+        "evidence": "PE-V1-0018"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "The friend goes to the water.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "var ser an dren.",
+        "evidence": "PE-ER2-0078"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "Does the friend go to the water?",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "ra var ser an dren?",
+        "evidence": [
+          "RG-VSO",
+          "RG-QUESTIONS-COMMANDS",
+          "GR-V4-0005"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "Does the friend not go to the water?",
+    "mode": "meaning",
+    "outputs": []
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "Where does the friend go?",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "ra var ser lo?",
+        "evidence": "PE-SIP1-0009"
+      },
+      {
+        "text": "ra var ser?",
+        "evidence": "PE-V1-0002"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "I try to make the hearth.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "siv I pralaen krezor.",
+        "evidence": "PE-CNE1-0019"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "I try to hunt the animal.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "siv gavaen I zor.",
+        "evidence": "PE-FAP1-0022"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "I am residing in the city.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "varan I an Varthas.",
+        "evidence": "PE-V1-0035"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "The woman makes the tunic.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "pralaen an Azron an belkor.",
+        "evidence": "PE-V4-0008"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "The tunic was made by the woman.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "pralaen belkor an Azron nor-ka.",
+        "evidence": "PE-ER2-0071"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "The market is near here.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "rinaen evan nevu thal deni.",
+        "evidence": "PE-DQL1-0001"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "How far is the market from here?",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "ra rinaen evan arin thal deni sha?",
+        "evidence": "PE-DQL1-0005"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "I give at least five coins.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "tal I mbetu peth shena.",
+        "evidence": "PE-DQL1-0008"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "I give at most five coins.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "tal I senu peth shena.",
+        "evidence": "PE-DQL1-0010"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "My water is the brightest.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "rinaen dren-ian shaleth thaal.",
+        "evidence": "PE-ER2-0027"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "The tea strengthens with water.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "Lianfel kal dren.",
+        "evidence": "PE-V2-0070"
+      },
+      {
+        "text": "Phelmorin kal dren.",
+        "evidence": "PE-V2-0092"
+      }
+    ]
+  },
+  {
+    "group": "Reference and grammar",
+    "english": "There is grief in my heart.",
+    "mode": "comparison",
+    "outputs": [
+      {
+        "text": "rinaen nkathal an thar-ian.",
+        "evidence": "PE-DR2-0007"
+      },
+      {
+        "text": "rinaen fah'thar an thar-ian.",
+        "evidence": "PE-SP2C-0040"
+      }
+    ]
+  }
+]

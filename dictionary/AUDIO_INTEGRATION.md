@@ -1,16 +1,18 @@
 # Dictionary audio playback
 
-The local dictionary app plays the active MP3s in the sibling `audio/` folder. The user approved the earlier active clips for app playback on 2026-10-16. The app uses the current recordings, including approved retakes that replaced flagged originals and the new Distance and Quantity Limits first takes.
+The local dictionary app plays the active MP3s in the sibling `audio/` folder. The user approved the earlier active clips for app playback on 2026-10-16. The app uses the current recordings, including approved retakes that replaced flagged originals and the Distance and Quantity Limits and Relative Days first takes.
 
 ## What is linked
 
+As of 15 December 2026, [Vethkinn, Thalkinn, Shalkinn and their six examples](../audio/RELATIVE_DAYS_AUDIO.md) have first takes linked. The dictionary has 1,502 headwords.
+
 | Content | Playable recordings | App link key |
 | --- | ---: | --- |
-| Headwords | 1,499 | `dictionary_entries.csv.id` |
-| Listed variant forms | 197 | Parent headword ID plus `#vNN` in metadata order |
-| Examples and expressions | 2,386 | Example `entry_id` or expression `expression_id` |
+| Headwords | 1,502 | `dictionary_entries.csv.id` |
+| Listed variant forms | 210 | Parent headword ID plus `#vNN` in metadata order |
+| Examples and expressions | 2,392 | Example `entry_id` or expression `expression_id` |
 
-The 2,386 phrase recordings include 2,289 dictionary example recordings and 97 Expressions recordings. All 2,300 distinct example texts displayed in the dictionary have an exact-text recording; some examples share a recording through the catalog's ID aliases. A sentence may appear under several words, and each placement points to the same take. The separate Expressions view uses its own recordings or a matching headword recording.
+The 2,392 phrase recordings include 2,295 dictionary example recordings and 97 Expressions recordings. All 2,306 dictionary example texts have an exact-text recording; some examples share a recording through the catalog's ID aliases. A sentence may appear under several words, and each placement points to the same take. The separate Expressions view uses its own recordings or a matching headword recording.
 
 The original recording selector read a narrower source file and only took rows displayed as `sentence`. That left 208 visible app example texts without audio. The 2026-10-16 completion pass used the user's approval of all visible app examples and recorded those 208 texts with Ayinde v4. Run `python3 audio/expressions/audit_app_gaps.py` to refresh the [gap audit](../audio/expressions/app_missing_audio.csv) after app content changes.
 

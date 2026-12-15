@@ -49,13 +49,15 @@ def main():
                     recorded_phrase_texts.setdefault(row["celan_text"].strip().lower(), set()).add(key)
 
     app_headwords = {row["id"] for row in rows(ROOT / "dictionary/app_data/dictionary_entries.csv")}
-    assert set(catalog["headwords"]) == app_headwords, "Headword audio and app IDs differ"
+    pending_audio = json.loads((ROOT / "dictionary/audio_pending.json").read_text())
+    pending_words = set(pending_audio["headwords"])
+    assert not set(catalog["headwords"]) & pending_words, "Recorded headword marked pending"
+    assert set(catalog["headwords"]) | pending_words == app_headwords, "Headword audio and pending IDs differ from app"
     variants = set()
     for row in rows(ROOT / "dictionary/app_data/dictionary_entries.csv"):
         metadata = json.loads(row["metadata_json"] or "null") or {}
         for index, _ in enumerate(metadata.get("variants") or [], 1):
             variants.add(f"{row['id']}#v{index:02d}")
-    pending_audio = json.loads((ROOT / "dictionary/audio_pending.json").read_text())
     pending_variants = set(pending_audio.get("variants") or [])
     assert not set(catalog["variants"]) & pending_variants, "Recorded variant marked pending"
     assert set(catalog["variants"]) | pending_variants == variants, "Variant audio and pending IDs differ from app"

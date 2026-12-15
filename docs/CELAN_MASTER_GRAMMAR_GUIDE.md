@@ -1,6 +1,6 @@
 # Celan: Master Grammar Guide
 
-**Current master document · 16 October 2026**
+**Current master document · 15 December 2026**
 
 Celan is the shared language of Ohnosha. Start by learning what the letters sound like. Then learn how the writing works. Once those pieces feel familiar, the sentences are easier to read. Celan words appear like `this`, followed by their English meanings. A capital letter, a space, or a hyphen can change what a word means, so watch for them as you go.
 
@@ -595,6 +595,20 @@ These short words tell you **where**, **when**, **with whom**, or **without what
 | Acting **during** a time | **`nor`** | `dovaen I nor kilveth.` | I play **in** the evening. |
 
 **`An`** often marks a place, but it also appears in established time expressions: **`an kinnmor`** means “in the morning.” **`Nor`** makes time explicit in **`nor Kinnmor`**. The two words are not an absolute place-versus-time pair.
+
+**Yesterday, today and tomorrow**
+
+**`Kinn`** means a day. Its three compounds place the speaker in time.
+
+| Celan | English | Image |
+| --- | --- | --- |
+| `Vethkinn` | Yesterday | The day receding into shade |
+| `Thalkinn` | Today | The day in balance |
+| `Shalkinn` | Tomorrow | The day coming into light |
+
+The verb can change tense while the day stays the same. **`tha-var I an dren nor thalkinn.`** means “I went to the water today.” **`nor-nethaen I an teremil nor thalkinn.`** means “I will rest at home today.”
+
+Watch the order of the roots. **`Kinnshal`** means dawn. **`Shalkinn`** means tomorrow, including tomorrow evening.
 
 Movement has its own pattern with **`var`** (“go”). **`var I dren.`** can mean “I go to the water,” with the goal following the verb; **`var I an dren.`** gives an explicit relation. See [§3.1](#31-verbsubjectobject-as-the-default). This pattern belongs to **`var`**; it does not tell you to leave relation words out after every motion verb.
 

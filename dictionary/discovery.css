@@ -1,0 +1,163 @@
+/* Dictionary and Conversations landing pages */
+.discover-label {
+  display:inline-flex;align-items:center;gap:9px;color:var(--blue);
+  font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase
+}
+.discover-label::before {content:"";width:9px;height:9px;border-radius:50%;background:var(--red)}
+#dictionaryDetailPanel:has(.word-discovery):has(#emptyState:not(.hidden)) {
+  padding:0;overflow:hidden;min-height:0;align-self:start;container-type:inline-size
+}
+#dictionaryDetailPanel:has(.word-discovery):has(#emptyState:not(.hidden)) .entry-navigation {
+  margin:12px 18px 0
+}
+#dictionaryDetailPanel .entry-navigation:has(#entryBack:disabled):has(#entryForward:disabled):has(+ #emptyState:not(.hidden)) {display:none}
+#emptyState:has(.word-discovery) {min-height:0;padding:0;display:block}
+.word-discovery {padding-top:clamp(22px,4cqw,42px);text-align:center}
+.valley-title {display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 4px}
+.valley-title h2 {margin:0;font-size:clamp(34px,7cqw,66px);letter-spacing:-.05em;line-height:1.1}
+.valley-title .audio-play {background:var(--sun);color:var(--sun-ink);width:44px;height:44px;border-radius:50%;border:0;font-size:15px;margin:0}
+.valley-gloss {font:italic clamp(17px,2.4cqw,23px)/1.5 Georgia,serif;color:var(--ink)}
+.valley-gloss span {color:var(--blue);margin-left:8px;font-size:.8em}
+.valley-open,.discover-actions button,.valley-map button {
+  border:0;border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer;
+  font:inherit;font-size:14px;padding:10px 17px;min-height:44px
+}
+.valley-open {margin:14px 0 0}
+.valley-map {
+  position:relative;width:100%;aspect-ratio:800/350;
+  background:url("./word-valley.svg") center bottom / 100% 100% no-repeat
+}
+.valley-map button {
+  position:absolute;transform:translate(-50%,-50%);font-size:clamp(13px,1.7cqw,17px);
+  padding:7px 14px;box-shadow:0 2px 6px #15384e26;line-height:1.2
+}
+.valley-map button[aria-pressed=true],#conversationFeaturePlay {background:var(--sun);color:var(--sun-ink)}
+.valley-map button:hover,.valley-open:hover,.discover-actions button:hover {box-shadow:0 0 0 2px var(--blue)}
+.valley-map [data-valley=morl] {left:31%;top:36%}
+.valley-map [data-valley=kreznyel] {left:76%;top:22%}
+.valley-map [data-valley=morldren] {left:52%;top:56%}
+.valley-map [data-valley=verdor] {left:14%;top:73%}
+.valley-map [data-valley=lun] {left:58%;top:85%}
+#dictionaryView .panel-head h2 {font-size:16px}
+#dictionaryView #resultCount {font-size:12px}
+#dictionaryView .term {font-size:16px}
+#dictionaryView .sub,#dictionaryView .search-help {font-size:13px}
+#dictionaryView .az-bar button {font-size:12px;min-height:34px}
+@container (max-width:500px) {
+  .valley-map {margin-top:12px}
+  .valley-map button {padding:5px 9px;min-height:36px;font-size:12px}
+  .valley-map [data-valley=lun] {top:83%;left:68%}
+  .valley-map [data-valley=morldren] {top:53%;left:51%}
+  .valley-map [data-valley=morl] {top:24%;left:26%}
+  .valley-title h2 {font-size:36px}
+}
+@media(max-width:680px) {
+  #dictionaryView:not(.is-filtering) #dictionaryDetailPanel:has(#emptyState:not(.hidden)) {grid-row:1}
+  #dictionaryView.is-filtering #dictionaryDetailPanel:has(#emptyState:not(.hidden)) {display:none}
+  .word-discovery {padding-top:15px}
+  .valley-open {margin-top:6px}
+  #dictionaryView .list-panel {padding:0}
+}
+.scene-feature {
+  display:flex;align-items:center;justify-content:space-between;gap:22px;background:var(--reading);
+  border-radius:24px;padding:clamp(20px,3vw,38px) clamp(22px,4vw,58px);overflow:hidden
+}
+.scene-feature h3 {margin:12px 0 8px;letter-spacing:-.045em;font-weight:400;line-height:1.1;font-size:clamp(32px,4vw,54px)}
+.scene-feature #conversationFeatureLine {font:italic clamp(16px,1.65vw,21px)/1.45 Georgia,serif;color:var(--ink)}
+.scene-feature img {width:min(33%,340px);height:auto;margin-right:4%}
+.discover-actions {display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+#conversationFeaturePlay {font-weight:500}
+.discover-heading {font-weight:500;letter-spacing:-.02em;font-size:20px;margin:26px 0 0}
+#conversationIntro {margin-bottom:14px}
+#conversationCategories {max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+#conversationCategories .conversation-category {
+  position:relative;gap:8px;padding:18px;border-radius:18px;min-height:0;
+  background:var(--field);border-color:var(--line)
+}
+#conversationCategories .conversation-category:nth-child(3n+2) {background:var(--reading);border-color:var(--reading-line)}
+#conversationCategories .scene-shuffle {background:var(--accent-soft)}
+#conversationCategories button:hover {border-color:var(--blue)}
+.scene-icon {width:26px;height:26px;color:var(--blue)}
+.conversation-category-title {font-size:17px;margin:2px 0 0}
+.conversation-category-copy {font-size:14px;line-height:1.45;color:var(--secondary-ink);margin:0}
+.conversation-category-footer {position:absolute;right:18px;top:15px;width:auto;font-size:22px}
+.scene-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1120px) {
+  #conversationCategories {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scene-feature img {margin-right:0}
+}
+@media(max-width:650px) {
+  .scene-feature {display:block;position:relative;padding:20px}
+  .scene-feature img {position:absolute;right:12px;top:14px;width:25%;max-width:108px}
+  .scene-feature h3 {max-width:73%;font-size:28px;min-height:36px}
+  .discover-actions button {font-size:13px;padding:8px 12px}
+  #conversationCategories {grid-template-columns:1fr;gap:9px}
+  #conversationCategories .conversation-category {padding:14px 40px 14px 56px;gap:3px}
+  .scene-icon {position:absolute;left:16px;top:16px}
+  .conversation-category-title {font-size:16px;margin:0}
+  .conversation-category-copy {font-size:13px}
+  .conversation-category-footer {right:13px;top:11px}
+}
+
+.app-header .top .brand-mark {
+  padding:6px 13px;min-height:0;width:138px;height:58px;
+  background:#15394a;color:#ffce00;letter-spacing:normal;font-style:normal
+}
+#celanLogo {display:block;width:100%;height:auto}
+@media(max-width:680px) {
+  .app-header .top .brand-mark {width:112px;height:46px;padding:5px 10px}
+}
+
+/* Phrase comparisons */
+#forgeView .forge-head p,#forgeView input,#forgeView select {font-size:15px}
+#forgeView .forge-head {margin-bottom:18px}
+#forgeView .forge-actions button {background:var(--sun);color:var(--sun-ink);font-size:15px;cursor:pointer;min-height:44px}
+#forgeSamples,.forge-switches {display:flex;flex-wrap:wrap;gap:7px}
+#forgeView [data-try-phrase] {border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:9px 14px;cursor:pointer;font:inherit;font-size:14px;min-height:42px;text-align:left}
+#forgeView [data-try-phrase]:hover {border-color:var(--blue)}
+#forgeView [aria-pressed="true"] {background:var(--sun);color:var(--sun-ink);border-color:transparent}
+#forgeOutput {white-space:normal;margin-top:20px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.compare-title {font-weight:500;font-size:21px;margin:0 0 14px}
+.forge-switches {margin-bottom:16px}
+#forgeOutput .forge-panel {border:1px solid var(--reading-line);border-radius:18px;padding:18px}
+.phrase-proof {font-size:13px;color:var(--blue);display:inline-flex;align-items:center;gap:8px}
+.phrase-proof::before {content:"";width:9px;height:9px;background:#77bfdc;border-radius:50%}
+.phrase-proof.documented::before {background:#3a9674}
+.compare-line {display:flex;align-items:center;gap:14px;margin:6px 0}
+.compare-line strong {font-size:clamp(23px,4vw,31px);letter-spacing:-.03em;line-height:1.25;font-weight:400}
+.compare-line .audio-play {flex-shrink:0;background:var(--sun);color:var(--sun-ink);width:44px;height:44px;border:0;border-radius:50%;margin:0}
+#forgeOutput details {font-size:13px;color:var(--secondary-ink)}
+#forgeOutput summary {cursor:pointer;padding:6px 0;color:var(--blue)}
+#forgeOutput p {margin:8px 0}
+@media(max-width:580px){
+  #forgeOutput {padding:12px}
+  #forgeView [data-try-phrase] {padding:8px 11px;font-size:13px}
+  #forgeView .forge-grid {grid-template-columns:1fr}
+}
+
+/* Keep the English field and its action within reach on a phone. */
+#forgeView .forge-controls {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+#forgeView .forge-actions {margin:0}
+#forgeView .forge-grid {min-width:0}
+#forgeView input,#forgeView select {width:100%;min-width:0;font-size:16px}
+#forgeSamples {align-items:center}
+#forgeSamples summary {padding:11px 6px;cursor:pointer;color:var(--blue);font-size:14px}
+#forgeSamples details[open] {flex-basis:100%}
+.extra-phrases,.forge-people {display:flex;flex-wrap:wrap;gap:7px}
+.forge-people {margin:12px 0}
+#forgeView [data-person] {border:1px solid var(--reading-line);background:var(--card);color:var(--ink);border-radius:22px;cursor:pointer;padding:8px 14px;min-height:44px;font:inherit}
+#forgeView [data-person][aria-pressed=true] {background:var(--sun);color:var(--sun-ink)}
+#forgeOutput [hidden] {display:none}
+#forgeOutput .national-notes {padding-top:12px;font-size:15px;color:var(--ink)}
+#forgeOutput .national-notes summary {font-weight:500}
+#forgeOutput .voice-limit {font-size:14px}
+#forgeOutput .compare-line strong {min-width:0}
+@media(max-width:740px){
+  #forgeView .forge-grid {display:contents}
+  #forgeView .forge-controls {grid-template-columns:minmax(0,1fr) auto}
+  #forgeInput {grid-column:1/-1}
+  #forgeView .forge-actions button {padding:8px 14px}
+  #forgeSamples details {flex-basis:100%}
+  #forgeOutput .forge-panel {padding:13px}
+  #forgeOutput .compare-line strong {font-size:23px}
+}

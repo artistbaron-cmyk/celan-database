@@ -1266,6 +1266,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -1376,6 +1380,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       }
@@ -3007,6 +3015,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -3109,6 +3121,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -4107,6 +4123,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -4209,6 +4229,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -8454,6 +8478,18 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -8476,6 +8512,18 @@
           {
             "id": "kinnshara",
             "term": "Kinnshara"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -8578,6 +8626,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -8764,6 +8816,18 @@
       {
         "id": "welmor",
         "term": "Welmor"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -8786,6 +8850,18 @@
           {
             "id": "kinnshara",
             "term": "Kinnshara"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -8979,6 +9055,18 @@
       {
         "id": "kinnshara",
         "term": "Kinnshara"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -9001,6 +9089,18 @@
           {
             "id": "kinnshara",
             "term": "Kinnshara"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -9155,6 +9255,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -9287,6 +9391,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       }
@@ -20830,6 +20938,10 @@
       {
         "id": "zhaelshen",
         "term": "Zhaelshen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -21100,6 +21212,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -22906,6 +23022,10 @@
       {
         "id": "zordrenvinaen",
         "term": "Zordrenvinaen"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -23174,6 +23294,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -26069,6 +26193,10 @@
       {
         "id": "xarvethral",
         "term": "Xarvethral"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -26135,6 +26263,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       }
@@ -33349,6 +33481,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -33459,6 +33595,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       }
@@ -35635,6 +35775,10 @@
       {
         "id": "xarvethral",
         "term": "Xarvethral"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -35711,6 +35855,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       }
@@ -35840,6 +35988,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -35942,6 +36094,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -38933,6 +39089,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -39035,6 +39195,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -40362,6 +40526,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -40472,6 +40640,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -46962,6 +47134,10 @@
       {
         "id": "zorxar",
         "term": "Zorxar"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -47028,6 +47204,10 @@
           {
             "id": "vethvelrathor",
             "term": "Vethvelrathor"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       },
@@ -52699,6 +52879,10 @@
       {
         "id": "zhirbel",
         "term": "Zhirbel"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -52765,6 +52949,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       },
@@ -54828,6 +55016,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -54930,6 +55122,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -55472,6 +55668,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -55574,6 +55774,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -62395,6 +62599,14 @@
       {
         "id": "vershalaen",
         "term": "Vershalaen"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -62497,6 +62709,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -62609,6 +62825,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       }
@@ -67386,6 +67606,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -67570,6 +67794,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -73028,6 +73256,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -73130,6 +73362,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -75645,6 +75881,10 @@
       {
         "id": "zhirkelral",
         "term": "Zhirkelral"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -75841,6 +76081,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       }
@@ -77144,6 +77388,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -77254,6 +77502,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -78447,6 +78699,10 @@
       {
         "id": "xarrin",
         "term": "Xarrin"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -78513,6 +78769,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       },
@@ -79908,6 +80168,10 @@
       {
         "id": "zhirbel",
         "term": "Zhirbel"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -80224,6 +80488,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       }
@@ -80862,6 +81130,18 @@
       {
         "id": "zhirshara",
         "term": "Zhirshara"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -81002,6 +81282,18 @@
           {
             "id": "kinnshal",
             "term": "Kinnshal"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -81030,6 +81322,18 @@
       {
         "id": "kinnshara",
         "term": "Kinnshara"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -81052,6 +81356,18 @@
           {
             "id": "kinnshara",
             "term": "Kinnshara"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -96423,6 +96739,10 @@
       {
         "id": "zhirbel",
         "term": "Zhirbel"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -96533,6 +96853,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -100601,6 +100925,10 @@
       {
         "id": "zordrenvinaen",
         "term": "Zordrenvinaen"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -100667,6 +100995,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       },
@@ -112618,6 +112950,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -112720,6 +113056,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -113000,6 +113340,10 @@
       {
         "id": "wekvaraen",
         "term": "Wekvaraen"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -113066,6 +113410,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       },
@@ -113720,6 +114068,10 @@
       {
         "id": "xilnor",
         "term": "Xilnor"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -113822,6 +114174,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -114154,6 +114510,10 @@
       {
         "id": "xilnor",
         "term": "Xilnor"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -114220,6 +114580,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       },
@@ -126688,6 +127052,10 @@
       {
         "id": "xilnor",
         "term": "Xilnor"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -126798,6 +127166,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -131186,6 +131558,10 @@
       {
         "id": "xilnor",
         "term": "Xilnor"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -131296,6 +131672,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -131531,6 +131911,10 @@
       {
         "id": "xarvethral",
         "term": "Xarvethral"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -131597,6 +131981,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       },
@@ -134354,6 +134742,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -134538,6 +134930,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       }
@@ -134748,6 +135144,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -134932,6 +135332,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       }
@@ -166377,6 +166781,10 @@
       {
         "id": "zorxar",
         "term": "Zorxar"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -166493,6 +166901,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -204693,6 +205105,10 @@
       {
         "id": "zhirvek",
         "term": "Zhirvek"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -204803,6 +205219,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -214445,6 +214865,10 @@
       {
         "id": "zhelshaneth",
         "term": "Zhelshaneth"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -214547,6 +214971,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -237915,6 +238343,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -238025,6 +238457,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -245338,6 +245774,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -245448,6 +245888,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -246188,6 +246632,10 @@
       {
         "id": "zhelshaneth",
         "term": "Zhelshaneth"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -246298,6 +246746,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -251079,6 +251531,10 @@
       {
         "id": "zhirbel",
         "term": "Zhirbel"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -251145,6 +251601,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       },
@@ -254595,6 +255055,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -254697,6 +255161,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -256751,6 +257219,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -256919,6 +257391,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -258262,6 +258738,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -258422,6 +258902,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -258733,6 +259217,10 @@
       {
         "id": "xarvethral",
         "term": "Xarvethral"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -258857,6 +259345,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       },
@@ -259208,6 +259700,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -259376,6 +259872,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       }
@@ -274688,6 +275188,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -274798,6 +275302,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -276039,6 +276547,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -276141,6 +276653,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -295090,6 +295606,10 @@
       {
         "id": "xarrin",
         "term": "Xarrin"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -295192,6 +295712,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -295677,6 +296201,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -295821,6 +296349,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -306434,6 +306966,10 @@
       {
         "id": "zhelvek",
         "term": "Zhelvek"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -306544,6 +307080,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -310289,6 +310829,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -310481,6 +311025,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       }
@@ -320604,6 +321152,10 @@
       {
         "id": "thalwelvar",
         "term": "Thalwelvar"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -320714,6 +321266,10 @@
           {
             "id": "thalwelvar",
             "term": "Thalwelvar"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -336310,6 +336866,10 @@
       {
         "id": "zhirpel",
         "term": "Zhirpel"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -336412,6 +336972,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -350562,6 +351126,10 @@
       {
         "id": "zhelpralaen",
         "term": "Zhelpralaen"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -350628,6 +351196,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       },
@@ -351071,6 +351643,14 @@
       {
         "id": "vershalaen",
         "term": "Vershalaen"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -351137,6 +351717,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       },
@@ -351239,6 +351823,10 @@
           {
             "id": "vershalaen",
             "term": "Vershalaen"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -356344,6 +356932,10 @@
       {
         "id": "zhelshaneth",
         "term": "Zhelshaneth"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -356454,6 +357046,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       },
@@ -369661,6 +370257,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -369763,6 +370363,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       },
@@ -371381,6 +371985,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -371505,6 +372113,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       }
@@ -371901,6 +372513,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -372013,6 +372629,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -372978,6 +373598,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -373088,6 +373712,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       }
@@ -373237,6 +373865,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -373347,6 +373979,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       }
@@ -376781,6 +377417,10 @@
       {
         "id": "xarvethral",
         "term": "Xarvethral"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
       }
     ],
     "relatedGroups": [
@@ -376847,6 +377487,10 @@
           {
             "id": "xarvethral",
             "term": "Xarvethral"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
           }
         ]
       }
@@ -386047,6 +386691,10 @@
       {
         "id": "vethshal",
         "term": "Vethshal"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
       }
     ],
     "relatedGroups": [
@@ -386149,6 +386797,10 @@
           {
             "id": "vethshal",
             "term": "Vethshal"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
           }
         ]
       }
@@ -387467,6 +388119,10 @@
       {
         "id": "thalzhelaen",
         "term": "Thalzhelaen"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
       }
     ],
     "relatedGroups": [
@@ -387577,6 +388233,10 @@
           {
             "id": "thalzhelaen",
             "term": "Thalzhelaen"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
           }
         ]
       }
@@ -390928,5 +391588,851 @@
     ],
     "relatedEntries": [],
     "relatedGroups": []
+  },
+  "vethkinn": {
+    "familyRoots": [
+      "VETH",
+      "Kinn"
+    ],
+    "sharedAffixes": [],
+    "components": [
+      {
+        "form": "Veth",
+        "description": "(shade)",
+        "source": "Veth (shade) + Kinn (day)",
+        "id": "root:veth",
+        "kind": "root",
+        "target": "veth",
+        "meaning": "(shade)",
+        "entryId": "LX-RD1-0001"
+      },
+      {
+        "form": "Kinn",
+        "description": "(day)",
+        "source": "Veth (shade) + Kinn (day)",
+        "id": "root:kinn",
+        "kind": "root",
+        "target": "kinn",
+        "meaning": "(day)",
+        "entryId": "LX-RD1-0001"
+      }
+    ],
+    "notes": [],
+    "relatedEntries": [
+      {
+        "id": "veth",
+        "term": "Veth"
+      },
+      {
+        "id": "belvethral",
+        "term": "Belvethral"
+      },
+      {
+        "id": "shalorveth",
+        "term": "Shalorveth"
+      },
+      {
+        "id": "vethbel",
+        "term": "Vethbel"
+      },
+      {
+        "id": "vethdren",
+        "term": "Vethdren"
+      },
+      {
+        "id": "vethhar",
+        "term": "Vethhar"
+      },
+      {
+        "id": "vethnak",
+        "term": "Vethnak"
+      },
+      {
+        "id": "vethnor",
+        "term": "Vethnor"
+      },
+      {
+        "id": "vethpralaen",
+        "term": "Vethpralaen"
+      },
+      {
+        "id": "vethral",
+        "term": "Vethral"
+      },
+      {
+        "id": "vethrin",
+        "term": "Vethrin"
+      },
+      {
+        "id": "vethshal",
+        "term": "Vethshal"
+      },
+      {
+        "id": "vethsoril",
+        "term": "Vethsoril"
+      },
+      {
+        "id": "vethvar",
+        "term": "Vethvar"
+      },
+      {
+        "id": "vethvelrathor",
+        "term": "Vethvelrathor"
+      },
+      {
+        "id": "xarvethral",
+        "term": "Xarvethral"
+      },
+      {
+        "id": "kinn",
+        "term": "Kinn"
+      },
+      {
+        "id": "kinnlin",
+        "term": "Kinnlin"
+      },
+      {
+        "id": "kinnmor",
+        "term": "Kinnmor"
+      },
+      {
+        "id": "kinnshal",
+        "term": "Kinnshal"
+      },
+      {
+        "id": "kinnshara",
+        "term": "Kinnshara"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
+      }
+    ],
+    "relatedGroups": [
+      {
+        "key": "root:veth",
+        "label": "Veth",
+        "entries": [
+          {
+            "id": "veth",
+            "term": "Veth"
+          },
+          {
+            "id": "belvethral",
+            "term": "Belvethral"
+          },
+          {
+            "id": "shalorveth",
+            "term": "Shalorveth"
+          },
+          {
+            "id": "vethbel",
+            "term": "Vethbel"
+          },
+          {
+            "id": "vethdren",
+            "term": "Vethdren"
+          },
+          {
+            "id": "vethhar",
+            "term": "Vethhar"
+          },
+          {
+            "id": "vethnak",
+            "term": "Vethnak"
+          },
+          {
+            "id": "vethnor",
+            "term": "Vethnor"
+          },
+          {
+            "id": "vethpralaen",
+            "term": "Vethpralaen"
+          },
+          {
+            "id": "vethral",
+            "term": "Vethral"
+          },
+          {
+            "id": "vethrin",
+            "term": "Vethrin"
+          },
+          {
+            "id": "vethshal",
+            "term": "Vethshal"
+          },
+          {
+            "id": "vethsoril",
+            "term": "Vethsoril"
+          },
+          {
+            "id": "vethvar",
+            "term": "Vethvar"
+          },
+          {
+            "id": "vethvelrathor",
+            "term": "Vethvelrathor"
+          },
+          {
+            "id": "xarvethral",
+            "term": "Xarvethral"
+          }
+        ]
+      },
+      {
+        "key": "root:kinn",
+        "label": "Kinn",
+        "entries": [
+          {
+            "id": "kinn",
+            "term": "Kinn"
+          },
+          {
+            "id": "kinnlin",
+            "term": "Kinnlin"
+          },
+          {
+            "id": "kinnmor",
+            "term": "Kinnmor"
+          },
+          {
+            "id": "kinnshal",
+            "term": "Kinnshal"
+          },
+          {
+            "id": "kinnshara",
+            "term": "Kinnshara"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
+          }
+        ]
+      }
+    ]
+  },
+  "thalkinn": {
+    "familyRoots": [
+      "THAL",
+      "Kinn"
+    ],
+    "sharedAffixes": [],
+    "components": [
+      {
+        "form": "Thal",
+        "description": "(balance)",
+        "source": "Thal (balance) + Kinn (day)",
+        "id": "root:thal",
+        "kind": "root",
+        "target": "thal",
+        "meaning": "(balance)",
+        "entryId": "LX-RD1-0002"
+      },
+      {
+        "form": "Kinn",
+        "description": "(day)",
+        "source": "Thal (balance) + Kinn (day)",
+        "id": "root:kinn",
+        "kind": "root",
+        "target": "kinn",
+        "meaning": "(day)",
+        "entryId": "LX-RD1-0002"
+      }
+    ],
+    "notes": [],
+    "relatedEntries": [
+      {
+        "id": "thal",
+        "term": "Thal"
+      },
+      {
+        "id": "thal-",
+        "term": "Thal-"
+      },
+      {
+        "id": "belthal",
+        "term": "Belthal"
+      },
+      {
+        "id": "kilvthal",
+        "term": "Kilvthal"
+      },
+      {
+        "id": "lianthal",
+        "term": "Lianthal"
+      },
+      {
+        "id": "lianthalaen",
+        "term": "Lianthalaen"
+      },
+      {
+        "id": "lorzhirthalshan",
+        "term": "Lorzhirthalshan"
+      },
+      {
+        "id": "nkathal",
+        "term": "Nkathal"
+      },
+      {
+        "id": "thalaneshen",
+        "term": "Thalaneshen"
+      },
+      {
+        "id": "thalbel",
+        "term": "Thalbel"
+      },
+      {
+        "id": "thaldavaen",
+        "term": "Thaldavaen"
+      },
+      {
+        "id": "thalesh",
+        "term": "Thalesh"
+      },
+      {
+        "id": "thalkelreth",
+        "term": "Thalkelreth"
+      },
+      {
+        "id": "thallian",
+        "term": "Thallian"
+      },
+      {
+        "id": "thalmek",
+        "term": "Thalmek"
+      },
+      {
+        "id": "thalnak",
+        "term": "Thalnak"
+      },
+      {
+        "id": "thalnakin",
+        "term": "Thalnakin"
+      },
+      {
+        "id": "thalnor",
+        "term": "Thalnor"
+      },
+      {
+        "id": "thalnoraen",
+        "term": "Thalnoraen"
+      },
+      {
+        "id": "thalor",
+        "term": "Thalor"
+      },
+      {
+        "id": "thalorim",
+        "term": "Thalorim"
+      },
+      {
+        "id": "thalshanaen",
+        "term": "Thalshanaen"
+      },
+      {
+        "id": "thalshorin",
+        "term": "Thalshorin"
+      },
+      {
+        "id": "thalvanesh",
+        "term": "Thalvanesh"
+      },
+      {
+        "id": "thalvekaen",
+        "term": "Thalvekaen"
+      },
+      {
+        "id": "thalwelvar",
+        "term": "Thalwelvar"
+      },
+      {
+        "id": "thalzhelaen",
+        "term": "Thalzhelaen"
+      },
+      {
+        "id": "kinn",
+        "term": "Kinn"
+      },
+      {
+        "id": "kinnlin",
+        "term": "Kinnlin"
+      },
+      {
+        "id": "kinnmor",
+        "term": "Kinnmor"
+      },
+      {
+        "id": "kinnshal",
+        "term": "Kinnshal"
+      },
+      {
+        "id": "kinnshara",
+        "term": "Kinnshara"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
+      },
+      {
+        "id": "shalkinn",
+        "term": "Shalkinn"
+      }
+    ],
+    "relatedGroups": [
+      {
+        "key": "root:thal",
+        "label": "Thal",
+        "entries": [
+          {
+            "id": "thal",
+            "term": "Thal"
+          },
+          {
+            "id": "thal-",
+            "term": "Thal-"
+          },
+          {
+            "id": "belthal",
+            "term": "Belthal"
+          },
+          {
+            "id": "kilvthal",
+            "term": "Kilvthal"
+          },
+          {
+            "id": "lianthal",
+            "term": "Lianthal"
+          },
+          {
+            "id": "lianthalaen",
+            "term": "Lianthalaen"
+          },
+          {
+            "id": "lorzhirthalshan",
+            "term": "Lorzhirthalshan"
+          },
+          {
+            "id": "nkathal",
+            "term": "Nkathal"
+          },
+          {
+            "id": "thalaneshen",
+            "term": "Thalaneshen"
+          },
+          {
+            "id": "thalbel",
+            "term": "Thalbel"
+          },
+          {
+            "id": "thaldavaen",
+            "term": "Thaldavaen"
+          },
+          {
+            "id": "thalesh",
+            "term": "Thalesh"
+          },
+          {
+            "id": "thalkelreth",
+            "term": "Thalkelreth"
+          },
+          {
+            "id": "thallian",
+            "term": "Thallian"
+          },
+          {
+            "id": "thalmek",
+            "term": "Thalmek"
+          },
+          {
+            "id": "thalnak",
+            "term": "Thalnak"
+          },
+          {
+            "id": "thalnakin",
+            "term": "Thalnakin"
+          },
+          {
+            "id": "thalnor",
+            "term": "Thalnor"
+          },
+          {
+            "id": "thalnoraen",
+            "term": "Thalnoraen"
+          },
+          {
+            "id": "thalor",
+            "term": "Thalor"
+          },
+          {
+            "id": "thalorim",
+            "term": "Thalorim"
+          },
+          {
+            "id": "thalshanaen",
+            "term": "Thalshanaen"
+          },
+          {
+            "id": "thalshorin",
+            "term": "Thalshorin"
+          },
+          {
+            "id": "thalvanesh",
+            "term": "Thalvanesh"
+          },
+          {
+            "id": "thalvekaen",
+            "term": "Thalvekaen"
+          },
+          {
+            "id": "thalwelvar",
+            "term": "Thalwelvar"
+          },
+          {
+            "id": "thalzhelaen",
+            "term": "Thalzhelaen"
+          }
+        ]
+      },
+      {
+        "key": "root:kinn",
+        "label": "Kinn",
+        "entries": [
+          {
+            "id": "kinn",
+            "term": "Kinn"
+          },
+          {
+            "id": "kinnlin",
+            "term": "Kinnlin"
+          },
+          {
+            "id": "kinnmor",
+            "term": "Kinnmor"
+          },
+          {
+            "id": "kinnshal",
+            "term": "Kinnshal"
+          },
+          {
+            "id": "kinnshara",
+            "term": "Kinnshara"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
+          },
+          {
+            "id": "shalkinn",
+            "term": "Shalkinn"
+          }
+        ]
+      }
+    ]
+  },
+  "shalkinn": {
+    "familyRoots": [
+      "SHAL",
+      "Kinn"
+    ],
+    "sharedAffixes": [],
+    "components": [
+      {
+        "form": "Shal",
+        "description": "(light)",
+        "source": "Shal (light) + Kinn (day)",
+        "id": "root:shal",
+        "kind": "root",
+        "target": "shal",
+        "meaning": "(light)",
+        "entryId": "LX-RD1-0003"
+      },
+      {
+        "form": "Kinn",
+        "description": "(day)",
+        "source": "Shal (light) + Kinn (day)",
+        "id": "root:kinn",
+        "kind": "root",
+        "target": "kinn",
+        "meaning": "(day)",
+        "entryId": "LX-RD1-0003"
+      }
+    ],
+    "notes": [],
+    "relatedEntries": [
+      {
+        "id": "shal",
+        "term": "Shal"
+      },
+      {
+        "id": "shal-",
+        "term": "Shal-"
+      },
+      {
+        "id": "drenshal",
+        "term": "Drenshal"
+      },
+      {
+        "id": "dreshal",
+        "term": "Dreshal"
+      },
+      {
+        "id": "kinnshal",
+        "term": "Kinnshal"
+      },
+      {
+        "id": "ohmshal",
+        "term": "Ohmshal"
+      },
+      {
+        "id": "remashalxar",
+        "term": "Remashalxar"
+      },
+      {
+        "id": "shalaen",
+        "term": "Shalaen"
+      },
+      {
+        "id": "shalbal",
+        "term": "Shalbal"
+      },
+      {
+        "id": "shaleth",
+        "term": "Shaleth"
+      },
+      {
+        "id": "shalil",
+        "term": "Shalil"
+      },
+      {
+        "id": "shalithor",
+        "term": "Shalithor"
+      },
+      {
+        "id": "shalkav",
+        "term": "Shalkav"
+      },
+      {
+        "id": "shalkor",
+        "term": "Shalkor"
+      },
+      {
+        "id": "shalnak",
+        "term": "Shalnak"
+      },
+      {
+        "id": "shalnor",
+        "term": "Shalnor"
+      },
+      {
+        "id": "shalor",
+        "term": "Shalor"
+      },
+      {
+        "id": "shalorin",
+        "term": "Shalorin"
+      },
+      {
+        "id": "shalorveth",
+        "term": "Shalorveth"
+      },
+      {
+        "id": "shalpel",
+        "term": "Shalpel"
+      },
+      {
+        "id": "shalrin",
+        "term": "Shalrin"
+      },
+      {
+        "id": "shalshan",
+        "term": "Shalshan"
+      },
+      {
+        "id": "shalvar",
+        "term": "Shalvar"
+      },
+      {
+        "id": "vershalaen",
+        "term": "Vershalaen"
+      },
+      {
+        "id": "vethshal",
+        "term": "Vethshal"
+      },
+      {
+        "id": "kinn",
+        "term": "Kinn"
+      },
+      {
+        "id": "kinnlin",
+        "term": "Kinnlin"
+      },
+      {
+        "id": "kinnmor",
+        "term": "Kinnmor"
+      },
+      {
+        "id": "kinnshara",
+        "term": "Kinnshara"
+      },
+      {
+        "id": "vethkinn",
+        "term": "Vethkinn"
+      },
+      {
+        "id": "thalkinn",
+        "term": "Thalkinn"
+      }
+    ],
+    "relatedGroups": [
+      {
+        "key": "root:shal",
+        "label": "Shal",
+        "entries": [
+          {
+            "id": "shal",
+            "term": "Shal"
+          },
+          {
+            "id": "shal-",
+            "term": "Shal-"
+          },
+          {
+            "id": "drenshal",
+            "term": "Drenshal"
+          },
+          {
+            "id": "dreshal",
+            "term": "Dreshal"
+          },
+          {
+            "id": "kinnshal",
+            "term": "Kinnshal"
+          },
+          {
+            "id": "ohmshal",
+            "term": "Ohmshal"
+          },
+          {
+            "id": "remashalxar",
+            "term": "Remashalxar"
+          },
+          {
+            "id": "shalaen",
+            "term": "Shalaen"
+          },
+          {
+            "id": "shalbal",
+            "term": "Shalbal"
+          },
+          {
+            "id": "shaleth",
+            "term": "Shaleth"
+          },
+          {
+            "id": "shalil",
+            "term": "Shalil"
+          },
+          {
+            "id": "shalithor",
+            "term": "Shalithor"
+          },
+          {
+            "id": "shalkav",
+            "term": "Shalkav"
+          },
+          {
+            "id": "shalkor",
+            "term": "Shalkor"
+          },
+          {
+            "id": "shalnak",
+            "term": "Shalnak"
+          },
+          {
+            "id": "shalnor",
+            "term": "Shalnor"
+          },
+          {
+            "id": "shalor",
+            "term": "Shalor"
+          },
+          {
+            "id": "shalorin",
+            "term": "Shalorin"
+          },
+          {
+            "id": "shalorveth",
+            "term": "Shalorveth"
+          },
+          {
+            "id": "shalpel",
+            "term": "Shalpel"
+          },
+          {
+            "id": "shalrin",
+            "term": "Shalrin"
+          },
+          {
+            "id": "shalshan",
+            "term": "Shalshan"
+          },
+          {
+            "id": "shalvar",
+            "term": "Shalvar"
+          },
+          {
+            "id": "vershalaen",
+            "term": "Vershalaen"
+          },
+          {
+            "id": "vethshal",
+            "term": "Vethshal"
+          }
+        ]
+      },
+      {
+        "key": "root:kinn",
+        "label": "Kinn",
+        "entries": [
+          {
+            "id": "kinn",
+            "term": "Kinn"
+          },
+          {
+            "id": "kinnlin",
+            "term": "Kinnlin"
+          },
+          {
+            "id": "kinnmor",
+            "term": "Kinnmor"
+          },
+          {
+            "id": "kinnshal",
+            "term": "Kinnshal"
+          },
+          {
+            "id": "kinnshara",
+            "term": "Kinnshara"
+          },
+          {
+            "id": "vethkinn",
+            "term": "Vethkinn"
+          },
+          {
+            "id": "thalkinn",
+            "term": "Thalkinn"
+          }
+        ]
+      }
+    ]
   }
 }
