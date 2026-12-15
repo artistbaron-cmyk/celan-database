@@ -20,6 +20,7 @@ assert.deepEqual(scripts, [
   './app_data/conversations.js',
   './word-pop-data.js',
   './word-pop.js',
+  './rush.js',
   './script.js',
   './conversations.js'
 ]);

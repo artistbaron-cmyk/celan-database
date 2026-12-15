@@ -254,7 +254,7 @@
   window.addEventListener('visibilitychange',()=>{
     if(document.hidden && game && !game.paused)pause();
   });
-  window.WordPop={activate(on){
+  window.WordPop={unlocked:()=>Math.min(10,1+Math.floor(frontier()/5)),activate(on){
     if(on===active)return;
     active=on;
     if(on)home();else stop();
