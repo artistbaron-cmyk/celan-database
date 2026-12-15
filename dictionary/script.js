@@ -371,7 +371,7 @@ function renderWordTypeFilter() {
 }
 
 function renderActiveView() {
-  const gameOpen = ["pop", "rush"].includes(state.activeView);
+  const gameOpen = ["pop", "rush", "flow"].includes(state.activeView);
   const tab = gameOpen ? "games" : state.activeView;
   const titles = { games: "Games", dictionary: "Dictionary", expressions: "Expressions", conversations: "Conversations", rules: "Grammar Guide", forge: "Phrase Builder" };
   const title = document.getElementById("workspaceTitle");
@@ -408,6 +408,9 @@ function renderActiveView() {
   document.getElementById("rushView").classList.toggle("hidden", !rushing);
   document.getElementById("rushViewBtn").classList.toggle("active", rushing);
   window.CelanRush?.activate(rushing, appHeadwords, state.familyIndex);
+  const flowing = state.activeView === "flow";
+  document.getElementById("flowView").classList.toggle("hidden", !flowing);
+  window.CelanFlow?.activate(flowing);
   if (tab === "games" || conversationsActive) {
     audioPlayer?.pause();
     resetAudioButton();
@@ -555,10 +558,67 @@ function expressionMomentId(entry) {
   return null;
 }
 
+// English scene prompts introduce recorded phrases without changing their meanings.
+const expressionScenes = [
+  ["V2-0223", "It finally clicks."],
+  ["V4-0088", "Send someone off with a wish from Pelagae."],
+  ["V3-0032", "You can hardly believe what you just heard."],
+  ["V2-0012", "You spot a friend across the street."],
+  ["V4-0089", "Give a friend courage as you part."],
+  ["V2-0219", "The view takes your breath away."],
+  ["V3-0035", "Someone puts your thoughts into words."],
+  ["V2-0013", "You’re first to the breakfast table."],
+  ["V4-0090", "A friend sets out on a long journey."],
+  ["V2-0018", "You’ll be meeting again soon."]
+];
+function initExpressionScenes(){
+  const scene=document.getElementById("phraseScene");
+  const line=document.getElementById("phraseLine");
+  const phrases=expressionScenes.map(([id,prompt])=>({
+    prompt,entry:state.expressions.find(e=>e.expression_id==="EX-SRC-LX-"+id)
+  })).filter(({entry})=>entry?.canon_status==="Canon" && expressionAudioClip(entry));
+  if(!phrases.length)return;
+  let index=0;
+  function show(){
+    if(activeAudioButton && line.contains(activeAudioButton)){
+      audioPlayer?.pause();
+      resetAudioButton();
+    }
+    const {prompt,entry}=phrases[index];
+    const wording=escapeMarkup(entry.celan_expression);
+    line.innerHTML=`<p>${escapeMarkup(prompt)}</p>
+      <div><strong>${wording}</strong>${audioButton(expressionAudioClip(entry),entry.celan_expression)}</div>
+      <i>${escapeMarkup(entry.natural_meaning)}</i>`;
+    attachAudioButtons(line);
+  }
+  const next=document.getElementById("phraseNext");
+  next.hidden=phrases.length<2;
+  next.addEventListener("click",()=>{
+    index=(index+1)%phrases.length;
+    show();
+  });
+  scene.hidden=false;
+  show();
+}
+
+function momentIcon(id){
+  const paths={
+    all:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+    hello:"M4 17h16M7 17a5 5 0 0 1 10 0M12 4v4M3 8l3 3m15-3-3 3M8 21h8",
+    talking:"M3 4h15v11H9l-5 4v-4H3z M8 9h5m8 0v10h-2v3l-5-3h-3",
+    reacting:"M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z",
+    care:"M12 21C-7 9 6-1 12 7c6-8 19 2 0 14Z",
+    indirect:"M3 5h8v7q0 6-7 7l4-7H3z M14 5h8v7q0 6-7 7l4-7h-5z",
+    culture:"M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z",
+    strong:"M14 2L4 14h7l-1 8 10-13h-7Z"
+  };
+  return `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[id]||paths.all}"/></svg>`;
+}
+
 function renderExpressionMoments() {
   const nav = document.getElementById("expressionMoments");
   if (!nav) return;
-  nav.innerHTML = EXPRESSION_MOMENTS.map(moment => `<button type="button" data-expression-moment="${moment.id}" aria-pressed="${state.expressionMoment === moment.id}">${escapeMarkup(moment.label)}</button>`).join("");
+  nav.innerHTML = EXPRESSION_MOMENTS.map(moment => `<button type="button" data-expression-moment="${moment.id}" aria-pressed="${state.expressionMoment === moment.id}">${momentIcon(moment.id)}${escapeMarkup(moment.label)}</button>`).join("");
   nav.querySelectorAll("[data-expression-moment]").forEach(button => {
     button.addEventListener("click", () => {
       state.expressionMoment = button.dataset.expressionMoment;
@@ -608,7 +668,9 @@ function applyExpressionFilters() {
     (EXPRESSION_STARTER_IDS.get(left.expression_id) ?? EXPRESSION_STARTER_IDS.size) - (EXPRESSION_STARTER_IDS.get(right.expression_id) ?? EXPRESSION_STARTER_IDS.size)
     || left.celan_expression.localeCompare(right.celan_expression));
   state.expressionVisibleCount = EXPRESSION_BATCH_SIZE;
-  renderExpressionMoments();
+  document.getElementById("expressionMoments").querySelectorAll("[data-expression-moment]").forEach(button=>{
+    button.setAttribute("aria-pressed",String(button.dataset.expressionMoment===state.expressionMoment));
+  });
   renderExpressionList();
 }
 
@@ -646,7 +708,7 @@ function renderExpressionList(appendFrom = 0) {
     item.classList.toggle("is-selected", entry.expression_id === state.selectedExpressionId);
     item.addEventListener("click", () => selectExpressionCard(entry.expression_id));
     item.innerHTML = `
-      <p class="expression-card-kicker">${escapeMarkup([entry.expression_type, entry.origin_nation].filter(Boolean).join(" · "))}</p>
+      <p class="expression-card-kicker">${momentIcon(expressionMomentId(entry))}${escapeMarkup([entry.expression_type, entry.origin_nation].filter(Boolean).join(" · "))}</p>
       <div class="expression-card-heading"><h3>${escapeMarkup(entry.celan_expression)}</h3>${audioButton(expressionAudioClip(entry), entry.celan_expression)}</div>
       <p class="expression-card-meaning">${escapeMarkup(entry.natural_meaning)}</p>
       ${entry.expression_type === "Slur" ? '<span class="expression-card-warning">Offensive language</span>' : ""}
@@ -2887,6 +2949,7 @@ function entrySnapshot() {
 
 function entryURL(target) {
   if (state.activeView === "games") return "#games";
+  if (state.activeView === "flow") return "#flow";
   if (state.activeView === "rush") return "#rush";
   if (state.activeView === "pop") return "#word-pop";
   if (state.activeView === "conversations") return "#conversations";
@@ -2975,7 +3038,7 @@ function entryFromHash() {
 
 function initEntryNavigation() {
   if (!window.history || !window.location) return;
-  const requested = new Map([["#games","games"],["#rush","rush"],["#word-pop","pop"],["#conversations","conversations"]]).get(window.location.hash);
+  const requested = new Map([["#games","games"],["#flow","flow"],["#rush","rush"],["#word-pop","pop"],["#conversations","conversations"]]).get(window.location.hash);
   const saved = window.history.state;
   entryNavigation.index = saved?.celanEntry ? saved.index : 0;
   entryNavigation.last = saved?.celanEntry ? saved.last : 0;
@@ -3326,6 +3389,7 @@ async function init() {
     group.canonicalExamples[row.section].push(row);
   });
   state.grammarRules = grammar.rules;
+  window.CelanFlow?.init(examples, grammar.rules, getRuleBodyText, audioCatalog, audioBase);
   RULE_LESSONS = grammar.lessons;
   RULE_COMPANIONS = grammar.companions;
   state.expressions = expressions;
@@ -3337,6 +3401,7 @@ async function init() {
   renderActiveView();
   renderWordTypeFilter();
   renderExpressionFilters();
+  initExpressionScenes();
   renderAzBar();
   applyFilters();
   applyExpressionFilters();
@@ -3410,10 +3475,14 @@ function showGames(){
   const previous = state.activeView;
   state.activeView = "games";
   renderActiveView();
-  if (previous === "pop" || previous === "rush") document.getElementById(previous+"ViewBtn").focus();
+  if (previous === "pop" || previous === "rush" || previous === "flow") document.getElementById(previous+"ViewBtn").focus();
 }
 document.getElementById("gamesViewBtn").addEventListener("click", showGames);
 document.getElementById("backToGames").addEventListener("click", showGames);
+document.getElementById("flowViewBtn").addEventListener("click", () => {
+  state.activeView = "flow";
+  renderActiveView();
+});
 document.getElementById("rushViewBtn").addEventListener("click", () => {
   state.activeView = "rush";
   renderActiveView();

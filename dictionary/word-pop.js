@@ -2,7 +2,7 @@
   const decks = window.wordPopDecks;
   const root = document.getElementById('popView');
   const key = 'celan.wordPop.v1';
-  let audio;
+  const voice=window.createGameVoice();
   let save = {stars:{}, misses:{}, high:0}, volatile = false;
   try {
     const data = JSON.parse(localStorage.getItem(key));
@@ -48,7 +48,7 @@
   let game, timer, active=false;
   function stop(){
     clearTimeout(timer);
-    audio?.pause();
+    voice.stop();
     game=null;
     document.body.classList.remove('wp-playing');
   }
@@ -64,6 +64,7 @@
     const total=Object.values(save.stars).reduce((a,b)=>a+b,0);
     page(`<div class="wp-bar"><div><h3>Your path</h3>${f} of 50 rounds · ★ ${total} / 150</div>
     ${button('Arcade · ♥♥♥','arcade')}${button(f===50?'Mixed Pop':f?'Continue':'Play Nature',f===50?'mixed':'play:'+f,'wp-primary')}</div>
+    <div class="wp-bar">${button(narratorLabel(),'narrator')}<span>Hear the English prompt automatically</span></div>
     <div class="wp-grid">${decks.map((d,i)=>{
       const done=f>=5*i+5,locked=f<5*i;
       return button(`${art(i)}<strong>${d.name}</strong><small>${locked?'Locked · Finish '+decks[i-1].name:done?'Card earned · View rounds':Math.max(0,f-5*i)+' of 5 rounds'}</small>`,'deck:'+i,'wp-card '+(done?'earned':''),locked);
@@ -79,13 +80,8 @@
         return button(`<span>${j===4?'Review':'Round '+(j+1)}</span><span>${r>f?'Locked':stars(r)?'★'.repeat(stars(r))+'☆'.repeat(3-stars(r)):j?'7 new · 3 returning':'10 new words'}</span>`,'play:'+r,'wp-row',r>f);
       }).join('')}</div>`);
   }
-  function speak(item){
-    const path=window.CELAN_AUDIO_CATALOG?.headwords[item.word.toLowerCase()]?.path;
-    if(!path)return;
-    audio ??= new Audio();
-    audio.src='../audio/'+path;
-    audio.play().catch(()=>{});
-  }
+  function speak(item){voice.pronounce(item);}
+  function narratorLabel(){return 'Nicola '+(save.quiet?'off':'on');}
   function start(r){
     stop();
     const arcade=r==='arcade';
@@ -125,7 +121,9 @@
     g.busy=false;
     g.target=g.queue.shift();
     score();
-    get('prompt').innerHTML='Pop the word for<strong>'+g.target.hint+'</strong>';
+    if(!save.quiet)voice.prompt(g.target);
+    else voice.stop();
+    get('prompt').innerHTML='Pop the word for<strong>'+g.target.hint+'</strong>'+button('▶ English','replay','wp-replay');
     get('note').textContent=g.arcade?'Three lives · Pop before it escapes':'Missed words return';
     const options=shuffle([g.target,...shuffle(g.pool.filter(x=>x!==g.target)).slice(0,2)]);
     const field=get('field');
@@ -207,7 +205,8 @@
         tick();
       }
     }
-    if(game.paused)audio?.pause();
+    if(game.paused)voice.stop();
+    else if(!game.busy&&!save.quiet)voice.prompt(game.target);
     else if(game.pending){
       game.pending=false;
       game.idle=0;
@@ -243,11 +242,17 @@
     const el=event.target.closest('[data-do]');
     if(!el)return;
     const [action,arg]=el.dataset.do.split(':');
+    if(action==='narrator'){
+      save.quiet=!save.quiet;
+      persist();
+      el.textContent=narratorLabel();
+    }
     if(action==='home')home();
     if(action==='deck')deck(+arg);
     if(action==='play' && +arg<=frontier())start(+arg);
     if(action==='arcade'||action==='mixed')start(action);
     if(action==='exit')typeof game.r==='number'?deck(Math.floor(game.r/5)):home();
+    if(action==='replay'&&game&&!game.paused&&!game.busy)voice.prompt(game.target);
     if(action==='pause')pause();
     if(action==='listen')speak(decks.flatMap(d=>d.words).find(w=>w.id===arg));
   });

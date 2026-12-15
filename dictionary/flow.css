@@ -1,0 +1,39 @@
+.game-library #flowViewBtn {background:color-mix(in srgb,#ee4350 10%,var(--card))}
+#flowView {max-width:660px;margin:0 auto 36px;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+#flowView button {font:inherit;color:inherit;background:var(--card);border:1px solid var(--reading-line);border-radius:15px;min-height:46px;padding:9px 14px;cursor:pointer}
+#flowView button:enabled:hover {border-color:var(--blue)}
+#flowView button:disabled {opacity:.65;cursor:default}
+#flowView .fl-primary,#flowView button[aria-pressed=true] {background:var(--sun);color:#172c36;border-color:transparent;font-weight:600}
+.fl-banner {border-radius:24px;padding:clamp(16px,4vw,30px);background:var(--reading);text-align:center}
+.fl-banner small {font-weight:600;letter-spacing:.14em}
+#flowView h2 {font-size:clamp(23px,5vw,33px);letter-spacing:-.035em;line-height:1.17;margin:10px 0 18px;font-weight:500}
+.fl-banner button+button {margin-left:6px}
+.fl-coach {display:flex;text-align:left;align-items:center;gap:13px;background:var(--card);padding:12px 16px;border-radius:19px;font-size:1.08rem}
+.fl-coach img {flex:none;width:56px;height:auto}
+.fl-banner .fl-coach {margin-bottom:16px}
+.fl-banner .fl-coach img {width:clamp(74px,14vw,104px)}
+.fl-banner .fl-pleased img {width:clamp(88px,18vw,120px)}
+.fl-modes,.fl-levels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.fl-modes strong {display:block;font-size:1.25rem}
+#flowView .fl-levels button {display:flex;align-items:center;gap:9px;text-align:left;padding:12px}
+.fl-levels b {border-radius:50%;background:var(--reading);min-width:30px;line-height:30px;text-align:center}
+.fl-levels span {margin-left:auto;font-size:.88rem;white-space:nowrap}
+.fl-top,.fl-actions,.fl-tiles {display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0}
+.fl-top {justify-content:space-between;text-align:right}
+.fl-top button {flex-shrink:0}
+.fl-actions button {flex:1}
+.fl-tiles {flex-wrap:wrap}
+.fl-answer {background:var(--card);min-height:74px;padding:10px;border-radius:18px;margin-bottom:0;font-size:1.2rem}
+.fl-answer.fl-empty {background:transparent;border:1px dashed var(--reading-line);color:var(--secondary-ink);font-size:.875rem;font-weight:400}
+#flowView .fl-tiles button {margin:0;font-size:1.12rem;box-shadow:0 3px var(--reading-line);max-width:100%}
+#flowView .fl-answer button {background:var(--accent-soft)}
+#flowView summary {cursor:pointer;padding:12px 0}
+#flowView details p {white-space:pre-line}
+@media(max-width:580px) {
+  .fl-levels {grid-template-columns:1fr}
+  #flowView .fl-modes button {padding:8px;font-size:.9rem}
+  .fl-coach {padding:10px;font-size:1rem}
+}
+
+.fl-listen {display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+#flowView .fl-listen button {margin:0;padding:8px 10px;font-size:.9rem}

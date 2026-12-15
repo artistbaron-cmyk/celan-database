@@ -230,6 +230,20 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  elements.get('expressionReset').emit('click');
  assert.equal(expressionList.children.length,12,'the phrasebook starts with a small batch');
  const firstCard=expressionList.children[0];
+ const featured=elements.get('phraseLine');
+ const initialPhrase=featured.innerHTML;
+ assert.match(initialPhrase,/Lia'ka!/);
+ const scenes=new Set();
+ for(let i=0;i<10;i++){
+   scenes.add(featured.innerHTML);
+   featured.querySelectorAll('.audio-play')[0].emit('click');
+   assert.equal(playedAudio.at(-1).paused,false);
+   elements.get('phraseNext').emit('click');
+   assert.equal(playedAudio.at(-1).paused,true);
+ }
+ assert.equal(scenes.size,10);
+ assert.equal(featured.innerHTML,initialPhrase);
+ assert.equal(expressionList.children[0],firstCard);
  assert.match(firstCard.innerHTML,/Zhilva/,'a common hello leads the phrasebook');
  firstCard.querySelectorAll('.audio-play')[0].emit('click');
  assert.equal(playedAudio.at(-1).paused,false,'the card plays without opening a detail view');
@@ -389,8 +403,11 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
    api.applyExpressionFilters();
    assert.ok(api.state.filteredExpressions.some(entry=>api.normalizeHeadword(entry.celan_expression)===api.normalizeHeadword(query)),`apostrophe query cannot find expression: ${query}`);
  }
- const proposed=api.state.expressions.find(entry=>entry.expression_id==='EX-APP-KADREN-0001');
- api.renderExpressionDetail(proposed);
+ const kadrenAffirmation=api.state.expressions.find(entry=>entry.expression_id==='EX-APP-KADREN-0001');
+ assert.equal(kadrenAffirmation.canon_status,'Canon');
+ api.renderExpressionDetail(kadrenAffirmation);
+ assert.doesNotMatch(elements.get('expressionDetailView').innerHTML,/Provisional wording/);
+ api.renderExpressionDetail({...kadrenAffirmation,canon_status:'Proposed'});
  assert.match(elements.get('expressionDetailView').innerHTML,/Provisional wording/);
  const canonWithReview=api.state.expressions.find(entry=>entry.celan_expression==="Lian'lia");
  api.renderExpressionDetail(canonWithReview);

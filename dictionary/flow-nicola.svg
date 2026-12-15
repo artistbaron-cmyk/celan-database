@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 240" width="192" height="240" fill="#0b2838">
+  <title>Nicola</title>
+  <style>
+    .thought,.smile,.grin {display:none}
+    #thinking:target ~ #head .welcome, #thinking-still:target ~ #head .welcome,
+    #pleased:target ~ #head .welcome, #proud:target ~ #head .welcome {display:none}
+    #thinking:target ~ #head .thought, #thinking-still:target ~ #head .thought,
+    #pleased:target ~ #head .smile, #proud:target ~ #head .grin {display:inline}
+    #thinking:target ~ #head .brow, #thinking-still:target ~ #head .brow {
+      transform:translateY(-5px) rotate(-10deg); transform-origin:76px 112px
+    }
+    #thinking:target ~ #head .pupils, #thinking-still:target ~ #head .pupils {
+      transform:translate(4px,-2px)
+    }
+    #pleased:target ~ #head .eyes, #proud:target ~ #head .eyes {transform:scaleY(.8)}
+    .eyes {transform-origin:96px 124px}
+    .smile,.grin {transform-origin:96px 159px}
+    @media (prefers-reduced-motion:no-preference) {
+      #thinking:target ~ #head .pupils {animation:glance .22s ease-out}
+      #thinking:target ~ #head .brow {animation:arch .36s .15s ease-out backwards}
+      #pleased:target ~ #head .eyes, #proud:target ~ #head .eyes {animation:blink .32s ease-in-out}
+      #pleased:target ~ #head .smile, #proud:target ~ #head .grin {animation:soften .35s ease-out}
+    }
+    @keyframes glance {from {transform:translate(0,0)}}
+    @keyframes arch {from {transform:translateY(0) rotate(0)}}
+    @keyframes blink {0% {transform:scaleY(1)} 45% {transform:scaleY(.08)}}
+    @keyframes soften {from {transform:scale(.76,.58)}}
+  </style>
+  <g id="welcome"/>
+  <g id="thinking"/>
+  <g id="thinking-still"/>
+  <g id="pleased"/>
+  <g id="proud"/>
+  <path fill="#513024" d="M72 158H120V202H72Z"/>
+  <path d="M72 157H120V174L99 201H72Z"/>
+  <path fill="#fbb63a" d="M2 240C28 218 62 226 65 207Q66 183 72 183Q93 205 120 183C130 184 122 212 134 217C149 223 173 224 190 240Z"/>
+  <path fill="#f2a529" d="M72 183Q95 205 120 183C128 184 123 210 133 216Q114 225 95 224Q76 209 72 183"/>
+  <path d="M67 217Q95 233 126 217Q104 239 67 217"/>
+  <g id="head">
+    <path d="M74 178Q63 183 58 178Q44 180 42 169Q29 171 32 155Q16 157 16 142Q3 139 8 123Q1 112 10 102Q1 92 12 82Q6 74 16 69Q9 58 22 46Q20 34 33 34Q39 13 53 22Q59 19 63 28Q63 10 79 19Q86 8 97 17Q108 6 120 13Q126 16 126 25Q139 14 150 29Q165 24 168 45Q178 46 175 58Q190 63 180 79Q193 88 183 98Q191 110 181 119Q192 135 177 137Q179 151 164 148Q160 166 145 162Q145 184 120 177Z"/>
+    <g fill="#855139">
+      <path d="M56 131Q49 146 63 149L59 134M136 131Q143 146 129 149L133 134"/>
+      <path d="M58 122Q58 105 74 107Q77 106 77 101Q82 113 99 98Q113 97 127 109Q136 116 133 132L128 156C126 166 111 182 99 183H93C81 182 67 167 64 156Z"/>
+    </g>
+    <path fill="#70402e" d="M59 133L64 156Q72 151 59 133M133 133L128 156Q120 151 133 133"/>
+    <path d="M59 113Q57 106 62 99L78 95Q77 109 59 113M77 99Q80 111 90 109Q87 108 84 107Q99 111 101 96L108 97Q112 108 131 107L126 91Z"/>
+    <g fill="#ffbd4b"><circle cx="58.8" cy="146.4" r="2.4"/><circle cx="133.2" cy="146.4" r="2.4"/></g>
+    <path class="brow" d="M62 113Q77 101 89 112L88 116Q77 107 62 113"/>
+    <path d="M103 113Q113 102 130 112Q114 108 104 116Z"/>
+    <g class="eyes">
+      <defs>
+        <path id="white" d="M65 122Q77 114 87 126Q73 132 65 122"/>
+        <clipPath id="lids">
+          <use href="#white"/><use href="#white" transform="translate(192 0) scale(-1 1)"/>
+        </clipPath>
+      </defs>
+      <g fill="#fffaf3"><use href="#white"/><use href="#white" transform="translate(192 0) scale(-1 1)"/></g>
+      <g clip-path="url(#lids)">
+        <g class="pupils">
+          <circle cx="76" cy="123" r="4.8"/><circle cx="116" cy="123" r="4.8"/>
+          <circle cx="78" cy="122" r="1" fill="white"/><circle cx="118" cy="122" r="1" fill="white"/>
+        </g>
+      </g>
+      <path id="lash" d="M62 118Q65 121 69 119Q81 114 87 126Q78 117 66 123Z"/>
+      <use href="#lash" transform="translate(192 0) scale(-1 1)"/>
+    </g>
+    <g fill="none" stroke="#0b2838" stroke-width="3.2">
+      <ellipse cx="74" cy="126" rx="16.3" ry="15.2"/>
+      <ellipse cx="118" cy="126" rx="16.3" ry="15.2"/>
+      <path stroke-width="6" d="M88 120Q96 124 104 120M58 125L54 119M134 125L138 119"/>
+    </g>
+    <path fill="#482c23" d="M86 142Q89 138 93 140Q96 141 99 140Q104 138 106 142Q109 146 102 144Q100 144 96 146Q92 144 89 144Q84 146 86 142"/>
+    <path d="M89 144Q88 141 92 142L95 145M103 144Q104 141 100 142L97 145"/>
+    <g class="welcome">
+      <path fill="#482c23" d="M81 160Q91 149 96 153Q101 149 111 160Q96 175 81 160"/>
+      <path fill="#6a4031" d="M81 160Q96 158 111 160Q96 175 81 160"/>
+      <path d="M80 160Q96 156 112 160Q96 159 80 161"/>
+    </g>
+    <g class="thought">
+      <path fill="#482c23" d="M82 161Q92 151 96 154Q100 150 110 158Q99 175 82 161Z"/>
+      <path fill="#6a4031" d="M82 161Q98 158 110 158Q98 175 82 161"/>
+      <path d="M81 161Q92 157 110 157Q101 160 81 161"/>
+    </g>
+    <g class="smile">
+      <path fill="#482c23" d="M80 156Q91 152 96 154Q101 152 112 156Q96 177 80 156"/>
+      <path fill="#794539" d="M82 158Q96 164 110 158Q96 175 82 158"/>
+      <path d="M79 155Q96 162 113 155Q97 167 79 155"/>
+    </g>
+    <g class="grin">
+      <path fill="#482c23" d="M78 153Q88 154 96 152Q103 154 114 153Q97 181 78 153"/>
+      <path fill="#fffaf1" d="M81 155Q96 159 111 155Q97 170 81 155"/>
+      <path fill="#ae6455" d="M91 164Q96 162 101 164Q96 167 91 164"/>
+    </g>
+  </g>
+</svg>

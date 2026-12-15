@@ -1,0 +1,69 @@
+.phrase-scene {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,34%);
+  align-items:center;column-gap:22px;row-gap:10px;
+  background:var(--reading);border-radius:24px;
+  padding:15px clamp(18px,3vw,40px);position:relative;
+}
+.phrase-friends {grid-column:2;grid-row:1/3;width:100%;max-height:156px;justify-self:center}
+.phrase-sun,.phrase-cloud,.phrase-mouth {transform-box:fill-box;transform-origin:center}
+#phraseLine {align-self:end;overflow-wrap:anywhere}
+#phraseLine p {color:var(--blue);font-size:15px;margin:0 0 6px}
+#phraseLine div {display:flex;align-items:center;gap:18px}
+#phraseLine strong {font-size:clamp(30px,3.5vw,42px);line-height:1.12;letter-spacing:-.045em;font-weight:500}
+#phraseLine i {display:block;font:italic clamp(16px,1.5vw,19px)/1.35 Georgia,serif;margin-top:5px}
+#phraseLine .audio-play {flex-shrink:0;width:48px;height:48px;background:var(--sun);color:var(--sun-ink);border:0;font-size:15px;margin:0}
+#phraseLine .audio-play:hover,#phraseLine .is-playing {background:var(--ink);color:var(--card)}
+#phraseNext {align-self:start;justify-self:start;display:flex;align-items:center;gap:16px;padding:10px 17px;min-height:44px;color:var(--ink);background:var(--card);border:none;border-radius:24px;font:inherit;cursor:pointer}
+#phraseNext:hover {box-shadow:0 0 0 1px var(--blue)}
+.phrase-browse {font-size:19px;letter-spacing:-.02em;font-weight:500;margin:17px 0 9px}
+#expressionMoments {margin-bottom:14px;gap:6px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+#expressionMoments button {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:var(--ink);font-size:13px;line-height:1.25;background:var(--field);border-radius:12px;padding:7px 3px}
+#expressionMoments svg {width:18px;height:18px;color:var(--blue)}
+#expressionMoments button:hover {background:var(--reading);border-color:var(--reading-line)}
+#expressionMoments button[aria-pressed=true] {background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+#expressionMoments button[aria-pressed=true] svg {color:inherit}
+#expressionsView .expression-controls>* {font-size:14px;min-width:0}
+@media(min-width:951px){
+  #expressionsView .expression-controls {grid-template-columns:minmax(0,1fr) 205px 205px}
+}
+.expression-results-bar {margin:5px 0}
+#expressionResultList {gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+@media(min-width:1060px){
+  #expressionResultList {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+#expressionResultList .expression-result-card {position:relative;padding:12px 15px 5px;border-radius:16px 16px 16px 5px;background:var(--field);min-height:0}
+#expressionResultList .expression-result-card:nth-child(3n+2) {background:var(--reading);border-color:var(--reading-line);border-radius:16px 16px 5px 16px}
+#expressionResultList .expression-result-card:nth-child(6n+4) {background:var(--accent-soft)}
+#expressionResultList .expression-result-card.is-selected {border-color:var(--blue)}
+.expression-card-kicker {display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0;margin-bottom:4px;padding-right:42px;color:var(--blue)}
+.expression-card-kicker svg {width:17px;flex-shrink:0}
+.expression-card-heading h3 {padding-right:42px;font-size:21px;font-weight:500}
+.expression-card-meaning {font:italic 15px/1.35 Georgia,serif;margin:3px 0 4px}
+#expressionResultList .audio-play {position:absolute;top:10px;right:10px;background:var(--card);flex-basis:44px;width:44px;height:44px;font-size:13px}
+#expressionResultList .expression-open {min-height:36px;font-size:13px}
+#expressionResultCount,.expression-results-bar button {font-size:13px}
+@media(max-width:1050px){
+  #expressionMoments {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #expressionMoments button {flex-direction:row;padding:7px 5px;min-height:44px}
+}
+@media(max-width:680px){
+  .phrase-scene {display:block;padding:15px}
+  .phrase-friends {position:absolute;top:8px;right:6px;width:28%;max-width:88px}
+  #phraseLine p {width:65%;min-height:54px;font-size:14px}
+  #phraseLine div {justify-content:space-between;gap:8px}
+  #phraseLine strong {font-size:30px}
+  #phraseNext {margin-top:9px}
+  #expressionMoments {gap:5px}
+  #expressionMoments button {flex-direction:column;padding:6px 2px;font-size:12px;overflow-wrap:anywhere}
+  #expressionsView .expression-controls>* {font-size:16px;min-width:0}
+  #expressionResultList .expression-open {min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .phrase-scene:has(.is-playing) .phrase-sun {animation:phrase-nod .6s ease-in-out infinite alternate}
+  .phrase-scene:has(.is-playing) .phrase-cloud {animation:phrase-nod .8s ease-in-out infinite alternate-reverse}
+  .phrase-scene:has(.is-playing) .phrase-mouth {animation:phrase-say .25s ease-in-out infinite alternate}
+  #phraseLine strong {animation:phrase-hello .32s ease-out}
+  @keyframes phrase-hello {from{opacity:.3;transform:translateY(5px)}}
+  @keyframes phrase-nod {to{transform:translateY(-5px) rotate(5deg)}}
+  @keyframes phrase-say {to{transform:scaleY(.35)}}
+}

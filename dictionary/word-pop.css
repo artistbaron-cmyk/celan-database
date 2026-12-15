@@ -73,3 +73,6 @@ body.wp-playing {overflow:hidden}
 
 .wp-clock {min-width:3em;font-variant-numeric:tabular-nums;font-weight:600;color:var(--blue)}
 .wp-clock.urgent {background:var(--sun);color:var(--sun-ink);border-radius:12px}
+
+#popView .wp-prompt .wp-replay {font-size:14px;min-height:42px;padding:5px 12px;background:transparent;color:var(--blue);border:none}
+.wp-prompt:has(.wp-replay)::after {margin:0 auto 5px}

@@ -204,7 +204,8 @@
     const clue=clueFor(word);
     return {word,shown:yes?word:other,yes,clue};
   }
-  let decks=[],active=false,g,audio,frame,wait,drag,temporary=false;
+  let decks=[],active=false,g,frame,wait,drag,temporary=false;
+  const voice=window.createGameVoice();
   let stats={high:0,streak:0,plays:0,practice:{}};
   try{stats=JSON.parse(localStorage.getItem(key))||stats;}catch{temporary=true;}
   function persist(){
@@ -240,7 +241,7 @@
   function stop(){
     cancelAnimationFrame(frame);
     clearTimeout(wait);
-    audio?.pause();
+    voice.stop();
     g=drag=null;
     document.body.classList.remove('cr-open');
   }
@@ -269,25 +270,21 @@
         ${btn(selected,'<span aria-hidden="true">▶</span> Play '+window.wordPopDecks[selected].name)}
         <div class="cr-records"><span><b>${stats.high}</b>Best score</span><span><b>${stats.streak}</b>Best streak</span><span><b>${mastered()}</b>Mastered</span></div>
       </div>
+      <div>${btn('narrator',narrationLabel())} Hear Celan first, then the English option.</div>
       <details class="cr-picker"><summary>Choose category <small>${decks.length} / 10 unlocked</small></summary>
         <div class="cr-decks">${window.wordPopDecks.map((d,i)=>i<decks.length?btn(i,d.name):`<button disabled>${d.name} · Locked</button>`).join('')}</div>
         <p>Complete a category in Word Pop to open the next one here.</p>
       </details>
       <details><summary>How to play</summary>
         <p>Swipe right if the English meaning matches the Celan word. Swipe left if it doesn’t. You can also tap the buttons or use the arrow keys.</p>
-        <p>You have three lives. A mistake or timeout costs one life. Listen for free, or use one of three hints to pause the clock and play for half points.</p>
+        <p>You have three lives. A mistake or timeout costs one life. The clock waits for the first reading. Replays use time. Use one of three hints to pause the clock and play for half points.</p>
         <p>Every 10 correct answers without hints earns a hint and 15 seconds of double points. A mistake ends the bonus.</p>
         <p>To master a word, recognize a match and reject two different mismatches without hints.</p>
       </details>
       ${temporary?'Progress lasts for this visit only.':''}</div>`;
   }
-  function speak(w){
-    const path=window.CELAN_AUDIO_CATALOG.headwords[w.word.toLowerCase()]?.path;
-    if(!path)return;
-    audio??=new Audio();
-    audio.src='../audio/'+path;
-    audio.play().catch(()=>{});
-  }
+  function speak(w){voice.pronounce(w);}
+  const narrationLabel=()=>stats.quiet?'Nicola off':'Nicola on';
   function start(i){
     stop();
     enableSound();
@@ -345,6 +342,10 @@
       [word]=g.bag.splice(Math.floor(Math.random()*g.bag.length),1);
     }
     Object.assign(g,pair(g.pool,word,g.level));
+    if(!stats.quiet)voice.pair(word,g.shown);
+    else voice.stop();
+    // Only the automatic pair earns listening time. Bound the wait on stalled media.
+    g.readingBudget=stats.quiet?0:5500;
     g.left=g.duration=([10,8,6,4,3][g.level]+Math.max(0,Math.ceil((word.word.length-8)/4))+Math.max(0,Math.ceil((g.shown.hint.length-15)/8)))*1000;
     find('card').className='cr-card';
     find('card').innerHTML=`<small>${window.wordPopDecks[g.i].name}</small><strong>${word.word}</strong><span>${g.shown.hint}</span>`;
@@ -362,7 +363,13 @@
   }
   function tick(){
     if(!g||g.busy||g.paused||g.hinted)return;
-    const now=performance.now(),elapsed=now-g.last;
+    const now=performance.now();
+    let elapsed=now-g.last;
+    if(voice.reading && g.readingBudget>0){
+      const listening=Math.min(elapsed,g.readingBudget);
+      g.readingBudget-=listening;
+      elapsed-=listening;
+    }else g.readingBudget=0;
     g.last=now;
     g.left=Math.max(0,g.left-elapsed);
     const wasGold=g.rush>0;
@@ -373,7 +380,7 @@
     }
     find('phone').classList.toggle('gold',g.rush>0);
     find('meter').firstElementChild.style.width=(100*g.left/g.duration)+'%';
-    find('clock').innerHTML=`<span>${g.rush?'Golden Rush · 2× · '+Math.ceil(g.rush/1000)+'s':levels[g.level]}</span><span>${Math.ceil(g.left/1000)}s</span>`;
+    find('clock').innerHTML=`<span>${g.rush?'Golden Rush · 2× · '+Math.ceil(g.rush/1000)+'s':levels[g.level]}</span><span>${g.readingBudget>0?'Listening…':Math.ceil(g.left/1000)+'s'}</span>`;
     if(!g.left)return answer(null);
     frame=requestAnimationFrame(tick);
   }
@@ -448,7 +455,8 @@
     g.paused=!g.paused;
     find('cover').hidden=!g.paused;
     if(g.paused){
-      audio?.pause();
+      voice.stop();
+      g.readingBudget=0;
       cancelAnimationFrame(frame);
       find('cover').firstElementChild.focus();
     }else if(g.pending){
@@ -476,6 +484,12 @@
     if(!a)return;
     if(a==='exit')return home();
     if(!g){
+      if(a==='narrator'){
+        stats.quiet=!stats.quiet;
+        persist();
+        e.target.closest('[data-rush]').textContent=narrationLabel();
+        return;
+      }
       if(a.startsWith('hear:'))return speak(decks.flat().find(w=>w.id===a.slice(5)));
       if(decks[a])start(+a);
       return;
@@ -490,8 +504,10 @@
       root.querySelector('[data-rush="effects"]').textContent=effectsLabel();
     }
     if(a==='audio'){
+      g.readingBudget=0;
       if(g.busy)holdMeaning();
-      speak(g.word);
+      if(stats.quiet)speak(g.word);
+      else voice.pair(g.word,g.busy?g.word:g.shown);
     }
     if(a==='hold'&&g.busy)holdMeaning();
     if(a==='next'&&g.busy){clearTimeout(wait);next();return;}

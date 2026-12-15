@@ -15,14 +15,15 @@ function lookup(id){
   return nodes.get(id);
 }
 const root=lookup('popView');
+let player;
 let saved,advance,now=0;
 const context=vm.createContext({
   performance:{now:()=>now},window:{addEventListener(){}},document:{body:node(),getElementById:lookup,createElement:node},
   localStorage:{getItem:()=>saved,setItem:(k,v)=>saved=v},
-  Audio:class {pause(){} play(){return Promise.resolve()}},
+  Audio:class {constructor(){player=this}pause(){} play(){return Promise.resolve()}},
   matchMedia:()=>({matches:false}),setTimeout(fn){advance=fn},clearTimeout(){}
 });
-for(const file of ['app_data/audio_catalog.js','word-pop-data.js','word-pop.js'])vm.runInContext(read(file),context);
+for(const file of ['app_data/audio_catalog.js','word-pop-data.js','game-voice.js','word-pop.js'])vm.runInContext(read(file),context);
 const {wordPopDecks:decks,CELAN_AUDIO_CATALOG:catalog,WordPop}=context.window;
 const all=decks.flatMap(d=>d.words);
 assert.equal(new Set(all.map(w=>w.word)).size,310);
@@ -35,10 +36,13 @@ for(const {id,word} of all){
 const click=action=>root.click({target:{closest:()=>({dataset:{do:action}})}});
 function pop(miss=false){
   const hint=lookup('.wp-prompt').innerHTML.split('<strong>')[1].split('<')[0];
+  const target=all.find(w=>w.hint===hint);
+  assert.equal(player.src,'../audio/games/english/'+encodeURIComponent(target.id)+'.mp3');
   const choices=lookup('.wp-field').children;
   const right=choices.filter(b=>all.some(w=>w.word===b.textContent && w.hint===hint));
   assert.equal(right.length,1,hint);
   (miss?choices.find(b=>b!==right[0]):right[0]).onclick();
+  assert.ok(player.src.endsWith(catalog.headwords[target.word.toLowerCase()].path));
   advance();
   return right[0].textContent;
 }

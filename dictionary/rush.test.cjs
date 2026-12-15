@@ -5,15 +5,16 @@ function node(id){
   return nodes[id]??={style:{},classList:{toggle(){},add(){},remove(){}},firstElementChild:{style:{},focus(){}},
     remove(){},append(child){this.child=child},scrollIntoView(){},querySelector:node,addEventListener(k,fn){this[k]=fn},clientWidth:300,setPointerCapture(){}};
 }
+let player;
 let now=0,frame,next,saved,delay;
 const ctx=vm.createContext({
   window:{addEventListener(){},WordPop:{unlocked:()=>10}},
   document:{createElement:()=>({}),getElementById:node,body:node('body')},performance:{now:()=>now},
-  Audio:class{play(){return Promise.resolve()}pause(){}},
+  Audio:class{constructor(){player=this}play(){return Promise.resolve()}pause(){}},
   requestAnimationFrame(fn){frame=fn},cancelAnimationFrame(){},clearTimeout(){next=null},setTimeout(fn,ms){next=fn;delay=ms},
   localStorage:{getItem(){return saved},setItem(k,v){saved=v}}
 });
-for(const f of ['word-pop-data.js','app_data/audio_catalog.js'])vm.runInContext(read(f),ctx);
+for(const f of ['word-pop-data.js','game-voice.js','app_data/audio_catalog.js'])vm.runInContext(read(f),ctx);
 const parse=vm.runInContext(read('script.js').split('function rowsToObjects')[0]+';parseCsv',ctx);
 const entries=new Map();
 for(const [id,,visible,,meaning,,,,senseId] of parse(read('app_data/dictionary_senses.csv'))){
@@ -47,6 +48,14 @@ assert.equal(api.compatible(nature[8],nature[9]),false);
 const click=a=>node('rushView').click({target:{closest:()=>({dataset:{rush:a}})}});
 click('0');
 const card=node('.cr-card');
+function hearPair(){
+  const game=api.game;
+  assert.ok(player.src.endsWith(ctx.window.CELAN_AUDIO_CATALOG.headwords[game.word.word.toLowerCase()].path));
+  player.onended();
+  assert.equal(player.src,'../audio/games/english/'+encodeURIComponent(game.shown.id)+'.mp3');
+  player.onended();
+}
+hearPair();
 card.onpointerdown({isPrimary:true,button:0,clientX:100});
 card.onpointerup({isPrimary:true,clientX:135});
 assert.equal(api.game.total,0);
@@ -67,6 +76,12 @@ click('hold');
 assert.equal(next,null);
 click('next');
 assert.equal(api.game.rush,15000);
+now+=1200;frame();
+assert.equal(api.game.rush,15000);
+assert.equal(api.game.left,api.game.duration);
+hearPair();
+now+=500;frame();
+assert.equal(api.game.rush,14500);
 const missed=api.game.word;
 click(api.game.yes?'no':'yes');
 assert.equal(api.game.rush,0);
@@ -75,6 +90,7 @@ assert.ok(delay>=3500);
 next();
 for(let i=0;i<3;i++){
   assert.notEqual(api.game.word,missed);
+  hearPair();
   correct();
   if(!api.game.yes)assert.ok(delay>=3500);
   next();

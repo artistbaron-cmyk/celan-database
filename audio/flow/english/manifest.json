@@ -1,0 +1,498 @@
+{
+  "voice": "Nicola - Expressive and Engaging",
+  "voice_id": "85DL3i4Z7PIWbcOYSlQl",
+  "model": "eleven_v4",
+  "flow_id": "UVxxmmjBDj7i4NseHgUy",
+  "recordings": [
+    {
+      "entry_id": "PE-FAP1-0058",
+      "file": "instructional/PE-FAP1-0058.mp3",
+      "generation_id": "AfZwDBihKFFPZ341WBKx",
+      "text": "The friend gives tea to me.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "b946c660030c21e0f077f3c3174e0845c5909c6a5ac4f50fffa636be5dde22f0"
+    },
+    {
+      "entry_id": "PE-FAP1-0053",
+      "file": "instructional/PE-FAP1-0053.mp3",
+      "generation_id": "vJWp8OxgNMO7ELInHWsv",
+      "text": "I put honey in the tea.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "9d7266a63a93d2810a9d48a5bba85043aedb5294aaef2e3d990809db548d0993"
+    },
+    {
+      "entry_id": "PE-S3-0005",
+      "file": "instructional/PE-S3-0005.mp3",
+      "generation_id": "FxZzQ1vSY6b8Mjf8cVQ7",
+      "text": "I take the bowl from the table.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "6875f846b2bff6f58346d972215ba273b2757f3f4d78af75094ac8641f063f32"
+    },
+    {
+      "entry_id": "PE-V4-0067",
+      "file": "instructional/PE-V4-0067.mp3",
+      "generation_id": "lvN8cNPlJlBsYAX31UUx",
+      "text": "I hear a bird in the ancient tree.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "aece3442619cccf60b23c4d1f046cd72e2186e3115dc1662ca4e391ecded8a8a"
+    },
+    {
+      "entry_id": "PE-V4-0053",
+      "file": "instructional/PE-V4-0053.mp3",
+      "generation_id": "1pJY6znuTZGBYlRk5FzY",
+      "text": "I see the pack hunter in the forest.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "d48b193ad61a2a940c6fb70c79907fb70ac996060a10df23c21d743a0e8cb9e7"
+    },
+    {
+      "entry_id": "PE-FAP1-0058",
+      "file": "PE-FAP1-0058.mp3",
+      "generation_id": "tYkGFmcPIaPWHkW3FctE",
+      "text": "The friend gives tea to me.",
+      "direction": "[warmly, measured pace]",
+      "active": false
+    },
+    {
+      "entry_id": "PE-FAP1-0053",
+      "file": "PE-FAP1-0053.mp3",
+      "generation_id": "zdJNOFLxC6bMiiCwIOyC",
+      "text": "I put honey in the tea.",
+      "direction": "[warmly, measured pace]",
+      "active": false
+    },
+    {
+      "entry_id": "PE-S3-0005",
+      "file": "PE-S3-0005.mp3",
+      "generation_id": "EMr3r3nqgCDAGwXY3Zzj",
+      "text": "I take the bowl from the table.",
+      "direction": "[warmly, measured pace]",
+      "active": false
+    },
+    {
+      "entry_id": "PE-V4-0067",
+      "file": "PE-V4-0067.mp3",
+      "generation_id": "ooVHfnPSSdvioQYmlaYq",
+      "text": "I hear a bird in the ancient tree.",
+      "direction": "[warmly, measured pace]",
+      "active": false
+    },
+    {
+      "entry_id": "PE-V4-0053",
+      "file": "PE-V4-0053.mp3",
+      "generation_id": "MthprH8CFXYOPeKuao7s",
+      "text": "I see the pack hunter in the forest.",
+      "direction": "[warmly, measured pace]",
+      "active": false
+    },
+    {
+      "entry_id": "PE-CNE1-0047",
+      "file": "instructional/PE-CNE1-0047.mp3",
+      "generation_id": "j7pto2WBo9FdGoflCjjk",
+      "text": "We make the hearth together.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "3a75fa360f007ab475b5188d58bc289e64bf7f995c4125cfe8f28ad48027e016"
+    },
+    {
+      "entry_id": "PE-CWM1-0008",
+      "file": "instructional/PE-CWM1-0008.mp3",
+      "generation_id": "PALTuwGVfYkJlhwtQ5IY",
+      "text": "I put the sandals by the door.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "1228bbf6ad96b76fe35eb01cf3a260d9953b3eba1fe81b06cd7ac673cda6a78e"
+    },
+    {
+      "entry_id": "PE-SRD1-0015",
+      "file": "instructional/PE-SRD1-0015.mp3",
+      "generation_id": "USSRRzlOzOOtNoSm9Crw",
+      "text": "Put the toolkit outside the door.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "45c8ae0d2ece3f619f44397c5f1c1b1ff765a799773568aba8615b31044dfd57"
+    },
+    {
+      "entry_id": "PE-NE1-0046",
+      "file": "instructional/PE-NE1-0046.mp3",
+      "generation_id": "qNGF0zHqGaB96Kg7xfEg",
+      "text": "We are together by the communal fire.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "c8f411039e40bc5515ec7267b5d4b1731ed6bcc053b23deef498abb00fb38d9e"
+    },
+    {
+      "entry_id": "PE-HTS1-0070",
+      "file": "instructional/PE-HTS1-0070.mp3",
+      "generation_id": "rOysYhZJqXDF5KWDDs8u",
+      "text": "We rescue the child from the fire.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "0c5bd0046b81e8da41ca232793f483413cafa0f9f32e061ef63e8f37687b8d44"
+    },
+    {
+      "entry_id": "PE-V1-0001",
+      "file": "instructional/PE-V1-0001.mp3",
+      "generation_id": "Dpxi87ERVcn73iooevtF",
+      "text": "I go to the water.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "8564cde198e2011b5da958d0ebf0293d894ce24e96230e44bfc2da548e869519"
+    },
+    {
+      "entry_id": "PE-BSPI1-0053",
+      "file": "instructional/PE-BSPI1-0053.mp3",
+      "generation_id": "EbZcMZM3337UVqaXjpgz",
+      "text": "I wait at the station.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "3dc2d5b834a187111696da4330bb2c141dc625d870498b40b5dfae45920ee0b3"
+    },
+    {
+      "entry_id": "PE-TVO1-0018",
+      "file": "instructional/PE-TVO1-0018.mp3",
+      "generation_id": "Tls6richUjJfwXCrUVUc",
+      "text": "The train travels on the railway.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "9e216b693866cf00410f263850410e9661b4755d2e84aae65326c70ccab36e6f"
+    },
+    {
+      "entry_id": "PE-NE1-0079",
+      "file": "instructional/PE-NE1-0079.mp3",
+      "generation_id": "xd8HGaXP0hmTu21wuWmw",
+      "text": "The caravan goes to the hidden water source.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "32ea969f8932fcaa1593edf5ed8043c09800e7f21103576e137d68b9227ce9ae"
+    },
+    {
+      "entry_id": "PE-DSL1-0040",
+      "file": "instructional/PE-DSL1-0040.mp3",
+      "generation_id": "3DaL4d9cB9IcsI6cggHZ",
+      "text": "The friend shivers in the shelter.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "ae5b04212d0e0e7b3c472f0d6a0ae96620ca08b4cc5df63aa3f8fa028fdb02d7"
+    },
+    {
+      "entry_id": "PE-SP2-0005",
+      "file": "instructional/PE-SP2-0005.mp3",
+      "generation_id": "1SvbMcg8pNyDY5r8pA7n",
+      "text": "Is the meal at home?",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "226a7f1314a8618ad42417b620c21f375fcd815a792c474ffb69e2a50cda3837"
+    },
+    {
+      "entry_id": "PE-UHEI1-0013",
+      "file": "instructional/PE-UHEI1-0013.mp3",
+      "generation_id": "sLmmCuqMjurlhhu7f4AF",
+      "text": "May I help you?",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "d8e778a1c944f917574aaac5ba7b71b046909a7fa15d3ba975b3e7c66ce57b46"
+    },
+    {
+      "entry_id": "PE-V4-0013",
+      "file": "instructional/PE-V4-0013.mp3",
+      "generation_id": "zPI0ROUSKgDrrH5dpqQU",
+      "text": "Are you two speaking to me?",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "46db897064c70fd28666db157fbaf8dfcae8953a052e31823c3886224a0950b9"
+    },
+    {
+      "entry_id": "PE-V3-0062",
+      "file": "instructional/PE-V3-0062.mp3",
+      "generation_id": "S1kwLtZhY45Yq7aD9tk7",
+      "text": "Do you worry about the future?",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "eb4d22f751b4e5b0fbd741ce1e73effa72a4bea7e5990e0b7c5dab4850d20155"
+    },
+    {
+      "entry_id": "PE-V4-0083",
+      "file": "instructional/PE-V4-0083.mp3",
+      "generation_id": "mlTYnuOmKwlPM2EaUUZy",
+      "text": "Do you drink water or the comfort-drink?",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "51d32b901df24f307ec576d48197a46132f47c8133947c38633e9d891dcf1145"
+    },
+    {
+      "entry_id": "PE-SRD1-0001",
+      "file": "instructional/PE-SRD1-0001.mp3",
+      "generation_id": "pjt9kTO3XGE8r0xwAgFP",
+      "text": "Turn left.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "287497d3dee57bc3d5c2505d12efb58a7a399f13b17d79295b97207f91fdd775"
+    },
+    {
+      "entry_id": "PE-SRD1-0003",
+      "file": "instructional/PE-SRD1-0003.mp3",
+      "generation_id": "1zCyAWR36WPRs3qYA0BU",
+      "text": "Turn right.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "d867402aa76afa9e56d02ef7c9b4e25ac3b21689d00729fb9cdd961a0ba5c623"
+    },
+    {
+      "entry_id": "PE-SRD1-0008",
+      "file": "instructional/PE-SRD1-0008.mp3",
+      "generation_id": "xLt13kz5WflKiZ6YN0fl",
+      "text": "Come here.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "c031b5f99edaadd8fc129f34d88075966d91ac61747255f50594f2b225b6c8cf"
+    },
+    {
+      "entry_id": "PE-SRD1-0012",
+      "file": "instructional/PE-SRD1-0012.mp3",
+      "generation_id": "8XKoTkeYPO9Au1O3Z5ci",
+      "text": "Follow that caravan over there.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "cd636a985dbc7bd46c762e14c73ac8bbd9e533599f7ae1186ad1deae3948aa18"
+    },
+    {
+      "entry_id": "PE-SRD1-0013",
+      "file": "instructional/PE-SRD1-0013.mp3",
+      "generation_id": "YXeHgjspEnN1MjPIUzcw",
+      "text": "Wait inside during the gale.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "ba0b54b87b76184cbc508b6503e5620b826006d847f74bab559d8820d4c670b5"
+    },
+    {
+      "entry_id": "PE-V4-0045",
+      "file": "instructional/PE-V4-0045.mp3",
+      "generation_id": "W4slMsac0wHmudEmTUym",
+      "text": "I do not go without shoes.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "0d1dca43e6c6f74ddb933dc3cfd0297773502aa55f0dedbdda2458fbe85b80bb"
+    },
+    {
+      "entry_id": "PE-V4-0077",
+      "file": "instructional/PE-V4-0077.mp3",
+      "generation_id": "R8bEKaQN8o8yKnCK2TrJ",
+      "text": "I do not speak one word.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "c071bfdcdd6327f6efc703ed02e513abb9b6df985e99d53d60c96fb30e6c6950"
+    },
+    {
+      "entry_id": "PE-ER2-0014",
+      "file": "instructional/PE-ER2-0014.mp3",
+      "generation_id": "okPkUZOaFi54eoZ6Yv0J",
+      "text": "I do not go to the water.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "84cfc2b62cdea6692240be0c9c266879c25cf15451149159787cce76fa297557"
+    },
+    {
+      "entry_id": "PE-HLPS1-0022",
+      "file": "instructional/PE-HLPS1-0022.mp3",
+      "generation_id": "eHYPCgdrjMgK562PH5O8",
+      "text": "Do not mock the friend.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "1111191d37c09352882c9da8260cb6007d8deb20cc085b82963dc419714b9df7"
+    },
+    {
+      "entry_id": "PE-V1-0026",
+      "file": "instructional/PE-V1-0026.mp3",
+      "generation_id": "DFlDrslPD5iNFghTJ4Hh",
+      "text": "Does the friend not go?",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "26c0706326aea8163162b11af0f4bc527b57758ff18693ff87df51548ef8ae3e"
+    },
+    {
+      "entry_id": "PE-V1-0041",
+      "file": "instructional/PE-V1-0041.mp3",
+      "generation_id": "m1uD5DwioTIUr7uv4ei1",
+      "text": "They went from the sanctuary of light.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "382ca7f5f4d662f33585e7235e151426f57737ae595a5f985ad76cf9b94c4516"
+    },
+    {
+      "entry_id": "PE-SP2-0002",
+      "file": "instructional/PE-SP2-0002.mp3",
+      "generation_id": "DE0l2gyKBVRPINYslo71",
+      "text": "I will go to the shop.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "b2c273bd04ffac28c89f2376f6d490e03785ef035a6bbd6bf1b9e8b944a9ed56"
+    },
+    {
+      "entry_id": "PE-CNE1-0037",
+      "file": "instructional/PE-CNE1-0037.mp3",
+      "generation_id": "OsBvqTfdKhof0QEFxl6N",
+      "text": "I already ate the bread.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "fe2327d783bf4b79d9418a9b0da48ec7f33730551f86bf08f60f00792516df40"
+    },
+    {
+      "entry_id": "PE-V4-0062",
+      "file": "instructional/PE-V4-0062.mp3",
+      "generation_id": "ypqOnsHbsZX9TduBD6Ql",
+      "text": "We will sleep on the beds.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "df81d90435742c5e2089b430e1d21e179d8037842319c6be406253a53921ce10"
+    },
+    {
+      "entry_id": "PE-V3-0118",
+      "file": "instructional/PE-V3-0118.mp3",
+      "generation_id": "TwlfjLk3GRURkROmXUEQ",
+      "text": "The merchant will trade with you.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "506e17b87cda9f6edb52ee98a279424abab2b3ee3609b56fffa80e8a3f7be5d1"
+    },
+    {
+      "entry_id": "PE-ER2-0066",
+      "file": "instructional/PE-ER2-0066.mp3",
+      "generation_id": "S7NYfQ4kSc0rI8oZY5rO",
+      "text": "I feel the pull in my heart.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "eb16a616acc517a69bfbd94198152b189ff41d8e9d178837feb5d3dc7304e432"
+    },
+    {
+      "entry_id": "PE-BIAOBF1-0010",
+      "file": "instructional/PE-BIAOBF1-0010.mp3",
+      "generation_id": "vHWIGfDI2Hi4vsKjOKq3",
+      "text": "I carry the jar on my shoulder.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "36f129a6cfab3bed8e17f7ff8da83cb2abbccc1f69bf41aff4bb71767e5a81f8"
+    },
+    {
+      "entry_id": "PE-DSL1-0081",
+      "file": "instructional/PE-DSL1-0081.mp3",
+      "generation_id": "3qtsYmxXuPLT8JLNq3mF",
+      "text": "There is a tremor in my hand.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "5f9b55a1272f70b3c4b53ab7a34d2e3bafd2150a690da4126e63394a7551ed8a"
+    },
+    {
+      "entry_id": "PE-CWM2-0007",
+      "file": "instructional/PE-CWM2-0007.mp3",
+      "generation_id": "PKrWy9eh0yer0UstCVDr",
+      "text": "There is sand in my shoe.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "538a92e1e488e7e5a74ef0268cec3f16531d4bee13b49bf98e1b6881d4ffcc33"
+    },
+    {
+      "entry_id": "PE-SP2C-0011",
+      "file": "instructional/PE-SP2C-0011.mp3",
+      "generation_id": "jIGWuSnM6KTr4RIY66b4",
+      "text": "There is joy in my heart.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "98c9ec4eb2128c9cab5d1f5bc5e9f6445c0d57739c9b5b6229607eb3b158a07e"
+    },
+    {
+      "entry_id": "PE-SIP1-0001",
+      "file": "instructional/PE-SIP1-0001.mp3",
+      "generation_id": "vkO7m1LXqXEmlwpjzNLU",
+      "text": "What do you notice?",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "40f680675f56e6ce89ecf1d4de46ba120bd482672b89d1c83a2b52bc35b0cfa2"
+    },
+    {
+      "entry_id": "PE-SIP1-0010",
+      "file": "instructional/PE-SIP1-0010.mp3",
+      "generation_id": "hF5Vm4Fe1MG0wsexQeN4",
+      "text": "Where is the toolkit?",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "5f5dd84a59d25f2741f88279634f9cca8fcb13e2d9a4b31a78c95b5bd50e077f"
+    },
+    {
+      "entry_id": "PE-SIP1-0003",
+      "file": "instructional/PE-SIP1-0003.mp3",
+      "generation_id": "jHyixktkTsztL89j01ht",
+      "text": "When do you go?",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "346233c64dbc8e3519c0a23fc24366fb215820144547d6ccb00340fbe0a7b671"
+    },
+    {
+      "entry_id": "PE-SIP1-0007",
+      "file": "instructional/PE-SIP1-0007.mp3",
+      "generation_id": "vVCkMje4ZVpqfiw8EsAQ",
+      "text": "How do you make the tunic?",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "284e80a51275d0fc87923566b1d3adf4af2498f76dff610b0b744f4a257875d7"
+    },
+    {
+      "entry_id": "PE-SIP1-0006",
+      "file": "instructional/PE-SIP1-0006.mp3",
+      "generation_id": "R86pIrDsSe3jWPgcBVqR",
+      "text": "Why do you help the friend?",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "7ad6487c83694700bebd0c131809ebe5e63fbad3ffb4569d91dfb29f457c0338"
+    },
+    {
+      "entry_id": "PE-CNE1-0023",
+      "file": "instructional/PE-CNE1-0023.mp3",
+      "generation_id": "VAdEPP2dsxrlbmpMdg7L",
+      "text": "I fail to open the door.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "9ae8b72aa55dd3747915a479fceab64d6d2f1251700ab847aadf7e9dfec96ef7"
+    },
+    {
+      "entry_id": "PE-UHEI1-0014",
+      "file": "instructional/PE-UHEI1-0014.mp3",
+      "generation_id": "fbtitkMZXxEko5fAxJps",
+      "text": "Help me.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "3ef727d98276d7c4e84dbc021b4e41da3ed6af6abcf0aec791409c65de1c0335"
+    },
+    {
+      "entry_id": "PE-UHEI1-0009",
+      "file": "instructional/PE-UHEI1-0009.mp3",
+      "generation_id": "ofno4VuxbSVcBrnSP8xL",
+      "text": "Explain it again.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "11690e0dc460b84e67aed7e7adcde4f7a7b6d27822723cefa67b6b47eb5f3621"
+    },
+    {
+      "entry_id": "PE-SRD1-0017",
+      "file": "instructional/PE-SRD1-0017.mp3",
+      "generation_id": "6EKxuCKN3rKFkuNtKh7t",
+      "text": "Come inside the room.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "9a1230ff70bd2e9a7203a7ded69e5e2d86299ff26af08948120dd6ab713a76da"
+    },
+    {
+      "entry_id": "PE-PSAC1-0002",
+      "file": "instructional/PE-PSAC1-0002.mp3",
+      "generation_id": "OAAZSiscnSEkTOouAbHu",
+      "text": "I hear music behind the house.",
+      "direction": "[engaging, instructional]",
+      "active": true,
+      "sha256": "6d05d6bcdf285d22a2db0905b01cafd3420dfbdcbc911ccd05377076016ecc25"
+    }
+  ]
+}
