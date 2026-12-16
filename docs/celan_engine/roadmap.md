@@ -1,6 +1,6 @@
 # Celan Language Engine — working roadmap
 
-**Updated 16 December 2026 · Kadzhiren integrated; example audio approved; standalone audio pending**
+**Updated 16 December 2026 · Borrowing, permission to share and bowls of water implemented**
 
 Use the [sentence composition engineering roadmap](engineering-roadmap.md) for implementation milestones, acceptance checks and the division between engineering and language review.
 
@@ -10,7 +10,7 @@ Read the [design philosophy](design-philosophy.md) for the reasoning behind the 
 
 Build an offline Phrase Builder that helps someone express a thought in contemporary Celan, understand why the wording fits, and choose among genuinely different readings. Keep the language knowledge reusable across the app. Start with ordinary conversations on a phone.
 
-**Next session** — Finish the standalone pronunciation recording for [Kadzhiren](brother-proposal.md). The creator's two replacement example recordings are approved and linked. The word is integrated in the dictionary and Phrase Builder. The fixed audit now has 95 direct results in 120 prompts. Then check the clarification paths in the [remaining 25 everyday prompts](remaining-everyday.md), generalize approved direction and request patterns, and collect wording gaps for one creator review.
+**Next session** — The [offline review sheet](next-language-review.md) has five remaining areas, including availability, arranging a meeting and expressing one person’s desire for another person to act. Borrowing, permission to share and the two bowl readings are complete. The fixed audit now has 96 direct results in 120 prompts. [Current clarification and coverage results](clarification-audit.md)
 
 **Latest results** · [48 unfamiliar sentences and five learner reports](transfer-audit.html) · [All 50 workbook answers](workbook-review.md) · [Request audit](request-audit.md) · [Creator rulings](review.md#16-knowledge-certainty-and-comprehension) · [Repetition audit](repetition-audit.md) · [Offers and permission audit](offer-audit.md) · [Turn review](turn-review.md)
 
@@ -88,3 +88,6 @@ The second command prints JSON for the 120 prompts, 15 controls and 360 conversa
 | 16 Dec 2026 | [60 fresh prompts](engineering-review.html) returned 36 direct constructions and two clarifications. Engineering review counted 37 provisional useful outcomes. One feedback defect was fixed and a [six-question creator review](creator-review.txt) is ready. | Improve greeting composition and equivalent quantity phrases, then review the remaining 120 gaps. |
 | 16 Dec 2026 | [Creator review](review.md#19-creator-review-of-six-fresh-sentences) corrected group overlap and the third-person carrying favor, approved the elder request and extra-water wording, and clarified custody versus physical holding. The 60-prompt rerun returns 35 direct results and two clarifications. | Improve greeting composition and equivalent quantity phrases. |
 | 16 Dec 2026 | [Follow-up batch](engineering-review.html) combines greetings with address, treats “no more than” as an upper bound and preserves a moment in taking requests. The 60 set now returns 40 direct constructions. The original everyday set retains 94. | Work through the remaining everyday clarification paths and wording gaps. |
+| 16 Dec 2026 | [Kadzhiren](brother-proposal.md) adds an everyday word for brother, with the creator's Braon pronunciation and two Ayinde examples. The fixed set reaches 95 direct results. | Follow the learner choices on the other 25 prompts. |
+| 16 Dec 2026 | [Clarification paths](clarification-audit.md) preserve destinations, additional water and the requested kind of explanation. The 95 direct results remain. | Review open wording in one [offline batch](next-language-review.md). |
+| 16 Dec 2026 | [Borrowing, sharing and bowls of water](engineering-roadmap.md#ninth-milestone) combine the new rulings with the existing request and time patterns. Coverage rises to 96/120 everyday prompts and 37/48 transfer prompts. | Continue with the unsettled meanings on the [offline review sheet](next-language-review.md). |

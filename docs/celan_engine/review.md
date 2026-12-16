@@ -188,6 +188,14 @@ Baron reviewed R108, R203, R301, R404, R501 and R604 from the [60-prompt run](en
 - **R501, availability with the child.** Both *ser felka* and *an felka* can ask about the coins with the child. Prefer *ser felka* for the everyday custody or accompaniment reading. *An felka* treats the child as a location. Physical grasping uses *korinaen*, as in *Ra korinaen felka Ya-ka tren shena?* The noun phrase retains the listener as owner and three as the count.
 - **R604, two past states.** *Tha-varan La an teremil kora tha-rinaen La-ka serilin felkal.* is approved for the two past states and their causal link. Context supplies gender for *La*.
 
+## 20. Borrowing, permission to share and bowls of water
+
+**L1 · Borrowing.** *Ra talaen I Ya-ka lianbelrin?* asks to take the listener’s book. A lending exchange supplies the temporary intent. *Tek nor aenor* specifies a brief loan, following Toren’s reply in [The awl](../../dictionary/app_data/conversations.js#L489). *Nor-shan I an Ya.* or *Nor-tal I an Ya.* can explicitly promise return in that exchange. The builder offers the explicit promise first when the learner types “Can I borrow your book?” and offers the brief and context-dependent forms separately. An explicit respectful address can use *Li-Ya-ka* and a supplied title.
+
+**L6 · Permission to share.** *Ra welaen Inko Ya-ka morlak?* asks the bread’s owner for permission for a pair. *Inko* gives the exact group size and context identifies the companion. *Ya-ka* identifies the owner. To invite the owner to join, add *ser Ya*. Asking to take a portion uses *Ra talaen Inko som Ya-ka morlak?* and asking to eat the bread uses *Ra velaen Inko Ya-ka morlak?*
+
+**L5 · Container and contents.** *Del drenvorin dren* measures two bowls’ worth of water. The compact ordering follows measure phrases such as *peth shen morlak*. *Del drenvorin ser dren* names two physical bowls containing water. To state where the water is, use *Rinaen dren an del drenvorin.*, following PE-FAP1-0044 and PE-FAP1-0060. To state that both bowls are full, use *Rinaen del drenvorin woreth ser dren.* The builder uses the reviewed plural *drenvorin* for two or more bowls and asks which reading applies to “two bowls of water.” It reserves *woreth* for explicit fullness.
+
 ## Narrow questions still open
 
 - Is the extra marking in PE-V4-0008, pralaen an Azron an belkor., productive elsewhere? GR-V4-0004 gives pralaen Azron belkor. Preserve both exact examples pending evidence.

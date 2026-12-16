@@ -1,6 +1,6 @@
 // Run from app_runtime.test.cjs with the same offline sources as the page.
 const assert=require('node:assert/strict');
-module.exports=function checkLanguageEngine(analyze,entries){
+module.exports=function checkLanguageEngine(analyze,entries,key){
   // Source recall is a separate measure from construction on unfamiliar inputs.
   const sentences=new Map();
   for(const entry of entries)for(const row of Object.values(entry.canonicalExamples).flat()){
@@ -173,7 +173,16 @@ module.exports=function checkLanguageEngine(analyze,entries){
   const clarification=analyze('What does that mean?');
   assert.equal(clarification.mode,'clarify');
   assert.equal(clarification.choices.length,0);
-  assert.ok(clarification.alternatives.every(input=>analyze(input).choices.length));
+  for(const [input,text,source] of [
+    ['What is this word?','Ra rinaen kel deni mu?','volume-01-scene-08 · 1'],
+    ['Clarify what was said.','va selnemaen Ya kel.','PE-UHEI1-0011'],
+    ['Explain it.','Va kelnemaen Ya La.',undefined]
+  ]){
+    assert.ok(clarification.alternatives.includes(input));
+    assert.equal(analyze(input).choices[0].text,text);
+    assert.equal(analyze(input).choices[0].source?.entry_id,source);
+  }
+  assert.equal(analyze('What does this mean?').mode,'clarify');
   assert.equal(analyze('What does "this whole sentence" mean?').choices.length,0);
   check('I don’t know.','ver varin I.');
   check('I don’t know the song.','ver varin I aenthael.');
@@ -394,6 +403,64 @@ module.exports=function checkLanguageEngine(analyze,entries){
   assert.ok(analyze('Count the coins').choices.every(c=>c.senseIds.includes('shen-s3')&&!c.senseIds.includes('shen-s2')));
   assert.ok(analyze('Will you give me some water too?').choices.every(c=>c.text.includes('sera')&&!c.text.includes('wek')));
   assert.match(analyze('Will you pour some water into the cooking pot again?').choices[0].note,/listener poured before/);
+  for(const [query,amount] of [
+    ['I need more water','som'],['I need a little more water for cooking','felin']
+  ]){
+    const choices=analyze(query).alternatives.flatMap(input=>Array.from(analyze(input).choices));
+    assert.ok(choices.length);
+    assert.ok(choices.every(c=>c.text.includes(amount+' dren sera')&&!c.text.includes('wek')),query);
+    assert.ok(choices.some(c=>c.text.endsWith('an I kora emilpralaen I?')),query);
+    assert.ok(choices.some(c=>c.text.endsWith('an krezvek?')),query);
+  }
+  const extraForCooking=analyze('Will you give me some more water because I’m cooking?').choices[0];
+  assert.equal(extraForCooking.validation.slots.find(slot=>slot.role==='recipient').forms[0],'an I');
+  check('Can you two tell me the way to the market?','Ra aen Yako shara an evan an I?');
+  check('Will you all tell me the way to the beach?','Ra aen Yalin shara an terlin an I?');
+  const route=analyze('How do I get to the village?');
+  assert.equal(route.mode,'clarify');
+  check(route.alternatives[0],'Ra aen Ya shara an theren an I?');
+  check(route.alternatives[1],'ra rinaen theren lo?');
+  for(const q of ['How do I get to my neighbor’s house?','Will you tell me the way to the market without crossing the bridge?',
+    'Will you pour more water into the cooking pot again?']){
+    assert.equal(analyze(q).choices.length,0,q);
+  }
+  assert.equal(analyze('I like tea').mode,'unsupported');
+  const bookLoan=analyze('Can I borrow your book?').choices;
+  assert.deepEqual(Array.from(bookLoan,c=>c.text),[
+    'Ra talaen I Ya-ka lianbelrin? Nor-shan I an Ya.',
+    'Ra talaen I Ya-ka lianbelrin tek nor aenor?',
+    'Ra talaen I Ya-ka lianbelrin?'
+  ]);
+  assert.ok(bookLoan.every(c=>!c.source));
+  check('May I borrow your awl just for a moment?','Ra talaen I Ya-ka pelkorin tek nor aenor?');
+  check('Respectfully, may I borrow your book, honored elder?','Ra talaen I Li-Ya-ka lianbelrin, Liorinen? Nor-shan I an Li-Ya.');
+  check("May I borrow your book? I'll give it back to you.",'Ra talaen I Ya-ka lianbelrin? Nor-tal I an Ya.');
+  check('May we share your bread?','Ra welaen Inko Ya-ka morlak?');
+  assert.match(analyze('May we share your bread?').choices[0].note,/permission/);
+  check('May we two share your bread with you?','Ra welaen Inko Ya-ka morlak ser Ya?');
+  check('May we two take some of your bread?','Ra talaen Inko som Ya-ka morlak?');
+  check('May we two eat your bread?','Ra velaen Inko Ya-ka morlak?');
+  assert.equal(analyze('May the three of us share your bread?').choices.length,0);
+  const bowls=analyze('Two bowls of water');
+  assert.equal(bowls.mode,'clarify');
+  check(bowls.alternatives[0],'del drenvorin dren');
+  check(bowls.alternatives[1],'del drenvorin ser dren');
+  check('There is water in two bowls.','Rinaen dren an del drenvorin.');
+  check('Two bowls are full of water.','Rinaen del drenvorin woreth ser dren.');
+  check("Please give me two bowls' worth of water.",'Vael tal Ya del drenvorin dren an I.');
+  const delivery=analyze('Can you bring my sister two bowls of water tomorrow morning?');
+  assert.equal(delivery.mode,'clarify');
+  for(const [i,water] of ['dren','ser dren'].entries()){
+    const choices=analyze(delivery.alternatives[i]).choices;
+    assert.equal(choices.length,6);
+    for(const line of choices){
+      const ability=line.intent==='Check ability'?' lianeth':'';
+      assert.equal(line.text,'Ra vekaen '+line.person+' del drenvorin '+water+' an I-ka serilin'+ability+' nor shalkinn nor kinnmor?');
+      assert.equal(line.quantity,2);
+      assert.equal(line.participants.recipient,'I-ka serilin');
+      assert.ok(!line.source);
+    }
+  }
   assert.equal(analyze('Shall we share this?').choices[0].source,undefined);
   assert.deepEqual(texts('My sister'),['I-ka serilin']);
   assert.deepEqual(texts('My brother'),['I-ka kadzhiren']);
@@ -426,17 +493,11 @@ module.exports=function checkLanguageEngine(analyze,entries){
     assert.equal(analyze(q).choices.length,0,q);
   }
   const audit=require('./phrase_everyday_audit.cjs')(analyze,[],analyze);
-  for(const row of audit.results){
-    if(row.forms.length)continue;
-    assert.ok(row.message&&row.alternatives?.length,row.input);
-    for(const q of row.alternatives){
-      const result=analyze(q);
-      if(row.input==='Can we share?'){
-        assert.ok(result.mode==='clarify'||result.mode==='unsupported');
-        assert.ok(result.message);
-      }else assert.ok(result.choices.length,row.input+' → '+q);
-    }
-  }
+  const paths=require('./phrase_clarification_audit.cjs')(analyze,key,audit.results).prompts.flatMap(prompt=>prompt.paths);
+  assert.ok(paths.every(path=>path.trail.length&&path.trail.every(step=>step.message)));
+  assert.deepEqual(paths.filter(path=>!path.choices).map(path=>[path.input,path.outcome]),[
+    ['How much of this is there?','no wording']
+  ]);
   assert.deepEqual(audit.controls.filter(c=>c.flag),[]);
   console.log('Everyday checks:',everyday.length,'plus all follow-up choices and controls');
   const pairs=[

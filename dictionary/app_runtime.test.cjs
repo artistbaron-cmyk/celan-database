@@ -109,6 +109,11 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
    console.log(JSON.stringify(report));
    return;
  }
+ if(process.argv.includes('--clarification-audit')){
+   const report=require('./phrase_clarification_audit.cjs')(api.analyzeForgeTerm,vm.runInContext('phraseKey',context));
+   console.log(JSON.stringify(report));
+   return;
+ }
  for(const [term,pronunciation,search] of [
    ['Nevu','/neh-voo/','near'],['Arin','/ah-reen/','far'],
    ['Mbetu','/m-beh-too/','at least'],['Senu','/seh-noo/','at most']
@@ -392,7 +397,8 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
    const clip=window.CELAN_AUDIO_CATALOG.phrases[id];
    assert.ok(brotherPage.includes('data-audio-path="'+clip.path+'"'),'brother example needs its approved audio control: '+id);
  }
- assert.equal((brotherPage.match(/class="audio-play/g)||[]).length,2,'only approved example audio should play while the standalone word is pending');
+ assert.ok(brotherPage.includes('data-audio-path="'+window.CELAN_AUDIO_CATALOG.headwords.kadzhiren.path+'"'),'brother headword needs its Braon pronunciation control');
+ assert.equal((brotherPage.match(/class="audio-play/g)||[]).length,3,'the brother page needs one word recording and two example recordings');
  api.renderDetail(api.findBestLexiconMatch('Aenor'));
  let page=elements.get('detailView').innerHTML;
  assert.match(api.findBestLexiconMatch('Aenor').searchText,/breath/,'search must include visible word parts');
@@ -517,7 +523,7 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  api.renderRuleDetail(phoneticGuide);
  assert.match(elements.get('ruleDetailView').innerHTML,/Vokathal/);
  assert.doesNotMatch(elements.get('ruleDetailView').innerHTML,/Vokathar|an euphonic choice/);
- require('./phrase_engine_checks.cjs')(api.analyzeForgeTerm,api.state.groupedEntries,context.validateCelanCandidate);
+ require('./phrase_engine_checks.cjs')(api.analyzeForgeTerm,api.state.groupedEntries,vm.runInContext('phraseKey',context));
  const phrase=elements.get('forgeOutput');
  const demo=elements.get('forgeSamples').querySelectorAll('[data-try-phrase]');
  assert.equal(demo.length,10);
@@ -756,6 +762,9 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='May we share?').emit('click');
  assert.match(phrase.innerHTML,/permission/);
  assert.doesNotMatch(phrase.innerHTML,/compare-line/);
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='May we share your bread?').emit('click');
+ assert.match(phrase.innerHTML,/Ra welaen Inko Ya-ka morlak\?/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
  field.value='Can we share?';lens.emit('change');
  phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Shall we share?').emit('click');
  phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Shall we share this?').emit('click');
@@ -772,8 +781,31 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Will you give me some water as well?').emit('click');
  assert.match(phrase.innerHTML,/Ra tal Ya som dren sera an I\?/);
  field.value='I need some more water';lens.emit('change');
- phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Will you give me some water as well?').emit('click');
- assert.match(phrase.innerHTML,/Ra tal Ya som dren sera an I\?/);
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Will you give me some more water because I’m cooking?').emit('click');
+ assert.match(phrase.innerHTML,/Ra tal Ya som dren sera an I kora emilpralaen I\?/);
+ field.value='I need a little more water for cooking';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Will you pour a little more water into the cooking pot?').emit('click');
+ assert.match(phrase.innerHTML,/Ra drentalaen Ya felin dren sera an krezvek\?/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='How do I get to the market?';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Will you tell me the way to the market?').emit('click');
+ assert.match(phrase.innerHTML,/Ra aen Ya shara an evan an I\?/);
+ field.value='How do I get to the market?';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Where is the market?').emit('click');
+ assert.match(phrase.innerHTML,/rinaen evan lo/i);
+ field.value='How much is this?';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='How much of this is there?').emit('click');
+ assert.match(phrase.innerHTML,/general quantity question/);
+ assert.doesNotMatch(phrase.innerHTML,/compare-line/);
+ field.value='Can I borrow your book?';lens.emit('change');
+ assert.match(phrase.innerHTML,/Ra talaen I Ya-ka lianbelrin\? Nor-shan I an Ya\./);
+ phrase.querySelectorAll('[data-intent]').find(x=>x.dataset.intent==='Ask for a brief loan').emit('click');
+ assert.equal(phrase.querySelectorAll('[data-reading]').filter(x=>!x.hidden)[0].dataset.purpose,'Ask for a brief loan');
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='Can you bring my sister two bowls of water tomorrow morning?';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Can you bring my sister two bowls containing water tomorrow morning?').emit('click');
+ assert.match(phrase.innerHTML,/Ra vekaen Ya del drenvorin ser dren an I-ka serilin nor shalkinn nor kinnmor\?/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
  field.value='Can you two bring three bowls to my sister tomorrow morning?';lens.emit('change');
  assert.match(phrase.innerHTML,/Ra vekaen Yako tren drenvorin an I-ka serilin nor shalkinn nor kinnmor\?/);
  assert.match(phrase.innerHTML,/<details class="phrase-meaning"><summary>What this says<\/summary>/);

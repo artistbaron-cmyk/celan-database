@@ -1,6 +1,6 @@
 # Sentence composition engineering roadmap
 
-16 December 2026 · First seven-milestone engineering cycle exercised · Six creator rulings applied
+16 December 2026 · Borrowing, sharing permission and container contents integrated
 
 [Product roadmap](roadmap.md) · [Architecture](architecture.md) · [Language decisions](review.md) · [48-sentence review](transfer-audit.html)
 
@@ -22,9 +22,9 @@ These are meaning checks. [F04](review.md#f04--the-holder-and-the-owner) supplie
 
 ## Starting point
 
-Both audits were rerun on 16 December. Count a prompt once, even if the builder offers several wordings.
+These results record the starting point of the first seven-milestone cycle. Count a prompt once, even if the builder offers several wordings. See the eighth milestone for the current run.
 
-| Check | Current result | Use |
+| Check | Result at start | Use |
 |---|---|---|
 | [Everyday prompts](workbook-review.md) | 94 of 120 direct, including 15 from sources and 79 built. Another 12 ask for context and 14 decline. | Detect lost coverage and changed meanings on familiar inputs. |
 | [Unfamiliar sentences](transfer-audit.html) | 29 of 48 returned Celan before the change. The first review found 28 provisional fits and one uncertain command. The milestone rerun returned 30 of 48. | Diagnose weak spots. These cases are now known to the team. |
@@ -46,6 +46,8 @@ Each milestone should leave a working builder. Start with a single family of sen
 | **5 · Check the result** | Compare every candidate with the input roles, number, polarity, scope, time and source evidence before ranking it. | [Implemented for simple active clauses and possession](#fifth-milestone). Tests reject altered participants, counts, negatives and time. |
 | **6 · Explain the wording** | Use the same meaning and evidence to show what changed, why a choice matters and where a rule stops. | [Implemented for delivery and possession](#sixth-milestone). Explanations follow the selected purpose, participant and time. |
 | **7 · Test independent use** | Give a reviewer fresh situations with the intended meanings recorded before the run. Include unfamiliar combinations and deliberate near misses. | [First 60-prompt engineering run completed](#seventh-milestone). The implementing assistant assessed the results. Creator review remains open. |
+| **8 · Test the paths after clarification** | Follow every suggested choice. Keep the original details and distinguish supported readings from related rewrites and open wording gaps. | [Implemented and audited](#eighth-milestone). Directions share a construction, extra water stays extra through all choices, and price and quantity have separate outcomes. |
+| **9 · Combine the reviewed wording** | Express borrowing, permission to share and the distinction between measuring water and carrying its containers. | [Implemented and verified](#ninth-milestone) through the whole delivery request and the everyday and transfer audits. |
 
 ## First milestone
 
@@ -146,13 +148,21 @@ R104 exposed misleading feedback for a respectful name question. The builder tre
 
 Baron’s [six rulings](review.md#19-creator-review-of-six-fresh-sentences) corrected the inclusive-group seeing reading and the third-person favor. They also approved the elder request, extra-water wording and two past states, and distinguished custody from physical holding. The resulting run returns 35 direct constructions and two clarifications, including one fully resolved reference. The original first-run snapshot remains available for comparison.
 
-The next batch implemented greetings with names or honorifics, the upper-bound phrase “no more than” and a moment in permission to take an item. The current 60-prompt run returns 40 direct constructions and two clarifications. The original 120 retain 94 direct results, and seven more conversation turns match with scene lookup disabled, bringing that comparison to 40 of 360. The [remaining 26 everyday prompts](remaining-everyday.md) now have an individual explanation and next constraint.
+The next batch implemented greetings with names or honorifics, the upper-bound phrase “no more than” and a moment in permission to take an item. That 60-prompt run returned 40 direct constructions and two clarifications. The original 120 retained 94 direct results, and seven more conversation turns matched with scene lookup disabled, bringing that comparison to 40 of 360.
 
-## Integration test still open
+## Eighth milestone
 
-“Can you bring my sister two bowls of water tomorrow morning?” combines several milestones. A successful interpretation keeps the listener as actor, the speaker’s sister as recipient, two as the number of bowls, water as the contents and both parts of the time. It also separates a request from an ability check.
+The [clarification audit](clarification-audit.md) follows every choice from the 25 everyday inputs without a direct result. It records 31 paths ending in a wording after clarification, 30 ending in related wording after a decline, and two explicit stops. These counts are mechanical paths, not a language accuracy score.
 
-The builder now combines the count of bowls, the recipient and the time. The version with “of water” gives a specific decline because the relation between the containers and their contents remains open.
+The routes use existing rules for directions, place, addition and cooking. The review distinguishes neutral liking from praise or affection, and a quantity question from a price question. The fixed 120 now return 95 direct results, 11 clarifications and 14 declines. The 48 transfer prompts retain 36 direct results; 360 conversation comparisons and 15 controls stay unchanged. The [creator review sheet](next-language-review.md) collects the remaining decisions for one offline pass.
+
+## Ninth milestone
+
+The [three creator rulings](review.md#20-borrowing-permission-to-share-and-bowls-of-water) now drive the borrowing choices, permission for a pair to share and the bowl phrases. The borrowing result can promise return explicitly. The sharing result keeps the listener’s ownership and lets context identify the speaker’s companion.
+
+“Can you bring my sister two bowls of water tomorrow morning?” asks the learner to choose a measure of water or two actual bowls containing water. The physical reading produces *Ra vekaen Ya del drenvorin ser dren an I-ka serilin nor shalkinn nor kinnmor?* The measure reading uses *del drenvorin dren*. Both keep the count, the recipient and tomorrow morning. The request and explicit ability readings use the same selected item.
+
+The fixed set now has 96 of 120 direct answers, including the book loan. The transfer set has 37 direct answers of 48, including permission to share the listener’s bread. All 15 controls and both 360-turn comparisons retained their results.
 
 ## How to measure each change
 
@@ -162,6 +172,7 @@ Run these from the project root before and after each implementation.
 node dictionary/app_runtime.test.cjs
 node dictionary/app_data.test.cjs
 node dictionary/app_runtime.test.cjs --everyday-audit
+node dictionary/app_runtime.test.cjs --clarification-audit
 node dictionary/app_runtime.test.cjs --transfer-audit
 ```
 

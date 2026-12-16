@@ -1,8 +1,8 @@
 {
   "batch": "Kinship 1",
   "approval_date": "2026-12-16",
-  "reason": "The two Kadzhiren example recordings supplied by the user are approved and linked. The standalone headword still awaits corrected audio; rejected recordings remain excluded.",
-  "headwords": ["kadzhiren"],
+  "reason": "Kadzhiren uses the user's Braon headword recording and two Ayinde example recordings. All three are linked; rejected recordings remain excluded.",
+  "headwords": [],
   "examples": [],
   "variant_batch": "Additional Euphony Variants 2026-10-30",
   "variant_approval_date": "2026-10-30",

@@ -1,6 +1,6 @@
 # Brother · lexical proposal
 
-16 December 2026 · Approved and integrated; example audio approved; standalone audio pending
+16 December 2026 · Approved and integrated with word and example audio
 
 ## Approved entry
 
@@ -50,4 +50,4 @@ The entry and both examples are present in the expansion and app layers, with st
 
 Ehshara recorded the headword and Ayinde recorded both examples with ElevenLabs v4. The creator rejected the pronunciation in the initial takes and in the retakes. Those recordings remain excluded from app playback. The spelling remains Kadzhiren; the creator clarified Zhiren rather than Zhirin.
 
-The creator then supplied two replacement Ayinde recordings and confirmed their mapping: the 18:34:28 file is “Where is my brother?” and the 18:34:44 file is “He is my brother.” Both are copied unchanged into the active example volume and linked by their example IDs. The [import receipt](../../audio/retakes/kinship_1_2026_12_16/approved_imports.json) records provenance and file hashes. Only the standalone word remains in dictionary/audio_pending.json.
+The creator then supplied two replacement Ayinde recordings and confirmed their mapping: the 18:34:28 file is “Where is my brother?” and the 18:34:44 file is “He is my brother.” Both are copied unchanged into the active example volume and linked by their example IDs. The creator subsequently supplied the 18:42:14 Braon recording for standalone Kadzhiren. It is copied unchanged into the active headword volume and linked by the headword ID. The [import receipt](../../audio/retakes/kinship_1_2026_12_16/approved_imports.json) records provenance and file hashes. All three recordings are linked; no Kinship 1 audio remains pending.

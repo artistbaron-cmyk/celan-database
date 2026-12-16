@@ -4,11 +4,11 @@ The local dictionary app plays the active MP3s in the sibling `audio/` folder. T
 
 ## What is linked
 
-As of 16 December 2026, the dictionary has 1,503 headwords. [Vethkinn, Thalkinn, Shalkinn and their six examples](../audio/RELATIVE_DAYS_AUDIO.md) have first takes linked. Both Kadzhiren example sentences now use the replacement recordings supplied and approved by the creator. The standalone Kadzhiren headword recording is still pending. Rejected clips remain excluded from playback. The [import receipt](../audio/retakes/kinship_1_2026_12_16/approved_imports.json) records the source filenames, confirmed sentence mapping and file hashes.
+As of 16 December 2026, the dictionary has 1,503 headwords. [Vethkinn, Thalkinn, Shalkinn and their six examples](../audio/RELATIVE_DAYS_AUDIO.md) have first takes linked. Kadzhiren uses the creator's Braon recording for the standalone word and Ayinde recordings for both example sentences. All three replacements are linked, and no Kinship 1 audio remains pending. Rejected clips remain excluded from playback. The [import receipt](../audio/retakes/kinship_1_2026_12_16/approved_imports.json) records the source filenames, confirmed sentence mapping and file hashes.
 
 | Content | Playable recordings | App link key |
 | --- | ---: | --- |
-| Headwords | 1,502 | `dictionary_entries.csv.id` |
+| Headwords | 1,503 | `dictionary_entries.csv.id` |
 | Listed variant forms | 210 | Parent headword ID plus `#vNN` in metadata order |
 | Examples and expressions | 2,394 | Example `entry_id` or expression `expression_id` |
 

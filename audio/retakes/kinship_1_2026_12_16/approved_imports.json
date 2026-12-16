@@ -1,7 +1,7 @@
 {
   "batch": "Kinship 1",
   "approval_date": "2026-12-16",
-  "approval": "User supplied these replacements, said they work, and confirmed the sentence order. Imported bytes are unchanged.",
+  "approval": "User supplied the two sentence replacements, said they work, and confirmed the sentence order. The user then supplied the standalone headword recording and identified its voice as Braon. All imported bytes are unchanged.",
   "recordings": [
     {
       "source_file": "/Volumes/Seagate Storage 1/DOCUMENTS/DOWNLOAD/ElevenLabs_2026-12-16T18_34_28_Ayinde - young British Nigerian_pvc_s63_sim100_v4.mp3",
@@ -36,8 +36,26 @@
       "model_id": "eleven_v4",
       "generation_id": null,
       "generation_prompt": null
+    },
+    {
+      "source_file": "/Volumes/Seagate Storage 1/DOCUMENTS/DOWNLOAD/ElevenLabs_2026-12-16T18_42_14_Braon _pvc_s63_sim100_cs67_v4.mp3",
+      "original_filename": "ElevenLabs_2026-12-16T18_42_14_Braon _pvc_s63_sim100_cs67_v4.mp3",
+      "bytes": 35327,
+      "sha256": "62da8c2b281c82e3d50242ef69b935805f0124bfbf6ab8ecfaf4c9bc534f1542",
+      "duration_seconds": "1.149375",
+      "source_id": "kadzhiren",
+      "celan_text": "Kadzhiren",
+      "natural_meaning": "Brother; male sibling",
+      "audio_file": "HW-kadzhiren - Kadzhiren.mp3",
+      "destination": "audio/headwords/volume_008/HW-kadzhiren - Kadzhiren.mp3",
+      "approval_date": "2026-12-16",
+      "voice_name": "Braon",
+      "voice_id": null,
+      "model_id": "eleven_v4",
+      "generation_id": null,
+      "generation_prompt": null
     }
   ],
-  "remaining": "Standalone Kadzhiren headword audio remains pending. Rejected clips remain excluded.",
-  "generation_metadata": "Generation IDs and exact prompts were not provided and are left unknown."
+  "remaining": "No pending Kinship 1 audio. Rejected clips remain excluded.",
+  "generation_metadata": "Voice names and models are identified by the user and source filenames. Voice IDs, generation IDs and exact prompts for these supplied files were not provided and remain unknown."
 }

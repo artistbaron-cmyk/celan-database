@@ -88,7 +88,7 @@ for (const scene of bundleContext.window.CELAN_CONVERSATIONS) {
 const bundle = bundleContext.window.EMBEDDED_DATA;
 const audio = bundleContext.window.CELAN_AUDIO_CATALOG;
 const pendingAudio=JSON.parse(fs.readFileSync(path.join(appDir,'audio_pending.json'),'utf8'));
-assert.equal(Object.keys(audio.headwords).length,1502);
+assert.equal(Object.keys(audio.headwords).length,1503);
 assert.equal(Object.keys(audio.variants).length,210);
 const expressionsDir=path.join(appDir,'..','audio','expressions');
 const expressionFileCount=fs.readdirSync(expressionsDir).filter(name=>/^volume_\d{3}$/.test(name)).reduce((count,name)=>
@@ -231,6 +231,7 @@ for(const row of examples){
 }
 assert.equal(explicitExampleLinks,306,'meaning links should remain explicit');
 assert.deepEqual(pendingAudio.headwords.slice().sort(),entries.filter(e=>!audio.headwords[e.id]).map(e=>e.id).sort());
+assert.equal(audio.headwords.kadzhiren.voice,'Braon','brother must use the user-supplied standalone Braon recording');
 for(const [id,meaning] of [['vethkinn','Yesterday'],['thalkinn','Today'],['shalkinn','Tomorrow']]){
   assert.equal(senses.find(s=>s.sense_id===id+'-s1').meaning,meaning);
   assert.equal(audio.headwords[id].voice,'Ehshara');
