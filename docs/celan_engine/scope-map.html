@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celan · From a phrase to a conversation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ee;color:#153b37;font:17px/1.55 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:42px 5% 70px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(40px,7vw,72px);max-width:760px}h2{font-size:clamp(31px,5vw,44px)}h3{font-size:27px}
+p{margin:.5em 0 .9em}a{color:#056258;text-underline-offset:4px}header,section{padding:28px 0;border-top:1px solid #b0bcb3}
+small,.tag{font:700 12px/1.6 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#924720;display:block;margin-bottom:12px}
+nav,footer{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}nav{margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.stats div{border-top:3px solid #257366;padding-top:10px;font-size:14px}
+.stats strong{display:block;font:normal clamp(25px,4vw,42px) Georgia,serif}
+.route{padding-left:22px;margin-left:10px;border-left:2px solid #96b7a9}
+article{position:relative;padding:4px 0 24px}article:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border:2px solid #f8f5ee;border-radius:50%;background:#176b5b}
+article:first-child:before{background:#b65b2b}article:last-child{padding-bottom:0}
+aside{padding:22px 24px;background:#e4ede6;border-radius:6px;margin:22px 0}
+aside p:last-child{margin-bottom:0}ul{padding-left:22px}li{margin:.3em 0}
+summary{cursor:pointer;display:grid;grid-template-columns:1.1fr 1fr 52px;gap:16px;align-items:center;padding:12px 0;list-style:none}summary::-webkit-details-marker{display:none}
+details{border-bottom:1px solid #ccd5cc;font-size:15px}summary span:first-child:before{content:"+ ";color:#95552d;font-weight:bold}details[open] summary span:first-child:before{content:"− "}
+.bar{display:flex;background:#d7ded7;height:12px;border-radius:2px;overflow:hidden}.bar i,.source{background:#176b5b}.bar b,.built{background:#c77541}
+.key{display:inline-block;height:12px;width:12px;margin-right:4px}.legend{font-size:14px}summary strong{text-align:right}
+footer{border-top:1px solid #b0bcb3;padding-top:20px}
+@media(max-width:580px){main{padding-top:20px}summary{grid-template-columns:1fr 46px;gap:4px}.bar{grid-row:2;grid-column:1/-1;height:8px}.stats{gap:8px}.stats div{font-size:13px}aside{padding:16px}}
+@media print{body{font-size:11pt;background:white}main{padding:0}nav{display:none}section,header{padding:12px 0}article,aside,details{break-inside:avoid}h2,h3{break-after:avoid}.bar,.key{print-color-adjust:exact}}
+</style>
+<main>
+<header><small>Celan language engine &nbsp; / &nbsp; Scope proposal &nbsp; / &nbsp; 15 Dec 2026</small>
+<h1>From a phrase to a conversation</h1>
+<p>The first release should help a learner say something useful in contemporary Celan, change one detail, and understand what the listener will hear. Start with one turn at a time, offline on a phone.</p>
+<nav><a href="#route">Release path</a><a href="#coverage">Coverage by topic</a><a href="#later">Future work</a></nav></header>
+<section><small>Today · Working prototype</small><h2>What the app can do</h2>
+<p>The Phrase Builder retrieves documented lines, builds new ones from rules, and offers a choice when an English question has different readings. Try “Can I carry the bowl?”</p>
+<aside><h3>Ra vekaen I drenvor?</h3><p>Offer to carry it or ask permission. The situation supplies the difference.</p><h3>Ra vekaen I drenvor lianeth?</h3><p>Ask whether you can manage it. The final word makes ability explicit.</p></aside>
+<div class="stats"><div><strong>68 / 120</strong>everyday prompts answered</div><div><strong>162 / 360</strong>whole turns reproduced</div><div><strong>0 / 15</strong>targeted risks flagged</div></div>
+<p>With scene lookup disabled, 27 turns still match. That run retains dictionary examples and expressions. Many turns contain several sentences. These checks measure specific behaviors. They cannot tell us how often an unfamiliar translation is right.</p>
+<p>The dictionary has 1,502 headwords and 281 verb senses. The planner registers English forms and argument patterns for 35 of those senses. Select the next verbs by the everyday tasks they unlock.</p></section>
+<section id="route"><small>Recommended path · Decisions in order</small><h2>What to build next</h2>
+<div class="route">
+<article><small>01 · In progress</small><h3>Help a learner keep talking</h3>
+<p>Start with “Say it again,” “I didn’t hear you,” “What does that mean?” and “I understand.” Separate acknowledging someone from literally seeing something.</p>
+<p><strong>First decision applied.</strong> “Say it again” now offers <em>kel</em> for everyday wording among friends and <em>aen</em> for giving a thought breath and weight. “Can you repeat that?” keeps its question form. The builder also distinguishes acknowledging a point, understanding it, agreeing with it, and seeing something.</p>
+<p><strong>Ready when</strong> the app can handle an unfamiliar repetition request, explain any meaningful difference and avoid playing a longer recording as a standalone sentence.</p></article>
+<article><small>02 · Build reusable rules</small><h3>Let one decision cover many sentences</h3>
+<p>Move reviewed action patterns, participant roles, allowed objects, time expressions and exceptions into editable data. Keep the source turn and a counterexample beside each rule. Use the existing question and verb planner to render the result.</p>
+<p><strong>Ready when</strong> a reviewed object or verb can join an existing pattern through a data change. Test a new speaker, object, negative and time. Show a clarification when a variation falls outside the evidence.</p></article>
+<article><small>03 · Everyday beta</small><h3>Cover six situations from start to finish</h3>
+<ul><li>Meet someone, introduce yourself and say goodbye.</li><li>Ask for repetition, clarify a word and acknowledge the response.</li><li>Ask for help, volunteer, request permission and decline.</li><li>Describe a need or feeling and ask for food or water.</li><li>Identify an owner, find an object and confirm a quantity.</li><li>Invite someone, agree on a time and change the plan.</li></ul>
+<p><strong>Ready when</strong> a learner can work through each exchange one turn at a time. Keep the original speaker, listener, ownership, negation and time when a detail changes. Review gaps with examples before expanding the topic.</p></article>
+<article><small>04 · First release</small><h3>Verify the offline phone experience</h3>
+<p>Show the answer first, distinguish sources from new constructions, and let the learner open the word breakdown, nuance and matching audio. Check small screens, keyboard access, screen readers, dark mode and offline startup on a real phone.</p>
+<p><strong>Proposed acceptance exercise.</strong> Reserve ten unseen prompts per situation. For each set of ten, aim for at least eight usable results after any necessary clarification. Review all 60 against intended meaning. Record correct answers, useful questions, safe declines and misleading results separately. Fix every known role reversal, lost negation, dropped essential detail or mismatched recording before release. Replace exposed test cases for the next independent review.</p></article>
+</div>
+<aside><strong>Where the first release ends</strong><p>Short English thoughts in, supported contemporary Celan out. A learner supplies context when needed. Automatic dialogue memory, unrestricted prose, generated voices and literary translation each require separate work.</p></aside></section>
+<section id="coverage"><small>Checked against the running engine</small><h2>Where the gaps are</h2>
+<p>Each topic has ten prompts. Open a row to see what the builder declined. The sample is small and the topics overlap the six proposed situations.</p>
+<p class="legend"><span class="key source"></span>15 first results from sources &nbsp; <span class="key built"></span>53 built from rules &nbsp; <span class="key" style="background:#d7ded7"></span>52 declined</p>
+<details><summary><span>Understanding and repair</span><span class="bar" aria-hidden="true"><i style="width:20%"></i><b style="width:20%"></b></span><strong>4/10</strong></summary><p>2 from sources · 2 built · 6 declined</p><ul><li>What does that mean?</li><li>Please speak slowly</li><li>I don’t know</li><li>I’m sorry</li><li>Thank you</li><li>You’re welcome</li></ul></details>
+<details><summary><span>Time and plans</span><span class="bar" aria-hidden="true"><i style="width:0%"></i><b style="width:40%"></b></span><strong>4/10</strong></summary><p>0 from sources · 4 built · 6 declined</p><ul><li>What time is it?</li><li>When will you come?</li><li>We’re going home tomorrow morning</li><li>Are you free today?</li><li>Let’s meet tomorrow</li><li>Are you ready?</li></ul></details>
+<details><summary><span>Shopping and quantities</span><span class="bar" aria-hidden="true"><i style="width:0%"></i><b style="width:40%"></b></span><strong>4/10</strong></summary><p>0 from sources · 4 built · 6 declined</p><ul><li>How much is this?</li><li>How many coins do you have?</li><li>I have two coins</li><li>I need more water</li><li>That’s enough</li><li>Can we share?</li></ul></details>
+<details><summary><span>Needs and feelings</span><span class="bar" aria-hidden="true"><i style="width:40%"></i><b style="width:10%"></b></span><strong>5/10</strong></summary><p>4 from sources · 1 built · 5 declined</p><ul><li>I need water</li><li>I want some food</li><li>I feel sick</li><li>Are you okay?</li><li>I’m scared</li></ul></details>
+<details><summary><span>Help and requests</span><span class="bar" aria-hidden="true"><i style="width:10%"></i><b style="width:40%"></b></span><strong>5/10</strong></summary><p>1 from sources · 4 built · 5 declined</p><ul><li>Wait for me</li><li>Can I borrow your book?</li><li>Please sit down</li><li>Don’t leave me</li><li>Give it to me</li></ul></details>
+<details><summary><span>Greetings and names</span><span class="bar" aria-hidden="true"><i style="width:40%"></i><b style="width:20%"></b></span><strong>6/10</strong></summary><p>4 from sources · 2 built · 4 declined</p><ul><li>How are you?</li><li>I’m fine</li><li>Nice to meet you</li><li>See you tomorrow</li></ul></details>
+<details><summary><span>Possession and finding things</span><span class="bar" aria-hidden="true"><i style="width:10%"></i><b style="width:50%"></b></span><strong>6/10</strong></summary><p>1 from sources · 5 built · 4 declined</p><ul><li>I have a book</li><li>Do you have water?</li><li>I lost my shoes</li><li>Is this yours?</li></ul></details>
+<details><summary><span>Longer thoughts</span><span class="bar" aria-hidden="true"><i style="width:0%"></i><b style="width:60%"></b></span><strong>6/10</strong></summary><p>0 from sources · 6 built · 4 declined</p><ul><li>I’m hungry and thirsty</li><li>I’ll go if you go</li><li>I stayed home because I was sick</li><li>I want you to help me</li></ul></details>
+<details><summary><span>People and relationships</span><span class="bar" aria-hidden="true"><i style="width:20%"></i><b style="width:50%"></b></span><strong>7/10</strong></summary><p>2 from sources · 5 built · 3 declined</p><ul><li>Where is my brother?</li><li>Who is that?</li><li>I miss you</li></ul></details>
+<details><summary><span>Food and drink</span><span class="bar" aria-hidden="true"><i style="width:0%"></i><b style="width:70%"></b></span><strong>7/10</strong></summary><p>0 from sources · 7 built · 3 declined</p><ul><li>Can I have some water?</li><li>I like tea</li><li>I’m cooking dinner</li></ul></details>
+<details><summary><span>Home and movement</span><span class="bar" aria-hidden="true"><i style="width:10%"></i><b style="width:60%"></b></span><strong>7/10</strong></summary><p>1 from sources · 6 built · 3 declined</p><ul><li>How do I get home?</li><li>Where do you live?</li><li>I’m on my way</li></ul></details>
+<details><summary><span>Questions and negatives</span><span class="bar" aria-hidden="true"><i style="width:0%"></i><b style="width:70%"></b></span><strong>7/10</strong></summary><p>0 from sources · 7 built · 3 declined</p><ul><li>Who will be my friend?</li><li>Why are you here?</li><li>I don’t want to go</li></ul></details>
+</section>
+<section id="later"><small>Beyond the first release · Optional directions</small><h2>Which product should grow next?</h2>
+<p><strong>Teaching and cultural context.</strong> Start here if learners can form sentences but struggle to choose a natural one. Compare supported national usages and clearly identify changes in imagery or meaning.</p>
+<p><strong>Conversation practice and games.</strong> Add memory for speakers, references and previous turns. Review acceptable alternatives independently before scoring learner answers. A scripted exchange is a smaller first step than open dialogue.</p>
+<p><strong>Reading and writing tools.</strong> Pilot Celan-to-English analysis on unfamiliar single sentences before attempting a grammar checker. Both need to recognize multiple valid interpretations.</p>
+<p><strong>Creative and historical work.</strong> Separate contemporary, historical and artistic evidence. Evaluate any optional AI Scholar against the same offline examples. Keep canon decisions with Baron.</p></section>
+<footer><a href="../../dictionary/index.html#forge">Try Phrase Builder</a><a href="roadmap.md">Working roadmap</a><a href="repetition-audit.md">Audit</a><a href="architecture.md">Architecture</a><a href="review.md">Language decisions</a></footer>
+</main></html>

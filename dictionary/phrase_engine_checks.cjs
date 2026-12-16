@@ -34,6 +34,122 @@ module.exports=function checkLanguageEngine(analyze,entries){
     const forms=Array.from(analyze(english).choices,c=>c.text);
     assert.ok(forms.includes(expected),english+' → '+forms.join(' / ')+' (expected '+expected+')');
   }
+  for(const [english,id] of [
+    ['Can I help?','volume-01-scene-23 · 2'],['May I help you?','PE-UHEI1-0013'],
+    ['Can I help you?',undefined],['Shall I help you?',undefined]
+  ]){
+    const offer=analyze(english);
+    assert.equal(offer.title,'Offering help');
+    assert.equal(offer.choices.length,1);
+    const [line]=offer.choices;
+    assert.match(line.text,/^[Rr]a mbaen I Ya\?$/);
+    assert.equal(line.source?.entry_id,id);
+    if(!id)assert.ok(!line.source&&line.senseIds.includes('mbaen-s1'));
+  }
+  for(const other of ['Can you help me?','Can I help her?','Can I help you tomorrow?','Can I not help you?']){
+    assert.notEqual(analyze(other).title,'Offering help');
+  }
+  for(const cue of ['Can','Will','Would']){
+    const request=analyze(cue+' you help me?');
+    assert.equal(request.title,'Asking for help');
+    assert.deepEqual(Array.from(request.choices,x=>x.text),['Ra mbaen Ya I?','Ra mbaen Yako I?','Ra mbaen Yalin I?']);
+    for(const line of request.choices){
+      assert.ok(!line.source&&line.senseIds.includes('mbaen-s1'));
+      assert.ok(!line.senseIds.includes('lianeth-s1')&&!line.senseIds.includes('nor--s2'));
+    }
+  }
+  for(const other of ['Can you help her?','Will you help me tomorrow?','Can you not help me?','Would you help yourself?']){
+    assert.notEqual(analyze(other).title,'Asking for help');
+  }
+  for(const [object,wording] of [['the bowl','drenvor'],['this lamp','shalkor deni'],['my toolkit','I-ka karvek'],['your book','Ya-ka lianbelrin']]){
+    for(const cue of ['Can','May','Shall']){
+      const choices=analyze(cue+' I carry '+object+'?').choices;
+      const expected=['Ra vekaen I '+wording+'?'];
+      if(cue==='Can')expected.push('Ra vekaen I '+wording+' lianeth?');
+      assert.deepEqual(Array.from(choices,c=>c.text),expected);
+      for(const c of choices){
+        assert.ok(!c.source&&c.basis);
+        assert.equal(c.senseIds.includes('lianeth-s1'),c.intent==='Check ability');
+      }
+    }
+  }
+  for(const [q,line] of [['Am I able to carry the bowl?','ra vekaen I drenvor lianeth?'],
+    ['Are you two able to open the window?','ra kaxaraen Yako shalshan lianeth?'],
+    ['Am I able to help you?','ra mbaen I Ya lianeth?']]){
+    assert.deepEqual(Array.from(analyze(q).choices,x=>x.text),[line]);
+  }
+  check('Would you two help me?','Ra mbaen Yako I?');
+  check('May I speak with him?','Ra aen I ser La?');
+  check('I may carry the bowl.','vekaen I drenvor rethlian.');
+  check('I can carry the bowl.','vekaen I drenvor lianeth.');
+  check('I’m May','Aen I kelrin-ian: May.');
+  check('My name is Ready','Aen I kelrin-ian: Ready.');
+  for(const input of ['Can I not carry this lamp?','Can I carry my book tomorrow?','Shall I carry hope?',
+    'May I carry the bowl without you?','See you tonight','I’m Exhausted','I am Here','I am Ready','I’m Fine',
+    'I’m Scared','Go home yesterday','Don’t go home yesterday','I am going home yesterday','Open the door yesterday',
+    'Are you singing yesterday?','See you','See you tomorrow','Love you']){
+    assert.equal(analyze(input).choices.length,0,input);
+  }
+  for(const input of ['See you tomorrow','Love you','I’m Fine']){
+    const alternatives=analyze(input).alternatives;
+    assert.ok(alternatives.length&&alternatives.every(q=>analyze(q).choices.length));
+  }
+  for(const [q,id] of [['I need help','PE-UHEI1-0015'],['I must be helped','PE-UHEI1-0015'],
+    ['Shall I help you this evening?','volume-02-scene-03 · 4'],['Will you help me this afternoon?','volume-02-scene-03 · 1'],
+    ['Shall I carry all the grain?','volume-03-scene-08 · 1']]){
+    assert.equal(analyze(q).choices[0].source.entry_id,id,q);
+  }
+  for(const q of ['Say it again','Say that again!','Repeat it','Repeat that.']){
+    const forms=analyze(q).choices.filter(c=>c.address==='Ya');
+    assert.deepEqual(Array.from(forms,c=>c.text),["Va kel Ya wek'aen.","Va aen Ya wek'aen."]);
+    assert.deepEqual(Array.from(forms,c=>c.source.entry_id),['volume-02-scene-28 · 4','PE-CNE1-0064']);
+    assert.ok(forms.every(c=>c.source.label==='Reviewed excerpt'&&!c.source.clipId));
+    assert.ok(forms[0].senseIds.includes('kel-s1')&&forms[1].senseIds.includes('aen-s1'));
+  }
+  assert.equal(analyze('Pardon? Say it again.').choices[0].source.clipId,'PE-CNE1-0064');
+  check('I see. Say it again.',"Lia'ser. Va kel Ya wek'aen.");
+  for(const [q,opener,ending] of [['Say it again','Va','.'],['Can you repeat that?','Ra','?'],
+    ['Will you say it again?','Ra','?'],['Please repeat it','Vael','.'],['Are you able to repeat that?','Ra',' lianeth?']]){
+    const forms=analyze(q).choices;
+    assert.equal(forms.length,4);
+    for(const address of ['Ya','Li-Ya'])for(const verb of ['kel','aen']){
+      const line=forms.find(c=>c.text===opener+' '+verb+' '+address+" wek'aen"+ending);
+      assert.ok(line,q);
+      assert.equal(line.address,address);
+      assert.equal(line.senseIds.includes('li--s1'),address==='Li-Ya');
+      assert.equal(line.senseIds.includes('lianeth-s1'),ending.includes('lianeth'));
+      assert.equal(!!line.source,opener==='Va'&&address==='Ya');
+      assert.ok(!line.source?.clipId);
+    }
+  }
+  check('Please say it again, honored teacher.',"Vael aen Ya wek'aen, Liorinen.");
+  check('Can you repeat that, honored guardian?', "Ra aen Li-Ya wek'aen, Li-Seren-en?");
+  for(const q of ['Say it again slowly','Do not say it again','Could you repeat that?','Please repeat it tomorrow','Say it again, Commander']){
+    assert.equal(analyze(q).choices.length,0,q);
+  }
+  for(const [input,label,form] of [
+    ['I see.','Acknowledgment',"Lia'ser."],
+    ['Okay.','Acknowledgment',"Lia'ser."],
+    ['Got it.','Acknowledgment',"Lia'ser."],
+    ['Understood.','Acknowledgment',"Lia'ser."],
+    ['I understand.','Comprehension','Nemaen I.'],
+    ['Yes.','Affirmation','Lia.'],
+    ['I see it.','Visual perception','Shalaen I.']
+  ]){
+    const response=analyze(input);
+    assert.equal(response.title,label,input);
+    assert.ok(response.choices.some(c=>c.text===form),input);
+  }
+  for(const [input,id] of [['I understand.','volume-01-scene-28 · 3'],['I see it.','volume-01-scene-09 · 4']]){
+    const [line]=analyze(input).choices;
+    assert.equal(line.source.entry_id,id);
+    assert.equal(line.source.label,'Reviewed excerpt');
+    assert.ok(!line.source.clipId);
+  }
+  check('I don’t understand.','ver nemaen I.');
+  check('I see the lamp.','shalaen I shalkor.');
+  check('Pardon. I understand.','Rakel. Nemaen I.');
+  check('Yes. I see it.','Lia. Shalaen I.');
   const pairs=[
     ['Who are your friends?','ra rinaen serin-ya ri?'],
     ['Who is my friend?','ra rinaen ser-ian ri?'],

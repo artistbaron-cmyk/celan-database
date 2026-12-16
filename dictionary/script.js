@@ -1130,10 +1130,17 @@ function nationalVoiceNote(lens,choices) {
   return '<p class="voice-limit">Showing shared Celan. No verified '+escapeMarkup(selected.title)+' version for this wording.</p>'+context;
 }
 
-function renderComparison({choices,variations,title,explanation}) {
+function renderComparison({choices,variations,title,explanation,choiceLabel='Choose your purpose'}) {
   const lens=els.forgeCultureSelect.value;
   const labels={Ilin:'Including you',Imen:'Without you',Inko:'Just us two',Ya:'One listener',Yako:'Two listeners',Yalin:'A group',La:'One person',Lako:'Two people',Lalin:'A group'};
   const people=[...new Set(choices.map(c=>c.person).filter(Boolean))];
+  const intents=choices.every(c=>c.intent)?[...new Set(choices.map(c=>c.intent))]:[];
+  const purpose=intents.length>1?`<div class="forge-people" role="group" aria-label="${escapeMarkup(choiceLabel)}">
+    ${intents.map((intent,i)=>`<button type="button" data-intent="${escapeMarkup(intent)}" aria-pressed="${i===0}">${escapeMarkup(intent)}</button>`).join('')}
+    <button type="button" data-intent="all" aria-pressed="false">Compare both</button></div>`:'';
+  const addresses=[...new Set(choices.map(c=>c.address).filter(Boolean))];
+  const addressPicker=addresses.length>1?`<div class="forge-people" role="group" aria-label="How to address one listener">
+    ${addresses.map((a,i)=>`<button type="button" data-address="${escapeMarkup(a)}" aria-pressed="${i===0}">${a==='Ya'?'Plain · Ya':'Respectful · Li-Ya'}</button>`).join('')}</div>`:'';
   const picker=people.length>1?`<div class="forge-people" role="group" aria-label="Choose who you mean">
     ${people.map(person=>`<button type="button" aria-pressed="false" data-person="${person}">${labels[person]}</button>`).join('')}
     <button type="button" data-person="all" aria-pressed="true">Compare all</button></div>`:'';
@@ -1142,8 +1149,10 @@ function renderComparison({choices,variations,title,explanation}) {
     ${explanation?'<p>'+escapeMarkup(explanation)+'</p>':''}
     ${variations.length?`<div class="forge-switches">${variations.map(({label,query})=>
       `<button type="button" data-try-phrase="${escapeMarkup(query)}" aria-pressed="${phraseKey(query)===phraseKey(state.forgeLastSubmitted)}">${escapeMarkup(label)}</button>`).join('')}</div>`:''}
+    ${purpose}
+    ${addressPicker}
     ${picker}
-    ${choices.map(({text,note,source,rules,senseIds,basis,person})=>{
+    ${choices.map(({text,note,source,rules,senseIds,basis,person,intent,address})=>{
       const id=source?.clipId;
       const expression=source?.label==='Expression'&&state.expressions.find(e=>e.expression_id===id);
       const clip=expression?expressionAudioClip(expression):source?.headword?audioCatalog.headwords[source.headword]:
@@ -1151,7 +1160,8 @@ function renderComparison({choices,variations,title,explanation}) {
       const evidence=source?[source.entry_id,source.translation,source.nation].filter(Boolean):
         [basis,...rules.map(id=>state.grammarRules.find(r=>r.id===id)?.rule_name||id)].filter(Boolean);
       const words=(senseIds||[]).map(id=>phraseEngine.senses.get(id)).filter(Boolean);
-      return `<article class="forge-panel" data-reading="${person||''}">
+      return `<article class="forge-panel" data-reading="${person||''}" data-purpose="${escapeMarkup(intent||'')}" data-form="${escapeMarkup(address||'')}" ${(purpose&&intent!==intents[0])||(addressPicker&&address!==addresses[0])?'hidden':''}>
+        ${intent?'<strong>'+escapeMarkup(intent)+'</strong> · ':''}
         <span class="phrase-proof ${source?'documented':''}">${escapeMarkup(source?.label||'Built from rules')}</span>
         <div class="compare-line"><strong>${escapeMarkup(text)}</strong>${audioButton(clip,text)}</div>
         ${note?`<p>${escapeMarkup(note)}</p>`:''}
@@ -1161,14 +1171,19 @@ function renderComparison({choices,variations,title,explanation}) {
       </article>`;
     }).join('')}
     ${nationalVoiceNote(lens,choices)}`;
-  const buttons=els.forgeOutput.querySelectorAll('[data-person]');
-  buttons.forEach(button=>button.addEventListener('click',()=>{
-    const chosen=button.dataset.person;
-    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    els.forgeOutput.querySelectorAll('[data-reading]').forEach(card=>{
-      card.hidden=chosen!=='all'&&card.dataset.reading!==chosen;
-    });
-  }));
+  const selection={intent:intents[0]||'all',person:'all',address:addresses[0]||'all'};
+  for(const key of ['intent','person','address']){
+    const buttons=els.forgeOutput.querySelectorAll('[data-'+key+']');
+    buttons.forEach(button=>button.addEventListener('click',()=>{
+      selection[key]=button.dataset[key];
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      els.forgeOutput.querySelectorAll('[data-reading]').forEach(card=>{
+        card.hidden=(selection.address!=='all'&&card.dataset.form!==selection.address)||
+          (selection.person!=='all'&&card.dataset.reading!==selection.person)||
+          (selection.intent!=='all'&&card.dataset.purpose!==selection.intent);
+      });
+    }));
+  }
   attachAudioButtons(els.forgeOutput);
   bindPhraseChoices(els.forgeOutput);
 }

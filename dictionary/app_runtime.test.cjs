@@ -13,12 +13,13 @@ function element(){
   setAttribute(name,value){attributes[name]=value},getAttribute(name){return attributes[name]??null},
   contains(target){return this.children.some(child=>child===target||child.contains?.(target))||[...queries.values()].flat().some(child=>child===target||child.contains?.(target))},
   querySelectorAll(selector){
-   if(!['[data-person]','[data-reading]','[data-try-phrase]','[data-valley]','[data-valley-open]','[data-expression-moment]','[data-expression-open]','.audio-play'].includes(selector))return [];
+   if(!['[data-address]','[data-intent]','[data-person]','[data-reading]','[data-try-phrase]','[data-valley]','[data-valley-open]','[data-expression-moment]','[data-expression-open]','.audio-play'].includes(selector))return [];
    if(queries.has(selector))return queries.get(selector);
    const nodes=[];
    for(const [tag] of markup.matchAll(/<(?:button|article)\b[^>]*>/g)){
     if(selector==='.audio-play'?!/class="audio-play(?:\s|")/.test(tag):!tag.includes(selector.slice(1,-1)+'='))continue;
     const node=element();
+    node.hidden=/\shidden\b/.test(tag);
     for(const [,name,value] of tag.matchAll(/([\w-]+)="([^"]*)"/g)){
      node.setAttribute(name,value);
      if(name.startsWith('data-'))node.dataset[name.slice(5).replace(/-([a-z])/g,(_,letter)=>letter.toUpperCase())]=value;
@@ -529,6 +530,83 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.match(api.analyzeForgeTerm('Where does the friend go tomorrow?').choices[0].text,/nor shalkinn lo/);
  assert.match(api.analyzeForgeTerm('Where is my friend going tomorrow?').choices[0].text,/ser-ian nor shalkinn lo/);
  const field=elements.get('forgeInput'),lens=elements.get('forgeCultureSelect');
+ for(const [query,line,id] of [
+   ['Can you open the door?','Ra kaxaraen Ya vorkor?','volume-02-scene-25 · 1'],
+   ['Will you sing with me?','Ra aenthaelaen Ya ser I?','volume-01-scene-12 · 1']
+ ]){
+   const choices=api.analyzeForgeTerm(query).choices;
+   assert.equal(choices[0].source.entry_id,id);
+   assert.equal(choices[0].text,line);
+   assert.equal(choices[0].person,'Ya');
+   assert.equal(choices.filter(x=>x.source).length,1);
+ }
+ for(const [query,ordinary,explicit,first,second] of [
+   ['Can you open the window?','Ask for help','Check ability','ra kaxaraen Ya shalshan?','ra kaxaraen Ya shalshan lianeth?'],
+   ['Will you sing with me tomorrow?','Invite someone','Check plans','ra aenthaelaen Ya ser I nor shalkinn?','ra nor-aenthaelaen Ya ser I nor shalkinn?']
+ ]){
+   const choices=api.analyzeForgeTerm(query).choices;
+   assert.equal(choices.length,6);
+   for(const person of ['Ya','Yako','Yalin']){
+     for(const [intent,line] of [[ordinary,first],[explicit,second]]){
+       const item=choices.find(c=>c.person===person&&c.intent===intent);
+       assert.equal(item.text,line.replace(' Ya ',' '+person+' '));
+       assert.ok(!item.source&&item.basis&&item.note);
+       assert.equal(item.senseIds.includes('lianeth-s1'),intent==='Check ability');
+       assert.equal(item.senseIds.includes('nor--s2'),intent==='Check plans');
+     }
+   }
+   field.value=query;lens.emit('change');
+   assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+   assert.ok(phrase.innerHTML.indexOf('data-intent=')<phrase.innerHTML.indexOf('data-person='));
+   const visible=()=>phrase.querySelectorAll('[data-reading]').filter(c=>!c.hidden);
+   assert.equal(visible().length,3);
+   assert.ok(visible().every(c=>c.dataset.purpose===ordinary));
+   phrase.querySelectorAll('[data-person]').find(b=>b.dataset.person==='Yako').emit('click');
+   phrase.querySelectorAll('[data-intent]').find(b=>b.dataset.intent===explicit).emit('click');
+   assert.deepEqual(visible().map(c=>c.dataset.reading),['Yako']);
+   assert.equal(visible()[0].dataset.purpose,explicit);
+   phrase.querySelectorAll('[data-intent]').find(b=>b.dataset.intent==='all').emit('click');
+   assert.equal(visible().length,2);
+ }
+ for(const [query,first,second] of [
+   ['Can you two close this door?','ra xaraen Yako vorkor deni?','ra xaraen Yako vorkor deni lianeth?'],
+   ['Will you all play with me at noon?','ra dovaen Yalin ser I nor kinnlin?','ra nor-dovaen Yalin ser I nor kinnlin?']
+ ]){
+   assert.deepEqual(Array.from(api.analyzeForgeTerm(query).choices,c=>c.text),[first,second]);
+   field.value=query;lens.emit('change');
+   assert.equal(phrase.querySelectorAll('[data-person]').length,0);
+ }
+ for(const query of ['Can you see the word?','Can you not open the window?','Will you sing without me tomorrow?','Will you sing with me yesterday?','I will sing with you tomorrow.']){
+   assert.ok(!api.analyzeForgeTerm(query).choices.some(c=>c.intent),query);
+ }
+ field.value='I see.';lens.emit('change');
+ assert.match(phrase.innerHTML,/Acknowledgment/);
+ phrase.querySelectorAll('[data-try-phrase]').find(b=>b.dataset.tryPhrase==='I understand.').emit('click');
+ assert.match(phrase.innerHTML,/Comprehension/);
+ assert.match(phrase.innerHTML,/Nemaen I\./);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='Can you repeat that?';lens.emit('change');
+ assert.match(phrase.innerHTML,/Ra kel Ya/);
+ assert.match(phrase.innerHTML,/Choose the tone/);
+ const registers=phrase.querySelectorAll('[data-reading]');
+ assert.deepEqual(registers.map(c=>c.hidden),[false,true,true,true]);
+ phrase.querySelectorAll('[data-intent]').find(b=>b.dataset.intent==='Measured and formal').emit('click');
+ assert.deepEqual(registers.map(c=>c.hidden),[true,false,true,true]);
+ phrase.querySelectorAll('[data-address]').find(b=>b.dataset.address==='Li-Ya').emit('click');
+ assert.deepEqual(registers.map(c=>c.hidden),[true,true,true,false]);
+ phrase.querySelectorAll('[data-intent]').find(b=>b.dataset.intent==='all').emit('click');
+ assert.deepEqual(registers.map(c=>c.hidden),[true,true,false,false]);
+ assert.match(phrase.innerHTML,/breath and weight/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='Can I carry your book?';lens.emit('change');
+ const carryReadings=phrase.querySelectorAll('[data-reading]');
+ assert.deepEqual(carryReadings.map(x=>x.hidden),[false,true]);
+ phrase.querySelectorAll('[data-intent]').find(x=>x.dataset.intent==='Check ability').emit('click');
+ assert.deepEqual(carryReadings.map(x=>x.hidden),[true,false]);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='See you tomorrow';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Farewell!').emit('click');
+ assert.match(phrase.innerHTML,/Revalen!/);
  for(const value of ['neutral','zarithan','valkeldorian']){
    lens.value=value;
    field.value='Please go away';

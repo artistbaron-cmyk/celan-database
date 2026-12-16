@@ -42,11 +42,70 @@ Place passive nor-ka at the end of the core clause. A named actor introduced by 
 
 Use VSO for ordinary active clauses. Apply documented construction-specific orders, including the two governing-verb orders in GR-DR1-0002. Assign direction, accompaniment, coordination, origin, absence, elevation, place and time by role. Allow bare goals in licensed var constructions. Keep explicit an available. Distinguish var as direction from var as movement, and ser as friend, with or and. Preserve poetic relations when documented.
 
+## 8. Requests and invitations
+
+Baron’s ruling, 15 December 2026. These are distinctions in what a listener hears. Context can still supply a sense of ability or a future plan.
+
+- In a warm room between equals, *Ra kaxaraen Ya shalshan?* is an ordinary request. Neutral *Ra* invites a response and allows refusal. *Ra kaxaraen Ya shalshan lianeth?* asks whether opening the window is feasible. It can sound pointed unless something makes the task difficult. Clause-final *lianeth* marks capability and adds no politeness. Compare [the stuck door](../../dictionary/app_data/conversations.js#L688), [sharing chores](../../dictionary/app_data/conversations.js#L594) and [the heavy chest](../../dictionary/app_data/conversations.js#L2492). Keep direct *Va* commands, respectful *Li-* / *-en* and subjunctive *Vael* separate.
+- *Ra aenthaelaen Ya ser I nor shalkinn?* is a warm, low-pressure invitation. *Ra nor-aenthaelaen Ya ser I nor shalkinn?* sounds more like checking a plan or seeking commitment. Both are natural. Near-term plans and invitations can use an unmarked verb with *nor* plus an upcoming time. The prefix *nor-* makes the future explicit. Neither choice permits dropping tomorrow. Compare [the invitation](../../dictionary/app_data/conversations.js#L735), [help this afternoon](../../dictionary/app_data/conversations.js#L916) and [PE-RD1-0005](days.md).
+
+The four examples above are approved. The [implementation audit](intent-audit.md) distinguishes tested extensions from these rulings. No blanket interpretation of English “can” or “will” follows.
+
+## 9. Offering help
+
+Baron confirmed on 15 December 2026 that *Ra mbaen I Ya?* naturally covers “Can I help?”, “Can I help you?”, “May I help you?” and “Shall I help you?” Literally “Do I help you?” The speaker helps the listener, even when English omits “you”. See [Two jobs in the kitchen, turn 2](turn-review.md#volume-01-scene-23) and PE-UHEI1-0013. Reversing the roles would make the listener the helper. This decision covers these four offers and leaves explicit ability, other recipients and time modifiers open.
+
+## 10. Everyday requests for help
+
+Baron confirmed on 15 December 2026 that *Ra mbaen Ya I?* covers “Can you help me?”, “Will you help me?” and “Would you help me?” In this everyday request *Ya* helps *I*. Context conveys the English distinctions. The plain *Ra* question is the default. Compare [the afternoon request](turn-review.md#volume-02-scene-03) and the reversed roles in §9. Explicit feasibility, commitments and modified requests need separate treatment. The planner uses GR-V4-0005 for pairs and groups.
+
+## 11. Carrying an object
+
+Baron confirmed on 15 December 2026 that *Ra vekaen I drenvor?* works both when offering to carry the bowl and when asking permission. Context distinguishes them. *Ra vekaen I drenvor lianeth?* explicitly checks ability. Adding *rethlian* because English says “may” would introduce possibility. Compare [Keep a quarter, turn 1](turn-review.md#volume-03-scene-08) and GR-V4-0002. The [audit](offer-audit.md) identifies extensions beyond the approved example.
+
+## 12. Asking for repetition
+
+Baron confirmed both standalone forms on 15 December 2026. Both use direct *Va*, address one person with *Ya* and retain *wek'aen* (“again”). The choice changes both the relationship conveyed and what the speaker is asking the listener to attend to.
+
+- **Va kel Ya wek'aen.** In [I didn’t hear you, turn 4](../../dictionary/app_data/conversations.js#L2875), Toren speaks to Nara as a friend. *Kel* keeps the request warm and informal, focusing on the wording and clarity. Compare the speech sense kel-s1 and the word sense kel-s3. Baron connects this root to naming and ordering through language, including *Kelnemaen*, *Kelrin*, *Keltharaen* and *Rakel*.
+- **Va aen Ya wek'aen.** PE-CNE1-0064 begins with *rakel.* The measured request gives the thought breath and weight again. Compare speaking and breathing in aen-s1 with “Breath of Life” in aen-s4. Baron relates the root to *Rinaen*, *Aenaen* and *Aen'Moreth*, and to speaking truth, decrees and addressing the Earth. Formal address to someone of higher status also calls for respect forms such as *Li-* or *-en*.
+
+The dictionary allows ordinary speech with *aen* too. This contrast applies to repetition. It does not make every occurrence of *aen* ceremonial or authorize a general substitution rule. Preserve whole words and distinct senses. Neither longer recording belongs to the standalone clause.
+
+## 13. Request type and respectful address
+
+Baron clarified on 15 December 2026 that the opening particle and social address vary independently. For repetition, *Va* directs without implying hostility, *Ra* asks and leaves room for a reply, and *Vael* gives a gentle, slightly elevated or poetic “please”. Use *lianeth* for explicit capability. See RG-QUESTIONS-COMMANDS, GR-V4-0002 and GR-V4-0003.
+
+*Kel* foregrounds familiar wording. *Aen* gives speech weight and is usual with respectful address. Use plain *Ya* between equals and *Li-Ya* for respectful distance or warmth. *Li-* can also mark a title such as *Li-Ser*. High honor can combine *Li-* and *-en*. Keep the attested title forms distinct. Compare GR-V3-0001, GR-V2-0002, PE-V2-0042 and PE-V3-0005.
+
+- *Va aen Li-Ya wek'aen.* remains a direct instruction.
+- *Ra aen Li-Ya wek'aen?* is a respectful question.
+- *Vael aen Li-Ya wek'aen.* is a gentle, respectful request.
+- *Vael aen Ya wek'aen, Liorinen.* honors a teacher or elder through the title.
+- *Ra aen Li-Ya wek'aen, Li-Seren-en?* honors a guardian through both pronoun and title.
+
+Keep the addressee’s identity explicit. The speaker’s use of “please” alone establishes no rank or title.
+
+## 14. Acknowledgment, comprehension and affirmation
+
+Baron confirmed that the listener hears a different commitment in each reply.
+
+| Celan | What the reply conveys |
+|---|---|
+| *Lia'ser.* | “Okay,” “I see” or “Got it.” The speaker has registered the point and, when this stands alone, usually signals that they caught the gist. They can still disagree or ask to hear the words again. |
+| *Nemaen I.* | “I understand.” The speaker explicitly says they have grasped the meaning or reasoning. *Ver nemaen I.* reports a lack of understanding. |
+| *Lia.* | “Yes.” The speaker affirms an answer, agrees with a conclusion or accepts a proposal. *Lian'lia!* strengthens agreement. *Lia'fel.* expresses reluctant or partial agreement. |
+| *Shalaen I.* | “I see it.” In the slate scene, this reports visual perception and the context supplies the object being seen. |
+
+The conversation about *ser* shows Nara registering Toren’s point with *Lia'ser*. Toren also follows *Lia'ser* with *Va kel Ya wek'aen* when he needs to hear the wording again. *Lianor-ian ver* can follow the acknowledgment to express considered disagreement. [A first word](../../dictionary/app_data/conversations.js#L2083) · [I didn’t hear you](../../dictionary/app_data/conversations.js#L2875)
+
+Phrase Builder uses the approved standalone comprehension and sight excerpts and shows their full parent lines. It offers related English readings as separate choices. The comprehension and sight excerpts carry no parent recording. [That joke](../../dictionary/app_data/conversations.js#L2203) · [Write it down](../../dictionary/app_data/conversations.js#L2412) · [Dictionary examples](../../dictionary/app_data/dictionary_examples.csv) · [Expressions](../../dictionary/app_data/expressions_app.json)
+
 ## Narrow questions still open
 
 - Is the extra marking in PE-V4-0008, pralaen an Azron an belkor., productive elsewhere? GR-V4-0004 gives pralaen Azron belkor. Preserve both exact examples pending evidence.
 - How should two outer modifiers combine after a passive core? Separate examples establish each position individually.
-- When may a named day carry the time reference without an overt tense marker?
+- Outside near-term plans and invitations, when may a named day carry the time reference without an overt tense marker?
 
 ## Decisions supported now
 

@@ -33,11 +33,15 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       glossary.get(key).push(sense.senseId);
     }
   }
+  // Only split reviewed equivalent glosses. Keep the full source translation.
+  const equivalentGlosses=new Set(['PE-UHEI1-0015']);
   // Related placements need individual review. An ID alone is not a translation.
   for(const row of examples){
     if(['sentence','phrase','idiom'].includes(row.display_kind) ||
       (row.display_kind==='related' && row.entry_id==='PE-109B1-0033')){
       record(row.celan_text,row.translation,row.entry_id,'Dictionary example',{clipId:row.entry_id});
+      if(equivalentGlosses.has(row.entry_id))for(const gloss of row.translation.split(';'))
+        record(row.celan_text,gloss.trim(),row.entry_id,'Dictionary example',{clipId:row.entry_id,translation:row.translation});
     }
   }
   // Only admit complete bilingual examples in the reviewed guide sections.
@@ -54,8 +58,87 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
   }
   for(const scene of scenes) for(const [i,turn] of scene.turns.entries()){
     // No slicing context-dependent fragments or audio from a longer exchange.
-    if(!/\b(it|this|that|there|them)\b/i.test(turn.english)&&!/[.!?]\s+\S/.test(turn.english) && !/[.!?]\s+\S/.test(turn.celan))
+    const references=turn.english.replace(/\bthis (morning|afternoon|evening)\b/gi,'');
+    if(!/\b(it|this|that|there|them)\b/i.test(references)&&!/[.!?]\s+\S/.test(turn.english) && !/[.!?]\s+\S/.test(turn.celan))
       record(turn.celan,turn.english,scene.id+' · '+(i+1),'Conversation',{note:scene.title});
+  }
+
+  // Review §14 confirms these standalone readings in their original contexts.
+  for(const example of [
+    {sceneId:'volume-01-scene-28',turnNumber:3,opening:'Rakel. ',englishOpening:'Pardon. ',
+      text:'Nemaen I.',gloss:'I understand.'},
+    {sceneId:'volume-01-scene-09',turnNumber:4,opening:'Lia. ',englishOpening:'Yes. ',
+      text:'Shalaen I.',gloss:'I see it.'}
+  ]){
+    const scene=scenes.find(s=>s.id===example.sceneId);
+    const turn=scene?.turns[example.turnNumber-1];
+    if(turn?.celan!==example.opening+example.text||turn.english!==example.englishOpening+example.gloss)continue;
+    const id=scene.id+' · '+example.turnNumber;
+    record(turn.celan,turn.english,id,'Conversation',{note:scene.title});
+    record(example.text,example.gloss,id,'Reviewed excerpt',{translation:turn.celan+' — '+turn.english});
+  }
+  const acknowledgment=evidence.get('understood')?.get("Lia'ser.");
+  if(acknowledgment?.entry_id==='PE-SP2C-0033'){
+    for(const gloss of ['I see.','Okay.','Got it.'])
+      record(acknowledgment.celan_text,gloss,acknowledgment.entry_id,acknowledgment.label,acknowledgment);
+  }
+
+  // Creator review §12 licenses these clauses independently. Check the
+  // original wording and never transfer parent audio to a shorter request.
+  const repeatTurn=scenes.find(s=>s.id==='volume-02-scene-28')?.turns[3];
+  const repeatExample=examples.find(r=>r.entry_id==='PE-CNE1-0064'&&r.display_kind==='sentence');
+  const repetition=[
+    {intent:'Warm and informal',verb:'kel',id:'volume-02-scene-28 · 4',
+      parent:repeatTurn?.celan,english:repeatTurn?.english,
+      original:"Lia'ser. Va kel Ya wek'aen.",gloss:'I see. Say it again.',
+      note:'Toren asks Nara as a friend. Kel draws attention to the words themselves. He wants to hear the wording clearly.'},
+    {intent:'Measured and formal',verb:'aen',id:'PE-CNE1-0064',
+      parent:repeatExample?.celan_text,english:repeatExample?.translation,
+      original:"rakel. va aen Ya wek'aen.",gloss:'Pardon? Say it again.',
+      note:'Aen evokes breath and voice. Asking someone to give the thought breath again lends it weight. Addressing a superior also calls for respect marking such as Li- or -en.'}
+  ].filter(r=>r.parent===r.original&&r.english===r.gloss);
+  for(const r of repetition){
+    if(r.verb==='kel')record(r.parent,r.english,r.id,'Conversation',{note:r.note});
+  }
+
+  // Review §13. Request force, lexical register and address are separate.
+  // Only use a title supplied by the learner, with its reviewed spelling.
+  const repeatTitles={
+    'honored teacher':{text:'Liorinen',person:'Ya',sense:'liorin-s1'},
+    'honored elder':{text:'Liorinen',person:'Ya',sense:'liorin-s1'},
+    'honored guardian':{text:'Li-Seren-en',person:'Li-Ya',sense:'seren-s1'}
+  };
+  function repeatRequest(key,asked){
+    const m=/^(?:(can you|will you|are you able to|please) )?(?:say (?:it|that) again|repeat (?:it|that))(?:, (honored teacher|honored elder|honored guardian))?$/.exec(key);
+    if(!m||(!m[1]&&asked))return null;
+    const title=repeatTitles[m[2]];
+    const ability=m[1]==='are you able to';
+    const opener=!m[1]?'Va':m[1]==='please'?'Vael':'Ra';
+    const explanation=ability?'Lianeth checks whether the listener can repeat the words.':
+      opener==='Ra'?'Ra asks an open question. The listener has room to respond.':
+      opener==='Vael'?'Vael makes this a gentle, slightly elevated request.':
+      'Va gives a direct instruction. Between equals it can sound straightforward and friendly.';
+    const lines=[];
+    for(const person of title?[title.person]:['Ya','Li-Ya']){
+      for(const r of repetition){
+        if(title&&r.verb!=='aen')continue;
+        const respectful=person==='Li-Ya';
+        const text=join(opener,r.verb,person,"wek'aen",ability&&'lianeth')+
+          (title?', '+title.text:'')+(opener==='Ra'?'?':'.');
+        const note=join(r.verb==='kel'?'Kel focuses on hearing the wording clearly.':'Aen gives the words breath and weight again.',
+          respectful&&'Li-Ya marks respect. Aen is usual in formal address.',
+          title&&title.text+' honors the person addressed.');
+        const excerpt=opener==='Va'&&!respectful&&!title;
+        const source=excerpt?{entry_id:r.id,label:'Reviewed excerpt',celan_text:text,translation:r.parent+' — '+r.english}:undefined;
+        lines.push({text,source,note:excerpt?r.note:note,intent:r.intent,address:person,
+          basis:'Creator review · Repetition and address · '+r.id,
+          rules:excerpt?[]:unique([opener==='Vael'?'GR-V4-0003':'RG-QUESTIONS-COMMANDS',
+            ability&&'GR-V4-0002',(respectful||title)&&'GR-V3-0001',title&&'GR-V2-0002']),
+          senseIds:unique([sid(opener.toLowerCase()),sid(r.verb),'ya-s1',"wek'aen-s1",
+            respectful&&'li--s1',title?.sense,title&&'-en-s1',ability&&'lianeth-s1'])});
+      }
+    }
+    return {lines,explanation};
   }
 
   // Each predicate licenses its own arguments. Forms cover base, third person,
@@ -188,6 +271,39 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     return n?[n]:[];
   }
 
+  // Resolve the purpose after parsing the actor and action. Source lookup
+  // always uses the original gloss. See creator review §§9–11.
+  const portable=new Set(['drenvor','lianbelrin','zhirin','karvek','kareth','shalkor','morlak','xarvek']);
+  function exchangeFor(c){
+    if(!c?.inverted||c.wh||c.negative||c.still||c.state||c.verb.form!==0||c.time)return null;
+    const {inverted:cue,who:actor,rest:recipient}=c;
+    if(c.verb.sense==='vekaen-s1'&&actor==='i'&&['can','may','shall'].includes(cue)){
+      const thing=noun(c.rest);
+      if(!thing||!portable.has(thing.stem))return null;
+      return {
+        title:'Offering to carry something or asking permission',
+        basis:'Creator review · Carrying an object · Keep a quarter, turn 1',
+        explanation:'Plain Ra works for both volunteering and asking permission. The situation tells the listener which you mean.',
+        contrast:cue==='can'?'Check ability':''
+      };
+    }
+    if(c.verb.sense==='aen-s1'&&actor==='i'&&cue==='may'&&/^with (him|her|you)$/.test(c.rest))
+      return {title:'Asking permission to speak',basis:'My sister · volume-01-scene-02 · 3',
+        explanation:'Ra asks whether you may speak with someone. Rethlian would express possibility.'};
+    if(c.verb.sense!=='mbaen-s1')return null;
+    if(actor==='i'&&((recipient==='you'&&['can','may','shall'].includes(cue))||
+        (!recipient&&cue==='can')))return {
+      impliedRecipient:!recipient,title:'Offering help',
+      basis:'Offer of help · PE-UHEI1-0013 and Two jobs in the kitchen, turn 2',
+      explanation:'Literally, “Do I help you?” I is the helper and Ya is the person receiving help. English can leave “you” implied.'
+    };
+    if(['you','you two','you all'].includes(actor)&&recipient==='me'&&['can','will','would'].includes(cue))return {
+      title:'Asking for help',basis:'Creator review · Everyday requests for help',
+      explanation:'The listener helps the speaker. In an everyday request, “can,” “will” and “would” all use the same Ra question. Context conveys the tone.'
+    };
+    return null;
+  }
+
   function parseClause(key,questionMark){
     let rest=key;
     const take=re=>{
@@ -202,7 +318,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(suggestion&&(wh||questionMark||polite))return null;
     const auxPattern=/^(am|are|is|was|were|will|can|must|may|do|does|did|have|has)\s+/;
     const negativeCommand=/^do not \S+/.test(rest)&&verbs.get(rest.split(' ')[2])?.form===0;
-    const inverted=!negativeCommand&&take(auxPattern);
+    const inverted=!negativeCommand&&(take(auxPattern)||take(/^(shall|would)\s+/));
     const command=negativeCommand||(!suggestion&&!inverted&&!wh&&verbs.get(rest.split(' ')[0])?.form===0);
     if(command&&(wh||questionMark)||polite&&!command)return null;
     let aux=inverted||'', negative=!!take(/^(not)\s+/);
@@ -234,6 +350,10 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       if(!negative)negative=!!take(/^(not)\s+/);
     }else subjects=[node('')];
     const question=!!(inverted||wh||questionMark);
+    // An explicit capability question already resolves the conversational choice.
+    const abilityQuestion=(inverted==='am'&&who==='i'||inverted==='are'&&['you','you two','you all'].includes(who))&&
+      !wh&&!negative&&!!take(/^(able to)\s+/);
+    if(abilityQuestion)aux='can';
     const finiteBe=['is','am','are','was','were'].includes(aux);
     const habitual=!!take(/^(usually|habitually)\s+/);
     const perfect=aux==='has'||aux==='have';
@@ -275,13 +395,16 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       }
     }
     if(time==='tomorrow'&&tense==='past'||time==='yesterday'&&tense==='future')return null;
+    if(time==='yesterday'&&(command||verb.form===3&&tense==='present'))
+      return {unresolved:command?'A command asks for action now or later. Did you mean to describe what happened yesterday?':
+        'Yesterday places this action in the past. Can you describe what happened in the past tense?'};
     let ongoing=verb.form===3;
     const planned=time==='tomorrow'&&ongoing&&tense==='present'&&verb.frame==='motion';
     if(planned){tense='future';ongoing=false;}
     if((habitual||perfect)&&(ongoing||tense!=='present'||modal||state||still||habitual&&perfect))return null;
     if(negative&&modal)return {unresolved:'Does the negative apply to the action or to the desire, ability or obligation? I can’t reliably express that distinction yet.'};
     if(ongoing&&tense!=='present')return null;
-    return {subjects,suggestion,openQuestion,who,missingSubject,verb,complement,question,command,polite,wh,tense,negative,still,
+    return {inverted,abilityQuestion,subjects,suggestion,openQuestion,who,missingSubject,verb,complement,question,command,polite,wh,tense,negative,still,
       ongoing,planned,modal,state,time,timeWord,rest,habitual,perfect};
   }
 
@@ -372,9 +495,45 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     return {parts,outer,laws};
   }
 
+  // Reviewed in docs/celan_engine/review.md §8. The addressee acts.
+  // A clue in English selects possible purposes, never a source recording.
+  const request={
+    turn:'volume-02-scene-25 · 1', speaker:'Toren', listener:'Nara',
+    ordinary:'Ask for help', explicit:'Check ability',
+    ordinaryNote:'Ra leaves room to say no or explain. This is an everyday request between equals.',
+    explicitNote:'Lianeth asks whether the listener can manage it. It can sound pointed if nothing seems difficult.'
+  };
+  const invitation={
+    turn:'volume-01-scene-12 · 1', speaker:'Toren', listener:'Nara',
+    ordinary:'Invite someone', explicit:'Check plans',
+    ordinaryNote:'The unmarked verb makes this an open invitation. Ser I means “with me.”',
+    explicitNote:'Nor- puts the action in the future. This sounds more like checking a commitment.'
+  };
+  function conversationalReading(c,{parts}){
+    if(c.wh||c.negative||c.still||c.state||c.verb.form!==0||parts.length!==1||
+       !['you','you two','you all'].includes(c.who))return null;
+    if(c.inverted==='can'&&!c.time&&['kaxaraen-s1','xaraen-s1'].includes(c.verb.sense)&&
+       ['vorkor','shalshan'].includes(parts[0].stem))return request;
+    if(c.inverted==='will'&&['','tomorrow','at noon'].includes(c.time)&&parts[0].text==='ser I'){
+      if(c.verb.sense==='aenthaelaen-s1')return invitation;
+      if(c.verb.sense==='dovaen-s1')return {...invitation,turn:'volume-01-scene-13 · 3',speaker:'Nara',listener:'Toren'};
+    }
+    return null;
+  }
   function compose(c){
     const layout=predicateParts(c);
     if(!layout)return [];
+    const reading=conversationalReading(c,layout);
+    if(!reading)return realize(c,layout);
+    function forms(clause,intent,note){
+      return realize(clause,layout).map(form=>({...form,intent,
+        note:join(note,c.time==='tomorrow'&&'Nor shalkinn keeps tomorrow explicit.',form.note),
+        basis:'Pattern from '+reading.turn+' ('+reading.speaker+' to '+reading.listener+')'}));
+    }
+    return [...forms({...c,modal:'',tense:'present'},reading.ordinary,reading.ordinaryNote),
+      ...forms(c,reading.explicit,reading.explicitNote)];
+  }
+  function realize(c,layout){
     const {parts,outer,laws}=layout;
     const predicate=senses.get(c.verb.sense)?.entry.id;
     if(!predicate)return [];
@@ -468,13 +627,56 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const result=(title='',explanation='')=>({mode:'comparison',choices,title,explanation,variations:variations(key)});
     const decline=(message,alternatives=[])=>({mode:'unsupported',message,choices:[],alternatives});
     if(!key)return decline('Try a single sentence of up to 400 characters.');
+    const repeat=repeatRequest(key,asked);
+    if(repeat){
+      for(const line of repeat.lines)add(line);
+      if(choices.length)return {...result('Asking someone to repeat their words',
+        repeat.explanation+' Wek’aen means “again.”'),choiceLabel:'Choose the tone'};
+    }
+    if(!found.length&&repetition.length&&/^(?:could you|would you) (?:say (?:it|that) again|repeat (?:it|that))$/.test(key))
+      return decline('Would you like an open question or a gentle request?',['Can you say it again?','Please say it again.']);
+    // A bare verb followed by the addressee can be a fragment of a social
+    // exchange. Never turn it into a command directed back at that person.
+    if(!found.length&&/^see you(?: |$)/.test(key)){
+      const qualified=key!=='see you';
+      return decline(qualified?'Is this a farewell? These related farewells change or omit your extra detail.':
+        'Are you saying goodbye? Choose a documented farewell. If you mean seeing someone, include the subject.',
+        ['Farewell!','See you soon!']);
+    }
+    if(!found.length&&key==='love you')return decline('Do you mean “I love you”?',['I love you.']);
     const intro=/^(my name is|i am|i['’]m)\s+([\p{L}\p{M}]+(?:[ ’'\-][\p{L}\p{M}]+){0,4})[.!]?$/iu.exec(raw.trim());
     const name=intro?.[2];
     const explicit=intro?.[1].toLowerCase()==='my name is';
+    // Unknown English states and locations can look like capitalized names.
+    const possibleState=/^(?:here|there|home|away|ready|fine|okay|ok|well|scared|afraid|sorry|safe|busy|lost|late|early|alone|awake|asleep|hurt|angry|sad|upset|worried|excited|confused|sick|free|back|done|sure|right|wrong|new|exhausted|nervous|available|frightened|terrified|bored|warm|hot|unwell|at|in|on|very|so|too|still|really|quite)\b/i;
     const nameLike=name&&name.split(' ').every(part=>/^\p{Lu}/u.test(part)&&
       !verbs.has(part.toLowerCase())&&!glossary.has(part.toLowerCase()));
     const clause=parseClause(key,asked);
-    const built=clause&&!clause.unresolved?compose(clause):[];
+    const exchange=exchangeFor(clause);
+    let built=[];
+    if(exchange){
+      const neutral={...clause,rest:exchange.impliedRecipient?'you':clause.rest,modal:'',tense:'present'};
+      built=compose(neutral);
+      if(exchange.contrast){
+        for(const line of built)line.intent='Offer or ask permission';
+        for(const line of compose(clause))built.push({...line,intent:exchange.contrast,
+          note:join('Lianeth asks whether I can manage the task.',line.note)});
+      }
+      for(const item of built){
+        item.text=item.text.replace(/^ra /,'Ra ');
+        item.basis=exchange.basis;
+      }
+    }else if(clause&&!clause.unresolved&&!['shall','would'].includes(clause.inverted)){
+      if(!found.length&&clause.verb.sense==='vekaen-s1'&&clause.who==='i'&&
+         ['can','may'].includes(clause.inverted)&&!clause.wh)
+        return decline('I can’t verify the offer or permission reading with these details. Try a single item to carry.');
+      if(clause.inverted==='may'&&clause.who==='i'&&!clause.wh&&!found.length)
+        return decline('Are you asking permission? I can’t verify this request yet. Rethlian would express possibility.');
+      built=compose(clause);
+    }
+    if(!explicit&&!asked&&name&&!built.length&&!found.length&&possibleState.test(name))
+      return decline('This may describe how you feel or where you are. I can’t verify that wording yet.'+
+        (nameLike?' If this is your name, confirm it below.':''),nameLike?['My name is '+name]:[]);
     if(intro&&!asked&&(explicit||nameLike&&!built.length&&!found.length)&&
       !/\b(not|and|or|from|in|with|today|yesterday|tomorrow)\b/i.test(name)){
       const text='Aen I kelrin-ian: '+name+'.';
@@ -496,14 +698,20 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     // licensed (e.g. governing verbs or an explicit question ending).
     if(clause?.wh)found.sort((a,b)=>b.celan_text.length-a.celan_text.length);
     for(const r of found){
-      const match=built.find(x=>x.text===r.celan_text);
+      const match=built.find(x=>x.text===r.celan_text||x.intent&&x.text.replace(/^Ra /,'ra ')===r.celan_text.replace(/^Ra /,'ra '));
       const item=proof(r.celan_text,r,wordingNotes.get(r.celan_text)||match?.note);
       if(match?.person)item.person=match.person;
+      if(match?.intent){
+        item.intent=match.intent;
+        item.note=join(r.note,match.note);
+      }
       add(item);
     }
-    if(!found.length||clause?.complement||clause?.wh||clause?.subjects?.length>1){
+    if(!found.length||built[0]?.intent||clause?.complement||clause?.wh||clause?.subjects?.length>1){
       for(const candidate of built)add(candidate);
     }
+    if(exchange&&choices.length)return result(exchange.title,exchange.explanation);
+    if(clause?.abilityQuestion&&choices.length)return result('Checking ability','Lianeth makes the question about ability explicit.');
     if(!choices.length&&!asked&&!clause?.unresolved){
       for(const item of combine(key))add(item);
       const fraction=/^(10|[0-9])\s*\/\s*(10|[1-9])$/.exec(key);
@@ -518,6 +726,12 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       }
     }
     if(choices.length){
+      const response=!asked&&responseReadings.get(key);
+      if(response&&choices.some(c=>phraseKey(c.text)===response.form)){
+        const variations=responseChoices.filter(option=>phraseKey(option.query)!==key);
+        return {...result(response.label,response.explanation),variations};
+      }
+      if(choices.every(x=>x.intent))return result('What do you mean?');
       const different=clause?.subjects?.length>1 && choices.every(x=>x.person);
       const title=clause?.suggestion&&different?'Who are you inviting?':different?(clause.verb.sense==='var-s1'?'Who’s going?':'Who do you mean?'):
         choices.length>1?'Compare the wording':choices[0].source?choices[0].source.label:'In Celan';
@@ -551,6 +765,25 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
   }
   return {analyze,senses};
 }
+
+const responseChoices=[
+  {label:'Acknowledge',query:'I see.'},
+  {label:'Confirm understanding',query:'I understand.'},
+  {label:'Say yes',query:'Yes.'},
+  {label:'Report seeing something',query:'I see it.'}
+];
+const responseReadings=new Map([
+  ...['i see','okay','got it','understood'].map(gloss=>[gloss,{
+    label:'Acknowledgment',form:"lia'ser",
+    explanation:'The speaker registers the point. On its own, Lia’ser suggests they caught the gist. They can still disagree or ask for another pass.'
+  }]),
+  ['i understand',{label:'Comprehension',form:'nemaen i',
+    explanation:'Nemaen I explicitly says the speaker has grasped the meaning or reasoning.'}],
+  ['yes',{label:'Affirmation',form:'lia',
+    explanation:'Lia affirms what was said or accepts a proposal. After an explanation, it can signal agreement with the conclusion.'}],
+  ['i see it',{label:'Visual perception',form:'shalaen i',
+    explanation:'Shalaen means seeing with the eyes here. The scene supplies what the speaker sees.'}]
+]);
 
 // Notes describe the specific examples, not a general substitution rule.
 const wordingNotes = new Map([
