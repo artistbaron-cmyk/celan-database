@@ -101,6 +101,42 @@ The conversation about *ser* shows Nara registering Toren’s point with *Lia'se
 
 Phrase Builder uses the approved standalone comprehension and sight excerpts and shows their full parent lines. It offers related English readings as separate choices. The comprehension and sight excerpts carry no parent recording. [That joke](../../dictionary/app_data/conversations.js#L2203) · [Write it down](../../dictionary/app_data/conversations.js#L2412) · [Dictionary examples](../../dictionary/app_data/dictionary_examples.csv) · [Expressions](../../dictionary/app_data/expressions_app.json)
 
+## 15. Asking about meaning
+
+Baron confirmed that *Ra rinaen … mu?* asks what a word is or means. *Ra rinaen kel deni mu?* points to the word itself. *Ra rinaen ser mu?* names the word. Phrase Builder keeps a single explicitly quoted word as entered, including its spelling and case. [A first word, turns 1 and 3](../../dictionary/app_data/conversations.js#L2055)
+
+| Celan | What the speaker asks or conveys |
+|---|---|
+| *Va selnemaen Ya kel.* | Make the existing statement clearer. *Sel* contributes mental clarity and *Nem* understanding. |
+| *Va kelnemaen Ya La.* | Explain the idea so I can understand it. *Kel* contributes language or expression and *Nem* understanding. |
+| *Va kelnemaen Ya La wek.* | Explain the idea again. The request calls for another explanation. |
+| *Ver nemaen I.* | I do not understand. The speaker describes their own difficulty. |
+| *Rethnemaen I Ya.* | I am misunderstanding you. The speaker owns their reading. |
+| *Nem ka.* | That makes no sense. This can sound pointed or critical of the explanation. |
+
+Phrase Builder asks what “that” refers to when a learner types “What does that mean?” It offers the direct clarification and explanation requests as separate choices. The English “I’m misunderstanding you” uses the approved unmarked verb. The colloquial *Nem ka* remains associated with a pointed phrase. [Dictionary examples PE-UHEI1-0004, PE-UHEI1-0009 and PE-UHEI1-0011](../../dictionary/app_data/dictionary_examples.csv) · [That joke and related conversation turns](../../dictionary/app_data/conversations.js) · [Expression EX-UHEI1-0001](../../dictionary/app_data/expressions_app.json)
+
+## 16. Knowledge, certainty and comprehension
+
+Baron confirmed these distinctions on 15 December 2026.
+
+| Wording | What the listener hears |
+|---|---|
+| *Ver varin I.* | I lack the information or answer. *Varin* expresses knowledge or awareness. |
+| *Rethaen I.* / *Rinaen I ser reth.* | I am unsure. *Reth* names doubt. *Rethaen* can also express worry. |
+| *Ver nemaen I.* | I heard the explanation and need help grasping how the pieces fit together. |
+
+*Rethlian* can introduce a tentative claim or mark possibility as a modal. *Reth'thal* suggests stronger doubt. Keep the distinction between tentative claims and statements of personal uncertainty. For a specific misreading, use *Rethnemaen I Ya.* For a pointed response, *Nem ka.* may sound critical. See [Learn the song](../../dictionary/app_data/conversations.js#L742), PE-DR2-0006, PE-V3-0062, PE-UHEI1-0004 and [the visible senses](../../dictionary/app_data/dictionary_senses.csv).
+
+## 17. Requests for controllable actions
+
+For actions the listener can choose to perform, Baron confirmed *Va* for direct instructions, *Ra* for open requests and *Vael* for a gentle, elevated request. Keep the actor, object and recipient fixed. For example, *Va vekaen Ya dren an I.*, *Ra vekaen Ya dren an I?* and *Vael vekaen Ya dren an I.* all ask the listener to bring the speaker water. *Lianeth* makes ability explicit. *Tal* expresses giving. [Request audit](request-audit.md)
+
+- Negation follows the opener in *Va ver dor Ya morlak an deni.* The listener can act on that instruction. A speaker cannot ordinarily command existence, comprehension, love or fear. With states, *Vael* can express a wish, blessing or hypothetical. The root *Nku* alone supplies no verb for forgiving.
+- *Vael* with *Inko* can invite someone to act together. In *Vael vekaen Inko zem.*, the object is the wood already discussed. [Wood for the hearth](../../dictionary/app_data/conversations.js#L347)
+- A bare *Va* presumes equality or authority. For an elder, teacher or official, prefer *Ra* or *Vael* and a suitable honorific. This refines the address guidance in §13. A marked *Va* form can be grammatical even where another request would fit the relationship better.
+- National voice can inform suggestions. Valkeldorian and Zarithan speakers may favor directness, Marakorian speakers formal address, and Verdalrisian or Pelagaean speakers softer phrasing. Let the speaker choose the relationship and intent.
+
 ## Narrow questions still open
 
 - Is the extra marking in PE-V4-0008, pralaen an Azron an belkor., productive elsewhere? GR-V4-0004 gives pralaen Azron belkor. Preserve both exact examples pending evidence.

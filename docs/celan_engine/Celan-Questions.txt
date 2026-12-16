@@ -1,0 +1,407 @@
+Celan • Everyday language review • 15 December 2026
+50 prompts across 12 topics. Partial answers are welcome.
+How would you say each English phrase in everyday Celan? Write below each Answer line.
+The follow-up questions are optional. A single Celan phrase is enough.
+Optional additions include another reading, a literal gloss, the tone, or a rule and its exceptions.
+Mark tentative forms as proposals. If context matters, say what the learner should clarify.
+Leave any question blank. Keep the question IDs so your answers can be matched.
+Save as UTF-8 text and attach the file in this chat.
+
+[C01] Needs and feelings
+I need water
+What would you say if you need water? How does it change for “I want water” or “I’m thirsty”?
+
+Answer
+
+
+
+[C02] Needs and feelings
+I want some food
+How do you express wanting food? Does “some” need a word when the amount is open?
+
+Answer
+
+
+
+[C03] Needs and feelings
+I feel sick
+How do you describe feeling unwell? Would you change anything for nausea specifically?
+
+Answer
+
+
+
+[C04] Needs and feelings
+Are you okay?
+How would you check on a friend who suddenly went quiet? Is this different from a routine greeting?
+
+Answer
+
+
+
+[C05] Needs and feelings
+I’m scared
+How does a speaker express present fear? What changes if they name the thing they fear?
+
+Answer
+
+
+
+[C06] Food and drink
+Can I have some water?
+A guest asks the host for water. How would you ask to receive some? What if the speaker is asking permission to take it?
+
+Answer
+
+
+
+[C07] Food and drink
+I like tea
+How do you express a general liking for tea? What would change for this particular cup?
+
+Answer
+
+
+
+[C08] Food and drink
+I’m cooking dinner
+How would you say you are making the evening meal right now? Is there a usual word for that meal?
+
+Answer
+
+
+
+[C09] Possession and finding things
+I have a book
+How do you describe having a book? What changes if you own it, have it with you, or are holding it for someone?
+
+Answer
+
+
+
+[C10] Possession and finding things
+Do you have water?
+How would you check whether someone has water available? What if you’re only asking whether they own it?
+
+Answer
+
+
+
+[C11] Possession and finding things
+I lost my shoes
+You can’t find your shoes. How do you express losing them, and how do you mark the pair and its owner?
+
+Answer
+
+
+
+[C12] Possession and finding things
+Is this yours?
+You hold up an object. How do you ask whether it belongs to the listener without naming it?
+
+Answer
+
+
+
+[C13] Shopping and quantities
+How much is this?
+You point to an item at a stall. How would you ask its price? What changes for a question about quantity?
+
+Answer
+
+
+
+[C14] Shopping and quantities
+How many coins do you have?
+How would you ask for the number of coins someone has? Does the noun change with the question?
+
+Answer
+
+
+
+[C15] Shopping and quantities
+I have two coins
+How do you state an exact number of coins in your possession? What changes for one coin?
+
+Answer
+
+
+
+[C16] Shopping and quantities
+I need more water
+You already have water but need an additional amount. How do you express “more”?
+
+Answer
+
+
+
+[C17] Shopping and quantities
+That’s enough
+Someone is pouring water and you have enough. How would you say so? What would change if you wanted someone to stop arguing?
+
+Answer
+
+
+
+[C18] Shopping and quantities
+Can we share?
+Two friends have one meal. How do they suggest sharing it? Is it different when asking someone else for permission?
+
+Answer
+
+
+
+[C19] Time and plans
+What time is it?
+How do you ask for the current time? What kind of answer would sound natural in Ohnosha?
+
+Answer
+
+
+
+[C20] Time and plans
+When will you come?
+You are waiting for someone. How do you ask when they will arrive where you are?
+
+Answer
+
+
+
+[C21] Time and plans
+We’re going home tomorrow morning
+How do you combine the day and the morning? Which form of “we” did you choose, and who is included?
+
+Answer
+
+
+
+[C22] Time and plans
+Are you free today?
+You’re checking whether a friend has time to meet. What wording makes that clear?
+
+Answer
+
+
+
+[C23] Time and plans
+Let’s meet tomorrow
+How would you suggest meeting tomorrow? What changes if you invite several people?
+
+Answer
+
+
+
+[C24] Time and plans
+Are you ready?
+How do you ask whether someone is ready to leave? Could the same question work before another activity?
+
+Answer
+
+
+
+[C25] Help and requests
+Wait for me
+How would you ask someone who is walking ahead to wait for you? How is “for me” expressed?
+
+Answer
+
+
+
+[C26] Help and requests
+Can I borrow your book?
+You want to use a friend’s book and return it. How would you ask? Is returning it implied?
+
+Answer
+
+
+
+[C27] Help and requests
+Don’t leave me
+How would you ask someone to stay with you? Would it sound different if you feared being abandoned?
+
+Answer
+
+
+
+[C28] Help and requests
+Give it to me
+You both know which object you mean. How do you express “it” and show who should receive it?
+
+Answer
+
+
+
+[C29] Understanding and repair
+What does that mean?
+If “that” could mean an unfamiliar word or the point of a whole statement, is there a natural general question? If context is required, what should the learner be asked?
+
+Answer
+
+
+
+[C30] Understanding and repair
+Please speak slowly
+How would you ask someone to slow their speech? What changes between a friend and a respected teacher?
+
+Answer
+
+
+
+[C31] Understanding and repair
+I’m sorry
+How do you apologize for a mistake? Would you use another expression to show sympathy for someone’s loss?
+
+Answer
+
+
+
+[C32] Understanding and repair
+Thank you
+What is the everyday response to a small favor? When does gratitude call for more formal wording?
+
+Answer
+
+
+
+[C33] Understanding and repair
+You’re welcome
+How would you reply to thanks? Is there an expected response, gesture, or silence?
+
+Answer
+
+
+
+[C34] Greetings and names
+How are you?
+Is this an everyday greeting, a real check on someone’s well-being, or both? What would you say to a friend?
+
+Answer
+
+
+
+[C35] Greetings and names
+I’m fine
+How would you answer a casual greeting? Does the wording change if you are reassuring someone who was worried?
+
+Answer
+
+
+
+[C36] Greetings and names
+Nice to meet you
+Two people have just been introduced. What would one say to the other? Is there a customary reply?
+
+Answer
+
+
+
+[C37] Greetings and names
+See you tomorrow
+Two friends part after agreeing to meet tomorrow. How do you keep the specific day in a farewell?
+
+Answer
+
+
+
+[C38] People and relationships
+Where is my brother?
+How would you ask where your brother is? Does age or the family relationship change the word or the possessive?
+
+Answer
+
+
+
+[C39] People and relationships
+Who is that?
+You point out a person across the room. Which word or gesture signals the distance?
+
+Answer
+
+
+
+[C40] People and relationships
+I miss you
+Someone close to you has been away. How do you express feeling their absence? When would a stronger expression of longing fit?
+
+Answer
+
+
+
+[C41] Home and movement
+How do I get home?
+You need directions. How would you ask someone to tell you the way home?
+
+Answer
+
+
+
+[C42] Home and movement
+Where do you live?
+How would you ask about someone’s usual residence? What if they are staying somewhere temporarily?
+
+Answer
+
+
+
+[C43] Home and movement
+I’m on my way
+Someone is waiting for you. How do you say you have already set out? Does the destination need to be named?
+
+Answer
+
+
+
+[C44] Questions and negatives
+Who will be my friend?
+How do you ask who will become your friend? Does it sound different as an invitation to a group?
+
+Answer
+
+
+
+[C45] Questions and negatives
+Why are you here?
+How would you ask someone’s reason for being here out of friendly curiosity? How might it sound accusatory?
+
+Answer
+
+
+
+[C46] Questions and negatives
+I don’t want to go
+How do you make clear that the speaker lacks the desire to go? What wording would instead mean they intend to stay?
+
+Answer
+
+
+
+[C47] Longer thoughts
+I’m hungry and thirsty
+How do you join two feelings about the same person? Which parts must be repeated?
+
+Answer
+
+
+
+[C48] Longer thoughts
+I’ll go if you go
+How would you make your departure conditional on the listener going? Is the second “go” usually repeated?
+
+Answer
+
+
+
+[C49] Longer thoughts
+I stayed home because I was sick
+How do you express the reason for staying home? Does each part need its own past marking?
+
+Answer
+
+
+
+[C50] Longer thoughts
+I want you to help me
+How do you make clear that I have the desire, you perform the action, and I receive the help? Does a direct request convey a different intention?
+
+Answer
+

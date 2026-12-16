@@ -19,10 +19,10 @@ module.exports=function audit(analyze,scenes,withoutScenes){
   const results=[];
   for(const [topic,list] of Object.entries(prompts)){
     for(const input of list.split('|')){
-      const {choices,message}=analyze(input);
+      const {choices,message,mode,alternatives}=analyze(input);
       const first=choices[0];
-      const status=!first?'Declined':first.source?.label==='Dictionary'?'Gloss':first.source?'Source':'Built';
-      results.push({topic,input,status,forms:choices.map(c=>c.text),message});
+      const status=!first?(mode==='clarify'?'Clarify':'Declined'):first.source?.label==='Dictionary'?'Gloss':first.source?'Source':'Built';
+      results.push({topic,input,status,forms:choices.map(c=>c.text),message,alternatives});
     }
   }
   // Separate controls from coverage. A refusal can be the best answer here.

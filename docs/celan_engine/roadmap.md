@@ -1,6 +1,6 @@
 # Celan Language Engine — working roadmap
 
-**Updated 15 December 2026 · Conversational intent · Acknowledgment and comprehension reviewed**
+**Updated 15 December 2026 · Everyday workbook reviewed · 94 of 120 prompts answered directly**
 
 See the [scope map](scope-map.html) for the proposed first release, coverage by topic and longer-term options.
 
@@ -8,9 +8,9 @@ Read the [design philosophy](design-philosophy.md) for the reasoning behind the 
 
 Build an offline Phrase Builder that helps someone express a thought in contemporary Celan, understand why the wording fits, and choose among genuinely different readings. Keep the language knowledge reusable across the app. Start with ordinary conversations on a phone.
 
-**Next session:** Review ways to ask what something means. Start with the slate conversation and distinguish asking about a word from asking someone to explain a statement.
+**Next session** — Review [five decisions about quantity, sharing and possession](Celan-Follow-up.txt). Check how to ask for an exact count without suggesting a number, then contrast holding someone else’s two coins with owning them.
 
-**Latest results** · [Creator ruling on responses](review.md#14-acknowledgment-comprehension-and-affirmation) · [Repetition audit](repetition-audit.md) · [Offers and permission audit](offer-audit.md) · [Turn review](turn-review.md)
+**Latest results** · [All 50 workbook answers](workbook-review.md) · [Request audit](request-audit.md) · [Creator rulings](review.md#16-knowledge-certainty-and-comprehension) · [Repetition audit](repetition-audit.md) · [Offers and permission audit](offer-audit.md) · [Turn review](turn-review.md)
 
 [First experiment results](intent-audit.md) · [Baron’s rulings](review.md#8-requests-and-invitations)
 
@@ -41,7 +41,7 @@ The original [everyday audit](everyday-audit.md) returned **66 answers in 120 pr
 
 **Priorities and progress**
 
-1. **Correct misleading answers.** The [latest audit](offer-audit.md) cleared all 15 targeted controls. Continue testing for other cases. Catch farewells becoming commands, capitalized states becoming names, and orders to act yesterday. Preserve direct requests like “Trust me” and explicit introductions. Track these alongside the intent work.
+1. **Correct misleading answers.** The [latest audit](workbook-review.md) cleared all 15 targeted controls. Continue testing for other cases. Catch farewells becoming commands, capitalized states becoming names, and orders to act yesterday. Preserve direct requests like “Trust me” and explicit introductions. Track these alongside the intent work.
 2. **Recover current evidence.** PE-UHEI1-0015 and six timed turns are now available. Review equivalent glosses such as “I need help” in PE-UHEI1-0015. Keep distinct turns, alternate glosses and longer recordings separate.
 3. **Expand everyday coverage.** Prioritize repetition and clarification, then needs, possession, time and plans. Change one speaker, object or modifier at a time. Test unfamiliar combinations before expanding further.
 4. **Deepen explanations and national voice.** Start with documented contrasts. Show what the wording means, why someone would choose it and where the evidence ends.
@@ -72,3 +72,6 @@ The second command prints JSON for the 120 prompts, 15 controls and 360 conversa
 | 15 Dec 2026 | [Repetition and register](repetition-audit.md) · Baron confirmed the contrast between wording and breath. The builder offers two reviewed excerpts. | Preserve courtesy and question form. |
 | 15 Dec 2026 | [Request type and address](repetition-audit.md#follow-up-after-the-address-ruling) vary independently for repetition. 68 of 120 prompts answered. | Compare acknowledgment, sight and understanding. |
 | 15 Dec 2026 | [Response wording](review.md#14-acknowledgment-comprehension-and-affirmation) distinguishes acknowledgment, comprehension, affirmation and sight. The audit matched 162 of 360 conversation turns and 27 with scene lookup disabled. The 120 everyday prompts and 15 controls were unchanged. | Compare asking what a word means with requesting an explanation. |
+| 15 Dec 2026 | [Meaning questions and repair](review.md#15-asking-about-meaning) distinguish a word, a speaker’s point and a new explanation. The audit matched 163 of 360 turns and 28 with scene lookup disabled. The fixed 120 prompts still yield 68 direct answers, with a new clarification choice for “What does that mean?” All 15 controls stayed clear. | Review uncertainty and saying “I don’t know.” |
+| 15 Dec 2026 | [Knowledge and requests](request-audit.md) · 70 of 120 prompts answered and 164 of 360 turns reproduced. Shared request rules cover selected controllable actions. | Compare needing, wanting, having and requesting water. |
+| 15 Dec 2026 | [Everyday workbook](workbook-review.md) · 24 additional direct results. The 120 prompts now yield 94 direct answers, 10 clarifications and 16 declines with related choices. The engine matches 166 of 360 turns, including 32 without scene lookup. | Review exact counts, additional amounts, sharing and possession. |

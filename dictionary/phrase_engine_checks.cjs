@@ -29,7 +29,7 @@ module.exports=function checkLanguageEngine(analyze,entries){
       assert.doesNotMatch(c.text,/undefined|null|I do not have/);
     }
   }
-  assert.deepEqual(stopped,['Her name is Nova','I do not want to see you','What time is it?','I want you to go away tomorrow']);
+  assert.deepEqual(stopped,['Her name is Nova','I do not want to see you','I want you to go away tomorrow']);
   function check(english,expected){
     const forms=Array.from(analyze(english).choices,c=>c.text);
     assert.ok(forms.includes(expected),english+' → '+forms.join(' / ')+' (expected '+expected+')');
@@ -86,11 +86,11 @@ module.exports=function checkLanguageEngine(analyze,entries){
   check('My name is Ready','Aen I kelrin-ian: Ready.');
   for(const input of ['Can I not carry this lamp?','Can I carry my book tomorrow?','Shall I carry hope?',
     'May I carry the bowl without you?','See you tonight','I’m Exhausted','I am Here','I am Ready','I’m Fine',
-    'I’m Scared','Go home yesterday','Don’t go home yesterday','I am going home yesterday','Open the door yesterday',
-    'Are you singing yesterday?','See you','See you tomorrow','Love you']){
+    'Go home yesterday','Don’t go home yesterday','I am going home yesterday','Open the door yesterday',
+    'Are you singing yesterday?','See you','Love you']){
     assert.equal(analyze(input).choices.length,0,input);
   }
-  for(const input of ['See you tomorrow','Love you','I’m Fine']){
+  for(const input of ['See you tonight','Love you','I’m Fine']){
     const alternatives=analyze(input).alternatives;
     assert.ok(alternatives.length&&alternatives.every(q=>analyze(q).choices.length));
   }
@@ -150,6 +150,117 @@ module.exports=function checkLanguageEngine(analyze,entries){
   check('I see the lamp.','shalaen I shalkor.');
   check('Pardon. I understand.','Rakel. Nemaen I.');
   check('Yes. I see it.','Lia. Shalaen I.');
+  assert.equal(analyze('What is this word?').choices[0].source.entry_id,'volume-01-scene-08 · 1');
+  for(const [input,output] of [
+    ['What does “wek’aen” mean?','Ra rinaen wek’aen mu?'],
+    ['What is "Zer-nai"?','Ra rinaen Zer-nai mu?'],
+    ['Explain it.','Va kelnemaen Ya La.'],
+    ['I’m misunderstanding you.','Rethnemaen I Ya.']
+  ]){
+    const [line]=analyze(input).choices;
+    assert.equal(line.text,output,input);
+    assert.ok(!line.source&&line.rules.length);
+  }
+  for(const [input,output,id] of [
+    ['Clarify what you said.','va selnemaen Ya kel.','PE-UHEI1-0011'],
+    ['Explain it again.','va kelnemaen Ya La wek.','PE-UHEI1-0009'],
+    ['That makes no sense.','Nem ka.','EX-UHEI1-0001']
+  ]){
+    const [line]=analyze(input).choices;
+    assert.equal(line.text,output,input);
+    assert.equal(line.source.entry_id,id);
+  }
+  const clarification=analyze('What does that mean?');
+  assert.equal(clarification.mode,'clarify');
+  assert.equal(clarification.choices.length,0);
+  assert.ok(clarification.alternatives.every(input=>analyze(input).choices.length));
+  assert.equal(analyze('What does "this whole sentence" mean?').choices.length,0);
+  check('I don’t know.','ver varin I.');
+  check('I don’t know the song.','ver varin I aenthael.');
+  check('She does not know the song.','ver varin La aenthael.');
+  check('Do you know the word?','ra varin Ya kel?');
+  assert.deepEqual(Array.from(analyze('I’m not sure.').choices,c=>c.text),['Rethaen I.','Rinaen I ser reth.']);
+  assert.match(analyze('I am uncertain.').choices[0].note,/worry/);
+  for(const [action,body] of [
+    ['bring me water','vekaen Ya dren an I'],['bring this book to me','vekaen Ya lianbelrin deni an I'],
+    ['carry my lamp','vekaen Ya I-ka shalkor'],['open this door','kaxaraen Ya vorkor deni'],
+    ['wait','dar Ya'],['help me','mbaen Ya I'],['explain it again','kelnemaen Ya La wek'],
+    ['guide me','lorin Ya I'],['clarify what was said','selnemaen Ya kel']
+  ]){
+    for(const [cue,opener,end] of [['','Va','.'],['Can you ','Ra','?'],['Will you ','Ra','?'],['Please ','Vael','.']]){
+      const input=cue+action+end;
+      const [line]=analyze(input).choices;
+      assert.equal(line.text.toLowerCase(),(opener+' '+body+end).toLowerCase(),input);
+      if(!line.source){
+        assert.ok(line.senseIds.includes(opener.toLowerCase()+'-s1'),input);
+        assert.equal(line.senseIds.includes('va-s1'),opener==='Va',input);
+      }
+    }
+  }
+  check('Are you able to bring me water?','ra vekaen Ya dren an I lianeth?');
+  check('Do not put bread in this one.','Va ver dor Ya morlak an deni.');
+  check('Please wait, honored elder.','Vael dar Ya, Liorinen.');
+  check('Respectfully, can you bring me water?','Ra vekaen Li-Ya dren an I?');
+  check('Let’s carry it together.','Vael vekaen Inko zem.');
+  check('Let’s sit here.','Vael nethaen Inko an deni.');
+  check('Please sit down.','Vael nethaen Ya.');
+  check('Will you bring me water tomorrow?','Ra nor-vekaen Ya dren an I nor shalkinn?');
+  check('Will you bring me water tomorrow?','Ra vekaen Ya dren an I nor shalkinn?');
+  for(const q of ['Understand!','Love me!','Please understand me','Forgive me','Wait, honored teacher.',
+    'Bring me water yesterday','Please bring me water before class']){
+    assert.equal(analyze(q).choices.length,0,q);
+  }
+  // Workbook applications and changes in person, time, amount and scope.
+  const everyday=[
+    ['I need to drink water','drenaen I dren belshara.'],
+    ['She needs to eat bread','velaen La morlak belshara.'],
+    ['I want to eat some food','velaen I som emil thar-ka.'],
+    ['I feel sick','rinaen I maveth.'],['I feel nauseous','Rinaen nar.'],['I’m Scared','fahaen I.'],
+    ['Can I have some water?','Ra tal Ya som dren an I?'],['Can I have some water?','Ra talaen I som dren?'],
+    ['May I take your book?','Ra talaen I Ya-ka lianbelrin?'],['This tea is good','rinaen fennildren deni vaareth.'],
+    ['I’m cooking dinner','emilpralaenal I emil nor kilveth.'],
+    ['I have a book','rinaen lianbelrin an I.'],['Does she have a book?','Ra rinaen lianbelrin ser La?'],
+    ['Do you have water?','Ra rinaen dren an Ya?'],['Where are my shoes?','ra rinaen trakorin-ian lo?'],
+    ['My shoe','trakor-ian'],['Is this yours?','Ra rinaen deni Ya-ka?'],
+    ['I have two coins','rinaen I-ka del shena.'],['I have 2 coins','rinaen I-ka del shena.'],
+    ['He has one coin','rinaen La-ka unar shena.'],['Do you have three coins?','Ra rinaen Ya-ka tren shena?'],
+    ['What time is it?','Ra rinaen nor an nor-ka mu?'],['When will she come?','ra nor-var La an deni nu?'],
+    ['We’re going home tomorrow morning','nor-var Inko an teremil nor shalkinn nor kinnmor.'],
+    ['We’re going to the city tomorrow morning','nor-var Imen an varthas nor shalkinn nor kinnmor.'],
+    ['Wait for me','Va dar Ya I.'],['Please wait for my friend','Vael dar Ya ser-ian.'],
+    ['Give it to me','Va tal Ya La an I.'],['Stay with me','Va varan Ya ser I.'],
+    ['I misunderstood you','tha-rethnemaen I Ya.'],['See you tomorrow','nor-shalaen I Ya nor shalkinn.'],
+    ['My sister','I-ka serilin'],['Who is that?','Ra rinaen denla ri?'],['Who is that?','Ra rinaen denya ri?'],
+    ['I miss you','ravohmaen I ka Ya.'],['Where do you live?','ra varan Ya lo?'],
+    ['I’m on my way','varal I.'],['Who will be my friend?','ra nor-rinaen ser-ian ri?'],
+    ['Why are you here?','ra varan Ya an deni zhe?'],['I don’t want to go','ver var I thar-ka.'],
+    ['I’m hungry and thirsty','rinaen I emilrav ser rinaen I drorav.'],
+    ['I’ll go if you go','rath var Ya, nor-var I.'],['I’ll eat if you drink','rath drenaen Ya, nor-velaen I.'],
+    ['I stayed home because I was sick','tha-varan I an teremil kora tha-rinaen I maveth.'],
+    ['I stayed home because I am sick','tha-varan I an teremil kora rinaen I maveth.'],
+    ['I need to drink water because I am thirsty','drenaen I dren belshara kora rinaen I drorav.']
+  ];
+  for(const pair of everyday)check(...pair);
+  assert.deepEqual(Array.from(analyze('Can I have some water?').choices,c=>c.intent),['Ask someone to give it','Ask to take it']);
+  assert.deepEqual(Array.from(analyze('I have two coins').choices,c=>c.text),['rinaen I-ka del shena.']);
+  assert.deepEqual(Array.from(analyze('See you tomorrow').choices,c=>c.text),['nor-shalaen I Ya nor shalkinn.']);
+  assert.equal(analyze('What time is it?').choices[0].source,undefined);
+  assert.ok(analyze('What time is it?').choices[0].senseIds.includes('nor-ka-s2'));
+  for(const q of ['I need water','I want some food','How are you?','What does that mean?','How do I get home?'])
+    assert.equal(analyze(q).mode,'clarify',q);
+  for(const q of ['I want you to help me','Thank you','I need more water','Where is my brother?',
+    'Can I have water tomorrow?','I have enough water','I lost my shoes','I’m on my way to the market',
+    'I have two books','I don’t want to see you','I don’t have water','I’m hungry and somewhere']){
+    assert.equal(analyze(q).choices.length,0,q);
+  }
+  const audit=require('./phrase_everyday_audit.cjs')(analyze,[],analyze);
+  for(const row of audit.results){
+    if(row.forms.length)continue;
+    assert.ok(row.message&&row.alternatives?.length,row.input);
+    for(const q of row.alternatives)assert.ok(analyze(q).choices.length,row.input+' → '+q);
+  }
+  assert.deepEqual(audit.controls.filter(c=>c.flag),[]);
+  console.log('Everyday checks:',everyday.length,'plus all follow-up choices and controls');
   const pairs=[
     ['Who are your friends?','ra rinaen serin-ya ri?'],
     ['Who is my friend?','ra rinaen ser-ian ri?'],

@@ -1112,7 +1112,18 @@ function renderForgeIdle() {
   els.forgeOutput.textContent='Choose an example or type your own sentence. Open a result to see the words and grammar behind it.';
 }
 
-function nationalVoiceNote(lens,choices) {
+const requestVoiceNotes={
+  valkeldorian:'Valkeldorian requests often use a direct Va or a crisp Ra.',
+  zarithan:'Zarithan requests often use a direct Va or a crisp Ra.',
+  marakorian:'Marakorian speakers often favor formal address with Li- and gentle requests with Vael.',
+  verdalrisian:'Verdalrisian speakers may soften a request with lyrical phrasing.',
+  pelagaean:'Pelagaean speakers may soften a request with more fluid phrasing.'
+};
+
+function nationalVoiceNote(lens,choices,request) {
+  if(request&&Object.hasOwn(requestVoiceNotes,lens)){
+    return '<p class="voice-limit">'+escapeMarkup(requestVoiceNotes[lens])+' Choose the wording that fits your relationship.</p>';
+  }
   const guide=state.grammarRules.find(rule=>rule.id==='PAGE-CULTURAL-VOICE');
   const voices=guide?.guideSections?.find(s=>s.title==='Cultural Voice in Practice')?.list||[];
   const direction=['where are you going','where do you go','where are you headed'].includes(phraseKey(state.forgeLastSubmitted));
@@ -1130,7 +1141,7 @@ function nationalVoiceNote(lens,choices) {
   return '<p class="voice-limit">Showing shared Celan. No verified '+escapeMarkup(selected.title)+' version for this wording.</p>'+context;
 }
 
-function renderComparison({choices,variations,title,explanation,choiceLabel='Choose your purpose'}) {
+function renderComparison({choices,variations,title,explanation,request,choiceLabel='Choose your purpose'}) {
   const lens=els.forgeCultureSelect.value;
   const labels={Ilin:'Including you',Imen:'Without you',Inko:'Just us two',Ya:'One listener',Yako:'Two listeners',Yalin:'A group',La:'One person',Lako:'Two people',Lalin:'A group'};
   const people=[...new Set(choices.map(c=>c.person).filter(Boolean))];
@@ -1170,7 +1181,7 @@ function renderComparison({choices,variations,title,explanation,choiceLabel='Cho
         <p>${escapeMarkup(evidence.join(' · '))}</p></details>
       </article>`;
     }).join('')}
-    ${nationalVoiceNote(lens,choices)}`;
+    ${nationalVoiceNote(lens,choices,request)}`;
   const selection={intent:intents[0]||'all',person:'all',address:addresses[0]||'all'};
   for(const key of ['intent','person','address']){
     const buttons=els.forgeOutput.querySelectorAll('[data-'+key+']');

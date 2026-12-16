@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celan • Everyday questions</title>
+<style>
+:root{--ink:#153b37;--green:#146958;--rust:#98461c;--paper:#f8f5ee;--line:#c4d0c6;--dim:#47625c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main,.inner{max-width:900px;margin:auto;width:92%}
+header{padding:40px 0 24px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal clamp(2.3rem,6vw,4.1rem)/1.1 Georgia,serif;letter-spacing:-.025em}
+h1{margin:9px 0 16px}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:4px 0 18px}
+h3{font-size:1.7rem;letter-spacing:-.01em;line-height:1.25}
+header p{max-width:74ch}
+.small,.id{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--rust)}
+.bar{position:sticky;top:0;background:var(--paper);border-block:1px solid var(--line);z-index:2}
+.row,nav,.question{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row{padding:14px 0 8px}
+.track{flex:1;min-width:145px;font-size:.95rem}
+progress{display:block;height:7px;width:100%;accent-color:var(--green);margin:5px 0;border:0;border-radius:4px;overflow:hidden;background:#d7e1da}
+progress::-webkit-progress-bar{background:#d7e1da}
+progress::-webkit-progress-value{background:var(--green)}
+button,select,textarea{font:inherit;color:inherit;background:#fffdf9;border:1px solid #8da69e;border-radius:7px}
+button,select{padding:10px 15px;font-size:.95rem;cursor:pointer;font-weight:600;max-width:100%}
+button:hover,select:hover{background:#e1ece5}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:var(--ink)}
+:focus-visible{outline:3px solid #bc672d;outline-offset:3px}
+#status,.note{color:var(--dim);font-size:.88rem}
+#status{padding-bottom:11px}
+#status.warn{color:#8a3713;font-weight:600}
+nav{justify-content:space-between;margin:24px 0}
+nav label{display:grid;gap:5px;max-width:100%}
+article{padding:22px 24px 19px;background:#fffdf8;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+.question{flex-wrap:nowrap;align-items:baseline}
+.id{letter-spacing:.07em}
+article p{margin:10px 0 16px;color:#34564f}
+article label{font-size:.9rem;font-weight:600;display:block}
+textarea{width:100%;display:block;padding:12px;margin:6px 0 0;resize:vertical;min-height:95px;font:1.06rem/1.45 system-ui,sans-serif;background:#fff}
+textarea:focus{border-color:var(--green)}
+article.filled .id{color:var(--green)}
+article.filled .id::after{content:" ✓"}
+footer{padding:0 0 44px}
+[hidden]{display:none}
+@media(max-width:610px){
+body{font-size:16px}header{padding:24px 0 18px}.track{flex-basis:100%;display:flex;align-items:center;gap:14px;white-space:nowrap}
+progress{flex:1;width:auto;min-width:0}.row{gap:7px;padding-top:8px}.row button{flex:auto;padding:9px 5px;font-size:.88rem}
+#status{font-size:.8rem;padding-bottom:8px}article{padding:17px 14px}h3{font-size:1.4rem}nav{margin:18px 0}nav label,select{width:100%}
+}
+@media(max-height:450px){.bar{position:static}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="small">Celan &nbsp; / &nbsp; Offline workbook</p>
+<h1>Everyday questions</h1>
+<p>How would you say each phrase in everyday Celan? A single line is enough. Use the follow-up questions if you want to explain the context or give alternatives. Mark tentative ideas as proposals.</p>
+<p style="margin-top:12px">Answer as many as you like. Choose <strong>Save answers</strong> and attach the downloaded text file in our chat. Use <strong>Load answers</strong> to continue from a saved copy.</p>
+</header>
+</main>
+<section class="bar" aria-label="Workbook controls">
+<div class="inner">
+<div class="row">
+<div class="track"><strong id="count"></strong><progress id="progress" max="50" value="0" aria-label="Questions answered"></progress></div>
+<input id="file" type="file" accept=".txt,text/plain" hidden>
+<button id="load">Load answers</button>
+<button id="save" class="primary">Save answers (.txt)</button>
+</div>
+<p id="status" role="status"></p>
+</div>
+</section>
+<div class="inner">
+<noscript>Open Celan-Questions.txt to answer without JavaScript.</noscript>
+<nav aria-label="Choose questions"><label><span class="small">Jump to a topic</span><select id="topic"></select></label>
+<button id="unanswered">Next blank question ↓</button></nav>
+<section aria-labelledby="heading"><h2 id="heading" tabindex="-1"></h2><div id="cards"></div></section>
+<footer><nav aria-label="Change topic"><button id="prev">← Previous topic</button><button id="next" class="primary">Next topic →</button></nav>
+<p class="note">15 December 2026 · 50 open prompts from the everyday audit. Your answers stay on this device until you share a file. Save a text copy before closing.</p></footer>
+</div>
+<script>
+"use strict";
+const questions = [
+  {
+    "id": "C01",
+    "topic": "Needs and feelings",
+    "prompt": "I need water",
+    "hint": "What would you say if you need water? How does it change for “I want water” or “I’m thirsty”?"
+  },
+  {
+    "id": "C02",
+    "topic": "Needs and feelings",
+    "prompt": "I want some food",
+    "hint": "How do you express wanting food? Does “some” need a word when the amount is open?"
+  },
+  {
+    "id": "C03",
+    "topic": "Needs and feelings",
+    "prompt": "I feel sick",
+    "hint": "How do you describe feeling unwell? Would you change anything for nausea specifically?"
+  },
+  {
+    "id": "C04",
+    "topic": "Needs and feelings",
+    "prompt": "Are you okay?",
+    "hint": "How would you check on a friend who suddenly went quiet? Is this different from a routine greeting?"
+  },
+  {
+    "id": "C05",
+    "topic": "Needs and feelings",
+    "prompt": "I’m scared",
+    "hint": "How does a speaker express present fear? What changes if they name the thing they fear?"
+  },
+  {
+    "id": "C06",
+    "topic": "Food and drink",
+    "prompt": "Can I have some water?",
+    "hint": "A guest asks the host for water. How would you ask to receive some? What if the speaker is asking permission to take it?"
+  },
+  {
+    "id": "C07",
+    "topic": "Food and drink",
+    "prompt": "I like tea",
+    "hint": "How do you express a general liking for tea? What would change for this particular cup?"
+  },
+  {
+    "id": "C08",
+    "topic": "Food and drink",
+    "prompt": "I’m cooking dinner",
+    "hint": "How would you say you are making the evening meal right now? Is there a usual word for that meal?"
+  },
+  {
+    "id": "C09",
+    "topic": "Possession and finding things",
+    "prompt": "I have a book",
+    "hint": "How do you describe having a book? What changes if you own it, have it with you, or are holding it for someone?"
+  },
+  {
+    "id": "C10",
+    "topic": "Possession and finding things",
+    "prompt": "Do you have water?",
+    "hint": "How would you check whether someone has water available? What if you’re only asking whether they own it?"
+  },
+  {
+    "id": "C11",
+    "topic": "Possession and finding things",
+    "prompt": "I lost my shoes",
+    "hint": "You can’t find your shoes. How do you express losing them, and how do you mark the pair and its owner?"
+  },
+  {
+    "id": "C12",
+    "topic": "Possession and finding things",
+    "prompt": "Is this yours?",
+    "hint": "You hold up an object. How do you ask whether it belongs to the listener without naming it?"
+  },
+  {
+    "id": "C13",
+    "topic": "Shopping and quantities",
+    "prompt": "How much is this?",
+    "hint": "You point to an item at a stall. How would you ask its price? What changes for a question about quantity?"
+  },
+  {
+    "id": "C14",
+    "topic": "Shopping and quantities",
+    "prompt": "How many coins do you have?",
+    "hint": "How would you ask for the number of coins someone has? Does the noun change with the question?"
+  },
+  {
+    "id": "C15",
+    "topic": "Shopping and quantities",
+    "prompt": "I have two coins",
+    "hint": "How do you state an exact number of coins in your possession? What changes for one coin?"
+  },
+  {
+    "id": "C16",
+    "topic": "Shopping and quantities",
+    "prompt": "I need more water",
+    "hint": "You already have water but need an additional amount. How do you express “more”?"
+  },
+  {
+    "id": "C17",
+    "topic": "Shopping and quantities",
+    "prompt": "That’s enough",
+    "hint": "Someone is pouring water and you have enough. How would you say so? What would change if you wanted someone to stop arguing?"
+  },
+  {
+    "id": "C18",
+    "topic": "Shopping and quantities",
+    "prompt": "Can we share?",
+    "hint": "Two friends have one meal. How do they suggest sharing it? Is it different when asking someone else for permission?"
+  },
+  {
+    "id": "C19",
+    "topic": "Time and plans",
+    "prompt": "What time is it?",
+    "hint": "How do you ask for the current time? What kind of answer would sound natural in Ohnosha?"
+  },
+  {
+    "id": "C20",
+    "topic": "Time and plans",
+    "prompt": "When will you come?",
+    "hint": "You are waiting for someone. How do you ask when they will arrive where you are?"
+  },
+  {
+    "id": "C21",
+    "topic": "Time and plans",
+    "prompt": "We’re going home tomorrow morning",
+    "hint": "How do you combine the day and the morning? Which form of “we” did you choose, and who is included?"
+  },
+  {
+    "id": "C22",
+    "topic": "Time and plans",
+    "prompt": "Are you free today?",
+    "hint": "You’re checking whether a friend has time to meet. What wording makes that clear?"
+  },
+  {
+    "id": "C23",
+    "topic": "Time and plans",
+    "prompt": "Let’s meet tomorrow",
+    "hint": "How would you suggest meeting tomorrow? What changes if you invite several people?"
+  },
+  {
+    "id": "C24",
+    "topic": "Time and plans",
+    "prompt": "Are you ready?",
+    "hint": "How do you ask whether someone is ready to leave? Could the same question work before another activity?"
+  },
+  {
+    "id": "C25",
+    "topic": "Help and requests",
+    "prompt": "Wait for me",
+    "hint": "How would you ask someone who is walking ahead to wait for you? How is “for me” expressed?"
+  },
+  {
+    "id": "C26",
+    "topic": "Help and requests",
+    "prompt": "Can I borrow your book?",
+    "hint": "You want to use a friend’s book and return it. How would you ask? Is returning it implied?"
+  },
+  {
+    "id": "C27",
+    "topic": "Help and requests",
+    "prompt": "Don’t leave me",
+    "hint": "How would you ask someone to stay with you? Would it sound different if you feared being abandoned?"
+  },
+  {
+    "id": "C28",
+    "topic": "Help and requests",
+    "prompt": "Give it to me",
+    "hint": "You both know which object you mean. How do you express “it” and show who should receive it?"
+  },
+  {
+    "id": "C29",
+    "topic": "Understanding and repair",
+    "prompt": "What does that mean?",
+    "hint": "If “that” could mean an unfamiliar word or the point of a whole statement, is there a natural general question? If context is required, what should the learner be asked?"
+  },
+  {
+    "id": "C30",
+    "topic": "Understanding and repair",
+    "prompt": "Please speak slowly",
+    "hint": "How would you ask someone to slow their speech? What changes between a friend and a respected teacher?"
+  },
+  {
+    "id": "C31",
+    "topic": "Understanding and repair",
+    "prompt": "I’m sorry",
+    "hint": "How do you apologize for a mistake? Would you use another expression to show sympathy for someone’s loss?"
+  },
+  {
+    "id": "C32",
+    "topic": "Understanding and repair",
+    "prompt": "Thank you",
+    "hint": "What is the everyday response to a small favor? When does gratitude call for more formal wording?"
+  },
+  {
+    "id": "C33",
+    "topic": "Understanding and repair",
+    "prompt": "You’re welcome",
+    "hint": "How would you reply to thanks? Is there an expected response, gesture, or silence?"
+  },
+  {
+    "id": "C34",
+    "topic": "Greetings and names",
+    "prompt": "How are you?",
+    "hint": "Is this an everyday greeting, a real check on someone’s well-being, or both? What would you say to a friend?"
+  },
+  {
+    "id": "C35",
+    "topic": "Greetings and names",
+    "prompt": "I’m fine",
+    "hint": "How would you answer a casual greeting? Does the wording change if you are reassuring someone who was worried?"
+  },
+  {
+    "id": "C36",
+    "topic": "Greetings and names",
+    "prompt": "Nice to meet you",
+    "hint": "Two people have just been introduced. What would one say to the other? Is there a customary reply?"
+  },
+  {
+    "id": "C37",
+    "topic": "Greetings and names",
+    "prompt": "See you tomorrow",
+    "hint": "Two friends part after agreeing to meet tomorrow. How do you keep the specific day in a farewell?"
+  },
+  {
+    "id": "C38",
+    "topic": "People and relationships",
+    "prompt": "Where is my brother?",
+    "hint": "How would you ask where your brother is? Does age or the family relationship change the word or the possessive?"
+  },
+  {
+    "id": "C39",
+    "topic": "People and relationships",
+    "prompt": "Who is that?",
+    "hint": "You point out a person across the room. Which word or gesture signals the distance?"
+  },
+  {
+    "id": "C40",
+    "topic": "People and relationships",
+    "prompt": "I miss you",
+    "hint": "Someone close to you has been away. How do you express feeling their absence? When would a stronger expression of longing fit?"
+  },
+  {
+    "id": "C41",
+    "topic": "Home and movement",
+    "prompt": "How do I get home?",
+    "hint": "You need directions. How would you ask someone to tell you the way home?"
+  },
+  {
+    "id": "C42",
+    "topic": "Home and movement",
+    "prompt": "Where do you live?",
+    "hint": "How would you ask about someone’s usual residence? What if they are staying somewhere temporarily?"
+  },
+  {
+    "id": "C43",
+    "topic": "Home and movement",
+    "prompt": "I’m on my way",
+    "hint": "Someone is waiting for you. How do you say you have already set out? Does the destination need to be named?"
+  },
+  {
+    "id": "C44",
+    "topic": "Questions and negatives",
+    "prompt": "Who will be my friend?",
+    "hint": "How do you ask who will become your friend? Does it sound different as an invitation to a group?"
+  },
+  {
+    "id": "C45",
+    "topic": "Questions and negatives",
+    "prompt": "Why are you here?",
+    "hint": "How would you ask someone’s reason for being here out of friendly curiosity? How might it sound accusatory?"
+  },
+  {
+    "id": "C46",
+    "topic": "Questions and negatives",
+    "prompt": "I don’t want to go",
+    "hint": "How do you make clear that the speaker lacks the desire to go? What wording would instead mean they intend to stay?"
+  },
+  {
+    "id": "C47",
+    "topic": "Longer thoughts",
+    "prompt": "I’m hungry and thirsty",
+    "hint": "How do you join two feelings about the same person? Which parts must be repeated?"
+  },
+  {
+    "id": "C48",
+    "topic": "Longer thoughts",
+    "prompt": "I’ll go if you go",
+    "hint": "How would you make your departure conditional on the listener going? Is the second “go” usually repeated?"
+  },
+  {
+    "id": "C49",
+    "topic": "Longer thoughts",
+    "prompt": "I stayed home because I was sick",
+    "hint": "How do you express the reason for staying home? Does each part need its own past marking?"
+  },
+  {
+    "id": "C50",
+    "topic": "Longer thoughts",
+    "prompt": "I want you to help me",
+    "hint": "How do you make clear that I have the desire, you perform the action, and I receive the help? Does a direct request convey a different intention?"
+  }
+];
+const title = "Celan • Everyday language review • 15 December 2026";
+const instructions = [
+  title,
+  "50 prompts across 12 topics. Partial answers are welcome.",
+  "How would you say each English phrase in everyday Celan? Write below each Answer line.\nThe follow-up questions are optional. A single Celan phrase is enough.",
+  "Optional additions include another reading, a literal gloss, the tone, or a rule and its exceptions.",
+  "Mark tentative forms as proposals. If context matters, say what the learner should clarify.",
+  "Leave any question blank. Keep the question IDs so your answers can be matched.",
+  "Save as UTF-8 text and attach the file in this chat."
+].join("\n");
+function toText(answers) {
+  const blocks = questions.map(q => [
+    "[" + q.id + "] " + q.topic, q.prompt, q.hint, "", "Answer", answers[q.id] || ""
+  ].join("\n"));
+  return instructions + "\n\n" + blocks.join("\n\n\n") + "\n";
+}
+function readText(input) {
+  const text = ("\n" + input.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n"));
+  const blocks = text.split(/\n(?=\[C\d{2}\] )/).slice(1);
+  const parsed = {};
+  for (const block of blocks) {
+    const lines = block.split("\n");
+    const question = questions.find(q => lines[0] === "["+q.id+"] "+q.topic);
+    const marker = lines.indexOf("Answer");
+    if (!question || lines[1] !== question.prompt || marker < 2 || question.id in parsed)
+      throw new Error("Check the question IDs, English prompts and Answer lines in this file.");
+    parsed[question.id] = lines.slice(marker+1).join("\n").trim();
+  }
+  if (!blocks.length) throw new Error("Choose a Celan review text file saved from this workbook.");
+  return parsed;
+}
+function mergeAnswers(current, imported) {
+  const merged = {...current};
+  const conflicts = [];
+  for (const [id, value] of Object.entries(imported)) {
+    if (!value) continue;
+    if (current[id]?.trim() && current[id].trim() !== value) conflicts.push(id);
+    else merged[id] = value;
+  }
+  if (conflicts.length) throw new Error("Different answers found for " + conflicts.join(", ") + ". Your current answers are safe. Compare the files before loading.");
+  return merged;
+}
+// Interface
+const $ = id => document.getElementById(id);
+const topics = [...new Set(questions.map(q => q.topic))];
+const key = 'celan.review.2026-12-15.v1';
+let answers = {};
+let index = 0;
+function message(text,warn=false){
+  $('status').textContent = text;
+  $('status').className = warn ? 'warn' : '';
+}
+function persist(){
+  try { localStorage.setItem(key,toText(answers)); return true; }
+  catch { return false; }
+}
+function draft(){
+  const ok = persist();
+  message(ok ? 'Draft saved in this browser. Save a text copy before closing.' : 'Browser storage unavailable. Save a text copy before closing.',!ok);
+}
+function done(q){return Boolean(answers[q.id]?.trim());}
+function update(){
+  const count = questions.filter(done).length;
+  $('count').textContent = count+' of '+questions.length+' answered';
+  $('progress').value = count;
+  $('unanswered').hidden = count === questions.length;
+  topics.forEach((topic,i) => {
+    const group = questions.filter(q=>q.topic===topic);
+    $('topic').options[i].textContent = (i+1)+'. '+topic+' ('+group.filter(done).length+'/'+group.length+')';
+  });
+}
+function show(i,focusId){
+  index = i;
+  $('topic').selectedIndex = i;
+  $('heading').textContent = topics[i];
+  $('prev').hidden = i===0;
+  $('next').hidden = i===topics.length-1;
+  $('cards').replaceChildren();
+  for (const q of questions.filter(q=>q.topic===topics[i])){
+    const card=document.createElement('article');
+    card.classList.toggle('filled',done(q));
+    const row=document.createElement('div');
+    row.className='question';
+    const id=document.createElement('span');
+    id.textContent=q.id;
+    id.className='id';
+    const prompt=document.createElement('h3');
+    prompt.id='prompt'+q.id;
+    prompt.textContent=q.prompt;
+    row.append(id,prompt);
+    const hint=document.createElement('p');
+    hint.textContent=q.hint;
+    hint.id='hint'+q.id;
+    const label=document.createElement('label');
+    label.htmlFor=q.id;
+    label.id='label'+q.id;
+    label.textContent='Your answer';
+    const area=document.createElement('textarea');
+    area.id=q.id;
+    area.rows=3;
+    area.spellcheck=false;
+    area.setAttribute('autocorrect','off');
+    area.setAttribute('aria-labelledby',prompt.id+' '+label.id);
+    area.setAttribute('aria-describedby',hint.id);
+    area.value=answers[q.id] || '';
+    area.oninput=()=>{
+      answers[q.id]=area.value;
+      card.classList.toggle('filled',done(q));
+      update();
+      draft();
+    };
+    card.append(row,hint,label,area);
+    $('cards').append(card);
+  }
+  update();
+  if(focusId){
+    const target=$(focusId);
+    target.focus({preventScroll:true});
+    const top=focusId==='heading' ? target : target.parentElement;
+    window.scrollBy(0,top.getBoundingClientRect().top-document.querySelector('.bar').offsetHeight-16);
+  }
+}
+for(const topic of topics) $('topic').append(document.createElement('option'));
+$('topic').onchange=()=>show($('topic').selectedIndex,'heading');
+$('next').onclick=()=>show(index+1,'heading');
+$('prev').onclick=()=>show(index-1,'heading');
+$('unanswered').onclick=()=>{
+  const start=questions.findIndex(q=>q.topic===topics[index]);
+  const q=questions.slice(start).concat(questions.slice(0,start)).find(q=>!done(q));
+  if(q) show(topics.indexOf(q.topic),q.id);
+};
+$('save').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([toText(answers)],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='Celan-Answers-'+questions.filter(done).length+'-of-50.txt';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  message('Check your downloads for '+a.download+'. Attach the file in chat when ready.');
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const file=$('file').files[0];
+  if(!file) return;
+  try {
+    const incoming=readText(await file.text());
+    answers=mergeAnswers(answers,incoming);
+    const q=questions.find(q=>!done(q));
+    show(q ? topics.indexOf(q.topic) : 0);
+    const saved=persist();
+    message(saved?'Answers loaded. Blank entries left your previous answers in place.':'Answers loaded. Save a text copy before closing.',!saved);
+  } catch(error){message(error.message,true);}
+  $('file').value='';
+};
+try {
+  const saved=localStorage.getItem(key);
+  if(saved) answers=readText(saved);
+  message(questions.some(done)?'Draft restored from this browser. Save a text copy before closing.':'Save a text copy before closing, even if you’ve only answered one question.');
+} catch {message('No draft restored. Save a text copy before closing.',true);}
+const firstBlank=questions.find(q=>!done(q));
+show(firstBlank ? topics.indexOf(firstBlank.topic) : 0);
+</script>
+</body>
+</html>
