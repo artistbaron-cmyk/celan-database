@@ -1,8 +1,8 @@
 # Everyday Celan · Review of all 50 answers
 
-15 December 2026 · [Scope map](scope-map.html) · [Five follow-up questions](Celan-Follow-up.txt) · [Previous audit](request-audit.md)
+15 December 2026 · [Scope map](scope-map.html) · [Five follow-up decisions](review.md#18-counting-extra-water-sharing-and-possession) · [Previous audit](request-audit.md)
 
-The completed workbook matches all 50 prompts that previously had no direct result. **24 gained a direct construction, 10 ask the learner for context and 16 offer related wording only.** A follow-up that changes the meaning earns no direct credit. No dictionary entries, recorded dialogue, grammar guide rows or audio were changed.
+The completed workbook matches all 50 prompts that previously had no direct result. **24 gained a direct construction, 12 ask the learner for context and 14 offer related wording only.** A follow-up that changes the meaning earns no direct credit. No dictionary entries, recorded dialogue, grammar guide rows or audio were changed.
 
 | Running engine | Before | After |
 |---|---:|---:|
@@ -14,7 +14,7 @@ The completed workbook matches all 50 prompts that previously had no direct resu
 | Whole turns matched out of 360 | 164 | 166 |
 | Matches with scene lookup disabled | 31 | 32 |
 
-All 70 previously answered inputs retained direct results. The first wording changed for “My sister” and “She is my sister” to match the dialogue. Two newly admitted complete turns ask about a problem and water ownership. Without scene lookup, “Is she your sister?” now matches the dialogue. No gain here establishes independent translation accuracy. These examples informed implementation.
+All 70 previously answered inputs retained direct results. The first workbook pass changed two sister forms to match dialogue. F04 now offers availability first for counted coins and F05 leads with general possession for “my friend”. Two admitted turns ask about a problem and water ownership. Without scene lookup, “Is she your sister?” now matches. The follow-up moved C16 and C18 from declines to clarifications. These prompts informed implementation and cannot establish independent translation accuracy.
 
 ## The same water, four intentions
 
@@ -30,10 +30,10 @@ All 70 previously answered inputs retained direct results. The first wording cha
 ## Conflicts and limits
 
 - **C15, count.** The prompt says two and the worked answer explicitly describes three. The [number guide](../../dictionary/app_data/grammar_guide.csv) and the [three-coin exchange](../../dictionary/app_data/conversations.js#L1656) settle the numeral. The constructed ownership sentence uses *del*. No number was redefined.
-- **C38 and C44, possession.** Kinship examples support *I-ka serilin*. PE-V1-0006 supports *ser-ian*. Applying either rule to every relationship would lose the other pattern. Keep eligibility per word. Ask whether *I-ka ser* is an additional choice.
-- **C14 and C18, evidence gaps.** The question particle *mu* can ask for missing information, but a number and an identity can both be unknown. The examples with *welaen* describe food being shared. There is no visible standalone verb sense under that spelling. Hold the open count question and active sharing pattern pending review.
+- **C38 and C44, possession.** F05 accepts both *I-ka ser* and *ser-ian*. Keep *I-ka serilin* for “my sister”. Eligibility remains specific to the word.
+- **C14 and C18, limits.** F01 confirms that *mu* does not specify a count. F03 permits an active sharing proposal with an explicit object. The existing examples show food being shared.
 - **C07 and C35, incomplete or ambiguous wording.** C07 ends mid-example. C35’s negative reassurance raises the question of whether a statement can function as a command. No missing text or exception was supplied by the planner.
-- **C08, C09–10, C15, C19, C21, C40 and C41, interpretation.** The time of cooking, physical availability, counted ownership, current-time question, combined day and morning, strength of loneliness and route request need naturalness checks. The engine marks these constructions as built. The source examples illustrate components and related situations.
+- **C08, C19, C21, C40 and C41, interpretation.** The time of cooking, current-time question, combined day and morning, strength of loneliness and route request need naturalness checks. The engine marks these constructions as built. The source examples illustrate components and related situations.
 
 ## Question register
 
@@ -49,16 +49,16 @@ All 70 previously answered inputs retained direct results. The first wording cha
 | C06 | Can I have some water? | Built · *Ra tal Ya som dren an I?* | Choose who acts. The host gives the water or the guest takes it with permission. Compare PE-FAP1-0058, PE-V2-0126 and the [awl request](../../dictionary/app_data/conversations.js#L500). |
 | C07 | I like tea | Clarify | General praise, praise for this tea and strong affection are separate options. The answer ends mid-example after “as in”. No missing line was inferred. |
 | C08 | I’m cooking dinner | Built · *emilpralaenal I emil nor kilveth.* | Interpret dinner as a meal cooked in the evening using *emil* and the time phrase in PE-RC1-0004. This can mislead if the speaker is preparing dinner earlier. |
-| C09 | I have a book | Built · *rinaen lianbelrin an I.* | Having the book with you allows the two proposed relations *an* and *ser*. PE-PFM1-0041 illustrates *an* for an abstract state. Extending it to a physical object comes from C09. |
+| C09 | I have a book | Built · *rinaen lianbelrin an I.* | Having the book with you allows the two proposed relations *an* and *ser*. PE-PFM1-0041 illustrates *an* for an abstract state. F04 clarifies physical presence versus accompaniment. |
 | C10 | Do you have water? | Built · *Ra rinaen dren an Ya?* | Availability follows C09. Compare the [ownership question](../../dictionary/app_data/conversations.js#L1595) and a [location question](../../dictionary/app_data/conversations.js#L2283). |
 | C11 | I lost my shoes | Related only | “Where are my shoes?” now keeps *trakorin-ian*. See PE-ER2-0007, PE-CWM2-0007 and PE-BIAOBF1-0034. A search question omits the loss event. |
 | C12 | Is this yours? | Built · *Ra rinaen deni Ya-ka?* | Drop the named item from the [tunic example](../../dictionary/app_data/conversations.js#L91). *Deni* keeps the object near the speaker. |
 | C13 | How much is this? | Clarify | The [recorded price question](../../dictionary/app_data/conversations.js#L1649) works when pointing. The prompt could also ask for quantity. |
-| C14 | How many coins do you have? | Related only | GR-SIP1-0002 supplies *mu* for missing information. A count and an identity can differ. Checking a proposed number leaves the open count unresolved. |
-| C15 | I have two coins | Built · *rinaen I-ka del shena.* | The example states three. Use *del* for two, *tren* for three, *unar* for one and invariant *shena*. The ownership frame comes from C15. |
-| C16 | I need more water | Related only | GR-V3-0004 marks comparison. Asking for some water or saying you are still thirsty loses the explicit additional amount. |
+| C14 | How many coins do you have? | Related only | F01 distinguishes asking which coins with *mu* from requesting a count with *shen* (PE-BIAOBF1-0018). The latter is an action request. |
+| C15 | I have two coins | Built · *rinaen del shena an I.* | F04 also allows *ser I* for accompaniment. Only the ownership option uses *I-ka del shena*. The number stays two throughout. |
+| C16 | I need more water | Clarify | F02 offers an added portion with *sera*, a cooking purpose with *kora* or a pour into the cooking pot. A new helper is not repeating their own earlier action. |
 | C17 | That’s enough | Clarify | PE-CNE1-0043 covers sufficient water. EX-LC1C-0001 pauses an exchange. Neither applies to every use of “enough”. |
-| C18 | Can we share? | Related only | PE-V2-0072 has shared food as its subject. Active *welaen* with two participants needs a verb-sense decision. Eating together need not mean sharing one portion. |
+| C18 | Can we share? | Clarify | F03 licenses a constructed proposal for two. Keep the object explicit with *emil*, *deni* or *denya*. See PE-V2-0072 for the food-subject example. |
 | C19 | What time is it? | Built · *Ra rinaen nor an nor-ka mu?* | C19 combines *nor* (time), *an nor-ka* (now, nor-ka-s2) and *mu* under GR-SIP1-0002. A constructed question with no fixed idiom assumed. |
 | C20 | When will you come? | Built · *ra nor-var Ya an deni nu?* | PE-SRD1-0008 supplies the goal “here” and PE-SIP1-0003 supplies the time question. Keep explicit *nu* and the future prefix. |
 | C21 | We’re going home tomorrow morning | Built · *nor-var Ilin an teremil nor shalkinn nor kinnmor.* | Use PE-RD1-0006 for going home and PE-SBD1-0007 for morning. The double *nor* follows C21. Keep Inko, Ilin and Imen separate. No general tense requirement follows. |
@@ -84,7 +84,7 @@ All 70 previously answered inputs retained direct results. The first wording cha
 | C41 | How do I get home? | Clarify | Let the learner choose a request for the route or a question about the location. The two *an* phrases in the route request come from C41. |
 | C42 | Where do you live? | Built · *ra varan Ya lo?* | GR-DR1-0003 and PE-DR2-0002 support residence with *varan*. The question uses *lo*. No permanent residence is guaranteed. |
 | C43 | I’m on my way | Built · *varal I.* | GR-DR1-0003 licenses movement in progress with *-al*. Assume the destination is shared. Completed departure is a different aspect. |
-| C44 | Who will be my friend? | Built · *ra nor-rinaen ser-ian ri?* | Use future *nor-rinaen* and *ri*. Retain *ser-ian* under [review §2](review.md#2-possession) and PE-V1-0006. The workbook’s *I-ka ser* remains pending. |
+| C44 | Who will be my friend? | Built · *ra nor-rinaen I-ka ser ri?* | F05 also permits *ser-ian* in this question. It emphasizes the personal bond without a formality change. See PE-V1-0006. |
 | C45 | Why are you here? | Built · *ra varan Ya an deni zhe?* | Use *varan* for physical presence and *zhe* for the reason (PE-SIP1-0005). No automatic vocative or accusation. |
 | C46 | I don’t want to go | Built · *ver var I thar-ka.* | GR-V1-0015 and PE-V4-0004 combine under C46. Apply to lack of desire to go or go home only. Other negative modal scopes remain guarded. |
 | C47 | I’m hungry and thirsty | Built · *rinaen I emilrav ser rinaen I drorav.* | Repeat the subject and state verb from PE-DSL1-0069 and PE-DSL1-0071. Join the clauses with *ser* (GR-V4-0006). |
@@ -94,6 +94,6 @@ All 70 previously answered inputs retained direct results. The first wording cha
 
 ## Verification
 
-Run `node dictionary/app_runtime.test.cjs`, `node dictionary/app_runtime.test.cjs --everyday-audit` and `node dictionary/app_data.test.cjs` from the project root. The fixed inputs and controls are unchanged. The audit now separates Clarify from Declined and includes related prompts. The checks cover 2,188 documented sentence IDs, 96 combinations, 49 earlier focused pairs and 46 workbook and variation pairs. Additional checks exercise every follow-up for the 26 indirect responses and simulated interface controls. No physical phone or independent native-speaker assessment was performed.
+Run `node dictionary/app_runtime.test.cjs`, `node dictionary/app_runtime.test.cjs --everyday-audit` and `node dictionary/app_data.test.cjs` from the project root. The fixed inputs and controls are unchanged. The audit now separates Clarify from Declined and includes related prompts. The checks cover 2,188 documented sentence IDs, 96 combinations, 49 earlier focused pairs plus 46 workbook and variation pairs and 16 follow-up pairs. Additional checks exercise every follow-up for the 26 indirect responses and simulated interface controls. No physical phone or independent native-speaker assessment was performed.
 
 Examples outside the workbook include “She needs to eat bread”, “Please wait for my friend”, “I’ll eat if you drink” and “I stayed home because I am sick”. Keep the proposed independent release exercise separate.

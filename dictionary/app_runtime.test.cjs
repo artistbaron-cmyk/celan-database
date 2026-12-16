@@ -56,6 +56,23 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  api.setTheme('dark');
  for(let i=0;i<100&&!api.state.groupedEntries.length;i++)await new Promise(resolve=>setTimeout(resolve,50));
  assert.equal(api.state.groupedEntries.length,1502);
+ if(process.argv.includes('--transfer-audit')){
+   // Capture learner-visible choices. Human review of meaning is separate.
+   const prompts=require('../docs/celan_engine/transfer-prompts.json');
+   const inspect=input=>{
+     const {mode,message,explanation,choices,alternatives=[]}=api.analyzeForgeTerm(input);
+     return {mode,message,explanation,alternatives,choices:choices.map(c=>({
+       text:c.text,source:c.source?.entry_id,note:c.note,intent:c.intent,person:c.person
+     }))};
+   };
+   const results=prompts.map(prompt=>{
+     const response=inspect(prompt.input);
+     const followUps=response.alternatives.map(input=>({input,...inspect(input)}));
+     return {...prompt,...response,followUps};
+   });
+   console.log(JSON.stringify(results));
+   return;
+ }
  if(process.argv.includes('--everyday-audit')){
    const entries=api.state.groupedEntries;
    const examples=entries.flatMap(e=>Object.values(e.canonicalExamples).flat());
@@ -528,7 +545,8 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
    assert.ok(result.choices.every(c=>c.source&&(c.note||c.source.label==='Grammar Guide')),input);
  }
  assert.match(api.analyzeForgeTerm('Where does the friend go tomorrow?').choices[0].text,/nor shalkinn lo/);
- assert.match(api.analyzeForgeTerm('Where is my friend going tomorrow?').choices[0].text,/ser-ian nor shalkinn lo/);
+ assert.match(api.analyzeForgeTerm('Where is my friend going tomorrow?').choices[0].text,/I-ka ser nor shalkinn lo/);
+ assert.match(api.analyzeForgeTerm('Where is my friend going tomorrow?').choices[1].text,/ser-ian nor shalkinn lo/);
  const field=elements.get('forgeInput'),lens=elements.get('forgeCultureSelect');
  for(const [query,line,id] of [
    ['Can you open the door?','Ra kaxaraen Ya vorkor?','volume-02-scene-25 · 1'],
@@ -617,6 +635,25 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.match(phrase.innerHTML,/Do you need to drink/);
  phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='I need to drink water.').emit('click');
  assert.match(phrase.innerHTML,/drenaen I dren belshara/);
+ for(const [input,line] of [
+   ['make me dinner','Va pralaen Ya emil an I nor kilveth.'],
+   ['who cooks dinner here','ra emilpralaen emil an deni nor kilveth ri?'],
+   ['I am not going with you two','ver varal I ser Yako.'],
+   ['are we going together','ra varal Inko servok?']
+ ]){
+   field.value=input;lens.emit('change');
+   assert.ok(phrase.innerHTML.includes(line),input);
+   assert.match(phrase.innerHTML,/Built from rules/);
+   assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ }
+ phrase.querySelectorAll('[data-person]').find(x=>x.dataset.person==='Inko').emit('click');
+ assert.deepEqual(phrase.querySelectorAll('[data-reading]').map(x=>x.hidden),[true,false,true]);
+ field.value='who brought you here';lens.emit('change');
+ assert.match(phrase.innerHTML,/ra tha-vekaen Ya an deni ri/);
+ assert.match(phrase.innerHTML,/ra tha-lorin Ya an deni ri/);
+ phrase.querySelectorAll('[data-intent]').find(x=>x.dataset.intent==='Guided here').emit('click');
+ assert.deepEqual(phrase.querySelectorAll('[data-reading]').map(x=>x.hidden),[true,false]);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
  field.value='Can I have some water?';lens.emit('change');
  const waterReadings=phrase.querySelectorAll('[data-reading]');
  assert.deepEqual(waterReadings.map(x=>x.hidden),[false,true]);
@@ -626,6 +663,20 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  field.value='Do you have water?';lens.emit('change');
  phrase.querySelectorAll('[data-person]').find(x=>x.dataset.person==='Yako').emit('click');
  assert.deepEqual(phrase.querySelectorAll('[data-reading]').filter(x=>!x.hidden).map(x=>x.dataset.reading),['Yako','Yako']);
+ field.value='I have two coins';lens.emit('change');
+ const coins=phrase.querySelectorAll('[data-reading]');
+ assert.deepEqual(coins.map(x=>x.hidden),[false,false,true]);
+ phrase.querySelectorAll('[data-intent]').find(x=>x.dataset.intent==='Own the coins').emit('click');
+ assert.deepEqual(coins.map(x=>x.hidden),[true,true,false]);
+ field.value='Can we share?';lens.emit('change');
+ assert.doesNotMatch(phrase.innerHTML,/Ra welaen Inko\?/);
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Shall we share this?').emit('click');
+ assert.match(phrase.innerHTML,/Ra welaen Inko deni\?/);
+ assert.match(phrase.innerHTML,/Built from rules/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='I need more water';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Will you give me some water as well?').emit('click');
+ assert.match(phrase.innerHTML,/Ra tal Ya som dren sera an I\?/);
  field.value='I don’t know.';lens.emit('change');
  assert.match(phrase.innerHTML,/ver varin I/);
  phrase.querySelectorAll('[data-try-phrase]').find(b=>b.dataset.tryPhrase==='I’m not sure.').emit('click');

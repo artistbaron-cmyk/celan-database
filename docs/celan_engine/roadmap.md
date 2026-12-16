@@ -1,6 +1,6 @@
 # Celan Language Engine — working roadmap
 
-**Updated 15 December 2026 · Everyday workbook reviewed · 94 of 120 prompts answered directly**
+**Updated 15 December 2026 · Five workbook decisions applied · 94 of 120 prompts answered directly**
 
 See the [scope map](scope-map.html) for the proposed first release, coverage by topic and longer-term options.
 
@@ -8,9 +8,9 @@ Read the [design philosophy](design-philosophy.md) for the reasoning behind the 
 
 Build an offline Phrase Builder that helps someone express a thought in contemporary Celan, understand why the wording fits, and choose among genuinely different readings. Keep the language knowledge reusable across the app. Start with ordinary conversations on a phone.
 
-**Next session** — Review [five decisions about quantity, sharing and possession](Celan-Follow-up.txt). Check how to ask for an exact count without suggesting a number, then contrast holding someone else’s two coins with owning them.
+**Next session** — Review [E4](transfer-audit.html#E4), the negative transfer command, and [E7](transfer-audit.html#E7), the offer with an explicit beneficiary. Then generalize ownership and availability across pronouns and named owners. Reserve new prompts for independent assessment.
 
-**Latest results** · [All 50 workbook answers](workbook-review.md) · [Request audit](request-audit.md) · [Creator rulings](review.md#16-knowledge-certainty-and-comprehension) · [Repetition audit](repetition-audit.md) · [Offers and permission audit](offer-audit.md) · [Turn review](turn-review.md)
+**Latest results** · [48 unfamiliar sentences and five learner reports](transfer-audit.html) · [All 50 workbook answers](workbook-review.md) · [Request audit](request-audit.md) · [Creator rulings](review.md#16-knowledge-certainty-and-comprehension) · [Repetition audit](repetition-audit.md) · [Offers and permission audit](offer-audit.md) · [Turn review](turn-review.md)
 
 [First experiment results](intent-audit.md) · [Baron’s rulings](review.md#8-requests-and-invitations)
 
@@ -75,3 +75,5 @@ The second command prints JSON for the 120 prompts, 15 controls and 360 conversa
 | 15 Dec 2026 | [Meaning questions and repair](review.md#15-asking-about-meaning) distinguish a word, a speaker’s point and a new explanation. The audit matched 163 of 360 turns and 28 with scene lookup disabled. The fixed 120 prompts still yield 68 direct answers, with a new clarification choice for “What does that mean?” All 15 controls stayed clear. | Review uncertainty and saying “I don’t know.” |
 | 15 Dec 2026 | [Knowledge and requests](request-audit.md) · 70 of 120 prompts answered and 164 of 360 turns reproduced. Shared request rules cover selected controllable actions. | Compare needing, wanting, having and requesting water. |
 | 15 Dec 2026 | [Everyday workbook](workbook-review.md) · 24 additional direct results. The 120 prompts now yield 94 direct answers, 10 clarifications and 16 declines with related choices. The engine matches 166 of 360 turns, including 32 without scene lookup. | Review exact counts, additional amounts, sharing and possession. |
+| 15 Dec 2026 | [F01–F05](review.md#18-counting-extra-water-sharing-and-possession) distinguish counting, addition, sharing, holding, owning and two possessives for a friend. 94 direct, 12 clarifications and 14 declines. All 15 targeted controls stayed clear. | Check new situations with changed participants. |
+| 15 Dec 2026 | [48 unfamiliar prompts](transfer-audit.html) produced 29 constructions and 19 declines. Review found 28 provisional fits and one uncertain command. Five separate [learner prompts](transfer-audit.html#reports) now produce rule-built answers for transport or guidance, meal preparation, joint travel and dual accompaniment. | Check the dinner wording and recipient rules. |

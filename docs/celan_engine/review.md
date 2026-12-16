@@ -137,6 +137,41 @@ For actions the listener can choose to perform, Baron confirmed *Va* for direct 
 - A bare *Va* presumes equality or authority. For an elder, teacher or official, prefer *Ra* or *Vael* and a suitable honorific. This refines the address guidance in §13. A marked *Va* form can be grammatical even where another request would fit the relationship better.
 - National voice can inform suggestions. Valkeldorian and Zarithan speakers may favor directness, Marakorian speakers formal address, and Verdalrisian or Pelagaean speakers softer phrasing. Let the speaker choose the relationship and intent.
 
+## 18. Counting, extra water, sharing and possession
+
+Baron answered [F01–F05](Celan-Follow-up.txt) on 15 December 2026. These decisions cover the reviewed situations. The builder labels new sentences as constructions. The [workbook review](workbook-review.md) tracks the effect on the 120 questions.
+
+### F01 · Asking for a count
+
+*Ra rinaen shena an Ya mu?* can ask which coins someone has. A number is natural only if the exchange has already made counting clear. *Belshen* supplies that narrowing for a price. *Shena* alone does not. GR-SIP1-0002 keeps *mu* as “what”.
+
+Use *Va shen Ya shena.* to direct a count and *Ra shen Ya shena?* to request one. *Ra tha-shen Ya shena?* checks whether it happened. *Ra shen Ya shena mu?* still relies on context. The verb is shen-s3 as in PE-BIAOBF1-0018. Keep the measure and currency senses separate, as illustrated by the [grain misunderstanding](../../dictionary/app_data/conversations.js#L3089).
+
+### F02 · Additional water and a new helper
+
+An additional portion can use *som* or *felin* with *sera* for addition. *Ra tal Ya som dren sera an I?* can address someone new. In this situation *wek’aen* or *wek* suggests that the same helper is repeating the action. Do not apply this constraint to all repetitions across Celan. See PE-SP2C-0028 for *sera* and PE-DSL1-0004 for the pot.
+
+*Ra tal Ya som dren an I kora emilpralaen I?* explains the purpose. *Ra drentalaen Ya som dren an krezvek?* specifies where to pour. Neither presupposes thirst. The planner only supplies the reason if the learner selects or states it.
+
+### F03 · Sharing between two people
+
+PE-V2-0072, PE-V2-0086 and PE-V2-0023 describe food being shared. Baron accepts *Ra welaen Inko emil?* as a constructed proposal. Use *deni* near the speaker or *denya* beside the listener instead of naming the meal. Keep an explicit object. Bare *Ra welaen Inko?* remains unsupported. The planner uses the recorded spelling and the sharing root. No human-subject recording or new dictionary headword has been added.
+
+### F04 · The holder and the owner
+
+| Situation | Wording | Meaning |
+|---|---|---|
+| Two coins on me | *Rinaen del shena an I.* | I am the point of presence. |
+| Two coins with me | *Rinaen del shena ser I.* | The coins accompany me. |
+| Nara’s coins on me | *Rinaen Nara-ka del shena an I.* | Nara owns them and I hold them. |
+| I own two coins | *Rinaen I-ka del shena.* | They belong to me. Their location is open. |
+
+Compare PE-PFM1-0035, PE-FAP1-0037 and GR-DR1-0001. Plain “have” offers availability first and ownership separately. “With me” rules out inferring ownership. “Own” makes no claim about location. The explicit owner example currently accepts Nara or Toren. The builder does not infer contractual rights.
+
+### F05 · Two ways to say “my friend”
+
+*Ra nor-rinaen I-ka ser ri?* and *Ra nor-rinaen ser-ian ri?* ask the same question with the same level of formality. The first uses ordinary possession. The suffix in the second highlights the personal bond. PE-V1-0006 records *ser-ian*. [A first word](../../dictionary/app_data/conversations.js#L2076) records *Ya-ka ser* and supports the corresponding first-person construction. This decision applies to singular “my friend”. Keep *I-ka serilin* for “my sister”.
+
 ## Narrow questions still open
 
 - Is the extra marking in PE-V4-0008, pralaen an Azron an belkor., productive elsewhere? GR-V4-0004 gives pralaen Azron belkor. Preserve both exact examples pending evidence.
