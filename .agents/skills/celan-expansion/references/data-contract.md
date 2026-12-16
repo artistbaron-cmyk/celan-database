@@ -8,8 +8,9 @@ Read this reference before integrating an approved batch.
 - `data/phrases_and_examples.csv`: linked usage examples
 - `data/expanded_root_database.csv` and `data/expanded_root_crosswalk.csv`: update only when a new productive root is explicitly approved
 - `knowledgebase/11_editorial_canon_policy.md`: add a numbered decision when the batch establishes or changes a reusable canon rule
-- `dictionary/embedded_data.js`: generated; never edit by hand
-- `data/dictionary_entries.csv` and `data/dictionary_report.csv`: generated; never edit by hand
+- `dictionary/app_data/`: authoritative app CSV/JSON content, updated alongside approved expansion records
+- `dictionary/app_data/embedded_data.js`: generated offline bundle; never edit by hand
+- `dictionary/exports/dictionary_entries.csv`: generated current export; never edit by hand
 
 The project's `docs/data_layers.md` governs conflicts between these layers.
 
@@ -54,7 +55,6 @@ Each example must link back to the expansion `entry_id` through `related_entry_i
    node .agents/skills/celan-expansion/scripts/validate_expansion_batch.js "<approval batch>"
    node dictionary/build_embedded_data.js
    node dictionary/export_dictionary_csv.js
-   node dictionary/export_dictionary_report.js
    node .agents/skills/celan-expansion/scripts/validate_expansion_batch.js "<approval batch>" --assembled
    node .agents/skills/celan-expansion/scripts/audit_lexicon.js
    ```

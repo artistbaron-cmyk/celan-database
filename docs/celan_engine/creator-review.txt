@@ -1,0 +1,77 @@
+Celan · Naturalness review after the 60-sentence check
+16 December 2026 · Answered in chat and applied to the engine
+
+Six representative sentences are collected below. You can answer them together in this file.
+For each, say whether the wording fits the situation. Give a correction or a note if needed.
+The complete 60-sentence report is in engineering-review.html beside this file.
+
+[R108] We will see you tomorrow morning.
+Promise a future meeting with the listener, preserving the group and day phase.
+
+nor-shalaen Ilin Ya nor shalkinn nor kinnmor.
+nor-shalaen Inko Ya nor shalkinn nor kinnmor.
+nor-shalaen Imen Ya nor shalkinn nor kinnmor.
+
+For the three group readings, does each line naturally promise seeing the listener tomorrow morning? Is the paired nor time wording natural?
+
+Your review
+
+
+[R203] Please explain that again, honored elder.
+Gently ask the elder to explain the already discussed point again.
+
+Vael kelnemaen Ya La wek, Liorinen.
+
+Does this sound like a gentle request to explain the point again to an honored elder?
+
+Your review
+
+
+[R301] Can I carry your lamp for him?
+Offer to carry a lamp owned by the listener for a third person.
+
+Ra vekaen I Ya-ka shalkor an La?
+Ra vekaen I Ya-ka shalkor an La lianeth?
+
+Do the lamp owner, carrier and beneficiary remain clear? Does the lianeth version read specifically as ability?
+
+Your review
+
+
+[R404] Please give me a little more water tomorrow evening.
+A gentle request for an extra small amount at the specified day and evening.
+
+Vael tal Ya felin dren sera an I nor shalkinn nor kilveth.
+
+Does this naturally request an additional small amount tomorrow evening? Does sera fit this placement?
+
+Your review
+
+
+[R501] Does the child have your three coins?
+Child holds three coins belonging to the listener.
+
+Ra rinaen Ya-ka tren shena an felka?
+Ra rinaen Ya-ka tren shena ser felka?
+
+Does this clearly mean the child holds three coins that belong to the listener?
+
+Your review
+
+
+[R604] She stayed at home because her sister was tired.
+Two distinct participants and two past states, linked by cause.
+
+tha-varan La an teremil kora tha-rinaen La-ka serilin felkal.
+
+Does the sentence clearly express that she stayed home because her sister was tired, with both events in the past?
+
+Your review
+
+
+Other decisions from the report
+If any missing wording already has an established Celan construction, you can name it here.
+
+Your review
+
+

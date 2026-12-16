@@ -55,7 +55,35 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.equal(elements.get('themeToggle').textContent,'☾ Dark');
  api.setTheme('dark');
  for(let i=0;i<100&&!api.state.groupedEntries.length;i++)await new Promise(resolve=>setTimeout(resolve,50));
- assert.equal(api.state.groupedEntries.length,1502);
+ assert.equal(api.state.groupedEntries.length,1503);
+ if(process.argv.includes('--review-audit')){
+   const prompts=require('../docs/celan_engine/review-prompts.json');
+   const inspect=input=>{
+     const result=api.analyzeForgeTerm(input);
+     return {
+       input,mode:result.mode,message:result.message,explanation:result.explanation,
+       choices:result.choices.map(choice=>({
+         text:choice.text,note:choice.note,intent:choice.intent,person:choice.person,
+         source:choice.source?.entry_id,rules:choice.rules,senseIds:choice.senseIds,
+         meaning:choice.meaning,participants:choice.participants,possession:choice.possession,
+         validation:context.validateCelanCandidate(choice)
+       })),
+       alternatives:result.alternatives||[]
+     };
+   };
+   const follow=(input,depth=0,ancestors=[])=>{
+     const result=inspect(input);
+     if(ancestors.includes(input))return {...result,cycle:true};
+     if(depth>=3)return {...result,truncated:result.alternatives.length>0};
+     const path=[...ancestors,input];
+     return {...result,followUps:result.alternatives.map(next=>follow(next,depth+1,path))};
+   };
+   const hash=require('node:crypto').createHash('sha256');
+   for(const name of ['app_data/phrase_builder_content.js','script.js','app_data/embedded_data.js','app_data/conversations.js'])
+     hash.update(fs.readFileSync(path.join(__dirname,name)));
+   console.log(JSON.stringify({engineHash:hash.digest('hex'),results:prompts.map(prompt=>({...prompt,...follow(prompt.input)}))},null,2));
+   return;
+ }
  if(process.argv.includes('--transfer-audit')){
    // Capture learner-visible choices. Human review of meaning is separate.
    const prompts=require('../docs/celan_engine/transfer-prompts.json');
@@ -320,8 +348,8 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.ok(api.state.rootLookup.length>0);
  assert.ok(api.state.forgeParts.length>0);
  const visibleCount=api.state.groupedEntries.reduce((count,group)=>count+group.englishSenses.length,0);
- assert.equal(visibleCount,1574);
- assert.equal(api.state.groupedEntries.reduce((count,group)=>count+api.displayUses(group).length,0),1574);
+ assert.equal(visibleCount,1575);
+ assert.equal(api.state.groupedEntries.reduce((count,group)=>count+api.displayUses(group).length,0),1575);
  const senseIds=new Set();
  for(const group of api.state.groupedEntries){
    const visible=api.displayUses(group);
@@ -357,7 +385,14 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
      }
    }
  }
- assert.equal(senseIds.size,1574);
+ assert.equal(senseIds.size,1575);
+ api.renderDetail(api.findBestLexiconMatch('Kadzhiren'));
+ const brotherPage=elements.get('detailView').innerHTML;
+ for(const id of ['PE-KIN1-0001','PE-KIN1-0002']){
+   const clip=window.CELAN_AUDIO_CATALOG.phrases[id];
+   assert.ok(brotherPage.includes('data-audio-path="'+clip.path+'"'),'brother example needs its approved audio control: '+id);
+ }
+ assert.equal((brotherPage.match(/class="audio-play/g)||[]).length,2,'only approved example audio should play while the standalone word is pending');
  api.renderDetail(api.findBestLexiconMatch('Aenor'));
  let page=elements.get('detailView').innerHTML;
  assert.match(api.findBestLexiconMatch('Aenor').searchText,/breath/,'search must include visible word parts');
@@ -482,7 +517,7 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  api.renderRuleDetail(phoneticGuide);
  assert.match(elements.get('ruleDetailView').innerHTML,/Vokathal/);
  assert.doesNotMatch(elements.get('ruleDetailView').innerHTML,/Vokathar|an euphonic choice/);
- require('./phrase_engine_checks.cjs')(api.analyzeForgeTerm,api.state.groupedEntries);
+ require('./phrase_engine_checks.cjs')(api.analyzeForgeTerm,api.state.groupedEntries,context.validateCelanCandidate);
  const phrase=elements.get('forgeOutput');
  const demo=elements.get('forgeSamples').querySelectorAll('[data-try-phrase]');
  assert.equal(demo.length,10);
@@ -626,6 +661,20 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  phrase.querySelectorAll('[data-intent]').find(x=>x.dataset.intent==='Check ability').emit('click');
  assert.deepEqual(carryReadings.map(x=>x.hidden),[true,false]);
  assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='Can I carry the lamp for you?';lens.emit('change');
+ const lampReadings=phrase.querySelectorAll('[data-reading]');
+ assert.deepEqual(lampReadings.map(x=>x.hidden),[false,true]);
+ assert.match(phrase.innerHTML,/Ra vekaen I shalkor an Ya\?/);
+ assert.match(phrase.innerHTML,/Ra vekaen I shalkor an Ya lianeth\?/);
+ phrase.querySelectorAll('[data-intent]').find(x=>x.dataset.intent==='Check ability').emit('click');
+ assert.deepEqual(lampReadings.map(x=>x.hidden),[true,false]);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='Can I carry the lamp for the neighbors?';lens.emit('change');
+ assert.match(phrase.innerHTML,/who this carrying is for/);
+ assert.doesNotMatch(phrase.innerHTML,/single item|compare-line/);
+ field.value='Don’t give him my book.';lens.emit('change');
+ assert.match(phrase.innerHTML,/Va ver tal Ya I-ka lianbelrin var La\./);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
  field.value='See you tomorrow';lens.emit('change');
  assert.match(phrase.innerHTML,/nor-shalaen I Ya nor shalkinn/);
  assert.doesNotMatch(phrase.innerHTML,/va shalaen Ya Ya/i);
@@ -660,6 +709,31 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  phrase.querySelectorAll('[data-intent]').find(x=>x.dataset.intent==='Ask to take it').emit('click');
  assert.deepEqual(waterReadings.map(x=>x.hidden),[true,false]);
  assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ const originalValidation=context.validateCelanCandidate;
+ try {
+   // Corrupt the final wording immediately before the normal display check.
+   context.validateCelanCandidate=candidate=>{
+     if(candidate.participants?.beneficiary==='Ya')
+       return originalValidation({...candidate,text:candidate.text.replace('an Ya','an La')});
+     return originalValidation(candidate);
+   };
+   field.value='Can I carry the lamp for you?';lens.emit('change');
+   assert.match(phrase.innerHTML,/couldn’t preserve beneficiary/);
+   assert.doesNotMatch(phrase.innerHTML,/compare-line|Ra vekaen/);
+   assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+   context.validateCelanCandidate=candidate=>{
+     if(candidate.validation?.negative)
+       return originalValidation({...candidate,text:candidate.text.replace('ver ','')});
+     return originalValidation(candidate);
+   };
+   field.value='Don’t give him my book.';lens.emit('change');
+   assert.match(phrase.innerHTML,/couldn’t preserve negation/);
+   assert.doesNotMatch(phrase.innerHTML,/compare-line/);
+ } finally {
+   context.validateCelanCandidate=originalValidation;
+ }
+ field.value='Don’t give him my book.';lens.emit('change');
+ assert.match(phrase.innerHTML,/Va ver tal Ya I-ka lianbelrin var La/);
  field.value='Do you have water?';lens.emit('change');
  phrase.querySelectorAll('[data-person]').find(x=>x.dataset.person==='Yako').emit('click');
  assert.deepEqual(phrase.querySelectorAll('[data-reading]').filter(x=>!x.hidden).map(x=>x.dataset.reading),['Yako','Yako']);
@@ -668,15 +742,69 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.deepEqual(coins.map(x=>x.hidden),[false,false,true]);
  phrase.querySelectorAll('[data-intent]').find(x=>x.dataset.intent==='Own the coins').emit('click');
  assert.deepEqual(coins.map(x=>x.hidden),[true,true,false]);
+ field.value='We have three coins with us.';lens.emit('change');
+ assert.equal(phrase.querySelectorAll('[data-intent]').length,0);
+ phrase.querySelectorAll('[data-person]').find(x=>x.dataset.person==='Imen').emit('click');
+ const groupHoldings=phrase.querySelectorAll('[data-reading]').filter(x=>!x.hidden);
+ assert.deepEqual(groupHoldings.map(x=>x.dataset.reading),['Imen','Imen']);
+ assert.match(phrase.innerHTML,/rinaen tren shena an Imen\./);
+ field.value='Nara has Maël O’Neal’s four coins.';lens.emit('change');
+ assert.match(phrase.innerHTML,/rinaen Maël O’Neal-ka quen shena an Nara\./);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
  field.value='Can we share?';lens.emit('change');
  assert.doesNotMatch(phrase.innerHTML,/Ra welaen Inko\?/);
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='May we share?').emit('click');
+ assert.match(phrase.innerHTML,/permission/);
+ assert.doesNotMatch(phrase.innerHTML,/compare-line/);
+ field.value='Can we share?';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Shall we share?').emit('click');
  phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Shall we share this?').emit('click');
  assert.match(phrase.innerHTML,/Ra welaen Inko deni\?/);
  assert.match(phrase.innerHTML,/Built from rules/);
  assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='Please give that to me.';lens.emit('change');
+ assert.match(phrase.innerHTML,/away from both/);
+ assert.doesNotMatch(phrase.innerHTML,/compare-line/);
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='please give that over there to me.').emit('click');
+ assert.match(phrase.innerHTML,/Vael tal Ya denla an I\./);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
  field.value='I need more water';lens.emit('change');
  phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Will you give me some water as well?').emit('click');
  assert.match(phrase.innerHTML,/Ra tal Ya som dren sera an I\?/);
+ field.value='I need some more water';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Will you give me some water as well?').emit('click');
+ assert.match(phrase.innerHTML,/Ra tal Ya som dren sera an I\?/);
+ field.value='Can you two bring three bowls to my sister tomorrow morning?';lens.emit('change');
+ assert.match(phrase.innerHTML,/Ra vekaen Yako tren drenvorin an I-ka serilin nor shalkinn nor kinnmor\?/);
+ assert.match(phrase.innerHTML,/<details class="phrase-meaning"><summary>What this says<\/summary>/);
+ assert.match(phrase.innerHTML,/<dt>Who acts<\/dt><dd>\s*<span>Two listeners<\/span> · <b>Yako<\/b>/);
+ assert.match(phrase.innerHTML,/<dt>When<\/dt><dd>\s*<span>tomorrow morning<\/span> · <b>nor shalkinn nor kinnmor<\/b>/);
+ assert.doesNotMatch(phrase.innerHTML,/<details class="phrase-meaning" open/);
+ const timedDelivery=phrase.querySelectorAll('[data-reading]');
+ assert.deepEqual(timedDelivery.map(x=>x.hidden),[false,true]);
+ phrase.querySelectorAll('[data-intent]').find(x=>x.dataset.intent==='Check ability').emit('click');
+ assert.deepEqual(timedDelivery.map(x=>x.hidden),[true,false]);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='I have Nara’s two coins with me.';lens.emit('change');
+ assert.match(phrase.innerHTML,/<dt>Owner<\/dt><dd>\s*<span>Nara<\/span> · <b>Nara-ka<\/b>/);
+ assert.match(phrase.innerHTML,/<dt>Who has it<\/dt><dd>\s*<span>The speaker<\/span>/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='I own two coins.';lens.emit('change');
+ assert.match(phrase.innerHTML,/<dt>Location<\/dt><dd>\s*<span>Unspecified<\/span>/);
+ field.value='I went to the market yesterday.';lens.emit('change');
+ assert.doesNotMatch(phrase.innerHTML,/<summary>What this says<\/summary>/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,1);
+ field.value='We will see you tomorrow morning.';lens.emit('change');
+ assert.deepEqual(phrase.querySelectorAll('[data-person]').map(x=>x.dataset.person),['Imen','Inko','all']);
+ assert.match(phrase.innerHTML,/other than the listener/);
+ assert.doesNotMatch(phrase.innerHTML,/nor-shalaen Ilin Ya/);
+ field.value='Please explain that again, honored elder.';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase.startsWith('Respectfully,')).emit('click');
+ assert.match(phrase.innerHTML,/Vael kelnemaen Li-Ya La wek, Liorinen/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='Can I carry your lamp for him?';lens.emit('change');
+ assert.match(phrase.innerHTML,/carried to/);
+ assert.doesNotMatch(phrase.innerHTML,/compare-line/);
  field.value='I don’t know.';lens.emit('change');
  assert.match(phrase.innerHTML,/ver varin I/);
  phrase.querySelectorAll('[data-try-phrase]').find(b=>b.dataset.tryPhrase==='I’m not sure.').emit('click');
@@ -706,6 +834,18 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.equal(phrase.querySelectorAll('.audio-play').length,1);
  field.value='My name is <em>Una</em>';lens.emit('change');
  assert.doesNotMatch(phrase.innerHTML,/<em>|kelrin-ian/);
+ field.value='Good evening, Imani.';lens.emit('change');
+ assert.match(phrase.innerHTML,/Tlosen, Imani\./);
+ assert.match(phrase.innerHTML,/Built from rules/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='What’s your name, honored teacher?';lens.emit('change');
+ assert.match(phrase.innerHTML,/Ra aen Ya kelrin-ya, Liorinen\?/);
+ assert.doesNotMatch(phrase.innerHTML,/offend|Can you what's/);
+ field.value='Give me no more than seven coins.';lens.emit('change');
+ assert.match(phrase.innerHTML,/senu sethe shena/);
+ field.value='Can I take your lamp for a moment?';lens.emit('change');
+ assert.match(phrase.innerHTML,/Ra talaen I Ya-ka shalkor nor aenor\?/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
  lens.value='neutral';
  const valley=elements.get('emptyState');
  assert.equal(valley.querySelectorAll('[data-valley]').length,5);

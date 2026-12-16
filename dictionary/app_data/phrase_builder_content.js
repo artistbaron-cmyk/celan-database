@@ -10,6 +10,45 @@ function phraseKey(text) {
     .replace(/\b(he|she|it)'s\b/g,'$1 is');
 }
 
+// Compare the final wording with the grammatical plan before it is displayed.
+// Each slot keeps its role so two people cannot pass by appearing in reverse order.
+function validateCelanCandidate(candidate) {
+  const contract=candidate.validation;
+  if(!contract)return {checked:false,valid:true,errors:[]};
+  const words=text=>text.trim().replace(/[.!?]$/,'').split(/\s+/).filter(Boolean);
+  const initial=word=>word?.replace(/^[A-Z](?=[a-z])/,letter=>letter.toLowerCase());
+  const tokens=words(candidate.text);
+  tokens[0]=initial(tokens[0]);
+  const errors=[];
+  if(candidate.text.trim().endsWith('?')!==contract.question)
+    errors.push({role:'question',message:'The question form changed.'});
+  if(tokens.includes('ver')!==contract.negative)
+    errors.push({role:'negation',message:'The negative meaning changed.'});
+  let offset=0;
+  for(const slot of contract.slots){
+    const match=slot.forms.map(words).find(form=>form.every((word,i)=>
+      tokens[offset+i]===(offset+i===0?initial(word):word)));
+    if(!match){
+      errors.push({role:slot.role,message:'The wording changed or omitted '+slot.role+'.'});
+      break;
+    }
+    offset+=match.length;
+  }
+  if(!errors.length&&offset!==tokens.length)
+    errors.push({role:'extra words',message:'The wording added an unplanned detail.'});
+  for(const [role,value] of Object.entries(contract.participants||{})){
+    if(candidate.participants?.[role]!==value)
+      errors.push({role,message:'The participant assigned to '+role+' changed.'});
+  }
+  for(const [role,value] of Object.entries(contract.possession||{})){
+    if(candidate.possession?.[role]!==value)
+      errors.push({role,message:'The possession detail '+role+' changed.'});
+  }
+  if(contract.quantity!==undefined&&candidate.quantity!==contract.quantity)
+    errors.push({role:'quantity',message:'The quantity changed.'});
+  return {checked:true,valid:errors.length===0,errors};
+}
+
 function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
   const evidence = new Map(), senses = new Map(), glossary = new Map();
   const rules = new Map(grammar.map(r=>[r.id,r]));
@@ -211,13 +250,13 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
   verb('dor-s2','put','placement');
   const nounMap={
     friend:'ser',friends:'serin',child:'felka',teacher:'liorin',man:'kadron',woman:'azron',
-    sister:'serilin',name:'kelrin',water:'dren',light:'shal',balance:'thal',song:'aenthael',wood:'zem',word:'kel-s3',
+    sister:'serilin',brother:'kadzhiren',name:'kelrin',water:'dren',light:'shal',balance:'thal',song:'aenthael',wood:'zem',word:'kel-s3',
     home:'teremil',market:'evan',city:'varthas',village:'theren',shop:'eshvan',
     mountain:'morl',beach:'terlin',hearth:'krezor-s3',animal:'zor',food:'emil',meal:'emil',
     'listening circle':'khum','comforting drink':'phelvin',bread:'morlak',
     hand:'korin',heart:'thar',thought:'lianor',path:'shara',eye:'lorinshal',mouth:'kelvor',
     torso:'doran-s2',tunic:'belkor',shoe:'trakor',shoes:'trakor',coat:'velbelxar',book:'lianbelrin',
-    lamp:'shalkor',stall:'eshvan',bowl:'drenvor',cup:'drenvor',rope:'zhirin',toolkit:'karvek',coin:'shena',coins:'shena',door:'vorkor',peace:'vaar',day:'kinn',
+    lamp:'shalkor',stall:'eshvan',bowl:'drenvor',bowls:'drenvor',cup:'drenvor',rope:'zhirin',toolkit:'karvek',coin:'shena',coins:'shena',door:'vorkor',peace:'vaar',day:'kinn',
     tea:'fennildren','truth tea':'lianfel','warm desert tea':'phelmorin',truth:'lian',wound:'aivkor'
   };
   // “My sister” in scenes 2 and 27 uses I-ka serilin. Keep attested ser-ian.
@@ -230,6 +269,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     Ya:'One listener',Yako:'Two listeners',Yalin:'A group of listeners',La:'One person',Lalin:'A group of people',Lako:'Two people'};
   const days={yesterday:'vethkinn',today:'thalkinn',tomorrow:'shalkinn'};
   const timeWords={...days,'in the morning':'kinnmor','in the evening':'kilveth','at noon':'kinnlin','at night':'noral',soon:'aenor'};
+  const dayPhases={morning:'kinnmor',evening:'kilveth'};
   const tails={where:'lo',when:'nu',why:'zhe',how:'sha',what:'mu',who:'ri'};
   const modes={can:'lianeth',must:'belshara',may:'rethlian','want to':'thar-ka'};
   const numbers='zero one two three four five six seven eight nine ten'.split(' ');
@@ -239,12 +279,15 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
   const node=(text,ids=[],laws=[],note='')=>({text,ids,laws,note});
   const join=(...parts)=>parts.filter(Boolean).join(' ');
   function noun(input){
+    const original=input;
+    // Scope the English quantity alias to the noun phrase.
+    input=input.replace(/^no more than /,'at most ');
     const portion=/^(some|a little) (water|food|bread|tea|coins)$/.exec(input);
     if(portion&&!(portion[1]==='a little'&&portion[2]==='coins')){
       const item=noun(portion[2]);
       if(!item)return null;
       const amount=portion[1]==='some'?'som':'felin';
-      return {...item,text:amount+' '+item.text,ids:[sid(amount),...item.ids],laws:['GR-V2-0005',...item.laws]};
+      return {...item,text:amount+' '+item.text,english:input,ids:[sid(amount),...item.ids],laws:['GR-V2-0005',...item.laws]};
     }
     const m=/^(?:(the|a|an|my|your|his|her|their|our|this) )?(?:(at least |at most )?(zero|one|two|three|four|five|six|seven|eight|nine|ten|10|[0-9]) )?(.+)$/.exec(input);
     if(!m)return null;
@@ -259,8 +302,9 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(!sense)return null;
     const stem=sense.entry.id;
     let text=stem;
+    let owner;
     const ids=[id], laws=[];
-    if(name==='shoes'){
+    if(name==='shoes'||name==='bowls'&&number){
       text+='in';
       ids.push('-in-s1');
       laws.push('GR-V2-0001');
@@ -269,7 +313,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(det==='this'){text+=' deni';ids.push('deni-s1');}
     else if(['the','a','an'].includes(det))laws.push('GR-V2-0004');
     else if(det){
-      const owner={my:'I',your:'Ya',his:'La',her:'La',their:'La',our:'Ilin'}[det];
+      owner={my:'I',your:'Ya',his:'La',her:'La',their:'La',our:'Ilin'}[det];
       const suffix={my:'ian',your:'ya',his:'oshen',her:'oshen',their:'oshen'}[det];
       if(suffix&&personal.has(stem)){
         text+='-'+suffix;
@@ -280,18 +324,20 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       }
       laws.push('GR-DR1-0001');
     }
+    let quantity;
     if(number){
-      if(det || !['shena','ser','serin'].includes(stem))return null;
-      const n=/^\d/.test(number)?Number(number):numbers.indexOf(number);
-      if(stem==='ser'&&n!==1)return null;
+      if((det&&!(owner&&stem==='shena'))||!['shena','ser','serin','drenvor'].includes(stem))return null;
+      quantity=/^\d/.test(number)?Number(number):numbers.indexOf(number);
+      if(stem==='ser'&&quantity!==1)return null;
+      if(stem==='drenvor'&&(name==='cup'||(name==='bowl')!==(quantity===1)))return null;
       const limit=bound==='at least '?'mbetu':bound?'senu':'';
-      text=join(limit,numerals[n],text);
-      ids.push(sid(numerals[n]));
+      text=owner?owner+'-ka '+join(limit,numerals[quantity],stem):join(limit,numerals[quantity],text);
+      ids.push(sid(numerals[quantity]));
       if(limit)ids.push(sid(limit));
       laws.push('GR-V2-0005','RG-NUMBERS-MATH');
       if(limit)laws.push('GR-DQL1-0003');
     }
-    return {...node(text,ids,laws,det==='our'?'Our includes the listener here.':''),stem};
+    return {...node(text,ids,laws,det==='our'?'Our includes the listener here.':''),stem,owner,quantity,english:original};
   }
   function object(input){
     const group={'you two':'Yako','the two of you':'Yako','you all':'Yalin','both of you':'Yako',
@@ -314,16 +360,87 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
   // Resolve the purpose after parsing the actor and action. Source lookup
   // always uses the original gloss. See creator review §§9–11.
   const portable=new Set(['drenvor','lianbelrin','zhirin','karvek','kareth','shalkor','morlak','xarvek','dren','zem']);
+  const recipientWords='the two of you|the two of us|the two of them|you two|you all|us two|both of you|me|him|her|us|them|you';
+  const recipientFirst=new RegExp('^('+recipientWords+') (.+)$');
+  const recipientLast=new RegExp('^(.+) to ('+recipientWords+')$');
+  const carryRelation=new RegExp('^(.+) (for|to) ('+recipientWords+')$');
+  const deliveryRecipientWords=recipientWords+'|(?:my|your|the) (?:sister|brother|friend|teacher|child)';
+  const deliveryRecipientFirst=new RegExp('^('+deliveryRecipientWords+') (.+)$');
+  const deliveryRecipientLast=new RegExp('^(.+) to ('+deliveryRecipientWords+')$');
+
+  const pointingWords={
+    this:'deni','that by you':'denya','that beside you':'denya','that over there':'denla'
+  };
+  const pointingNotes={deni:'This is by the speaker.',denya:'That is by the listener.',
+    denla:'The item is away from both speakers.'};
+  function pointedItem(words){
+    if(!has(pointingWords,words))return null;
+    const form=pointingWords[words];
+    return node(form,[sid(form)],[],pointingNotes[form]);
+  }
+
+  function giveArguments(rest){
+    const last=recipientLast.exec(rest);
+    // “Her book” by itself is a noun phrase with a possessor.
+    const first=!last&&!noun(rest)?recipientFirst.exec(rest):null;
+    if(!first&&!last)return null;
+    return {recipient:object(last?last[2]:first[1]),itemWords:last?last[1]:first[2]};
+  }
+
+  function transferArguments(verb,rest){
+    if(verb.sense==='tal-s1'){
+      const args=giveArguments(rest);
+      if(!args)return null;
+      const {recipient,itemWords}=args;
+      const pointed=pointedItem(itemWords);
+      const item=itemWords==='it'?node('La',['la-s1'],['GR-V1-0006'],'La refers to the item you both know.'):
+        pointed||noun(itemWords);
+      if(!item||!recipient)return null;
+      const explicitToSpeaker=recipient.text==='I'&&(portable.has(item.stem)||pointed||itemWords==='it');
+      return {item,recipient,preposition:explicitToSpeaker?'an':'var',explicitToSpeaker};
+    }
+    if(verb.sense!=='vekaen-s1')return null;
+    if(verb.frame==='delivery'){
+      const last=deliveryRecipientLast.exec(rest);
+      const first=!last&&!noun(rest)?deliveryRecipientFirst.exec(rest):null;
+      if(!first&&!last)return null;
+      const recipient=object(last?last[2]:first[1]);
+      const item=noun(last?last[1]:first[2]);
+      if(!recipient||!item||!portable.has(item.stem))return null;
+      return {item,recipient,preposition:'an',delivery:true};
+    }
+    const match=carryRelation.exec(rest);
+    if(!match)return null;
+    const [,itemWords,relation,person]=match;
+    const item=noun(itemWords);
+    if(!item||!portable.has(item.stem))return null;
+    const role=relation==='for'?'beneficiary':'recipient';
+    return {item,[role]:object(person),preposition:'an'};
+  }
+
+  function transferLayout(transfer){
+    const {item,recipient,beneficiary,preposition}=transfer;
+    if(beneficiary&&['La','Lako','Lalin'].includes(beneficiary.text))return null;
+    const person=beneficiary||recipient;
+    const meaning=beneficiary?'An marks who the carrying is for.':
+      transfer.delivery?(person.text==='I'?'An I':'An')+' identifies who receives the item.':
+      preposition==='an'?'An names the recipient.':'';
+    const target=node(preposition+' '+person.text,[preposition+'-s2',...person.ids],
+      ['RG-PREPOSITIONS',...person.laws],join(meaning,person.note));
+    return {parts:[item,target],outer:[],laws:[],transfer};
+  }
+
   function exchangeFor(c){
     if(!c?.inverted||c.wh||c.negative||c.still||c.state||c.verb.form!==0||c.time)return null;
     const {inverted:cue,who:actor,rest:recipient}=c;
-    if(c.verb.sense==='vekaen-s1'&&actor==='i'&&['can','may','shall'].includes(cue)){
-      const thing=noun(c.rest);
+    if(c.verb.sense==='vekaen-s1'&&c.verb.frame!=='delivery'&&actor==='i'&&['can','may','shall'].includes(cue)){
+      const thing=c.transfer?.item||noun(c.rest);
       if(!thing||!portable.has(thing.stem))return null;
       return {
-        title:'Offering to carry something or asking permission',
-        basis:'Creator review · Carrying an object · Keep a quarter, turn 1',
-        explanation:'Plain Ra works for both volunteering and asking permission. The situation tells the listener which you mean.',
+        title:c.transfer?.beneficiary?'Offering to carry something for someone':'Offering to carry something or asking permission',
+        basis:c.transfer?'Creator review · Carrying for someone':'Creator review · Carrying an object · Keep a quarter, turn 1',
+        explanation:c.transfer?.beneficiary?'The speaker offers to carry the object for the person named after an.':
+          'Plain Ra works for both volunteering and asking permission. The situation tells the listener which you mean.',
         contrast:cue==='can'?'Check ability':''
       };
     }
@@ -344,10 +461,19 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     return null;
   }
 
+  function readTime(rest){
+    const dayAndPhase=/ (tomorrow|yesterday) (morning|evening)$/.exec(rest);
+    if(dayAndPhase){
+      const [,time,phase]=dayAndPhase;
+      return {rest:rest.slice(0,dayAndPhase.index),time,timeWord:days[time],phase,phaseWord:dayPhases[phase]};
+    }
+    for(const [time,timeWord] of Object.entries(timeWords)){
+      if(rest.endsWith(' '+time))return {rest:rest.slice(0,-time.length).trim(),time,timeWord};
+    }
+    return {rest,time:''};
+  }
+
   function parseClause(key,questionMark){
-    // Keep the day and phase separate. Only extend the reviewed travel plan.
-    const tomorrowMorning=/^(i am|we are|we two are|you are|they are|he is|she is) going (home|to the (market|city|village)) tomorrow morning$/.test(key);
-    if(tomorrowMorning)key=key.slice(0,-8);
     // C03 and C42. “Live” here asks for a residence, never for existence.
     key=key.replace(/^(where (?:do|does|did|will) (?:i|you|he|she|we|they|you two|you all)) live$/,'$1 reside')
       .replace(/^(i|you|we|they|he|she) needs? to (drink|eat)( |$)/,'$1 must $2$3')
@@ -375,15 +501,11 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(command&&(wh||questionMark)||polite&&!command)return null;
     let aux=inverted||'', negative=!!take(/^(not)\s+/);
     if(negativeCommand){take(/^(do not)\s+/);negative=true;}
-    let time='',timeWord='';
-    for(const [word,value] of Object.entries(timeWords)){
-      if(rest.endsWith(' '+word)){
-        time=word; timeWord=value; rest=rest.slice(0,-word.length).trim();break;
-      }
-    }
+    const {rest:untimed,time,timeWord,phase,phaseWord}=readTime(rest);
+    rest=untimed;
     if(wh==='when'&&time)return null;
     let who='',subjects=[];
-    const futureIdentity=wh==='who'&&inverted==='will'&&/^be (my|your|our|his|her) (friend|friends|sister)$/.test(rest);
+    const futureIdentity=wh==='who'&&inverted==='will'&&/^be (my|your|our|his|her) (friend|friends|sister|brother)$/.test(rest);
     if(futureIdentity)rest=rest.slice(3);
     const missingSubject=wh==='who'&&(!inverted||['is','was','will'].includes(inverted))&&verbs.has(rest.split(' ')[0]);
     if(suggestion){
@@ -448,13 +570,18 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
         rest=rest.slice(next.length).trim();
       }
     }
-    if(time==='tomorrow'&&tense==='past'||time==='yesterday'&&tense==='future')return null;
+    if(time==='tomorrow'&&tense==='past'||time==='yesterday'&&tense==='future'){
+      return phase?{unresolved:time==='tomorrow'?'The verb is past tense, but the time you gave is tomorrow.':
+        'The verb is future tense, but the time you gave is yesterday.'}:null;
+    }
     if(time==='yesterday'&&(command||verb.form===3&&tense==='present'))
       return {unresolved:command?'A command asks for action now or later. Did you mean to describe what happened yesterday?':
         'Yesterday places this action in the past. Can you describe what happened in the past tense?'};
     let ongoing=verb.form===3;
     const planned=time==='tomorrow'&&ongoing&&tense==='present'&&verb.frame==='motion';
     if(planned){tense='future';ongoing=false;}
+    if(phase&&time==='tomorrow'&&ongoing)
+      return {unresolved:'For this action, use an explicit future verb to keep both tomorrow and the time of day.'};
     if((habitual||perfect)&&(ongoing||tense!=='present'||modal||state||still||habitual&&perfect))return null;
     // C46 resolves scope for the desire to go. Other negated modals stay open.
     const lackOfDesire=negative&&modal==='want to'&&verb.sense==='var-s1'&&
@@ -462,7 +589,8 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(negative&&modal&&!lackOfDesire)return {unresolved:'Does the negative apply to the action or to the desire, ability or obligation? I can’t reliably express that distinction yet.'};
     if(ongoing&&tense!=='present')return null;
     return {inverted,abilityQuestion,subjects,suggestion,openQuestion,who,missingSubject,verb,complement,question,command,polite,wh,tense,negative,still,
-      ongoing,planned,modal,state,time,timeWord,rest,habitual,perfect,tomorrowMorning,lackOfDesire};
+      ongoing,planned,modal,state,time,timeWord,phase,phaseWord,rest,habitual,perfect,lackOfDesire,
+      transfer:!complement&&!state&&wh!=='who'&&wh!=='what'?transferArguments(verb,rest):null};
   }
 
   // C08. Dinner uses a meal and an evening setting. Keep the beneficiary,
@@ -492,7 +620,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(!c.missingSubject||c.complement||c.state||c.verb.frame==='instruction'||!['vekaen-s1','lorin-s3'].includes(c.verb.sense))return null;
     const arrival=/^(.+) here$/.exec(c.rest);
     if(!arrival)return null;
-    const person=/^(me|you|you two|you all|the two of you|both of you|him|her|us|them|the child|my friend|my sister)$/.test(arrival[1]);
+    const person=/^(me|you|you two|you all|the two of you|both of you|him|her|us|them|the child|my friend|my sister|my brother)$/.test(arrival[1]);
     const item=object(arrival[1]);
     if(!item||!person&&(!portable.has(item.stem)||c.verb.sense==='lorin-s3'))return null;
     const here=node('an deni',['an-s2','deni-s1'],['RG-PREPOSITIONS'],'An deni keeps the destination here.');
@@ -508,7 +636,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(arrival)return arrival;
     const meal=mealParts(c);
     if(meal)return meal;
-    if(['delivery','explanation','clarification','instruction','placement','pour'].includes(frame))return null;
+    if(frame==='delivery'&&!c.transfer||['explanation','clarification','instruction','placement','pour'].includes(frame))return null;
     // F01. Counting is an action. Neither mu nor the measure noun shen
     // supplies a general question word for the size of a collection.
     if(frame==='count'){
@@ -546,7 +674,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       }
       if(/^(a|an|the|my|your|our|his|her|their) /.test(rest)){
         const role=noun(rest);
-        if(role&&['ser','serin','liorin','felka','kadron','azron','serilin'].includes(role.stem)){
+        if(role&&['ser','serin','liorin','felka','kadron','azron','serilin','kadzhiren'].includes(role.stem)){
           // A singular role resolves English “you” to one listener.
           if(c.who==='you')c.subjects=role.stem==='serin'?['Yako','Yalin'].map(pronoun):[pronoun('Ya')];
           return {parts:[role],outer,laws};
@@ -577,16 +705,11 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       }
       if(!/^(at|in|with|without|from) /.test(rest))return null;
     }
-    if(c.verb.sense==='tal-s1'){
-      const give=/^(me|him|her|us|them|you) (.+)$/.exec(rest);
-      const to=/^(.+) to (me|him|her|us|them|you)$/.exec(rest);
-      if(give||to){
-        const recipient=object(give?give[1]:to[2]),thing=noun(give?give[2]:to[1]);
-        if(!recipient||!thing||c.wh==='who'||c.wh==='what')return null;
-        parts.push(thing,node('var '+recipient.text,['var-s2',...recipient.ids],recipient.laws,recipient.note));
-        laws.push('RG-PREPOSITIONS');
-        return {parts,outer,laws};
-      }
+    if(c.transfer){
+      // Favor and destination share a form here. Keep their roles distinct.
+      // The existing plain composition for tal uses var with the recipient.
+      const transfer=c.verb.sense==='tal-s1'&&!c.command?{...c.transfer,preposition:'var'}:c.transfer;
+      return transferLayout(transfer);
     }
     if(rest==='away'&&frame==='motion'){
       parts.push(node('thal I',['thal-s2','i-s1'],['RG-PREPOSITIONS'],'Here, “away” means away from me.'));
@@ -650,33 +773,31 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       return layout(amount,node('sera',['sera-s1'],[],'Sera adds a portion even when a different person pours.'),pot);
     }
     if(c.verb.sense==='tal-s1'){
-      const water=/^(?:me ((?:(?:some|a little) )?water)|((?:(?:some|a little) )?water) to me) (too|as well|because i am cooking)$/.exec(rest);
-      if(water&&!c.time){
-        const amount=noun(water[1]||water[2]);
-        if(!amount)return null;
-        const toMe=node('an I',['an-s2','i-s1'],['RG-PREPOSITIONS']);
-        if(water[3].startsWith('because'))return layout(amount,toMe,
-          node('kora emilpralaen I',['kora-s1','emilpralaen-s1','i-s1'],['RG-VSO'],'The speaker needs the water for cooking.'));
-        return layout(amount,node('sera',['sera-s1'],[],'Sera adds water without implying this listener gave it before.'),toMe);
+      const water=/^(?:me ((?:(?:some|a little) )?(?:more )?water)|((?:(?:some|a little) )?(?:more )?water) to me)(?: (too|as well|because i am cooking))?$/.exec(rest);
+      if(water){
+        const phrase=water[1]||water[2];
+        const extra=/^(?:(some|a little) )?more water$/.exec(phrase);
+        const reason=water[3]==='because i am cooking';
+        const additive=extra||water[3]&&!reason;
+        if(reason&&c.time)return null;
+        if(reason||additive){
+          const amount=noun(extra?(extra[1]||'some')+' water':phrase);
+          if(!amount)return null;
+          const recipient=pronoun('I');
+          const parts=[amount];
+          if(additive)parts.push(node('sera',['sera-s1'],[],'Sera adds water without implying this listener gave it before.'));
+          parts.push(node('an I',['an-s2','i-s1'],['RG-PREPOSITIONS']));
+          if(reason)parts.push(node('kora emilpralaen I',['kora-s1','emilpralaen-s1','i-s1'],['RG-VSO'],'The speaker needs the water for cooking.'));
+          return {...layout(...parts),transfer:{item:amount,recipient,preposition:'an'}};
+        }
       }
     }
     if(c.verb.sense==='varan-s1'){
       if(rest==='here')return layout(node('an deni',['an-s2','deni-s1'],['RG-PREPOSITIONS']));
       if(rest!=='with me')return null;
     }
-    if(c.verb.sense==='tal-s1'&&/^(me .+|.+ to me)$/.test(rest)){
-      const name=rest.replace(/^me | to me$/g,'');
-      const item=name==='it'?node('La',['la-s1'],['GR-V1-0006'],'La refers to the item you both know.'):noun(name);
-      if(item&&(name==='it'||portable.has(item.stem)))
-        return layout(item,node('an I',['an-s2','i-s1'],['RG-PREPOSITIONS'],'An I names the recipient.'));
-    }
+    if(c.transfer)return transferLayout(c.transfer);
     switch(c.verb.frame){
-      case 'delivery': {
-        const match=/^me (.+)$/.exec(rest)||/^(.+) to me$/.exec(rest);
-        const thing=match&&noun(match[1]);
-        if(!thing||!portable.has(thing.stem))return null;
-        return layout(thing,node('an I',['an-s2','i-s1'],['RG-PREPOSITIONS'],'An I identifies who receives the item.'));
-      }
       case 'explanation':
         if(!/^(it|that)( again)?$/.test(rest))return null;
         return layout(node(rest.endsWith(' again')?'La wek':'La',['la-s1',rest.endsWith(' again')&&'wek-s1'].filter(Boolean),
@@ -720,10 +841,13 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(c.time==='yesterday')return null;
     const layout=requestParts(c);
     if(!layout)return null;
-    if(c.verb.sense==='tal-s1'&&c.command&&!c.polite&&!title&&!respectful&&
-       !layout.parts[1]?.text.startsWith('an '))return null;
+    if(c.verb.sense==='tal-s1'&&c.command&&!c.polite&&!title&&!respectful){
+      // PE-DQL1-0009 licenses the compact quantity command to the speaker.
+      const compactQuantity=layout.transfer?.recipient?.text==='I'&&layout.transfer.item.laws.includes('RG-NUMBERS-MATH');
+      if(!layout.transfer?.recipient||compactQuantity&&!c.negative)return null;
+    }
     const action=c.verb.sense==='daraen-s1'?{...c.verb,sense:'dar-s2'}:c.verb;
-    const subjects=title?[pronoun(title.person)]:respectful?[pronoun('Li-Ya')]:c.command?[pronoun('Ya')]:c.subjects;
+    const subjects=title?[pronoun(respectful?'Li-Ya':title.person)]:respectful?[pronoun('Li-Ya')]:c.command?[pronoun('Ya')]:c.subjects;
     const force=c.polite||c.inverted==='may'?'Vael':c.command?'Va':'Ra';
     const base={...c,verb:action,subjects,force,title,tense:'present',modal:'',
       question:force==='Ra',command:force!=='Ra'};
@@ -799,6 +923,49 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     return [...forms({...c,modal:'',tense:'present'},reading.ordinary,reading.ordinaryNote),
       ...forms(c,reading.explicit,reading.explicitNote)];
   }
+  function describePerson(person){
+    const descriptions={I:'The speaker',Ya:'One listener',Yako:'Two listeners',Yalin:'A group of listeners',
+      Ilin:'The speaker’s group including the listener',Imen:'The speaker’s group excluding the listener',
+      Inko:'The speaker and one other person',La:'One other person',Lako:'Two other people',Lalin:'A group of other people',
+      'Li-Ya':'One listener addressed respectfully'};
+    return descriptions[person.text]||person.english||person.text;
+  }
+
+  function explainTransfer(c,transfer,person,action){
+    const {item,recipient,beneficiary}=transfer;
+    const details=[];
+    const row=(label,value,form,why,ids,laws)=>details.push({label,value,form,why,senseIds:ids,rules:laws});
+    const force=c.force||(c.command?'va':c.question?'ra':'');
+    if(c.modal==='can'){
+      row('Purpose',c.question?'Question about ability':'Ability statement',join(force,'lianeth'),
+        'Lianeth explicitly checks whether the person can manage the action.',['lianeth-s1'],['GR-V4-0002']);
+    }else if(force){
+      const purposes={ra:'Open request',va:'Direct instruction',vael:'Gentle request'};
+      const reasons={ra:'Ra leaves room for a reply.',va:'Va directs the listener to act.',
+        vael:'Vael makes the request gentle and slightly elevated.'};
+      row('Purpose',purposes[force.toLowerCase()]||'Question',force,reasons[force.toLowerCase()]||'',
+        [sid(force.toLowerCase())],['RG-QUESTIONS-COMMANDS']);
+    }
+    if(c.negative)row('Negative','The action is denied','ver','Ver goes before the action.',['ver-s1'],['GR-V1-0015']);
+    row('Who acts',describePerson(person.text?person:pronoun('Ya')),person.text,
+      person.text?'The actor follows the verb.':'This compact command addresses one listener implicitly.',person.ids,['RG-VSO']);
+    row('Action',c.verb.sense==='tal-s1'?'Give':c.verb.frame==='delivery'?'Bring':'Carry',action,
+      c.tense==='future'?'Nor- explicitly places the action in the future.':
+      c.tense==='past'?'Tha- places the action in the past.':'This verb names the selected action.',
+      [c.verb.sense],c.tense==='present'?['RG-VSO']:['GR-V1-0014']);
+    row('Item',item.english||item.note||item.text,item.text,
+      item.quantity!==undefined?'The number precedes the item.':'This is the item acted on.',item.ids,item.laws);
+    const target=beneficiary||recipient;
+    row(beneficiary?'Who benefits':'Who receives it',describePerson(target),
+      transfer.preposition+' '+target.text,
+      beneficiary?'An marks the person the carrying is for.':'The preposition identifies the recipient.',
+      [transfer.preposition+'-s2',...target.ids],['RG-PREPOSITIONS',...target.laws]);
+    if(c.timeWord)row('When',join(c.time,c.phase),join('nor',c.timeWord,c.phaseWord&&'nor '+c.phaseWord),
+      c.phaseWord?'The day and time of day are both explicit.':'Nor introduces the time setting.',
+      ['nor-s2',c.timeWord==='aenor'?'aenor-s2':sid(c.timeWord),c.phaseWord&&sid(c.phaseWord)].filter(Boolean),['RG-PREPOSITIONS']);
+    return details;
+  }
+
   function realize(c,layout){
     const {parts,outer,laws}=layout;
     const predicate=senses.get(c.verb.sense)?.entry.id;
@@ -810,7 +977,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const passive=c.state==='passive';
     const gentle=c.force==='Vael';
     const front=join(c.force|| (c.suggestion?'Vael':c.command?'va':c.question?'ra':''),c.negative?'ver':'');
-    const time=c.timeWord?join('nor',c.timeWord,c.tomorrowMorning&&'nor kinnmor'):'';
+    const time=c.timeWord?join('nor',c.timeWord,c.phaseWord&&'nor '+c.phaseWord):'';
     const tail=c.wh==='how far'?'sha':tails[c.wh];
     const all=[...parts,...outer];
     const tags=unique(['RG-VSO',...laws,...all.flatMap(n=>n.laws),
@@ -818,7 +985,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       c.title&&'GR-V3-0001',c.title&&'GR-V2-0002',
       c.wh&&'GR-SIP1-0001',(prefix||c.perfect||c.habitual)&&'GR-V1-0014',c.ongoing&&'GR-DR1-0003',
       passive&&'GR-V4-0004',c.modal&&'GR-V4-0002',time&&'RG-PREPOSITIONS',secondary&&'GR-DR1-0002']);
-    const ids=unique([c.verb.sense,c.tomorrowMorning&&'kinnmor-s1',c.ongoing&&'-al-s1',c.habitual&&'-as-s1',c.perfect&&'-ath-s1',
+    const ids=unique([c.verb.sense,c.phaseWord&&sid(c.phaseWord),c.ongoing&&'-al-s1',c.habitual&&'-as-s1',c.perfect&&'-ath-s1',
       prefix==='tha-'&&'tha--s1',prefix==='nor-'&&'nor--s2',c.complement?.sense,...all.flatMap(n=>n.ids),
       c.timeWord&&(c.timeWord==='aenor'?'aenor-s2':sid(c.timeWord)),time&&'nor-s2',c.negative&&'ver-s1',c.still&&'nethnor-s1',
       (c.suggestion||gentle)&&'vael-s1',c.question&&'ra-s1',c.command&&!gentle&&'va-s1',passive&&'nor-ka-s1',tail&&(c.wh==='how far'?'sha-s2':sid(tail)),
@@ -826,7 +993,11 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       c.modal&&({must:'belshara-s3',can:'lianeth-s1',may:'rethlian-s1','want to':'thar-ka-s1'})[c.modal]]);
     const end=(c.title?', '+c.title.text:'')+(c.question?'?':c.command&&!c.force?'!':'.');
     const forms=[];
-    for(const person of c.subjects){
+    const seesListener=c.verb.sense==='shalaen-s2'&&
+      parts.some(part=>!part.stem&&['Ya','Yako','Yalin'].includes(part.text));
+    const subjects=seesListener?c.subjects.filter(person=>person.text!=='Ilin')
+      .sort((a,b)=>Number(b.text==='Imen')-Number(a.text==='Imen')):c.subjects;
+    for(const person of subjects){
       const actor=passive&&!parts.length?'an '+person.text:person.text;
       const middle=parts.map(x=>x.text).join(' ');
       const finish=join(passive&&'nor-ka',c.modal&&modes[c.modal],outer.map(x=>x.text).join(' '),
@@ -839,8 +1010,55 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
           c.suggestion&&'Vael invites the listener to join in.',
           c.wh&&(implicit?'Use only when context makes “'+c.wh+'” clear.':'The ending '+tail+' asks “'+c.wh+'”.'),
           c.lackOfDesire&&'The speaker lacks the desire to go. A decision to stay would be stronger.',
-          c.tomorrowMorning?'Nor shalkinn gives the day and nor kinnmor gives the morning.':c.planned&&'This reads as a plan for tomorrow.');
-        forms.push({text,note,person:c.subjects.length>1?person.text:'',rules:unique([...tags,...person.laws]),senseIds:unique([...ids,...person.ids])});
+          seesListener&&person.text==='Inko'&&'The other person in this pair must be someone other than the listener.',
+          c.phaseWord?'Nor '+c.timeWord+' gives the day and nor '+c.phaseWord+' gives the '+c.phase+'.':
+            c.planned&&'This reads as a plan for tomorrow.');
+        const form={text,note,person:c.subjects.length>1?person.text:'',rules:unique([...tags,...person.laws]),senseIds:unique([...ids,...person.ids])};
+        if(layout.transfer){
+          const {item,recipient,beneficiary}=layout.transfer;
+          form.participants={actor:person.text||(c.command?'Ya':''),item:item.stem||item.text,
+            owner:item.owner,recipient:recipient?.text,beneficiary:beneficiary?.text};
+          if(item.quantity!==undefined)form.quantity=item.quantity;
+          form.meaning=explainTransfer(c,layout.transfer,person,action);
+        }
+        // Governing verbs, passive placement and titles have their own order.
+        // This first contract covers a simple active clause and its modifiers.
+        if(!secondary&&!passive&&!c.title){
+          const slots=[];
+          function slot(role,text){
+            if(!text)return;
+            const forms=[text];
+            if(/\bser-ian\b/.test(text))forms.push(text.replace(/\bser-ian\b/g,'I-ka ser'));
+            slots.push(Object.freeze({role,forms:Object.freeze(forms)}));
+          }
+          slot('request or question opener',c.force||(c.suggestion?'Vael':c.command?'va':c.question?'ra':''));
+          slot('negation',c.negative?'ver':'');
+          slot('verb and tense',action);
+          slot('actor',person.text);
+          for(const part of parts){
+            let role='item or complement';
+            if(layout.transfer?.recipient&&part===parts[1])role='recipient';
+            if(layout.transfer?.beneficiary&&part===parts[1])role='beneficiary';
+            if(layout.transfer?.item===part&&part.quantity!==undefined){
+              const count=numerals[part.quantity];
+              // A boundary such as "at least" belongs to the quantity slot.
+              const countEnd=part.text.indexOf(count)+count.length;
+              slot('quantity',part.text.slice(0,countEnd));
+              slot(role,part.text.slice(countEnd).trim());
+            }else slot(role,part.text);
+          }
+          slot('modality',c.modal&&modes[c.modal]);
+          for(const part of outer)slot('outer modifier',part.text);
+          slot('continuation',c.still&&'nethnor');
+          slot('day',c.timeWord&&'nor '+c.timeWord);
+          slot('time of day',c.phaseWord&&'nor '+c.phaseWord);
+          slot('question focus',!implicit&&tail);
+          form.validation=Object.freeze({
+            slots:Object.freeze(slots),negative:!!c.negative,question:!!c.question,
+            participants:form.participants&&Object.freeze({...form.participants}),quantity:form.quantity
+          });
+        }
+        forms.push(form);
       }
       emit(false,false);
       if(secondary)emit(true,false);
@@ -895,108 +1113,260 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     });
   }
 
-  // F04. The possessor belongs on the noun phrase. The holder is a
-  // separate argument, even when speaker and owner happen to coincide.
-  function coinPossession(key,asked){
-    const pattern=/^(?:(do|does) )?(i|you|he|she) (have|has|own|owns) (?:(nara|toren)'s )?((?:one|1) coin|(?:two|three|four|five|six|seven|eight|nine|ten|[2-9]|10) coins)(?: with (me|you|him|her))?$/.exec(key);
-    if(!pattern)return [];
-    const [,aux,who,verb,owner,count,withWhom]=pattern;
-    const third=who==='he'||who==='she';
-    const owns=verb.startsWith('own');
-    if(asked&&!aux)return [];
-    if(aux&&aux!==(third?'does':'do'))return [];
-    const expectedVerb=!aux&&third?(owns?'owns':'has'):(owns?'own':'have');
-    if(verb!==expectedVerb)return [];
-    if(owns&&(owner||withWhom))return [];
-    if(withWhom&&withWhom!==({i:'me',you:'you',he:'him',she:'her'})[who])return [];
-    const coins=noun(count);
-    if(!coins)return [];
-    const people=subject(who);
-    const ambiguous=!owns&&!owner&&!withWhom;
+  // F04. The holder and owner are independent, even when one person fills
+  // both roles. Keep original name spelling up to the point of rendering.
+  function possessionPerson(input){
+    const key=phraseKey(input);
+    if(has(pronouns,key))return subject(key);
+    const person=/^the (child|friend|sister|brother|teacher|woman|man)$/.test(key)&&noun(key);
+    if(person)return [person];
+    if(/^\p{Lu}[\p{L}\p{M}]*(?:[-'’][\p{L}\p{M}]+)*(?: \p{Lu}[\p{L}\p{M}]*(?:[-'’][\p{L}\p{M}]+)*){0,3}$/u.test(input)&&
+       !/^(?:the|my|your|his|her|our|their|at|in|on|for|with|a|an) /.test(key)&&!noun(key))
+      return [node(input,[],['RG-CAPS'])];
+    if(key==='nara'||key==='toren')return [node(key==='nara'?'Nara':'Toren',[],['RG-CAPS'])];
+    return [];
+  }
+
+  const possessionItems=new Set(['lianbelrin','dren','emil','fennildren','morlak','drenvor','shalkor','zhirin','karvek']);
+  function possessedItem(input){
+    const named=/^(.+)['’]s (.+)$/iu.exec(input);
+    const pronominal=/^(my|your|his|her|our|their) (.+)$/i.exec(input);
+    const phrase=phraseKey(named?.[2]||pronominal?.[2]||input);
+    const item=noun(phrase);
+    if(!item)return null;
+    const counted=/^(?:(one|1) coin|(two|three|four|five|six|seven|eight|nine|ten|[2-9]|10) coins)$/.exec(phrase);
+    if(!counted&&!possessionItems.has(item.stem))return null;
+    if(!counted&&item.owner)return null;
+    const quantity=counted?item.quantity:null;
+    const owners=named?possessionPerson(named[1]):null;
+    if(named&&!owners.length)return null;
+    const possessive=pronominal?.[1].toLowerCase();
+    return {item,quantity,reference:phrase.startsWith('this ')?'deni':null,owners,possessive};
+  }
+
+  function possessionOwners(possession,holder,personKey){
+    if(possession.owners)return possession.owners;
+    if(!possession.possessive)return [null];
+    const possessive=possession.possessive;
+    const sameGroup={
+      our:['we','we two','the two of us'],your:['you','you two','you all'],their:['they','they two','the two of them']
+    };
+    if(sameGroup[possessive]?.includes(personKey))return [holder];
+    const people={my:['I'],your:['Ya'],his:['La'],her:['La'],our:['Ilin','Inko','Imen'],their:['Lalin','Lako']};
+    return people[possessive].map(pronoun);
+  }
+
+  function holdingForms(raw,asked){
+    const original=raw.trim().replace(/^[“"]|[”"]$/g,'').replace(/[.!?]+$/,'').trim().replace(/\s+/g,' ');
+    const pattern=/^(?:(do|does) )?(.+?) (have|has|own|owns) (.+)$/iu.exec(original);
+    if(!pattern||asked&&!pattern[1])return [];
+    const [,aux,person,verb,objectWords]=pattern;
+    const key=phraseKey(person), people=possessionPerson(person);
+    if(!people.length)return [];
+    const owns=/^own/i.test(verb);
+    const third=['he','she'].includes(key)||!has(pronouns,key);
+    const expected=(!aux&&third)?(owns?'owns':'has'):(owns?'own':'have');
+    if(phraseKey(verb)!==expected||aux&&phraseKey(aux)!==(third?'does':'do'))return [];
+    const withPerson=/^(.+) with (me|you|him|her|us|them|the two of us|the two of you|the two of them|you two|you all)$/iu.exec(objectWords);
+    const companion=withPerson&&phraseKey(withPerson[2]);
+    const possession=possessedItem(withPerson?.[1]||objectWords);
+    if(!possession||owns&&(companion||possession.owners||possession.possessive))return [];
+    // A with-phrase must agree with the holder before it can reinforce or
+    // narrow the reading. A different person would introduce another role.
+    const companionForms={i:['me'],he:['him'],she:['her'],we:['us','the two of us'],'we two':['us','the two of us'],
+      'the two of us':['us','the two of us'],you:['you','you two','you all','the two of you'],
+      'you two':['you','you two','the two of you'],'you all':['you','you all'],
+      they:['them','the two of them'],'they two':['them','the two of them'],'the two of them':['them','the two of them']};
+    if(companion&&!companionForms[key]?.includes(companion))return [];
+    const explicitCount={'the two of us':'Inko','the two of you':'Yako','you two':'Yako','you all':'Yalin','the two of them':'Lako'};
+    const holders=people.filter(p=>!explicitCount[companion]||p.text===explicitCount[companion]);
+    const {item,quantity,reference}=possession;
+    const ambiguous=quantity!==null&&!owns&&!companion&&!possession.owners&&!possession.possessive;
     const forms=[];
-    for(const p of people){
-      const emit=(item,holder,note,intent)=>{
-        const [line]=realize({verb:{sense:'rinaen-s1'},subjects:[item],tense:'present',question:!!aux,force:aux?'Ra':''},
-          {parts:holder?[holder]:[],outer:[],laws:holder?[]:p.laws});
-        if(line)forms.push({...line,person:people.length>1?p.text:'',intent:ambiguous?intent:'',note:join(note,p.note)});
+    for(const person of holders){
+      const emit=(holder,owner,relation,intent,note)=>{
+        const owned=owner?node(owner.text+'-ka '+item.text,[...owner.ids,'-ka-s1',...item.ids],
+          ['GR-DR1-0001',...owner.laws,...item.laws]):item;
+        const location=holder?node(relation+' '+holder.text,[relation+'-s2',...holder.ids],
+          ['RG-PREPOSITIONS',...holder.laws]):null;
+        const [line]=realize({verb:{sense:'rinaen-s1'},subjects:[owned],tense:'present',question:!!aux,force:aux?'Ra':''},
+          {parts:location?[location]:[],outer:[],laws:[]});
+        if(line){
+          const details={item:item.stem,quantity,reference,holder:holder?.text,owner:owner?.text,relation};
+          const meaning=[{label:'Item',value:item.english||item.text,form:item.text,
+            why:quantity!==null?'The number precedes the item.':'This is the item being discussed.',
+            senseIds:item.ids,rules:item.laws}];
+          if(owner)meaning.push({label:'Owner',value:describePerson(owner),form:owner.text+'-ka',
+            why:'The hyphenated -ka marks whose item this is.',senseIds:[...owner.ids,'-ka-s1'],rules:['GR-DR1-0001']});
+          else meaning.push({label:'Owner',value:'Unspecified',form:'',
+            why:'Having the item on hand leaves ownership open.',senseIds:[],rules:[]});
+          if(holder)meaning.push({label:'Who has it',value:describePerson(holder),form:relation+' '+holder.text,
+            why:relation==='an'?'An presents the holder as the point of presence.':'Ser describes accompaniment.',
+            senseIds:[relation+'-s2',...holder.ids],rules:['RG-PREPOSITIONS']});
+          else meaning.push({label:'Location',value:'Unspecified',form:'',
+            why:'The ownership claim leaves the item’s location open.',senseIds:[],rules:[]});
+          const slots=[];
+          const slot=(role,text)=>{
+            if(text)slots.push(Object.freeze({role,forms:Object.freeze([text])}));
+          };
+          slot('question opener',aux?'Ra':'');
+          slot('predicate','rinaen');
+          slot('owner',owner&&owner.text+'-ka');
+          let remaining=item.text;
+          if(quantity!==null){
+            const count=numerals[quantity];
+            slot('quantity',count);
+            remaining=remaining.slice(count.length).trim();
+          }
+          slot('item and reference',remaining);
+          slot('relation to holder',relation);
+          slot('holder',holder?.text);
+          forms.push({...line,meaning,person:holders.length>1?person.text:'',intent:ambiguous?intent:'',
+            note:join(note,person.note),possession:details,
+            validation:Object.freeze({...line.validation,slots:Object.freeze(slots),possession:Object.freeze({...details})})});
+        }
       };
-      const ownedBy=(name,ids)=>node(name+'-ka '+coins.text,[...ids,'-ka-s1',...coins.ids],['GR-DR1-0001',...coins.laws]);
       if(!owns){
-        const item=owner?ownedBy(owner==='nara'?'Nara':'Toren',[]):coins;
-        for(const prep of ['an','ser']){
-          const location=prep==='an'?'An places the coins on or at the holder.':'Ser describes the coins as accompanying the holder.';
-          emit(item,node(prep+' '+p.text,[prep+'-s2',...p.ids],['RG-PREPOSITIONS',...p.laws]),
-            join(location,owner?'The name with -ka marks whose coins they are.':'Ownership is left open.'),'Have on hand');
+        for(const owner of possessionOwners(possession,person,key)){
+          for(const prep of person.stem==='felka'?['ser','an']:['an','ser']){
+            const relation=quantity!==null?
+              (prep==='an'?'An places the coins on or at the holder.':'Ser describes the coins as accompanying the holder.'):
+              (prep==='an'?'An emphasizes physical presence at the holder.':'Ser emphasizes accompaniment.');
+            let ownership=quantity!==null?'Ownership is left open.':'Ownership is a separate question.';
+            if(owner){
+              ownership=possession.owners&&quantity!==null?
+                'The name with -ka marks whose coins they are.':owner.text+'-ka identifies the owner.';
+            }
+            emit(person,owner,prep,'Have on hand',join(relation,ownership,
+              person.stem==='felka'&&'This states availability with the child. Korinaen specifies physical holding.'));
+          }
         }
       }
-      if(owns||ambiguous)emit(ownedBy(p.text,p.ids),null,'The hyphenated -ka marks the owner. The coins could be elsewhere.','Own the coins');
+      if(owns||ambiguous)emit(null,person,null,'Own the coins',quantity!==null?
+        'The hyphenated -ka marks the owner. The coins could be elsewhere.':
+        'The hyphenated -ka marks the owner. The item could be elsewhere.');
     }
     return forms;
   }
 
   // Workbook C06, C09–12, C15 and C26. English “have” may introduce a
   // request, a possession or a perfect. Never intercept “I have eaten”.
-  function possession(key,asked){
-    const counted=coinPossession(key,asked);
-    if(counted.length)return counted;
+  function possession(key,asked,raw){
+    const holdings=holdingForms(raw,asked);
+    if(holdings.length)return holdings;
     const questionRules=['RG-QUESTIONS-COMMANDS','GR-DR1-0001'];
     if(key==='is this yours')return [{
       text:'Ra rinaen deni Ya-ka?',note:'Deni points to something by the speaker. Ya-ka asks whether it belongs to the listener.',
       rules:questionRules,senseIds:['ra-s1','rinaen-s1','deni-s1','ya-s1','-ka-s1']
     }];
-    const permission=/^(?:can|may) i (have|take) (.+)$/.exec(key);
-    const statement=!asked&&(/^(i|you) have (.+)$/.exec(key)||/^(he|she) has (.+)$/.exec(key));
-    const check=/^do (i|you) have (.+)$/.exec(key)||/^does (he|she) have (.+)$/.exec(key);
-    const m=permission||statement||check;
-    if(!m)return [];
-    const item=noun(m[2]);
+    const permission=/^(?:can|may) i (have|take) (.+?)(?: for (a moment))?$/.exec(key);
+    if(!permission)return [];
+    const duration=permission[3];
+    if(duration&&permission[1]!=='take')return [];
+    const item=noun(permission[2]);
     if(!item)return [];
-    const base={verb:{sense:'rinaen-s1'},tense:'present',question:!!(permission||check),force:permission||check?'Ra':''};
-    const build=(subjects,parts,changes={})=>realize({...base,subjects,...changes},{parts,outer:[],laws:[]});
-    if(permission){
-      if(!portable.has(item.stem)&&!['emil','fennildren'].includes(item.stem))return [];
-      const take=build([pronoun('I')],[item],{verb:{sense:'talaen-s2'}});
-      for(const line of take)line.note='I am asking permission to take it. This does not promise to return it.';
-      if(m[1]==='take')return take;
-      const give=build([pronoun('Ya')],[item,node('an I',['an-s2','i-s1'],['RG-PREPOSITIONS'])],{verb:{sense:'tal-s1'}});
-      for(const line of give){
-        line.intent='Ask someone to give it';
-        line.note='The listener gives the item to me. An I marks the recipient.';
-      }
-      for(const line of take)line.intent='Ask to take it';
-      return [...give,...take];
+    const durationParts=duration?[node('nor aenor',['nor-s2','aenor-s2'],['RG-PREPOSITIONS'],'The requested duration is a moment.')]:[];
+    const build=(sense,person,parts)=>realize({verb:{sense},subjects:[pronoun(person)],tense:'present',question:true,force:'Ra'},
+      {parts,outer:durationParts,laws:[]});
+    if(!portable.has(item.stem)&&!['emil','fennildren'].includes(item.stem))return [];
+    const take=build('talaen-s2','I',[item]);
+    for(const line of take)line.note=duration?
+      'I am asking permission to take it for a moment. Nor aenor keeps the short duration explicit.':
+      'I am asking permission to take it. This does not promise to return it.';
+    if(permission[1]==='take')return take;
+    const give=build('tal-s1','Ya',[item,node('an I',['an-s2','i-s1'],['RG-PREPOSITIONS'])]);
+    for(const line of give){
+      line.intent='Ask someone to give it';
+      line.note='The listener gives the item to me. An I marks the recipient.';
     }
-    const people=subject(m[1]);
-    if(!/^(?:a book|(?:some )?(?:water|food|tea|bread))$/.test(m[2]))return [];
-    // Only the person changes, so keep the person selector on the holder.
-    return people.flatMap(p=>['an','ser'].map(prep=>{
-      const holder=node(prep+' '+p.text,[prep+'-s2',...p.ids],['RG-PREPOSITIONS',...p.laws]);
-      const [line]=build([item],[holder]);
-      return {...line,person:people.length>1?p.text:'',
-        note:join(prep==='an'?'An emphasizes physical presence at the holder.':'Ser emphasizes accompaniment.',
-          'Ownership is a separate question.',p.note)};
-    }));
+    for(const line of take)line.intent='Ask to take it';
+    return [...give,...take];
   }
 
   // F03 permits this VSO proposal with an explicit object. The source
   // examples supply the verb spelling, not a recording of a human actor.
   const sharedMeal=examples.find(row=>row.entry_id==='PE-V2-0072'&&/^Welaen /i.test(row.celan_text));
+  function sharingItem(words){
+    if(['a meal','the meal','the food','this meal'].includes(words))return noun(words);
+    if(words==='your bread')return noun(words);
+    return pointedItem(words);
+  }
+
+  function sharingPurpose(key){
+    const request=/^(can|may) (we|we two) share(?: (.+))?$/.exec(key);
+    if(request&&(!request[3]||['that','it'].includes(request[3])||sharingItem(request[3]))){
+      const [,cue,people,thing]=request;
+      if(cue==='may')return {
+        mode:'unsupported',message:thing==='your bread'?
+          'You’re asking the bread’s owner for permission. I still need a verified way to express permission to share their bread.':
+          'You’re asking for permission to share. I still need a verified way to express permission for this action.',
+        choices:[],alternatives:[]
+      };
+      if(people==='we')return {
+        mode:'clarify',message:'Are you proposing to share between two people, or asking someone for permission?',
+        choices:[],alternatives:[join('Shall we share',thing)+'?',join('May we share',thing)+'?']
+      };
+    }
+    if(/^(?:can|may|shall) the three of us share\b/.test(key))return {
+      mode:'unsupported',message:'You specified three people. The reviewed sharing construction is for a pair.',
+      choices:[],alternatives:[]
+    };
+    const unspecified=/^(shall we(?: two)?|can we two) share(?: (it|that))?$/.exec(key);
+    if(unspecified){
+      const [,cue,reference]=unspecified;
+      const options=reference==='that'?['that by you','that over there']:
+        ['the meal','this','that by you','that over there'];
+      return {mode:'clarify',choices:[],
+        message:reference==='that'?'Is the item by the listener or away from both of you?':'Name the meal or point to the item.',
+        alternatives:options.map(item=>cue[0].toUpperCase()+cue.slice(1)+' share '+item+'?')};
+    }
+    return null;
+  }
+
   function sharing(key,asked){
-    const m=/^(can we|shall we|can we two|shall we two|let's|let us) share (a meal|the meal|the food|this|that by you|that beside you)$/.exec(key);
+    const m=/^(shall we|can we two|shall we two|let's|let us) share (.+)$/.exec(key);
     if(!m||!sharedMeal)return [];
     const invite=m[1].startsWith('let');
     if(invite&&asked)return [];
-    const item=m[2]==='this'?'deni':m[2].startsWith('that ')?'denya':'emil';
+    const item=sharingItem(m[2]);
+    if(!item)return [];
     const action=sharedMeal.celan_text.split(' ')[0].toLowerCase();
-    const rules=['RG-VSO','GR-V4-0005',invite?'GR-V4-0003':'RG-QUESTIONS-COMMANDS'];
-    const referent=item==='deni'?'This is by the speaker.':item==='denya'?'That is by the listener.':'Emil names the meal.';
-    return [{text:join(invite?'Vael':'Ra',action,'Inko',item)+(invite?'.':'?'),
-      rules,senseIds:[invite?'vael-s1':'ra-s1','wel-s1','inko-s1',sid(item)],
+    const rules=['RG-VSO','GR-V4-0005',invite?'GR-V4-0003':'RG-QUESTIONS-COMMANDS',...item.laws];
+    const referent=item.note||(item.stem==='emil'?'Emil names the meal.':'Ya-ka identifies the listener’s bread.');
+    return [{text:join(invite?'Vael':'Ra',action,'Inko',item.text)+(invite?'.':'?'),
+      rules,senseIds:[invite?'vael-s1':'ra-s1','wel-s1','inko-s1',...item.ids],
       basis:'PE-V2-0072 · Welaen in a constructed proposal for two people',
       note:join('For two people proposing to share. Keep the object explicit.',referent,'The recorded examples describe shared food. This wording supplies the people as the subject.')}];
   }
 
-  function everydayForms(key,asked){
+  function greeting(raw,asked){
+    if(asked)return [];
+    const pair=/^(hello|hi|good morning|good afternoon|good evening|good night),\s+(.+)$/iu.exec(
+      raw.trim().replace(/[.!?]+$/,'').trim());
+    if(!pair)return [];
+    const greetings={hello:'zhilva',hi:'amthaen','good morning':'nekvar','good afternoon':'kelithor',
+      'good evening':'tlosen','good night':'jexhaer'};
+    const form=greetings[pair[1].toLowerCase()];
+    const term=pair[2],key=phraseKey(term);
+    const title=addressTitles[key];
+    let person;
+    if(title)person=node(title.text,[title.sense,'-en-s1',title.text.startsWith('Li-')&&'li--s1'].filter(Boolean),
+      ['GR-V3-0001','GR-V2-0002']);
+    else if(key==='friend'||key==='my friend')person=noun(key);
+    else{
+      const people=possessionPerson(term);
+      if(people.length!==1||people[0].stem||people[0].ids.length)return [];
+      person=people[0];
+    }
+    return [{text:form[0].toUpperCase()+form.slice(1)+', '+person.text+'.',
+      rules:['RG-CAPS',...person.laws],senseIds:[sid(form),...person.ids],
+      basis:'Greetings and address · Your name, Respect and A song before good night',
+      note:'The greeting is followed by the person addressed.'}];
+  }
+
+  function everydayForms(key,asked,raw){
+    const salutation=greeting(raw,asked);
+    if(salutation.length)return salutation;
     const share=sharing(key,asked);
     if(share.length)return share;
     if(key==='what coins do you have'||key==='which coins do you have')return [{
@@ -1014,7 +1384,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       senseIds:['ver-s1','rinaen-s1','i-s1','drorav-s1','emilpralaen-s1'],
       note:'The speaker denies thirst and explains the need for water separately.'
     }];
-    const have=possession(key,asked);
+    const have=possession(key,asked,raw);
     if(have.length)return have;
     if(key==='will you tell me the way home')return [{
       text:'Ra aen Ya shara an teremil an I?',rules:['RG-VSO','RG-QUESTIONS-COMMANDS','RG-PREPOSITIONS'],
@@ -1062,8 +1432,16 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const found=[...(evidence.get(key)?.values()||[])].filter(r=>!asked||/\?["”]?$/.test(r.translation.trim()));
     const choices=[];
     const seen=new Set();
+    const rejected=[];
     function append(item){
       if(item.rules.some(id=>!rules.has(id))||item.senseIds.some(id=>!senses.has(id)))return;
+      if(!item.source){
+        const inspection=validateCelanCandidate(item);
+        if(!inspection.valid){
+          rejected.push(...inspection.errors);
+          return;
+        }
+      }
       const fingerprint=item.text.replace(/^[A-Z](?=[a-z])/,s=>s.toLowerCase());
       if(seen.has(fingerprint))return;
       seen.add(fingerprint);
@@ -1076,6 +1454,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
         const text=item.text.replace(/\bser-ian\b/g,'I-ka ser');
         const ids=item.senseIds.filter(id=>id!=='ian-s1'||/-ian\b/.test(text));
         append({...item,text,senseIds:unique([...ids,'i-s1','-ka-s1']),
+          meaning:item.meaning?.map(row=>({...row,form:row.form.replace(/\bser-ian\b/g,'I-ka ser')})),
           note:join('I-ka ser is the everyday possessive for “my friend”.',item.note)});
         append({...item,note:join('Ser-ian highlights the personal bond. Both forms have the same meaning and level of formality.',item.note)});
       }else append(item);
@@ -1084,7 +1463,9 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const decline=(message,alternatives=[])=>({mode:'unsupported',message,choices:[],alternatives});
     if(!key)return decline('Try a single sentence of up to 400 characters.');
     if(!found.length){
-      for(const line of everydayForms(key,asked))add({basis:'Everyday language review · Built from rules',...line});
+      const sharingQuestion=sharingPurpose(key);
+      if(sharingQuestion)return sharingQuestion;
+      for(const line of everydayForms(key,asked,raw))add({basis:'Everyday language review · Built from rules',...line});
       if(choices.length){
         const response=result(choices.every(c=>c.intent)?'Which situation fits?':'In Celan');
         if(key==='see you tomorrow')response.variations=[{label:'Leave the day open',query:'See you soon!'},{label:'General farewell',query:'Farewell!'}];
@@ -1095,6 +1476,10 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
         const {message,alternatives,mode}=guidance;
         return {mode,message,alternatives,choices:[]};
       }
+      if(/^(?:i|you|we|they|he|she) (?:do|does) not own /.test(key))
+        return decline('I don’t have a verified way to deny ownership while leaving the item’s location open.');
+      if(/^(?:(?:can|will|may) you(?: two| all)? |please )?bring\b/.test(key)&&/\bbowls? of water\b/.test(key))
+        return decline('I can express a count of bowls and a recipient. I can’t yet express “bowls of water” as one item with both a container and its contents.');
     }
     if(!asked&&['i am not sure','i am uncertain','i am unsure'].includes(key)){
       const basis='Creator review · Certainty and uncertainty';
@@ -1108,7 +1493,17 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const title=address&&addressTitles[address[1]];
     const respectful=key.startsWith('respectfully, ');
     const requestKey=key.replace(/^respectfully, /,'').replace(/, (honored teacher|honored elder|honored guardian)$/,'');
-    if(title&&!found.length&&!/^(can you|will you|may you|are you able to|please) /.test(requestKey)){
+    if(title&&!found.length&&['what is your name',"what's your name",'will you tell me your name'].includes(requestKey)){
+      const person=pronoun(respectful?'Li-Ya':title.person);
+      add({text:'Ra aen '+person.text+' kelrin-ya, '+title.text+'?',
+        rules:['RG-VSO','RG-QUESTIONS-COMMANDS','GR-DR1-0001','GR-V3-0001','GR-V2-0002'],
+        senseIds:['ra-s1','aen-s1','kelrin-s1','ya-s2',title.sense,'-en-s1',...person.ids],
+        basis:'Asking a name · Your name and respectful address',
+        note:'The question asks the listener to tell their name. The title preserves the supplied respect.'});
+      return result('Asking someone’s name');
+    }
+    if(title&&!found.length&&parseClause(requestKey,asked)?.command&&
+       !/^(can you|will you|may you|are you able to|please) /.test(requestKey)){
       const options=requestKey.startsWith('do not ')?[]:[
         'Can you '+requestKey+address[0]+'?', 'Please '+requestKey+address[0]+'.'
       ];
@@ -1166,6 +1561,16 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const nameLike=name&&name.split(' ').every(part=>/^\p{Lu}/u.test(part)&&
       !verbs.has(part.toLowerCase())&&!glossary.has(part.toLowerCase()));
     const clause=parseClause(requestKey,asked);
+    const beneficiary=clause?.transfer?.beneficiary;
+    if(!found.length&&beneficiary&&['La','Lako','Lalin'].includes(beneficiary.text)){
+      return decline('An '+beneficiary.text+' most naturally names the person the item is carried to. I need a verified way to make carrying on their behalf explicit. The carrier and item owner are already identified.');
+    }
+    if(!found.length&&clause?.verb?.sense==='tal-s1'&&!clause.wh&&
+       (clause.command||['can','will'].includes(clause.inverted))&&giveArguments(clause.rest)?.itemWords==='that'){
+      const end=clause.question?'?':'.';
+      const alternatives=['that by you','that over there'].map(point=>key.replace(/\bthat\b/,point)+end);
+      return {mode:'clarify',message:'Is the item by the listener or away from both of you?',choices:[],alternatives};
+    }
     if(!found.length&&(clause?.command||clause?.suggestion)&&(states.has(clause.verb.sense)||clause.verb.sense==='rethnemaen-s1')){
       return decline('This describes a state. For a request, ask for an action the listener can choose to take.',
         clause.verb.sense==='nemaen-s1'?['Clarify what was said.','Explain it.']:[]);
@@ -1183,7 +1588,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       const neutral={...clause,rest:exchange.impliedRecipient?'you':clause.rest,modal:'',tense:'present'};
       built=compose(neutral);
       if(exchange.contrast){
-        for(const line of built)line.intent='Offer or ask permission';
+        for(const line of built)line.intent=clause.transfer?.beneficiary?'Offer to carry it':'Offer or ask permission';
         for(const line of compose(clause))built.push({...line,intent:exchange.contrast,
           note:join('Lianeth asks whether I can manage the task.',line.note)});
       }
@@ -1193,8 +1598,15 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       }
     }else if(clause&&!clause.unresolved&&!['shall','would'].includes(clause.inverted)){
       if(!found.length&&clause.verb.sense==='vekaen-s1'&&clause.who==='i'&&
-         ['can','may'].includes(clause.inverted)&&!clause.wh)
-        return decline('I can’t verify the offer or permission reading with these details. Try a single item to carry.');
+         ['can','may'].includes(clause.inverted)&&!clause.wh){
+        if(clause.transfer&&clause.time)
+          return decline('I can keep who this carrying is for or where it goes. I can’t yet combine that detail with the time in this question.');
+        const relationship=/ (for|to) (.+)$/.exec(clause.rest);
+        if(relationship)return decline(relationship[1]==='for'?
+          'I can’t express who this carrying is for with the details given.':
+          'I can’t express the destination of this carrying with the details given.');
+        return decline('I can’t verify the full carrying offer or permission question with these details.');
+      }
       if(clause.inverted==='may'&&clause.who==='i'&&!clause.wh&&!found.length)
         return decline('Are you asking permission? I can’t verify this request yet. Rethlian would express possibility.');
       built=compose(clause);
@@ -1251,6 +1663,12 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
           query:(respectful?'':'Respectfully, ')+requestKey+(asked?'?':'.')
         }];
       }
+      if(title?.person==='Ya'){
+        response.variations=[{
+          label:respectful?'Use title with plain pronoun':'Use a respectful pronoun too',
+          query:(respectful?'':'Respectfully, ')+requestKey+address[0]+(asked?'?':'.')
+        }];
+      }
       return response;
     }
     if(exchange&&choices.length)return result(exchange.title,exchange.explanation);
@@ -1285,10 +1703,19 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       return result(title,guidance);
     }
     if(clause?.unresolved)return decline(clause.unresolved);
+    if(rejected.length)return decline('I couldn’t preserve '+unique(rejected.map(error=>error.role)).join(', ')+
+      ' in the generated wording. Try stating that detail explicitly.');
     if(/^(his|her|their|your) name is /.test(key))return decline('The introduction I can verify is for giving your own name. Try “My name is …” if you are introducing yourself.');
     if(/^(i am|i’m) /.test(key)&&!asked&&!clause?.unresolved&&intro&&!/^(not|a|an|the) /i.test(name))
       return decline('If you’re introducing yourself, use “My name is …” to keep the name exactly as written.');
-    for(const modifier of ['tomorrow morning','yesterday morning','tomorrow evening','next week','last week','this afternoon','right now']){
+    const pairedTime=readTime(key);
+    if(pairedTime.phase){
+      const shorter=pairedTime.rest+' '+pairedTime.time+(asked?'?':'.');
+      if(analyze(shorter).choices.length)
+        return decline('I can keep the day in the shorter option. It leaves out the '+pairedTime.phase+'.',[shorter]);
+      return decline('I can’t build this clause with the details given.');
+    }
+    for(const modifier of ['next week','last week','this afternoon','right now']){
       if(key.endsWith(' '+modifier)){
         const shorter=key.slice(0,-modifier.length).trim()+(asked?'?':'.');
         return decline('I can’t place “'+modifier+'” reliably. Try a different sentence without that detail?', [shorter]);
@@ -1332,16 +1759,15 @@ guide(['How much is this?'],'Are you asking the price or the quantity? At a stal
   ['What’s the price?']);
 guide(['How many coins do you have?'],'Mu asks what. Only an established counting context makes a number clear. You can request a count without guessing a number. Shen is the action of counting here.',
   ['Will you count the coins?','Count the coins.','Did you count the coins?','Which coins do you have?','What do you count for the coins?'],'unsupported');
-guide(['I need more water','Can I have more water?'],'Do you want an additional portion, water for cooking or a pour into the pot? Sera adds a portion even with a new helper. Use wek’aen only if the same helper poured before.',
+guide(['I need more water','I need some more water','Can I have more water?','Can I have some more water?'],'Do you want an additional portion, water for cooking or a pour into the pot? Sera adds a portion even with a new helper. Use wek’aen only if the same helper poured before.',
   ['Will you give me some water as well?','Will you give me some water because I’m cooking?','Will you pour some water into the cooking pot?']);
-guide(['I need more water for cooking','I need water for cooking'],'Would you like to name the reason, ask for a pour into the pot or correct an assumption about thirst?',
+guide(['I need more water for cooking','I need some more water for cooking','I need water for cooking'],'Would you like to name the reason, ask for a pour into the pot or correct an assumption about thirst?',
   ['Will you give me some water because I’m cooking?','Will you pour a little water into the cooking pot?','I’m not thirsty. I’m cooking.']);
 guide(['That’s enough','That is enough'],'Is someone pouring water, or do you want to pause an exchange?',
   ['The water is enough.','Hold on; one thing at a time.']);
-guide(['Can we share?','Shall we share?'],'For two people, name the meal or point to it. Is it by you or by the listener?',
-  ['Shall we share the meal?','Shall we share this?','Shall we share that by you?']);
-guide(['Can we share that?','Shall we share that?'],'Is the item by the listener? Denya points there. If the meal is farther away, you can name it instead.',
-  ['Shall we share that by you?','Shall we share the meal?']);
+guide(['Can we split this?'],'Do you mean sharing the item or dividing it into separate portions?',
+  ['Can we share this?','Can we divide this into portions?']);
+guide(['Can we divide this into portions?'],'You want separate portions. The reviewed sharing phrase leaves how the item is divided open.',[],'unsupported');
 guide(['Are you free today?'],'Which activity do you have in mind? You can propose a specific plan for today instead of asking about availability.',
   ['Will you help me today?','Will you go to the market today?'],'unsupported');
 guide(['Let’s meet tomorrow'],'Where should you meet? A plan to go somewhere together adds a destination and leaves the meeting implicit.',
@@ -1368,8 +1794,6 @@ guide(['I’m fine'],'Are you returning a greeting or reassuring someone? A gree
   ['Hello!','I’m not sick.'],'unsupported');
 guide(['Nice to meet you'],'You can greet the other person or ask their name. I can’t verify a fixed phrase for pleasure at meeting someone.',
   ['Hello!','Will you tell me your name?'],'unsupported');
-guide(['Where is my brother?'],'Zhiren means sibling. Use the broader question only if the listener can identify the person.',
-  ['Where is my sibling?'],'unsupported');
 guide(['How do I get home?'],'Are you asking for directions or the location of your home?',
   ['Will you tell me the way home?','Where is my home?']);
 guide(['I want you to help me'],'You want the help and the listener would provide it. A direct request leaves your desire implicit. Thar-ka on the listener’s action would change whose desire you express.',

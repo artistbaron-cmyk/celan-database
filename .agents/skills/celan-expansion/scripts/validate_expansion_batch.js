@@ -170,7 +170,7 @@ function main() {
   }
 
   if (checkAssembled) {
-    const displayedEntries = readRows(projectRoot, "dictionary_entries.csv");
+    const displayedEntries = parseCsv(fs.readFileSync(path.join(projectRoot, "dictionary/exports/dictionary_entries.csv"), "utf8"));
     const displayedByHeadword = new Map();
     displayedEntries.forEach((entry) => {
       const key = normalize(entry.headword);

@@ -63,6 +63,8 @@ Baron confirmed on 15 December 2026 that *Ra mbaen Ya I?* covers “Can you help
 
 Baron confirmed on 15 December 2026 that *Ra vekaen I drenvor?* works both when offering to carry the bowl and when asking permission. Context distinguishes them. *Ra vekaen I drenvor lianeth?* explicitly checks ability. Adding *rethlian* because English says “may” would introduce possibility. Compare [Keep a quarter, turn 1](turn-review.md#volume-03-scene-08) and GR-V4-0002. The [audit](offer-audit.md) identifies extensions beyond the approved example.
 
+On 16 December, Baron confirmed *an Ya* works for the person you are carrying something for. *Ra vekaen I shalkor an Ya?* can offer to carry a lamp for the listener even if they walk beside you. The same wording can serve when taking it to them. The planner tracks the difference in intent, and *lianeth* remains available for a question about ability.
+
 ## 12. Asking for repetition
 
 Baron confirmed both standalone forms on 15 December 2026. Both use direct *Va*, address one person with *Ya* and retain *wek'aen* (“again”). The choice changes both the relationship conveyed and what the speaker is asking the listener to attend to.
@@ -137,6 +139,8 @@ For actions the listener can choose to perform, Baron confirmed *Va* for direct 
 - A bare *Va* presumes equality or authority. For an elder, teacher or official, prefer *Ra* or *Vael* and a suitable honorific. This refines the address guidance in §13. A marked *Va* form can be grammatical even where another request would fit the relationship better.
 - National voice can inform suggestions. Valkeldorian and Zarithan speakers may favor directness, Marakorian speakers formal address, and Verdalrisian or Pelagaean speakers softer phrasing. Let the speaker choose the relationship and intent.
 
+The planner teaches the full direct instruction *Va ver tal Ya I-ka lianbelrin var La.* for “Don’t give him my book.” This applies the explicit listener from the established negative command pattern (PE-HLPS1-0022) and retains the existing recipient wording. The compact affirmative quantity command still follows PE-DQL1-0009. Whether the compact form also sounds natural in this negative command remains open.
+
 ## 18. Counting, extra water, sharing and possession
 
 Baron answered [F01–F05](Celan-Follow-up.txt) on 15 December 2026. These decisions cover the reviewed situations. The builder labels new sentences as constructions. The [workbook review](workbook-review.md) tracks the effect on the 120 questions.
@@ -166,11 +170,23 @@ PE-V2-0072, PE-V2-0086 and PE-V2-0023 describe food being shared. Baron accepts 
 | Nara’s coins on me | *Rinaen Nara-ka del shena an I.* | Nara owns them and I hold them. |
 | I own two coins | *Rinaen I-ka del shena.* | They belong to me. Their location is open. |
 
-Compare PE-PFM1-0035, PE-FAP1-0037 and GR-DR1-0001. Plain “have” offers availability first and ownership separately. “With me” rules out inferring ownership. “Own” makes no claim about location. The explicit owner example currently accepts Nara or Toren. The builder does not infer contractual rights.
+Compare PE-PFM1-0035, PE-FAP1-0037 and GR-DR1-0001. With numbered coins, plain “have” offers availability first and ownership separately. “With me” leaves ownership open unless the item has an explicit possessor. “Own” leaves the location open. The planner now handles named and pronominal owners alongside a separate holder. [Engineering roadmap](engineering-roadmap.md#second-milestone)
 
 ### F05 · Two ways to say “my friend”
 
 *Ra nor-rinaen I-ka ser ri?* and *Ra nor-rinaen ser-ian ri?* ask the same question with the same level of formality. The first uses ordinary possession. The suffix in the second highlights the personal bond. PE-V1-0006 records *ser-ian*. [A first word](../../dictionary/app_data/conversations.js#L2076) records *Ya-ka ser* and supports the corresponding first-person construction. This decision applies to singular “my friend”. Keep *I-ka serilin* for “my sister”.
+
+## 19. Creator review of six fresh sentences
+
+Baron reviewed R108, R203, R301, R404, R501 and R604 from the [60-prompt run](engineering-review.html) on 16 December 2026. The [current snapshot](review-results-after-creator.json) records the applied decisions.
+
+- **R108, group seeing the listener.** With *shalaen* and *Ya* as its object, use *Imen* for a group excluding the listener. *Inko* works when the companion is someone other than the listener. Inclusive *Ilin* clashes with the listener object. The planner leads with *Imen* and labels the pair’s restriction. *Nor-shalaen* states a future seeing event. *Zharinor* leaves the day open.
+- **R108 and R404, day plus phase.** The repeated *nor* construction is grammatical as a constructed combination. Its parts have attested uses, while the exact pair lacks a direct source. *Nor shalkinn an kinnmor* is an acceptable alternative for tomorrow morning. The engine currently uses the repeated *nor* wording consistently.
+- **R203, explaining to an elder.** *Vael kelnemaen Ya La wek, Liorinen.* is approved. Optional *Li-Ya* adds respect on the pronoun. The builder offers that address variation while preserving the idea, repetition and title.
+- **R301, carrying on behalf of someone.** *An La* most naturally supplies a destination or recipient with *vekaen*. It leaves the helping role ambiguous. The planner declines a third-person “for” reading until that role can be expressed explicitly. The earlier approval of *an Ya* for a favor to the listener remains in force. Asking about ability adds *lianeth* to the delivery reading.
+- **R404, an extra small amount.** *Vael tal Ya felin dren sera an I nor shalkinn nor kilveth.* is approved. Placing *sera* next to *felin dren* focuses the addition on the amount. Placing it after the actor can instead emphasize an additional giver.
+- **R501, availability with the child.** Both *ser felka* and *an felka* can ask about the coins with the child. Prefer *ser felka* for the everyday custody or accompaniment reading. *An felka* treats the child as a location. Physical grasping uses *korinaen*, as in *Ra korinaen felka Ya-ka tren shena?* The noun phrase retains the listener as owner and three as the count.
+- **R604, two past states.** *Tha-varan La an teremil kora tha-rinaen La-ka serilin felkal.* is approved for the two past states and their causal link. Context supplies gender for *La*.
 
 ## Narrow questions still open
 

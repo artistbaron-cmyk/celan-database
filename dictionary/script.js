@@ -1163,7 +1163,7 @@ function renderComparison({choices,variations,title,explanation,request,choiceLa
     ${purpose}
     ${addressPicker}
     ${picker}
-    ${choices.map(({text,note,source,rules,senseIds,basis,person,intent,address})=>{
+    ${choices.map(({text,note,source,rules,senseIds,basis,person,intent,address,meaning})=>{
       const id=source?.clipId;
       const expression=source?.label==='Expression'&&state.expressions.find(e=>e.expression_id===id);
       const clip=expression?expressionAudioClip(expression):source?.headword?audioCatalog.headwords[source.headword]:
@@ -1176,6 +1176,10 @@ function renderComparison({choices,variations,title,explanation,request,choiceLa
         <span class="phrase-proof ${source?'documented':''}">${escapeMarkup(source?.label||'Built from rules')}</span>
         <div class="compare-line"><strong>${escapeMarkup(text)}</strong>${audioButton(clip,text)}</div>
         ${note?`<p>${escapeMarkup(note)}</p>`:''}
+        ${meaning?.length?`<details class="phrase-meaning"><summary>What this says</summary>
+          <dl>${meaning.map(row=>`<dt>${escapeMarkup(row.label)}</dt><dd>
+            <span>${escapeMarkup(row.value)}</span>${row.form?` · <b>${escapeMarkup(row.form)}</b>`:''}
+            <p>${escapeMarkup(row.why)}</p></dd>`).join('')}</dl></details>`:''}
         <details><summary>${source?'Source':'Words and grammar used'}</summary>
         ${words.map(s=>`<div><b>${escapeMarkup(s.entry.term)}</b> · ${escapeMarkup(s.meaning)}</div>`).join('')}
         <p>${escapeMarkup(evidence.join(' · '))}</p></details>

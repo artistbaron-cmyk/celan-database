@@ -4,15 +4,15 @@ The local dictionary app plays the active MP3s in the sibling `audio/` folder. T
 
 ## What is linked
 
-As of 15 December 2026, [Vethkinn, Thalkinn, Shalkinn and their six examples](../audio/RELATIVE_DAYS_AUDIO.md) have first takes linked. The dictionary has 1,502 headwords.
+As of 16 December 2026, the dictionary has 1,503 headwords. [Vethkinn, Thalkinn, Shalkinn and their six examples](../audio/RELATIVE_DAYS_AUDIO.md) have first takes linked. Both Kadzhiren example sentences now use the replacement recordings supplied and approved by the creator. The standalone Kadzhiren headword recording is still pending. Rejected clips remain excluded from playback. The [import receipt](../audio/retakes/kinship_1_2026_12_16/approved_imports.json) records the source filenames, confirmed sentence mapping and file hashes.
 
 | Content | Playable recordings | App link key |
 | --- | ---: | --- |
 | Headwords | 1,502 | `dictionary_entries.csv.id` |
 | Listed variant forms | 210 | Parent headword ID plus `#vNN` in metadata order |
-| Examples and expressions | 2,392 | Example `entry_id` or expression `expression_id` |
+| Examples and expressions | 2,394 | Example `entry_id` or expression `expression_id` |
 
-The 2,392 phrase recordings include 2,295 dictionary example recordings and 97 Expressions recordings. All 2,306 dictionary example texts have an exact-text recording; some examples share a recording through the catalog's ID aliases. A sentence may appear under several words, and each placement points to the same take. The separate Expressions view uses its own recordings or a matching headword recording.
+The 2,394 phrase recordings include 2,297 dictionary example recordings and 97 Expressions recordings. All 2,308 dictionary example texts have an exact-text recording; some examples share a recording through the catalog's ID aliases. A sentence may appear under several words, and each placement points to the same take. The separate Expressions view uses its own recordings or a matching headword recording.
 
 The original recording selector read a narrower source file and only took rows displayed as `sentence`. That left 208 visible app example texts without audio. The 2026-10-16 completion pass used the user's approval of all visible app examples and recorded those 208 texts with Ayinde v4. Run `python3 audio/expressions/audit_app_gaps.py` to refresh the [gap audit](../audio/expressions/app_missing_audio.csv) after app content changes.
 

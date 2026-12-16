@@ -243,6 +243,94 @@ module.exports=function checkLanguageEngine(analyze,entries){
   for(const pair of everyday)check(...pair);
   assert.deepEqual(Array.from(analyze('Can I have some water?').choices,c=>c.intent),['Ask someone to give it','Ask to take it']);
   const texts=q=>Array.from(analyze(q).choices,c=>c.text);
+  const groupMeeting=analyze('We will see you tomorrow morning.').choices;
+  assert.deepEqual(Array.from(groupMeeting,c=>c.text),[
+    'nor-shalaen Imen Ya nor shalkinn nor kinnmor.',
+    'nor-shalaen Inko Ya nor shalkinn nor kinnmor.'
+  ]);
+  assert.match(groupMeeting[1].note,/other than the listener/);
+  assert.ok(groupMeeting.every(c=>!c.senseIds.includes('ilin-s1')));
+  assert.ok(analyze('We are going home tomorrow morning.').choices.some(c=>c.person==='Ilin'));
+  assert.deepEqual(texts('Can I carry your lamp for him?'),[]);
+  assert.deepEqual(texts('I carry your lamp for him and I go home.'),[]);
+  assert.match(analyze('Can I carry your lamp for him?').message,/carried to/);
+  assert.deepEqual(texts('Can I carry your lamp to him?'),[
+    'Ra vekaen I Ya-ka shalkor an La?',
+    'Ra vekaen I Ya-ka shalkor an La lianeth?'
+  ]);
+  assert.deepEqual(texts('Can I carry the lamp for you?'),[
+    'Ra vekaen I shalkor an Ya?','Ra vekaen I shalkor an Ya lianeth?'
+  ]);
+  assert.deepEqual(texts('Does the child have your three coins?'),[
+    'Ra rinaen Ya-ka tren shena ser felka?','Ra rinaen Ya-ka tren shena an felka?'
+  ]);
+  check('Does the child hold your three coins?','ra korinaen felka Ya-ka tren shena?');
+  check('Please explain that again, honored elder.','Vael kelnemaen Ya La wek, Liorinen.');
+  check('Respectfully, please explain that again, honored elder.','Vael kelnemaen Li-Ya La wek, Liorinen.');
+  check('Please give me a little more water tomorrow evening.','Vael tal Ya felin dren sera an I nor shalkinn nor kilveth.');
+  check('She stayed at home because her sister was tired.','tha-varan La an teremil kora tha-rinaen La-ka serilin felkal.');
+  const respectfulNameQuestion=analyze('What’s your name, honored teacher?');
+  assert.deepEqual(Array.from(respectfulNameQuestion.choices,c=>c.text),['Ra aen Ya kelrin-ya, Liorinen?']);
+  assert.equal(respectfulNameQuestion.choices[0].source,undefined);
+  for(const [input,expected] of [
+    ['Good evening, Imani.','Tlosen, Imani.'],
+    ['Hello, honored teacher.','Zhilva, Liorinen.'],
+    ['Good night, Léa D’Avril.','Jexhaer, Léa D’Avril.'],
+    ['Hello, my friend.','Zhilva, ser-ian.'],
+    ['Respectfully, what is your name, honored elder?','Ra aen Li-Ya kelrin-ya, Liorinen?'],
+    ['Can I take your lamp for a moment?','Ra talaen I Ya-ka shalkor nor aenor?'],
+    ['May I take a book for a moment?','Ra talaen I lianbelrin nor aenor?']
+  ]){
+    check(input,expected);
+    if(input==='Hello, honored teacher.')assert.ok(analyze(input).choices[0].source,input);
+    else assert.ok(analyze(input).choices.every(c=>!c.source),input);
+  }
+  for(const number of ['one','three','seven','10']){
+    const item=number==='one'?'coin':'coins';
+    assert.deepEqual(texts('Give me no more than '+number+' '+item+'.'),
+      texts('Give me at most '+number+' '+item+'.'));
+    assert.ok(analyze('Give me no more than '+number+' '+item+'.').choices.every(c=>c.senseIds.includes('senu-s1')));
+  }
+  assert.ok(analyze('Can I take your lamp for a moment?').choices[0].senseIds.includes('aenor-s2'));
+  assert.ok(!analyze('Can I take your lamp for a moment?').choices[0].senseIds.includes('aenor-s1'));
+  for(const input of ['Good evening, hungry.','Good evening, Imani and Nara.',
+    'Give me no more than seven','Can I take your lamp for two days?','Can I take your lamp for a moment tomorrow?']){
+    assert.deepEqual(texts(input),[],input);
+  }
+  const plannedDelivery=analyze('Can you two bring three bowls to my sister tomorrow morning?').choices;
+  const detail=(candidate,label)=>candidate.meaning.find(row=>row.label===label);
+  assert.equal(detail(plannedDelivery[0],'Purpose').value,'Open request');
+  assert.equal(detail(plannedDelivery[1],'Purpose').value,'Question about ability');
+  for(const candidate of plannedDelivery){
+    assert.equal(detail(candidate,'Who acts').form,'Yako');
+    assert.equal(detail(candidate,'Item').form,'tren drenvorin');
+    assert.equal(detail(candidate,'Who receives it').form,'an I-ka serilin');
+    assert.equal(detail(candidate,'When').form,'nor shalkinn nor kinnmor');
+    assert.equal(detail(candidate,'Item').value,'three bowls');
+  }
+  const held=analyze('I have Nara’s two coins with me.').choices;
+  assert.equal(detail(held[0],'Owner').value,'Nara');
+  assert.equal(detail(held[0],'Who has it').value,'The speaker');
+  assert.equal(detail(held[0],'Who has it').form,'an I');
+  assert.equal(detail(held[1],'Who has it').form,'ser I');
+  const owned=analyze('I own two coins.').choices[0];
+  assert.equal(detail(owned,'Owner').form,'I-ka');
+  assert.equal(detail(owned,'Location').value,'Unspecified');
+  const loan=analyze('I have two coins with me.').choices[0];
+  assert.equal(detail(loan,'Owner').value,'Unspecified');
+  const favor=analyze('Can I carry the lamp for you?').choices[0];
+  assert.equal(detail(favor,'Who benefits').form,'an Ya');
+  assert.equal(detail(favor,'Who receives it'),undefined);
+  const negative=analyze('Don’t give him my book.').choices[0];
+  assert.equal(detail(negative,'Negative').form,'ver');
+  const friend=analyze('Can you bring my friend a book?').choices[0];
+  assert.equal(detail(friend,'Who receives it').form,'an I-ka ser');
+  for(const candidate of [...plannedDelivery,...held,owned,loan,favor,negative,friend]){
+    for(const row of candidate.meaning){
+      assert.ok(row.form!==undefined&&row.value!==undefined);
+      assert.ok(row.senseIds.every(id=>entries.some(entry=>entry.englishSenses.some(s=>s.senseId===id))),row.label);
+    }
+  }
   // Five learner reports. Keep these outside both fixed prompt sets.
   const reported=[
     ['who brought you here','ra tha-vekaen Ya an deni ri?'],
@@ -291,12 +379,12 @@ module.exports=function checkLanguageEngine(analyze,entries){
     ['Will you pour some water into the cooking pot?','Ra drentalaen Ya som dren an krezvek?'],
     ['Please pour a little water into the cooking pot too','Vael drentalaen Ya felin dren sera an krezvek.'],
     ['I am not thirsty. I am cooking.','Ver rinaen I drorav; emilpralaen I.'],
-    ['Can we share the meal?','Ra welaen Inko emil?'],['Shall we share this?','Ra welaen Inko deni?'],
+    ['Shall we share the meal?','Ra welaen Inko emil?'],['Shall we share this?','Ra welaen Inko deni?'],
     ['Shall we share that by you?','Ra welaen Inko denya?'],['Let’s share a meal','Vael welaen Inko emil.'],
     ['Who will be my friend?','ra nor-rinaen I-ka ser ri?'],['My friend','I-ka ser']
   ];
   for(const pair of followUps)check(...pair);
-  for(const q of ['I need more water','I need more water for cooking','Can we share?','Can we share that?']){
+  for(const q of ['I need more water','I need more water for cooking','Shall we share?','Shall we share that?']){
     assert.equal(analyze(q).mode,'clarify');
     assert.ok(analyze(q).alternatives.every(t=>analyze(t).choices.length));
   }
@@ -308,6 +396,18 @@ module.exports=function checkLanguageEngine(analyze,entries){
   assert.match(analyze('Will you pour some water into the cooking pot again?').choices[0].note,/listener poured before/);
   assert.equal(analyze('Shall we share this?').choices[0].source,undefined);
   assert.deepEqual(texts('My sister'),['I-ka serilin']);
+  assert.deepEqual(texts('My brother'),['I-ka kadzhiren']);
+  for(const [input,line,id] of [
+    ['Where is my brother?','Ra rinaen I-ka kadzhiren lo?','PE-KIN1-0001'],
+    ['He is my brother.','Rinaen La I-ka kadzhiren.','PE-KIN1-0002']
+  ]){
+    const first=analyze(input).choices[0];
+    assert.equal(first.text,line);
+    assert.equal(first.source.entry_id,id);
+  }
+  check('He is your brother.','rinaen La Ya-ka kadzhiren.');
+  check('Where is your brother?','ra rinaen Ya-ka kadzhiren lo?');
+  check('Can you two bring three bowls to my brother tomorrow morning?','Ra vekaen Yako tren drenvorin an I-ka kadzhiren nor shalkinn nor kinnmor?');
   assert.deepEqual(texts('My friend'),['I-ka ser','ser-ian']);
   assert.ok(analyze('My friend').choices[0].senseIds.includes('-ka-s1'));
   assert.ok(!analyze('My friend').choices[0].senseIds.includes('ian-s1'));
@@ -320,7 +420,7 @@ module.exports=function checkLanguageEngine(analyze,entries){
   assert.ok(analyze('What time is it?').choices[0].senseIds.includes('nor-ka-s2'));
   for(const q of ['I need water','I want some food','How are you?','What does that mean?','How do I get home?'])
     assert.equal(analyze(q).mode,'clarify',q);
-  for(const q of ['I want you to help me','Thank you','I need more water','Where is my brother?',
+  for(const q of ['I want you to help me','Thank you','I need more water',
     'Can I have water tomorrow?','I have enough water','I lost my shoes','I’m on my way to the market',
     'I have two books','I don’t want to see you','I don’t have water','I’m hungry and somewhere']){
     assert.equal(analyze(q).choices.length,0,q);
@@ -329,7 +429,13 @@ module.exports=function checkLanguageEngine(analyze,entries){
   for(const row of audit.results){
     if(row.forms.length)continue;
     assert.ok(row.message&&row.alternatives?.length,row.input);
-    for(const q of row.alternatives)assert.ok(analyze(q).choices.length,row.input+' → '+q);
+    for(const q of row.alternatives){
+      const result=analyze(q);
+      if(row.input==='Can we share?'){
+        assert.ok(result.mode==='clarify'||result.mode==='unsupported');
+        assert.ok(result.message);
+      }else assert.ok(result.choices.length,row.input+' → '+q);
+    }
   }
   assert.deepEqual(audit.controls.filter(c=>c.flag),[]);
   console.log('Everyday checks:',everyday.length,'plus all follow-up choices and controls');

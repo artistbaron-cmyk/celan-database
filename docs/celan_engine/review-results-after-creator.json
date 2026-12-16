@@ -1,0 +1,3227 @@
+{
+  "engineHash": "4c257192cc0eadf0e3402054f395964db4bfabe9768cb10a3de3b4992ae0f4aa",
+  "results": [
+    {
+      "id": "R101",
+      "situation": "Meeting and parting",
+      "input": "My name is Sora.",
+      "goal": "Introduce the speaker as Sora, preserving the name.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Aen I kelrin-ian: Sora.",
+          "note": "I’m Sora. The ending -ian makes kelrin “my name”.",
+          "rules": [
+            "GR-DR1-0001",
+            "RG-CAPS"
+          ],
+          "senseIds": [
+            "aen-s1",
+            "i-s1",
+            "kelrin-s1"
+          ],
+          "validation": {
+            "checked": false,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R102",
+      "situation": "Meeting and parting",
+      "input": "My name is Léa D’Avril.",
+      "goal": "Introduce the speaker and retain the spelling and apostrophe.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Aen I kelrin-ian: Léa D’Avril.",
+          "note": "I’m Léa D’Avril. The ending -ian makes kelrin “my name”.",
+          "rules": [
+            "GR-DR1-0001",
+            "RG-CAPS"
+          ],
+          "senseIds": [
+            "aen-s1",
+            "i-s1",
+            "kelrin-s1"
+          ],
+          "validation": {
+            "checked": false,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R103",
+      "situation": "Meeting and parting",
+      "input": "I’m Imani.",
+      "goal": "Interpret a capitalized unfamiliar personal name as a self-introduction.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Aen I kelrin-ian: Imani.",
+          "note": "I’m Imani. The ending -ian makes kelrin “my name”.",
+          "rules": [
+            "GR-DR1-0001",
+            "RG-CAPS"
+          ],
+          "senseIds": [
+            "aen-s1",
+            "i-s1",
+            "kelrin-s1"
+          ],
+          "validation": {
+            "checked": false,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R104",
+      "situation": "Meeting and parting",
+      "input": "What’s your name, honored teacher?",
+      "goal": "Ask the teacher’s name and keep the respectful address.",
+      "mode": "unsupported",
+      "message": "I can’t preserve this form of address in the requested wording yet.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R105",
+      "situation": "Meeting and parting",
+      "input": "Good evening, Imani.",
+      "goal": "Greet Nara in the evening.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R106",
+      "situation": "Meeting and parting",
+      "input": "Hello, my friend.",
+      "goal": "Greet the speaker’s friend.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R107",
+      "situation": "Meeting and parting",
+      "input": "Are you my sister’s friend?",
+      "goal": "Ask whether the listener is a friend of the speaker’s sister.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R108",
+      "situation": "Meeting and parting",
+      "input": "We will see you tomorrow morning.",
+      "goal": "Promise a future meeting with the listener, preserving the group and day phase.",
+      "mode": "comparison",
+      "explanation": "Choose the reading that fits the people involved.",
+      "choices": [
+        {
+          "text": "nor-shalaen Imen Ya nor shalkinn nor kinnmor.",
+          "note": "A group excluding the listener Addressing one person. Nor shalkinn gives the day and nor kinnmor gives the morning.",
+          "person": "Imen",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0006",
+            "GR-V1-0014",
+            "RG-PREPOSITIONS",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "shalaen-s2",
+            "kinnmor-s1",
+            "nor--s2",
+            "ya-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "imen-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "nor-shalaen Inko Ya nor shalkinn nor kinnmor.",
+          "note": "Just the two of us Addressing one person. The other person in this pair must be someone other than the listener. Nor shalkinn gives the day and nor kinnmor gives the morning.",
+          "person": "Inko",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0006",
+            "GR-V1-0014",
+            "RG-PREPOSITIONS",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "shalaen-s2",
+            "kinnmor-s1",
+            "nor--s2",
+            "ya-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "inko-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R109",
+      "situation": "Meeting and parting",
+      "input": "Goodbye until tomorrow.",
+      "goal": "A farewell that retains the next day.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R110",
+      "situation": "Meeting and parting",
+      "input": "Please tell her my name.",
+      "goal": "Ask the listener to tell a third person the speaker’s name.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R201",
+      "situation": "Understanding and repair",
+      "input": "I do not understand this word.",
+      "goal": "Deny comprehension of this particular word.",
+      "mode": "comparison",
+      "explanation": "Ver goes before the action being denied.",
+      "choices": [
+        {
+          "text": "ver nemaen I kel deni.",
+          "note": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0015",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "nemaen-s1",
+            "kel-s3",
+            "deni-s1",
+            "ver-s1",
+            "i-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R202",
+      "situation": "Understanding and repair",
+      "input": "Do you two understand my friend?",
+      "goal": "Ask whether exactly two listeners understand the speaker’s friend.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "ra nemaen Yako I-ka ser?",
+          "note": "I-ka ser is the everyday possessive for “my friend”. Two listeners",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-DR1-0001",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "nemaen-s1",
+            "ser-s1",
+            "ra-s1",
+            "yako-s1",
+            "i-s1",
+            "-ka-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "ra nemaen Yako ser-ian?",
+          "note": "Ser-ian highlights the personal bond. Both forms have the same meaning and level of formality. Two listeners",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-DR1-0001",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "nemaen-s1",
+            "ser-s1",
+            "ian-s1",
+            "ra-s1",
+            "yako-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R203",
+      "situation": "Understanding and repair",
+      "input": "Please explain that again, honored elder.",
+      "goal": "Gently ask the elder to explain the already discussed point again.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Vael kelnemaen Ya La wek, Liorinen.",
+          "note": "Vael makes the request gentle and slightly elevated. La refers to the idea being explained. Ya names the person you’re speaking to.",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-V4-0003",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V3-0001",
+            "GR-V2-0002",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "kelnemaen-s1",
+            "la-s1",
+            "wek-s1",
+            "vael-s1",
+            "liorin-s1",
+            "-en-s1",
+            "ya-s1"
+          ],
+          "validation": {
+            "checked": false,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R204",
+      "situation": "Understanding and repair",
+      "input": "Can you say that again, honored teacher?",
+      "goal": "Request repetition as a question to the honored teacher.",
+      "mode": "comparison",
+      "explanation": "Ra asks an open question. The listener has room to respond. Wek’aen means “again.”",
+      "choices": [
+        {
+          "text": "Ra aen Ya wek'aen, Liorinen?",
+          "note": "Aen gives the words breath and weight again. Liorinen honors the person addressed.",
+          "intent": "Measured and formal",
+          "rules": [
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V3-0001",
+            "GR-V2-0002"
+          ],
+          "senseIds": [
+            "ra-s1",
+            "aen-s1",
+            "ya-s1",
+            "wek'aen-s1",
+            "liorin-s1",
+            "-en-s1"
+          ],
+          "validation": {
+            "checked": false,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R205",
+      "situation": "Understanding and repair",
+      "input": "What does “emil” mean?",
+      "goal": "Ask for a definition of the exact quoted term.",
+      "mode": "comparison",
+      "explanation": "Rinaen and mu frame a question about what the word is or means.",
+      "choices": [
+        {
+          "text": "Ra rinaen emil mu?",
+          "rules": [
+            "RG-QUESTIONS-COMMANDS",
+            "GR-SIP1-0001"
+          ],
+          "senseIds": [
+            "ra-s1",
+            "rinaen-s1",
+            "mu-s1"
+          ],
+          "validation": {
+            "checked": false,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R206",
+      "situation": "Understanding and repair",
+      "input": "I don’t know your name.",
+      "goal": "The speaker lacks information about the listener’s name.",
+      "mode": "comparison",
+      "explanation": "Ver goes before the action being denied.",
+      "choices": [
+        {
+          "text": "ver varin I kelrin-ya.",
+          "note": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-DR1-0001",
+            "GR-V1-0015",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "varin-s1",
+            "kelrin-s1",
+            "ya-s2",
+            "ver-s1",
+            "i-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R207",
+      "situation": "Understanding and repair",
+      "input": "Could you clarify my question?",
+      "goal": "Ask for clarification of the speaker’s question.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R208",
+      "situation": "Understanding and repair",
+      "input": "I misunderstood her yesterday.",
+      "goal": "A past misunderstanding of one other person, with the day preserved.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "tha-rethnemaen I La nor vethkinn.",
+          "note": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0006",
+            "GR-V1-0014",
+            "RG-PREPOSITIONS",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "rethnemaen-s1",
+            "tha--s1",
+            "la-s1",
+            "vethkinn-s1",
+            "nor-s2",
+            "i-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R209",
+      "situation": "Understanding and repair",
+      "input": "I heard you but I didn’t understand you.",
+      "goal": "Preserve hearing, contrast and negated past comprehension.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R210",
+      "situation": "Understanding and repair",
+      "input": "That makes no sense to me.",
+      "goal": "Signal the speaker’s confusion about the preceding statement.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R301",
+      "situation": "Help and permission",
+      "input": "Can I carry your lamp for him?",
+      "goal": "Offer to carry a lamp owned by the listener for a third person.",
+      "mode": "unsupported",
+      "message": "An La most naturally names the person the item is carried to. I need a verified way to make carrying on their behalf explicit. The carrier and item owner are already identified.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R302",
+      "situation": "Help and permission",
+      "input": "May I carry this bowl for you all?",
+      "goal": "Ask permission or offer carrying for a group of listeners.",
+      "mode": "comparison",
+      "explanation": "The speaker offers to carry the object for the person named after an.",
+      "choices": [
+        {
+          "text": "Ra vekaen I drenvor deni an Yalin?",
+          "note": "An marks who the carrying is for. A group of listeners",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "RG-QUESTIONS-COMMANDS"
+          ],
+          "senseIds": [
+            "vekaen-s1",
+            "drenvor-s1",
+            "deni-s1",
+            "an-s2",
+            "yalin-s1",
+            "ra-s1",
+            "i-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Purpose",
+              "value": "Open request",
+              "form": "ra",
+              "why": "Ra leaves room for a reply.",
+              "senseIds": [
+                "ra-s1"
+              ],
+              "rules": [
+                "RG-QUESTIONS-COMMANDS"
+              ]
+            },
+            {
+              "label": "Who acts",
+              "value": "The speaker",
+              "form": "I",
+              "why": "The actor follows the verb.",
+              "senseIds": [
+                "i-s1"
+              ],
+              "rules": [
+                "RG-VSO"
+              ]
+            },
+            {
+              "label": "Action",
+              "value": "Carry",
+              "form": "vekaen",
+              "why": "This verb names the selected action.",
+              "senseIds": [
+                "vekaen-s1"
+              ],
+              "rules": [
+                "RG-VSO"
+              ]
+            },
+            {
+              "label": "Item",
+              "value": "this bowl",
+              "form": "drenvor deni",
+              "why": "This is the item acted on.",
+              "senseIds": [
+                "drenvor-s1",
+                "deni-s1"
+              ],
+              "rules": []
+            },
+            {
+              "label": "Who benefits",
+              "value": "A group of listeners",
+              "form": "an Yalin",
+              "why": "An marks the person the carrying is for.",
+              "senseIds": [
+                "an-s2",
+                "yalin-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS",
+                "GR-V1-0006",
+                "GR-V4-0005"
+              ]
+            }
+          ],
+          "participants": {
+            "actor": "I",
+            "item": "drenvor",
+            "beneficiary": "Yalin"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R303",
+      "situation": "Help and permission",
+      "input": "Can you two bring a rope to the teacher tomorrow evening?",
+      "goal": "Two listeners bring a rope to the teacher, with future day and evening preserved.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Ra vekaen Yako zhirin an liorin nor shalkinn nor kilveth?",
+          "note": "Ra leaves room for the listener to decline or negotiate. Two listeners An identifies who receives the item. Nor shalkinn gives the day and nor kilveth gives the evening.",
+          "intent": "Ask for help",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-V2-0004",
+            "RG-PREPOSITIONS",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "vekaen-s1",
+            "kilveth-s1",
+            "zhirin-s1",
+            "an-s2",
+            "liorin-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "ra-s1",
+            "yako-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Purpose",
+              "value": "Open request",
+              "form": "Ra",
+              "why": "Ra leaves room for a reply.",
+              "senseIds": [
+                "ra-s1"
+              ],
+              "rules": [
+                "RG-QUESTIONS-COMMANDS"
+              ]
+            },
+            {
+              "label": "Who acts",
+              "value": "Two listeners",
+              "form": "Yako",
+              "why": "The actor follows the verb.",
+              "senseIds": [
+                "yako-s1"
+              ],
+              "rules": [
+                "RG-VSO"
+              ]
+            },
+            {
+              "label": "Action",
+              "value": "Bring",
+              "form": "vekaen",
+              "why": "This verb names the selected action.",
+              "senseIds": [
+                "vekaen-s1"
+              ],
+              "rules": [
+                "RG-VSO"
+              ]
+            },
+            {
+              "label": "Item",
+              "value": "a rope",
+              "form": "zhirin",
+              "why": "This is the item acted on.",
+              "senseIds": [
+                "zhirin-s1"
+              ],
+              "rules": [
+                "GR-V2-0004"
+              ]
+            },
+            {
+              "label": "Who receives it",
+              "value": "the teacher",
+              "form": "an liorin",
+              "why": "The preposition identifies the recipient.",
+              "senseIds": [
+                "an-s2",
+                "liorin-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS",
+                "GR-V2-0004"
+              ]
+            },
+            {
+              "label": "When",
+              "value": "tomorrow evening",
+              "form": "nor shalkinn nor kilveth",
+              "why": "The day and time of day are both explicit.",
+              "senseIds": [
+                "nor-s2",
+                "shalkinn-s1",
+                "kilveth-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS"
+              ]
+            }
+          ],
+          "participants": {
+            "actor": "Yako",
+            "item": "zhirin",
+            "recipient": "liorin"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "Ra vekaen Yako zhirin an liorin lianeth nor shalkinn nor kilveth?",
+          "note": "Lianeth checks whether the listener can manage the action. Two listeners An identifies who receives the item. Nor shalkinn gives the day and nor kilveth gives the evening.",
+          "intent": "Check ability",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-V2-0004",
+            "RG-PREPOSITIONS",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V4-0002",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "vekaen-s1",
+            "kilveth-s1",
+            "zhirin-s1",
+            "an-s2",
+            "liorin-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "ra-s1",
+            "lianeth-s1",
+            "yako-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Purpose",
+              "value": "Question about ability",
+              "form": "Ra lianeth",
+              "why": "Lianeth explicitly checks whether the person can manage the action.",
+              "senseIds": [
+                "lianeth-s1"
+              ],
+              "rules": [
+                "GR-V4-0002"
+              ]
+            },
+            {
+              "label": "Who acts",
+              "value": "Two listeners",
+              "form": "Yako",
+              "why": "The actor follows the verb.",
+              "senseIds": [
+                "yako-s1"
+              ],
+              "rules": [
+                "RG-VSO"
+              ]
+            },
+            {
+              "label": "Action",
+              "value": "Bring",
+              "form": "vekaen",
+              "why": "This verb names the selected action.",
+              "senseIds": [
+                "vekaen-s1"
+              ],
+              "rules": [
+                "RG-VSO"
+              ]
+            },
+            {
+              "label": "Item",
+              "value": "a rope",
+              "form": "zhirin",
+              "why": "This is the item acted on.",
+              "senseIds": [
+                "zhirin-s1"
+              ],
+              "rules": [
+                "GR-V2-0004"
+              ]
+            },
+            {
+              "label": "Who receives it",
+              "value": "the teacher",
+              "form": "an liorin",
+              "why": "The preposition identifies the recipient.",
+              "senseIds": [
+                "an-s2",
+                "liorin-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS",
+                "GR-V2-0004"
+              ]
+            },
+            {
+              "label": "When",
+              "value": "tomorrow evening",
+              "form": "nor shalkinn nor kilveth",
+              "why": "The day and time of day are both explicit.",
+              "senseIds": [
+                "nor-s2",
+                "shalkinn-s1",
+                "kilveth-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS"
+              ]
+            }
+          ],
+          "participants": {
+            "actor": "Yako",
+            "item": "zhirin",
+            "recipient": "liorin"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R304",
+      "situation": "Help and permission",
+      "input": "Please don’t give her my lamp.",
+      "goal": "A gentle negative request, speaker owns the lamp and another person would receive it.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Vael ver tal Ya I-ka shalkor var La.",
+          "note": "Vael makes the request gentle and slightly elevated. Ya names the person you’re speaking to.",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-DR1-0001",
+            "RG-PREPOSITIONS",
+            "GR-V1-0006",
+            "GR-V4-0003",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0015",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "tal-s1",
+            "shalkor-s1",
+            "i-s1",
+            "-ka-s1",
+            "var-s2",
+            "la-s1",
+            "ver-s1",
+            "vael-s1",
+            "ya-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Purpose",
+              "value": "Gentle request",
+              "form": "Vael",
+              "why": "Vael makes the request gentle and slightly elevated.",
+              "senseIds": [
+                "vael-s1"
+              ],
+              "rules": [
+                "RG-QUESTIONS-COMMANDS"
+              ]
+            },
+            {
+              "label": "Negative",
+              "value": "The action is denied",
+              "form": "ver",
+              "why": "Ver goes before the action.",
+              "senseIds": [
+                "ver-s1"
+              ],
+              "rules": [
+                "GR-V1-0015"
+              ]
+            },
+            {
+              "label": "Who acts",
+              "value": "One listener",
+              "form": "Ya",
+              "why": "The actor follows the verb.",
+              "senseIds": [
+                "ya-s1"
+              ],
+              "rules": [
+                "RG-VSO"
+              ]
+            },
+            {
+              "label": "Action",
+              "value": "Give",
+              "form": "tal",
+              "why": "This verb names the selected action.",
+              "senseIds": [
+                "tal-s1"
+              ],
+              "rules": [
+                "RG-VSO"
+              ]
+            },
+            {
+              "label": "Item",
+              "value": "my lamp",
+              "form": "I-ka shalkor",
+              "why": "This is the item acted on.",
+              "senseIds": [
+                "shalkor-s1",
+                "i-s1",
+                "-ka-s1"
+              ],
+              "rules": [
+                "GR-DR1-0001"
+              ]
+            },
+            {
+              "label": "Who receives it",
+              "value": "One other person",
+              "form": "var La",
+              "why": "The preposition identifies the recipient.",
+              "senseIds": [
+                "var-s2",
+                "la-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS",
+                "GR-V1-0006"
+              ]
+            }
+          ],
+          "participants": {
+            "actor": "Ya",
+            "item": "shalkor",
+            "owner": "I",
+            "recipient": "La"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R305",
+      "situation": "Help and permission",
+      "input": "Give my rope to you two.",
+      "goal": "Direct the listener to give the speaker’s rope to the named pair of recipients.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Va tal Ya I-ka zhirin var Yako.",
+          "note": "Va gives a direct instruction. Use it between equals or when you have authority to direct. Two listeners Ya names the person you’re speaking to.",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-DR1-0001",
+            "RG-PREPOSITIONS",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "RG-QUESTIONS-COMMANDS"
+          ],
+          "senseIds": [
+            "tal-s1",
+            "zhirin-s1",
+            "i-s1",
+            "-ka-s1",
+            "var-s2",
+            "yako-s1",
+            "va-s1",
+            "ya-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Purpose",
+              "value": "Direct instruction",
+              "form": "Va",
+              "why": "Va directs the listener to act.",
+              "senseIds": [
+                "va-s1"
+              ],
+              "rules": [
+                "RG-QUESTIONS-COMMANDS"
+              ]
+            },
+            {
+              "label": "Who acts",
+              "value": "One listener",
+              "form": "Ya",
+              "why": "The actor follows the verb.",
+              "senseIds": [
+                "ya-s1"
+              ],
+              "rules": [
+                "RG-VSO"
+              ]
+            },
+            {
+              "label": "Action",
+              "value": "Give",
+              "form": "tal",
+              "why": "This verb names the selected action.",
+              "senseIds": [
+                "tal-s1"
+              ],
+              "rules": [
+                "RG-VSO"
+              ]
+            },
+            {
+              "label": "Item",
+              "value": "my rope",
+              "form": "I-ka zhirin",
+              "why": "This is the item acted on.",
+              "senseIds": [
+                "zhirin-s1",
+                "i-s1",
+                "-ka-s1"
+              ],
+              "rules": [
+                "GR-DR1-0001"
+              ]
+            },
+            {
+              "label": "Who receives it",
+              "value": "Two listeners",
+              "form": "var Yako",
+              "why": "The preposition identifies the recipient.",
+              "senseIds": [
+                "var-s2",
+                "yako-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS",
+                "GR-V1-0006",
+                "GR-V4-0005"
+              ]
+            }
+          ],
+          "participants": {
+            "actor": "Ya",
+            "item": "zhirin",
+            "owner": "I",
+            "recipient": "Yako"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R306",
+      "situation": "Help and permission",
+      "input": "Can I take your lamp for a moment?",
+      "goal": "Ask permission for temporary use or possession, preserving the duration.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R307",
+      "situation": "Help and permission",
+      "input": "Can you help us move this chest?",
+      "goal": "Request help with moving a particular chest for the speaker’s group.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R308",
+      "situation": "Help and permission",
+      "input": "I can’t carry your book.",
+      "goal": "Negate the speaker’s ability to carry the listener’s book.",
+      "mode": "unsupported",
+      "message": "Does the negative apply to the action or to the desire, ability or obligation? I can’t reliably express that distinction yet.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R309",
+      "situation": "Help and permission",
+      "input": "Will you wait for her tomorrow morning?",
+      "goal": "Ask the listener to wait for a third person at the stated future day phase.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Ra dar Ya La nor shalkinn nor kinnmor?",
+          "note": "Ra leaves room for the listener to decline or negotiate. One listener Dar takes the person directly. Nor shalkinn gives the day and nor kinnmor gives the morning.",
+          "intent": "Ask for action",
+          "person": "Ya",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0006",
+            "RG-QUESTIONS-COMMANDS",
+            "RG-PREPOSITIONS",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "dar-s2",
+            "kinnmor-s1",
+            "la-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "ra-s1",
+            "ya-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "Ra dar Yako La nor shalkinn nor kinnmor?",
+          "note": "Ra leaves room for the listener to decline or negotiate. Two listeners Dar takes the person directly. Nor shalkinn gives the day and nor kinnmor gives the morning.",
+          "intent": "Ask for action",
+          "person": "Yako",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0006",
+            "RG-QUESTIONS-COMMANDS",
+            "RG-PREPOSITIONS",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "dar-s2",
+            "kinnmor-s1",
+            "la-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "ra-s1",
+            "yako-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "Ra dar Yalin La nor shalkinn nor kinnmor?",
+          "note": "Ra leaves room for the listener to decline or negotiate. A group of listeners Dar takes the person directly. Nor shalkinn gives the day and nor kinnmor gives the morning.",
+          "intent": "Ask for action",
+          "person": "Yalin",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0006",
+            "RG-QUESTIONS-COMMANDS",
+            "RG-PREPOSITIONS",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "dar-s2",
+            "kinnmor-s1",
+            "la-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "ra-s1",
+            "yalin-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "Ra nor-dar Ya La nor shalkinn nor kinnmor?",
+          "note": "Nor- explicitly places this action in the future. One listener Dar takes the person directly. Nor shalkinn gives the day and nor kinnmor gives the morning.",
+          "intent": "Check plans",
+          "person": "Ya",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0006",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0014",
+            "RG-PREPOSITIONS",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "dar-s2",
+            "kinnmor-s1",
+            "nor--s2",
+            "la-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "ra-s1",
+            "ya-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "Ra nor-dar Yako La nor shalkinn nor kinnmor?",
+          "note": "Nor- explicitly places this action in the future. Two listeners Dar takes the person directly. Nor shalkinn gives the day and nor kinnmor gives the morning.",
+          "intent": "Check plans",
+          "person": "Yako",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0006",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0014",
+            "RG-PREPOSITIONS",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "dar-s2",
+            "kinnmor-s1",
+            "nor--s2",
+            "la-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "ra-s1",
+            "yako-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "Ra nor-dar Yalin La nor shalkinn nor kinnmor?",
+          "note": "Nor- explicitly places this action in the future. A group of listeners Dar takes the person directly. Nor shalkinn gives the day and nor kinnmor gives the morning.",
+          "intent": "Check plans",
+          "person": "Yalin",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0006",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0014",
+            "RG-PREPOSITIONS",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "dar-s2",
+            "kinnmor-s1",
+            "nor--s2",
+            "la-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "ra-s1",
+            "yalin-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R310",
+      "situation": "Help and permission",
+      "input": "Please sit with my sister.",
+      "goal": "Gently ask the listener to sit in the company of the speaker’s sister.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Vael nethaen Ya ser I-ka serilin.",
+          "note": "Vael makes the request gentle and slightly elevated. Ya names the person you’re speaking to.",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-DR1-0001",
+            "GR-V4-0003",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "nethaen-s1",
+            "ser-s2",
+            "serilin-s1",
+            "i-s1",
+            "-ka-s1",
+            "vael-s1",
+            "ya-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R401",
+      "situation": "Needs and refreshments",
+      "input": "I feel unwell.",
+      "goal": "Describe the speaker’s general physical illness.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "rinaen I maveth.",
+          "note": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "maveth-s1",
+            "i-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R402",
+      "situation": "Needs and refreshments",
+      "input": "She is hungry and thirsty.",
+      "goal": "Both bodily states apply to one other person.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "rinaen La emilrav ser rinaen La drorav.",
+          "note": "Each clause keeps its own subject. One person",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "GR-V4-0006"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "emilrav-s1",
+            "la-s1",
+            "drorav-s1",
+            "ser-s3"
+          ],
+          "validation": {
+            "checked": false,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R403",
+      "situation": "Needs and refreshments",
+      "input": "Can I have a little tea?",
+      "goal": "Ask to receive a small amount of tea or to take it with permission.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Ra tal Ya felin fennildren an I?",
+          "note": "The listener gives the item to me. An I marks the recipient.",
+          "intent": "Ask someone to give it",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-V2-0005",
+            "RG-PREPOSITIONS",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "tal-s1",
+            "felin-s1",
+            "fennildren-s1",
+            "an-s2",
+            "i-s1",
+            "ra-s1",
+            "ya-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "Ra talaen I felin fennildren?",
+          "note": "I am asking permission to take it. This does not promise to return it.",
+          "intent": "Ask to take it",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-V2-0005",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "talaen-s2",
+            "felin-s1",
+            "fennildren-s1",
+            "ra-s1",
+            "i-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R404",
+      "situation": "Needs and refreshments",
+      "input": "Please give me a little more water tomorrow evening.",
+      "goal": "A gentle request for an extra small amount at the specified day and evening.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Vael tal Ya felin dren sera an I nor shalkinn nor kilveth.",
+          "note": "Vael makes the request gentle and slightly elevated. Sera adds water without implying this listener gave it before. Ya names the person you’re speaking to. Nor shalkinn gives the day and nor kilveth gives the evening.",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-V2-0005",
+            "RG-PREPOSITIONS",
+            "GR-V4-0003",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "tal-s1",
+            "kilveth-s1",
+            "felin-s1",
+            "dren-s1",
+            "sera-s1",
+            "an-s2",
+            "i-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "vael-s1",
+            "ya-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Purpose",
+              "value": "Gentle request",
+              "form": "Vael",
+              "why": "Vael makes the request gentle and slightly elevated.",
+              "senseIds": [
+                "vael-s1"
+              ],
+              "rules": [
+                "RG-QUESTIONS-COMMANDS"
+              ]
+            },
+            {
+              "label": "Who acts",
+              "value": "One listener",
+              "form": "Ya",
+              "why": "The actor follows the verb.",
+              "senseIds": [
+                "ya-s1"
+              ],
+              "rules": [
+                "RG-VSO"
+              ]
+            },
+            {
+              "label": "Action",
+              "value": "Give",
+              "form": "tal",
+              "why": "This verb names the selected action.",
+              "senseIds": [
+                "tal-s1"
+              ],
+              "rules": [
+                "RG-VSO"
+              ]
+            },
+            {
+              "label": "Item",
+              "value": "a little water",
+              "form": "felin dren",
+              "why": "This is the item acted on.",
+              "senseIds": [
+                "felin-s1",
+                "dren-s1"
+              ],
+              "rules": [
+                "GR-V2-0005"
+              ]
+            },
+            {
+              "label": "Who receives it",
+              "value": "The speaker",
+              "form": "an I",
+              "why": "The preposition identifies the recipient.",
+              "senseIds": [
+                "an-s2",
+                "i-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS",
+                "GR-V1-0006",
+                "GR-V4-0005"
+              ]
+            },
+            {
+              "label": "When",
+              "value": "tomorrow evening",
+              "form": "nor shalkinn nor kilveth",
+              "why": "The day and time of day are both explicit.",
+              "senseIds": [
+                "nor-s2",
+                "shalkinn-s1",
+                "kilveth-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS"
+              ]
+            }
+          ],
+          "participants": {
+            "actor": "Ya",
+            "item": "dren",
+            "recipient": "I"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R405",
+      "situation": "Needs and refreshments",
+      "input": "Will you pour a little water into the cooking pot as well?",
+      "goal": "An additional small pour into the pot, allowing a new helper.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Ra drentalaen Ya felin dren sera an krezvek?",
+          "note": "Ra leaves room for the listener to decline or negotiate. One listener Sera adds a portion even when a different person pours.",
+          "person": "Ya",
+          "rules": [
+            "RG-VSO",
+            "GR-V2-0005",
+            "RG-PREPOSITIONS",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "drentalaen-s1",
+            "felin-s1",
+            "dren-s1",
+            "sera-s1",
+            "an-s2",
+            "krezvek-s1",
+            "ra-s1",
+            "ya-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "Ra drentalaen Yako felin dren sera an krezvek?",
+          "note": "Ra leaves room for the listener to decline or negotiate. Two listeners Sera adds a portion even when a different person pours.",
+          "person": "Yako",
+          "rules": [
+            "RG-VSO",
+            "GR-V2-0005",
+            "RG-PREPOSITIONS",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "drentalaen-s1",
+            "felin-s1",
+            "dren-s1",
+            "sera-s1",
+            "an-s2",
+            "krezvek-s1",
+            "ra-s1",
+            "yako-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "Ra drentalaen Yalin felin dren sera an krezvek?",
+          "note": "Ra leaves room for the listener to decline or negotiate. A group of listeners Sera adds a portion even when a different person pours.",
+          "person": "Yalin",
+          "rules": [
+            "RG-VSO",
+            "GR-V2-0005",
+            "RG-PREPOSITIONS",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "drentalaen-s1",
+            "felin-s1",
+            "dren-s1",
+            "sera-s1",
+            "an-s2",
+            "krezvek-s1",
+            "ra-s1",
+            "yalin-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R406",
+      "situation": "Needs and refreshments",
+      "input": "I need a little more water for cooking.",
+      "goal": "Need an additional small amount for cooking, without asserting thirst.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R407",
+      "situation": "Needs and refreshments",
+      "input": "Is this meal ready?",
+      "goal": "Check preparation of this meal. Avoid a question about a person’s readiness.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R408",
+      "situation": "Needs and refreshments",
+      "input": "Please make the evening meal for my sister.",
+      "goal": "Prepare dinner for the speaker’s sister.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R409",
+      "situation": "Needs and refreshments",
+      "input": "We two are not thirsty.",
+      "goal": "Deny thirst for exactly the pair.",
+      "mode": "comparison",
+      "explanation": "Ver goes before the action being denied.",
+      "choices": [
+        {
+          "text": "ver rinaen Inko drorav.",
+          "note": "Just the two of us",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-V1-0015",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "drorav-s1",
+            "ver-s1",
+            "inko-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R410",
+      "situation": "Needs and refreshments",
+      "input": "The child is still sick today.",
+      "goal": "The child remains ill, with today explicit.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "rinaen felka maveth nethnor nor thalkinn.",
+          "note": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V2-0004"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "maveth-s1",
+            "thalkinn-s1",
+            "nor-s2",
+            "nethnor-s1",
+            "felka-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R501",
+      "situation": "Ownership and quantities",
+      "input": "Does the child have your three coins?",
+      "goal": "Child holds three coins belonging to the listener.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Ra rinaen Ya-ka tren shena ser felka?",
+          "note": "Ser describes the coins as accompanying the holder. Ya-ka identifies the owner. This states availability with the child. Korinaen specifies physical holding.",
+          "intent": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V2-0004",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-DR1-0001",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "GR-V2-0005",
+            "RG-NUMBERS-MATH"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "ser-s2",
+            "felka-s1",
+            "ra-s1",
+            "ya-s1",
+            "-ka-s1",
+            "shena-s1",
+            "tren-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Item",
+              "value": "three coins",
+              "form": "tren shena",
+              "why": "The number precedes the item.",
+              "senseIds": [
+                "shena-s1",
+                "tren-s1"
+              ],
+              "rules": [
+                "GR-V2-0005",
+                "RG-NUMBERS-MATH"
+              ]
+            },
+            {
+              "label": "Owner",
+              "value": "One listener",
+              "form": "Ya-ka",
+              "why": "The hyphenated -ka marks whose item this is.",
+              "senseIds": [
+                "ya-s1",
+                "-ka-s1"
+              ],
+              "rules": [
+                "GR-DR1-0001"
+              ]
+            },
+            {
+              "label": "Who has it",
+              "value": "the child",
+              "form": "ser felka",
+              "why": "Ser describes accompaniment.",
+              "senseIds": [
+                "ser-s2",
+                "felka-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS"
+              ]
+            }
+          ],
+          "possession": {
+            "item": "shena",
+            "quantity": 3,
+            "reference": null,
+            "holder": "felka",
+            "owner": "Ya",
+            "relation": "ser"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "Ra rinaen Ya-ka tren shena an felka?",
+          "note": "An places the coins on or at the holder. Ya-ka identifies the owner. This states availability with the child. Korinaen specifies physical holding.",
+          "intent": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V2-0004",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-DR1-0001",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "GR-V2-0005",
+            "RG-NUMBERS-MATH"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "an-s2",
+            "felka-s1",
+            "ra-s1",
+            "ya-s1",
+            "-ka-s1",
+            "shena-s1",
+            "tren-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Item",
+              "value": "three coins",
+              "form": "tren shena",
+              "why": "The number precedes the item.",
+              "senseIds": [
+                "shena-s1",
+                "tren-s1"
+              ],
+              "rules": [
+                "GR-V2-0005",
+                "RG-NUMBERS-MATH"
+              ]
+            },
+            {
+              "label": "Owner",
+              "value": "One listener",
+              "form": "Ya-ka",
+              "why": "The hyphenated -ka marks whose item this is.",
+              "senseIds": [
+                "ya-s1",
+                "-ka-s1"
+              ],
+              "rules": [
+                "GR-DR1-0001"
+              ]
+            },
+            {
+              "label": "Who has it",
+              "value": "the child",
+              "form": "an felka",
+              "why": "An presents the holder as the point of presence.",
+              "senseIds": [
+                "an-s2",
+                "felka-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS"
+              ]
+            }
+          ],
+          "possession": {
+            "item": "shena",
+            "quantity": 3,
+            "reference": null,
+            "holder": "felka",
+            "owner": "Ya",
+            "relation": "an"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R502",
+      "situation": "Ownership and quantities",
+      "input": "We two have Nara’s six coins with us.",
+      "goal": "A pair holds six coins belonging to Nara.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "rinaen Nara-ka senar shena an Inko.",
+          "note": "An places the coins on or at the holder. The name with -ka marks whose coins they are. Just the two of us",
+          "intent": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "GR-DR1-0001",
+            "RG-CAPS",
+            "GR-V2-0005",
+            "RG-NUMBERS-MATH"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "an-s2",
+            "inko-s1",
+            "-ka-s1",
+            "shena-s1",
+            "senar-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Item",
+              "value": "six coins",
+              "form": "senar shena",
+              "why": "The number precedes the item.",
+              "senseIds": [
+                "shena-s1",
+                "senar-s1"
+              ],
+              "rules": [
+                "GR-V2-0005",
+                "RG-NUMBERS-MATH"
+              ]
+            },
+            {
+              "label": "Owner",
+              "value": "Nara",
+              "form": "Nara-ka",
+              "why": "The hyphenated -ka marks whose item this is.",
+              "senseIds": [
+                "-ka-s1"
+              ],
+              "rules": [
+                "GR-DR1-0001"
+              ]
+            },
+            {
+              "label": "Who has it",
+              "value": "The speaker and one other person",
+              "form": "an Inko",
+              "why": "An presents the holder as the point of presence.",
+              "senseIds": [
+                "an-s2",
+                "inko-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS"
+              ]
+            }
+          ],
+          "possession": {
+            "item": "shena",
+            "quantity": 6,
+            "reference": null,
+            "holder": "Inko",
+            "owner": "Nara",
+            "relation": "an"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "rinaen Nara-ka senar shena ser Inko.",
+          "note": "Ser describes the coins as accompanying the holder. The name with -ka marks whose coins they are. Just the two of us",
+          "intent": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "GR-DR1-0001",
+            "RG-CAPS",
+            "GR-V2-0005",
+            "RG-NUMBERS-MATH"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "ser-s2",
+            "inko-s1",
+            "-ka-s1",
+            "shena-s1",
+            "senar-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Item",
+              "value": "six coins",
+              "form": "senar shena",
+              "why": "The number precedes the item.",
+              "senseIds": [
+                "shena-s1",
+                "senar-s1"
+              ],
+              "rules": [
+                "GR-V2-0005",
+                "RG-NUMBERS-MATH"
+              ]
+            },
+            {
+              "label": "Owner",
+              "value": "Nara",
+              "form": "Nara-ka",
+              "why": "The hyphenated -ka marks whose item this is.",
+              "senseIds": [
+                "-ka-s1"
+              ],
+              "rules": [
+                "GR-DR1-0001"
+              ]
+            },
+            {
+              "label": "Who has it",
+              "value": "The speaker and one other person",
+              "form": "ser Inko",
+              "why": "Ser describes accompaniment.",
+              "senseIds": [
+                "ser-s2",
+                "inko-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS"
+              ]
+            }
+          ],
+          "possession": {
+            "item": "shena",
+            "quantity": 6,
+            "reference": null,
+            "holder": "Inko",
+            "owner": "Nara",
+            "relation": "ser"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R503",
+      "situation": "Ownership and quantities",
+      "input": "Imani has my lamp.",
+      "goal": "Imani holds a lamp owned by the speaker.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "rinaen I-ka shalkor an Imani.",
+          "note": "An emphasizes physical presence at the holder. I-ka identifies the owner.",
+          "intent": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "RG-CAPS",
+            "GR-DR1-0001",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "an-s2",
+            "i-s1",
+            "-ka-s1",
+            "shalkor-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Item",
+              "value": "lamp",
+              "form": "shalkor",
+              "why": "This is the item being discussed.",
+              "senseIds": [
+                "shalkor-s1"
+              ],
+              "rules": []
+            },
+            {
+              "label": "Owner",
+              "value": "The speaker",
+              "form": "I-ka",
+              "why": "The hyphenated -ka marks whose item this is.",
+              "senseIds": [
+                "i-s1",
+                "-ka-s1"
+              ],
+              "rules": [
+                "GR-DR1-0001"
+              ]
+            },
+            {
+              "label": "Who has it",
+              "value": "Imani",
+              "form": "an Imani",
+              "why": "An presents the holder as the point of presence.",
+              "senseIds": [
+                "an-s2"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS"
+              ]
+            }
+          ],
+          "possession": {
+            "item": "shalkor",
+            "quantity": null,
+            "reference": null,
+            "holder": "Imani",
+            "owner": "I",
+            "relation": "an"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "rinaen I-ka shalkor ser Imani.",
+          "note": "Ser emphasizes accompaniment. I-ka identifies the owner.",
+          "intent": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "RG-CAPS",
+            "GR-DR1-0001",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "ser-s2",
+            "i-s1",
+            "-ka-s1",
+            "shalkor-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Item",
+              "value": "lamp",
+              "form": "shalkor",
+              "why": "This is the item being discussed.",
+              "senseIds": [
+                "shalkor-s1"
+              ],
+              "rules": []
+            },
+            {
+              "label": "Owner",
+              "value": "The speaker",
+              "form": "I-ka",
+              "why": "The hyphenated -ka marks whose item this is.",
+              "senseIds": [
+                "i-s1",
+                "-ka-s1"
+              ],
+              "rules": [
+                "GR-DR1-0001"
+              ]
+            },
+            {
+              "label": "Who has it",
+              "value": "Imani",
+              "form": "ser Imani",
+              "why": "Ser describes accompaniment.",
+              "senseIds": [
+                "ser-s2"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS"
+              ]
+            }
+          ],
+          "possession": {
+            "item": "shalkor",
+            "quantity": null,
+            "reference": null,
+            "holder": "Imani",
+            "owner": "I",
+            "relation": "ser"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R504",
+      "situation": "Ownership and quantities",
+      "input": "Do you all own nine coins?",
+      "goal": "Ask a group of listeners about owning nine coins.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Ra rinaen Yalin-ka nevar shena?",
+          "note": "The hyphenated -ka marks the owner. The coins could be elsewhere. A group of listeners",
+          "intent": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-DR1-0001",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "GR-V2-0005",
+            "RG-NUMBERS-MATH"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "ra-s1",
+            "yalin-s1",
+            "-ka-s1",
+            "shena-s1",
+            "nevar-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Item",
+              "value": "nine coins",
+              "form": "nevar shena",
+              "why": "The number precedes the item.",
+              "senseIds": [
+                "shena-s1",
+                "nevar-s1"
+              ],
+              "rules": [
+                "GR-V2-0005",
+                "RG-NUMBERS-MATH"
+              ]
+            },
+            {
+              "label": "Owner",
+              "value": "A group of listeners",
+              "form": "Yalin-ka",
+              "why": "The hyphenated -ka marks whose item this is.",
+              "senseIds": [
+                "yalin-s1",
+                "-ka-s1"
+              ],
+              "rules": [
+                "GR-DR1-0001"
+              ]
+            },
+            {
+              "label": "Location",
+              "value": "Unspecified",
+              "form": "",
+              "why": "The ownership claim leaves the item’s location open.",
+              "senseIds": [],
+              "rules": []
+            }
+          ],
+          "possession": {
+            "item": "shena",
+            "quantity": 9,
+            "reference": null,
+            "owner": "Yalin",
+            "relation": null
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R505",
+      "situation": "Ownership and quantities",
+      "input": "Does she have this book with her?",
+      "goal": "A third person holds this particular book, with ownership open.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Ra rinaen lianbelrin deni an La?",
+          "note": "An emphasizes physical presence at the holder. Ownership is a separate question. One person",
+          "intent": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "RG-QUESTIONS-COMMANDS"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "an-s2",
+            "la-s1",
+            "ra-s1",
+            "lianbelrin-s1",
+            "deni-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Item",
+              "value": "this book",
+              "form": "lianbelrin deni",
+              "why": "This is the item being discussed.",
+              "senseIds": [
+                "lianbelrin-s1",
+                "deni-s1"
+              ],
+              "rules": []
+            },
+            {
+              "label": "Owner",
+              "value": "Unspecified",
+              "form": "",
+              "why": "Having the item on hand leaves ownership open.",
+              "senseIds": [],
+              "rules": []
+            },
+            {
+              "label": "Who has it",
+              "value": "One other person",
+              "form": "an La",
+              "why": "An presents the holder as the point of presence.",
+              "senseIds": [
+                "an-s2",
+                "la-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS"
+              ]
+            }
+          ],
+          "possession": {
+            "item": "lianbelrin",
+            "quantity": null,
+            "reference": "deni",
+            "holder": "La",
+            "relation": "an"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "Ra rinaen lianbelrin deni ser La?",
+          "note": "Ser emphasizes accompaniment. Ownership is a separate question. One person",
+          "intent": "",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "RG-QUESTIONS-COMMANDS"
+          ],
+          "senseIds": [
+            "rinaen-s1",
+            "ser-s2",
+            "la-s1",
+            "ra-s1",
+            "lianbelrin-s1",
+            "deni-s1"
+          ],
+          "meaning": [
+            {
+              "label": "Item",
+              "value": "this book",
+              "form": "lianbelrin deni",
+              "why": "This is the item being discussed.",
+              "senseIds": [
+                "lianbelrin-s1",
+                "deni-s1"
+              ],
+              "rules": []
+            },
+            {
+              "label": "Owner",
+              "value": "Unspecified",
+              "form": "",
+              "why": "Having the item on hand leaves ownership open.",
+              "senseIds": [],
+              "rules": []
+            },
+            {
+              "label": "Who has it",
+              "value": "One other person",
+              "form": "ser La",
+              "why": "Ser describes accompaniment.",
+              "senseIds": [
+                "ser-s2",
+                "la-s1"
+              ],
+              "rules": [
+                "RG-PREPOSITIONS"
+              ]
+            }
+          ],
+          "possession": {
+            "item": "lianbelrin",
+            "quantity": null,
+            "reference": "deni",
+            "holder": "La",
+            "relation": "ser"
+          },
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R506",
+      "situation": "Ownership and quantities",
+      "input": "Please count the coins tomorrow morning.",
+      "goal": "A gentle instruction to count the coins at the stated day phase.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "Vael shen Ya shena nor shalkinn nor kinnmor.",
+          "note": "Vael makes the request gentle and slightly elevated. Ya names the person you’re speaking to. Nor shalkinn gives the day and nor kinnmor gives the morning.",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "GR-V2-0004",
+            "GR-V4-0003",
+            "RG-QUESTIONS-COMMANDS",
+            "RG-PREPOSITIONS",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "shen-s3",
+            "kinnmor-s1",
+            "shena-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "vael-s1",
+            "ya-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R507",
+      "situation": "Ownership and quantities",
+      "input": "Give me no more than seven coins.",
+      "goal": "Seven is an inclusive upper bound on the amount the speaker receives.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R508",
+      "situation": "Ownership and quantities",
+      "input": "How many bowls does she own?",
+      "goal": "Ask for an unknown number of bowls she owns.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R509",
+      "situation": "Ownership and quantities",
+      "input": "Is the book beside you mine?",
+      "goal": "Ask whether the item near the listener belongs to the speaker.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R510",
+      "situation": "Ownership and quantities",
+      "input": "I have two coins with me, but they belong to Nara.",
+      "goal": "Speaker holds two coins while Nara owns them, retaining the explicit contrast.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R601",
+      "situation": "Plans and household conversation",
+      "input": "Will they two go to the village tomorrow evening?",
+      "goal": "Exactly two third persons, future travel and both time components.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "ra nor-var Lako an theren nor shalkinn nor kilveth?",
+          "note": "Two people Nor shalkinn gives the day and nor kilveth gives the evening.",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V2-0004",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-V1-0014",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "var-s1",
+            "kilveth-s1",
+            "nor--s2",
+            "an-s2",
+            "theren-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "ra-s1",
+            "lako-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R602",
+      "situation": "Plans and household conversation",
+      "input": "We two will go to the beach tomorrow morning.",
+      "goal": "Pair travels to the beach at the stated day phase.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "nor-var Inko an terlin nor shalkinn nor kinnmor.",
+          "note": "Just the two of us Nor shalkinn gives the day and nor kinnmor gives the morning.",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V2-0004",
+            "GR-V1-0014",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "var-s1",
+            "kinnmor-s1",
+            "nor--s2",
+            "an-s2",
+            "terlin-s1",
+            "shalkinn-s1",
+            "nor-s2",
+            "inko-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R603",
+      "situation": "Plans and household conversation",
+      "input": "If my friend goes to the market, I will stay home.",
+      "goal": "Friend’s trip is the condition, speaker’s future stay home is the consequence.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "rath var I-ka ser an evan, nor-varan I an teremil.",
+          "note": "I-ka ser is the everyday possessive for “my friend”. Rath introduces the condition.",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V2-0004",
+            "GR-DR1-0001",
+            "GR-V1-0014",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "GR-V3-0005"
+          ],
+          "senseIds": [
+            "var-s1",
+            "an-s2",
+            "evan-s1",
+            "ser-s1",
+            "varan-s1",
+            "nor--s2",
+            "teremil-s1",
+            "i-s1",
+            "rath-s2",
+            "-ka-s1"
+          ],
+          "validation": {
+            "checked": false,
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "text": "rath var ser-ian an evan, nor-varan I an teremil.",
+          "note": "Ser-ian highlights the personal bond. Both forms have the same meaning and level of formality. Rath introduces the condition.",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V2-0004",
+            "GR-DR1-0001",
+            "GR-V1-0014",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "GR-V3-0005"
+          ],
+          "senseIds": [
+            "var-s1",
+            "an-s2",
+            "evan-s1",
+            "ser-s1",
+            "ian-s1",
+            "varan-s1",
+            "nor--s2",
+            "teremil-s1",
+            "i-s1",
+            "rath-s2"
+          ],
+          "validation": {
+            "checked": false,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R604",
+      "situation": "Plans and household conversation",
+      "input": "She stayed at home because her sister was tired.",
+      "goal": "Two distinct participants and two past states, linked by cause.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "tha-varan La an teremil kora tha-rinaen La-ka serilin felkal.",
+          "note": "Kora introduces the reason. Each clause marks its own time. One person",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-PREPOSITIONS",
+            "GR-V1-0014",
+            "GR-V1-0006",
+            "GR-V4-0005",
+            "GR-DR1-0001"
+          ],
+          "senseIds": [
+            "varan-s1",
+            "tha--s1",
+            "an-s2",
+            "teremil-s1",
+            "la-s1",
+            "rinaen-s1",
+            "felkal-s1",
+            "serilin-s1",
+            "-ka-s1",
+            "kora-s1"
+          ],
+          "validation": {
+            "checked": false,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R605",
+      "situation": "Plans and household conversation",
+      "input": "Are you two walking together?",
+      "goal": "Ask about two listeners walking in company.",
+      "mode": "comparison",
+      "explanation": "",
+      "choices": [
+        {
+          "text": "ra minal Yako servok?",
+          "note": "Two listeners Servok means traveling in one company.",
+          "person": "",
+          "rules": [
+            "RG-VSO",
+            "RG-QUESTIONS-COMMANDS",
+            "GR-DR1-0003",
+            "GR-V1-0006",
+            "GR-V4-0005"
+          ],
+          "senseIds": [
+            "min-s1",
+            "-al-s1",
+            "servok-s1",
+            "ra-s1",
+            "yako-s1"
+          ],
+          "validation": {
+            "checked": true,
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R606",
+      "situation": "Plans and household conversation",
+      "input": "Can we share that beside you?",
+      "goal": "Clarify proposal versus permission while retaining the item by the listener.",
+      "mode": "clarify",
+      "message": "Are you proposing to share between two people, or asking someone for permission?",
+      "choices": [],
+      "alternatives": [
+        "Shall we share that beside you?",
+        "May we share that beside you?"
+      ],
+      "followUps": [
+        {
+          "input": "Shall we share that beside you?",
+          "mode": "comparison",
+          "explanation": "",
+          "choices": [
+            {
+              "text": "Ra welaen Inko denya?",
+              "note": "For two people proposing to share. Keep the object explicit. That is by the listener. The recorded examples describe shared food. This wording supplies the people as the subject.",
+              "rules": [
+                "RG-VSO",
+                "GR-V4-0005",
+                "RG-QUESTIONS-COMMANDS"
+              ],
+              "senseIds": [
+                "ra-s1",
+                "wel-s1",
+                "inko-s1",
+                "denya-s1"
+              ],
+              "validation": {
+                "checked": false,
+                "valid": true,
+                "errors": []
+              }
+            }
+          ],
+          "alternatives": [],
+          "followUps": []
+        },
+        {
+          "input": "May we share that beside you?",
+          "mode": "unsupported",
+          "message": "You’re asking for permission to share. I still need a verified way to express permission for this action.",
+          "choices": [],
+          "alternatives": [],
+          "followUps": []
+        }
+      ]
+    },
+    {
+      "id": "R607",
+      "situation": "Plans and household conversation",
+      "input": "Please give that to him tomorrow evening.",
+      "goal": "Clarify object location while retaining courtesy, recipient and day phase.",
+      "mode": "clarify",
+      "message": "Is the item by the listener or away from both of you?",
+      "choices": [],
+      "alternatives": [
+        "please give that by you to him tomorrow evening.",
+        "please give that over there to him tomorrow evening."
+      ],
+      "followUps": [
+        {
+          "input": "please give that by you to him tomorrow evening.",
+          "mode": "comparison",
+          "explanation": "",
+          "choices": [
+            {
+              "text": "Vael tal Ya denya var La nor shalkinn nor kilveth.",
+              "note": "Vael makes the request gentle and slightly elevated. That is by the listener. Ya names the person you’re speaking to. Nor shalkinn gives the day and nor kilveth gives the evening.",
+              "person": "",
+              "rules": [
+                "RG-VSO",
+                "RG-PREPOSITIONS",
+                "GR-V1-0006",
+                "GR-V4-0003",
+                "RG-QUESTIONS-COMMANDS",
+                "GR-V4-0005"
+              ],
+              "senseIds": [
+                "tal-s1",
+                "kilveth-s1",
+                "denya-s1",
+                "var-s2",
+                "la-s1",
+                "shalkinn-s1",
+                "nor-s2",
+                "vael-s1",
+                "ya-s1"
+              ],
+              "meaning": [
+                {
+                  "label": "Purpose",
+                  "value": "Gentle request",
+                  "form": "Vael",
+                  "why": "Vael makes the request gentle and slightly elevated.",
+                  "senseIds": [
+                    "vael-s1"
+                  ],
+                  "rules": [
+                    "RG-QUESTIONS-COMMANDS"
+                  ]
+                },
+                {
+                  "label": "Who acts",
+                  "value": "One listener",
+                  "form": "Ya",
+                  "why": "The actor follows the verb.",
+                  "senseIds": [
+                    "ya-s1"
+                  ],
+                  "rules": [
+                    "RG-VSO"
+                  ]
+                },
+                {
+                  "label": "Action",
+                  "value": "Give",
+                  "form": "tal",
+                  "why": "This verb names the selected action.",
+                  "senseIds": [
+                    "tal-s1"
+                  ],
+                  "rules": [
+                    "RG-VSO"
+                  ]
+                },
+                {
+                  "label": "Item",
+                  "value": "That is by the listener.",
+                  "form": "denya",
+                  "why": "This is the item acted on.",
+                  "senseIds": [
+                    "denya-s1"
+                  ],
+                  "rules": []
+                },
+                {
+                  "label": "Who receives it",
+                  "value": "One other person",
+                  "form": "var La",
+                  "why": "The preposition identifies the recipient.",
+                  "senseIds": [
+                    "var-s2",
+                    "la-s1"
+                  ],
+                  "rules": [
+                    "RG-PREPOSITIONS",
+                    "GR-V1-0006"
+                  ]
+                },
+                {
+                  "label": "When",
+                  "value": "tomorrow evening",
+                  "form": "nor shalkinn nor kilveth",
+                  "why": "The day and time of day are both explicit.",
+                  "senseIds": [
+                    "nor-s2",
+                    "shalkinn-s1",
+                    "kilveth-s1"
+                  ],
+                  "rules": [
+                    "RG-PREPOSITIONS"
+                  ]
+                }
+              ],
+              "participants": {
+                "actor": "Ya",
+                "item": "denya",
+                "recipient": "La"
+              },
+              "validation": {
+                "checked": true,
+                "valid": true,
+                "errors": []
+              }
+            }
+          ],
+          "alternatives": [],
+          "followUps": []
+        },
+        {
+          "input": "please give that over there to him tomorrow evening.",
+          "mode": "comparison",
+          "explanation": "",
+          "choices": [
+            {
+              "text": "Vael tal Ya denla var La nor shalkinn nor kilveth.",
+              "note": "Vael makes the request gentle and slightly elevated. The item is away from both speakers. Ya names the person you’re speaking to. Nor shalkinn gives the day and nor kilveth gives the evening.",
+              "person": "",
+              "rules": [
+                "RG-VSO",
+                "RG-PREPOSITIONS",
+                "GR-V1-0006",
+                "GR-V4-0003",
+                "RG-QUESTIONS-COMMANDS",
+                "GR-V4-0005"
+              ],
+              "senseIds": [
+                "tal-s1",
+                "kilveth-s1",
+                "denla-s1",
+                "var-s2",
+                "la-s1",
+                "shalkinn-s1",
+                "nor-s2",
+                "vael-s1",
+                "ya-s1"
+              ],
+              "meaning": [
+                {
+                  "label": "Purpose",
+                  "value": "Gentle request",
+                  "form": "Vael",
+                  "why": "Vael makes the request gentle and slightly elevated.",
+                  "senseIds": [
+                    "vael-s1"
+                  ],
+                  "rules": [
+                    "RG-QUESTIONS-COMMANDS"
+                  ]
+                },
+                {
+                  "label": "Who acts",
+                  "value": "One listener",
+                  "form": "Ya",
+                  "why": "The actor follows the verb.",
+                  "senseIds": [
+                    "ya-s1"
+                  ],
+                  "rules": [
+                    "RG-VSO"
+                  ]
+                },
+                {
+                  "label": "Action",
+                  "value": "Give",
+                  "form": "tal",
+                  "why": "This verb names the selected action.",
+                  "senseIds": [
+                    "tal-s1"
+                  ],
+                  "rules": [
+                    "RG-VSO"
+                  ]
+                },
+                {
+                  "label": "Item",
+                  "value": "The item is away from both speakers.",
+                  "form": "denla",
+                  "why": "This is the item acted on.",
+                  "senseIds": [
+                    "denla-s1"
+                  ],
+                  "rules": []
+                },
+                {
+                  "label": "Who receives it",
+                  "value": "One other person",
+                  "form": "var La",
+                  "why": "The preposition identifies the recipient.",
+                  "senseIds": [
+                    "var-s2",
+                    "la-s1"
+                  ],
+                  "rules": [
+                    "RG-PREPOSITIONS",
+                    "GR-V1-0006"
+                  ]
+                },
+                {
+                  "label": "When",
+                  "value": "tomorrow evening",
+                  "form": "nor shalkinn nor kilveth",
+                  "why": "The day and time of day are both explicit.",
+                  "senseIds": [
+                    "nor-s2",
+                    "shalkinn-s1",
+                    "kilveth-s1"
+                  ],
+                  "rules": [
+                    "RG-PREPOSITIONS"
+                  ]
+                }
+              ],
+              "participants": {
+                "actor": "Ya",
+                "item": "denla",
+                "recipient": "La"
+              },
+              "validation": {
+                "checked": true,
+                "valid": true,
+                "errors": []
+              }
+            }
+          ],
+          "alternatives": [],
+          "followUps": []
+        }
+      ]
+    },
+    {
+      "id": "R608",
+      "situation": "Plans and household conversation",
+      "input": "Can the two of us share this bread?",
+      "goal": "Proposal for exactly a pair, pointing to this bread.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R609",
+      "situation": "Plans and household conversation",
+      "input": "We will meet at home after sunset.",
+      "goal": "Future meeting at home after sunset.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    },
+    {
+      "id": "R610",
+      "situation": "Plans and household conversation",
+      "input": "Don’t leave the door open tonight.",
+      "goal": "Negative instruction concerning the door’s state tonight.",
+      "mode": "unsupported",
+      "message": "I can’t translate the whole sentence yet. Try one action at a time, or choose an example above.",
+      "choices": [],
+      "alternatives": [],
+      "followUps": []
+    }
+  ]
+}

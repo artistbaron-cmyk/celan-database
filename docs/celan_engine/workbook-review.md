@@ -58,7 +58,7 @@ All 70 previously answered inputs retained direct results. The first workbook pa
 | C15 | I have two coins | Built · *rinaen del shena an I.* | F04 also allows *ser I* for accompaniment. Only the ownership option uses *I-ka del shena*. The number stays two throughout. |
 | C16 | I need more water | Clarify | F02 offers an added portion with *sera*, a cooking purpose with *kora* or a pour into the cooking pot. A new helper is not repeating their own earlier action. |
 | C17 | That’s enough | Clarify | PE-CNE1-0043 covers sufficient water. EX-LC1C-0001 pauses an exchange. Neither applies to every use of “enough”. |
-| C18 | Can we share? | Clarify | F03 licenses a constructed proposal for two. Keep the object explicit with *emil*, *deni* or *denya*. See PE-V2-0072 for the food-subject example. |
+| C18 | Can we share? | Clarify | First distinguish a proposal from permission. F03 licenses a constructed proposal for two with an explicit item. The item may be named or pointed out. See PE-V2-0072 for the food-subject example. |
 | C19 | What time is it? | Built · *Ra rinaen nor an nor-ka mu?* | C19 combines *nor* (time), *an nor-ka* (now, nor-ka-s2) and *mu* under GR-SIP1-0002. A constructed question with no fixed idiom assumed. |
 | C20 | When will you come? | Built · *ra nor-var Ya an deni nu?* | PE-SRD1-0008 supplies the goal “here” and PE-SIP1-0003 supplies the time question. Keep explicit *nu* and the future prefix. |
 | C21 | We’re going home tomorrow morning | Built · *nor-var Ilin an teremil nor shalkinn nor kinnmor.* | Use PE-RD1-0006 for going home and PE-SBD1-0007 for morning. The double *nor* follows C21. Keep Inko, Ilin and Imen separate. No general tense requirement follows. |

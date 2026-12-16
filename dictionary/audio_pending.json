@@ -1,8 +1,8 @@
 {
-  "batch": "Relative Days 1",
-  "approval_date": "2026-12-15",
-  "reason": "All three headwords and six examples have first takes linked. Listening notes in the volume manifests.",
-  "headwords": [],
+  "batch": "Kinship 1",
+  "approval_date": "2026-12-16",
+  "reason": "The two Kadzhiren example recordings supplied by the user are approved and linked. The standalone headword still awaits corrected audio; rejected recordings remain excluded.",
+  "headwords": ["kadzhiren"],
   "examples": [],
   "variant_batch": "Additional Euphony Variants 2026-10-30",
   "variant_approval_date": "2026-10-30",

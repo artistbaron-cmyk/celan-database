@@ -302,6 +302,12 @@ body {
   margin-top: 10px;
 }
 
+.phrase-meaning summary { cursor: pointer; padding: 8px 0; }
+.phrase-meaning dl { margin: 8px 0 16px; }
+.phrase-meaning dt { font-weight: 700; margin-top: 12px; }
+.phrase-meaning dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.phrase-meaning dd p { margin: 3px 0 0; font-size: .9em; }
+
 .forge-status {
   color: var(--black);
   font-weight: 700;

@@ -141,9 +141,9 @@ const grammar={
 };
 assert.equal(fs.existsSync(path.join(dataDir,'grammar_guide.json')),false,'old grammar JSON must not be a second app source');
 const expressions=JSON.parse(bundle['expressions_app.json']);
-assert.equal(entries.length,1502);
-assert.equal(senses.filter(row=>row.visible==='Yes').length,1574);
-assert.equal(examples.length,9284);
+assert.equal(entries.length,1503);
+assert.equal(senses.filter(row=>row.visible==='Yes').length,1575);
+assert.equal(examples.length,9286);
 assert.equal(grammar.rules.length,52);
 assert.equal(grammar.lessons.length,8);
 assert.equal(grammar.companions.length,1);
@@ -229,7 +229,7 @@ for(const row of examples){
     assert.equal(visibleById.get(row.sense_id)?.meaning,row.sense_meaning,'example meaning wording differs from its link: '+row.sense_id);
   }
 }
-assert.equal(explicitExampleLinks,304,'meaning links should remain explicit');
+assert.equal(explicitExampleLinks,306,'meaning links should remain explicit');
 assert.deepEqual(pendingAudio.headwords.slice().sort(),entries.filter(e=>!audio.headwords[e.id]).map(e=>e.id).sort());
 for(const [id,meaning] of [['vethkinn','Yesterday'],['thalkinn','Today'],['shalkinn','Tomorrow']]){
   assert.equal(senses.find(s=>s.sense_id===id+'-s1').meaning,meaning);
@@ -240,7 +240,11 @@ for(const [id,meaning] of [['vethkinn','Yesterday'],['thalkinn','Today'],['shalk
   assert.deepEqual(families[id].components.map(c=>c.target),[id.slice(0,-4),'kinn']);
   assert.equal(examples.filter(e=>e.sense_id===id+'-s1'&&e.translation.toLowerCase().includes(meaning.toLowerCase())).length,2);
 }
-assert.deepEqual(pendingAudio.examples,examples.filter(e=>e.source_section==='Relative Days 1'&&!audio.phrases[e.entry_id]).map(e=>e.entry_id));
+assert.deepEqual(pendingAudio.examples,examples.filter(e=>e.source_section===pendingAudio.batch&&!audio.phrases[e.entry_id]).map(e=>e.entry_id));
+for(const id of ['PE-KIN1-0001','PE-KIN1-0002']){
+  assert.match(audio.phrases[id]?.voice||'',/^Ayinde/,'approved brother example needs its replacement recording');
+  assert.ok(!pendingAudio.examples.includes(id),'approved example must leave the pending list');
+}
 for(const entryId of pendingAudio.examples){
   assert.ok(examples.some(row=>row.entry_id===entryId&&row.source_section===pendingAudio.batch),'pending audio must identify an approved example: '+entryId);
 }
@@ -410,7 +414,7 @@ for(const retiredId of ['PE-V1-0015','PE-V1-0012'])assert.ok(!examples.some(row=
 assert.equal(examples.filter(row=>row.entry_id==='PE-V1-0009'&&row.display_kind==='phrase').length,2,'the old beloved boy phrase should appear as a phrase on both pages');
 for(let i=1;i<=12;i++)assert.equal(examples.filter(row=>row.entry_id===`PE-LA1-${String(i).padStart(4,'0')}`&&row.sense_id&&row.display_kind==='sentence').length,1,'missing approved batch 01 sentence '+i);
 const exportRows=parseCsv(fs.readFileSync(path.join(appDir,'exports','dictionary_entries.csv'),'utf8'));
-assert.equal(exportRows.length,1574,'spreadsheet export is missing visible senses');
+assert.equal(exportRows.length,1575,'spreadsheet export is missing visible senses');
 assert.deepEqual(new Set(exportRows.map(row=>row.sense_id)),new Set(senses.filter(row=>row.visible==='Yes').map(row=>row.sense_id)),'export sense IDs differ from visible app meanings');
 const exportedSense=id=>exportRows.find(row=>row.sense_id===id);
 for(const id of ['kadfel-s1','azfel-s1','theefel-s1','kadon-s1','aenvor-s1','sorl-s1','kalvar-s1','sharvar-s1','morlka-s1']){

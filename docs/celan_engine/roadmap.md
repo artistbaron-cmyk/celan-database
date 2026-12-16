@@ -1,6 +1,8 @@
 # Celan Language Engine — working roadmap
 
-**Updated 15 December 2026 · Five workbook decisions applied · 94 of 120 prompts answered directly**
+**Updated 16 December 2026 · Kadzhiren integrated; example audio approved; standalone audio pending**
+
+Use the [sentence composition engineering roadmap](engineering-roadmap.md) for implementation milestones, acceptance checks and the division between engineering and language review.
 
 See the [scope map](scope-map.html) for the proposed first release, coverage by topic and longer-term options.
 
@@ -8,7 +10,7 @@ Read the [design philosophy](design-philosophy.md) for the reasoning behind the 
 
 Build an offline Phrase Builder that helps someone express a thought in contemporary Celan, understand why the wording fits, and choose among genuinely different readings. Keep the language knowledge reusable across the app. Start with ordinary conversations on a phone.
 
-**Next session** — Review [E4](transfer-audit.html#E4), the negative transfer command, and [E7](transfer-audit.html#E7), the offer with an explicit beneficiary. Then generalize ownership and availability across pronouns and named owners. Reserve new prompts for independent assessment.
+**Next session** — Finish the standalone pronunciation recording for [Kadzhiren](brother-proposal.md). The creator's two replacement example recordings are approved and linked. The word is integrated in the dictionary and Phrase Builder. The fixed audit now has 95 direct results in 120 prompts. Then check the clarification paths in the [remaining 25 everyday prompts](remaining-everyday.md), generalize approved direction and request patterns, and collect wording gaps for one creator review.
 
 **Latest results** · [48 unfamiliar sentences and five learner reports](transfer-audit.html) · [All 50 workbook answers](workbook-review.md) · [Request audit](request-audit.md) · [Creator rulings](review.md#16-knowledge-certainty-and-comprehension) · [Repetition audit](repetition-audit.md) · [Offers and permission audit](offer-audit.md) · [Turn review](turn-review.md)
 
@@ -77,3 +79,12 @@ The second command prints JSON for the 120 prompts, 15 controls and 360 conversa
 | 15 Dec 2026 | [Everyday workbook](workbook-review.md) · 24 additional direct results. The 120 prompts now yield 94 direct answers, 10 clarifications and 16 declines with related choices. The engine matches 166 of 360 turns, including 32 without scene lookup. | Review exact counts, additional amounts, sharing and possession. |
 | 15 Dec 2026 | [F01–F05](review.md#18-counting-extra-water-sharing-and-possession) distinguish counting, addition, sharing, holding, owning and two possessives for a friend. 94 direct, 12 clarifications and 14 declines. All 15 targeted controls stayed clear. | Check new situations with changed participants. |
 | 15 Dec 2026 | [48 unfamiliar prompts](transfer-audit.html) produced 29 constructions and 19 declines. Review found 28 provisional fits and one uncertain command. Five separate [learner prompts](transfer-audit.html#reports) now produce rule-built answers for transport or guidance, meal preparation, joint travel and dual accompaniment. | Check the dinner wording and recipient rules. |
+| 16 Dec 2026 | [Participant tracking](engineering-roadmap.md#first-milestone) keeps the listener explicit in the negative book command and retains the beneficiary in the lamp offer. The 48-sentence set now returns 30 constructions. The 94 everyday answers are unchanged. | Generalize holders and owners across noun phrases and pronouns. |
+| 16 Dec 2026 | [Possession and availability](engineering-roadmap.md#second-milestone) use shared roles for names, pronouns and groups. The 48-sentence set returns 33 constructions. The 94 everyday answers are unchanged. | Combine existing clause patterns with time, place and quantity. |
+| 16 Dec 2026 | [Sentence composition](engineering-roadmap.md#third-milestone) preserves both parts of a time phrase and combines quantity with delivery roles. The 48-sentence set returned 35 constructions and one clarification. | Improve choices for ambiguous intent and reference. |
+| 16 Dec 2026 | [Clarification](engineering-roadmap.md#fourth-milestone) distinguishes a sharing proposal from permission and nearby objects from distant ones. The 48-sentence set returned 36 constructions and two clarifications. | Check candidates for lost or changed details. |
+| 16 Dec 2026 | [Candidate validation](engineering-roadmap.md#fifth-milestone) rejected 17 deliberately altered candidates. Interface checks confirmed the explanation shown when a beneficiary or negation changes. The 94 everyday answers and 36 unfamiliar constructions are retained. | Explain the selected meaning and grammatical choices. |
+| 16 Dec 2026 | [Explanations](engineering-roadmap.md#sixth-milestone) connect the selected delivery or possession meaning to its Celan forms. Interface and engine checks passed. Both audits retained their scores. | Review fresh situations and their clarification paths. |
+| 16 Dec 2026 | [60 fresh prompts](engineering-review.html) returned 36 direct constructions and two clarifications. Engineering review counted 37 provisional useful outcomes. One feedback defect was fixed and a [six-question creator review](creator-review.txt) is ready. | Improve greeting composition and equivalent quantity phrases, then review the remaining 120 gaps. |
+| 16 Dec 2026 | [Creator review](review.md#19-creator-review-of-six-fresh-sentences) corrected group overlap and the third-person carrying favor, approved the elder request and extra-water wording, and clarified custody versus physical holding. The 60-prompt rerun returns 35 direct results and two clarifications. | Improve greeting composition and equivalent quantity phrases. |
+| 16 Dec 2026 | [Follow-up batch](engineering-review.html) combines greetings with address, treats “no more than” as an upper bound and preserves a moment in taking requests. The 60 set now returns 40 direct constructions. The original everyday set retains 94. | Work through the remaining everyday clarification paths and wording gaps. |

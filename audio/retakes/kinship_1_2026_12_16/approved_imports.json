@@ -1,0 +1,43 @@
+{
+  "batch": "Kinship 1",
+  "approval_date": "2026-12-16",
+  "approval": "User supplied these replacements, said they work, and confirmed the sentence order. Imported bytes are unchanged.",
+  "recordings": [
+    {
+      "source_file": "/Volumes/Seagate Storage 1/DOCUMENTS/DOWNLOAD/ElevenLabs_2026-12-16T18_34_28_Ayinde - young British Nigerian_pvc_s63_sim100_v4.mp3",
+      "original_filename": "ElevenLabs_2026-12-16T18_34_28_Ayinde - young British Nigerian_pvc_s63_sim100_v4.mp3",
+      "bytes": 57061,
+      "sha256": "919f2ec6e6faf85db39293dbbf1c7b143174af7063b36284f5d169afa03455c7",
+      "duration_seconds": "2.507750",
+      "source_id": "PE-KIN1-0001",
+      "celan_text": "Ra rinaen I-ka kadzhiren lo?",
+      "natural_meaning": "Where is my brother?",
+      "audio_file": "PE-KIN1-0001 - Ra rinaen I-ka kadzhiren lo.mp3",
+      "destination": "audio/expressions/volume_012/PE-KIN1-0001 - Ra rinaen I-ka kadzhiren lo.mp3",
+      "approval_date": "2026-12-16",
+      "voice_name": "Ayinde - young British Nigerian",
+      "model_id": "eleven_v4",
+      "generation_id": null,
+      "generation_prompt": null
+    },
+    {
+      "source_file": "/Volumes/Seagate Storage 1/DOCUMENTS/DOWNLOAD/ElevenLabs_2026-12-16T18_34_44_Ayinde - young British Nigerian_pvc_s63_sim100_v4.mp3",
+      "original_filename": "ElevenLabs_2026-12-16T18_34_44_Ayinde - young British Nigerian_pvc_s63_sim100_v4.mp3",
+      "bytes": 54553,
+      "sha256": "0561d4f4cdfd617a3e2c2596be050546d2f37e417edd976cebf25281cec5d31b",
+      "duration_seconds": "2.351000",
+      "source_id": "PE-KIN1-0002",
+      "celan_text": "Rinaen La I-ka kadzhiren.",
+      "natural_meaning": "He is my brother.",
+      "audio_file": "PE-KIN1-0002 - Rinaen La I-ka kadzhiren.mp3",
+      "destination": "audio/expressions/volume_012/PE-KIN1-0002 - Rinaen La I-ka kadzhiren.mp3",
+      "approval_date": "2026-12-16",
+      "voice_name": "Ayinde - young British Nigerian",
+      "model_id": "eleven_v4",
+      "generation_id": null,
+      "generation_prompt": null
+    }
+  ],
+  "remaining": "Standalone Kadzhiren headword audio remains pending. Rejected clips remain excluded.",
+  "generation_metadata": "Generation IDs and exact prompts were not provided and are left unknown."
+}

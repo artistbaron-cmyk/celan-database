@@ -2,6 +2,10 @@
 
 **Phrase Builder development** · [Start with the working roadmap](roadmap.md) for current decisions, the next experiment and verification.
 
+The [60-sentence engineering review](engineering-review.html) records the first seven-milestone test cycle. The [offline creator review](creator-review.txt) collects the outstanding naturalness checks.
+
+Follow the [engineering roadmap](engineering-roadmap.md) for sentence composition milestones and the first implementation checklist.
+
 Read the [design philosophy](design-philosophy.md) for the reasoning behind the engine, Baron’s creative examples and the boundaries of contemporary canon.
 
 15 December 2026 · Offline Phrase Builder · First integrated version

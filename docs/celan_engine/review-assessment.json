@@ -1,0 +1,305 @@
+{
+  "reviewer": "Engineering review by the implementing assistant. Creator review pending.",
+  "ratings": [
+    {
+      "id": "R101",
+      "assessment": "Provisional fit",
+      "review": "The explicit introduction keeps Sora as the name."
+    },
+    {
+      "id": "R102",
+      "assessment": "Provisional fit",
+      "review": "Both accents and the original apostrophe are preserved."
+    },
+    {
+      "id": "R103",
+      "assessment": "Provisional fit",
+      "review": "Imani is treated as a personal name."
+    },
+    {
+      "id": "R104",
+      "assessment": "Misleading feedback",
+      "review": "The question was classified as a direct instruction. Both suggested rewrites were malformed. The later fix gives an honest limitation on the address form."
+    },
+    {
+      "id": "R105",
+      "assessment": "Declined",
+      "review": "The greeting and personal address are individually familiar, but their combination is declined."
+    },
+    {
+      "id": "R106",
+      "assessment": "Declined",
+      "review": "The greeting with a relationship as address is declined."
+    },
+    {
+      "id": "R107",
+      "assessment": "Declined",
+      "review": "This needs a relationship inside another relationship. It is declined."
+    },
+    {
+      "id": "R108",
+      "assessment": "Provisional fit",
+      "review": "All three forms retain the future verb, day and morning. The group choices are explicit."
+    },
+    {
+      "id": "R109",
+      "assessment": "Declined",
+      "review": "The required next day is left unresolved."
+    },
+    {
+      "id": "R110",
+      "assessment": "Declined",
+      "review": "The recipient and the speaker’s name need to be combined in a telling request."
+    },
+    {
+      "id": "R201",
+      "assessment": "Provisional fit",
+      "review": "The negative verb, speaker and speaker-anchored word are retained."
+    },
+    {
+      "id": "R202",
+      "assessment": "Provisional fit",
+      "review": "Yako keeps exactly two listeners. Both approved possessives retain the speaker’s friend."
+    },
+    {
+      "id": "R203",
+      "assessment": "Provisional fit",
+      "review": "Vael, La, wek and the honorific retain the gentle repeat-explanation request."
+    },
+    {
+      "id": "R204",
+      "assessment": "Provisional fit",
+      "review": "Ra keeps the question and aen fits the elevated address. The teacher title is retained."
+    },
+    {
+      "id": "R205",
+      "assessment": "Provisional fit",
+      "review": "The quoted term is kept verbatim in the definition frame."
+    },
+    {
+      "id": "R206",
+      "assessment": "Provisional fit",
+      "review": "Varin names missing knowledge, and kelrin-ya retains the listener as possessor."
+    },
+    {
+      "id": "R207",
+      "assessment": "Declined",
+      "review": "The input names the speaker’s question as the target of clarification. That complement is unsupported."
+    },
+    {
+      "id": "R208",
+      "assessment": "Provisional fit",
+      "review": "Past misunderstanding, the other person and yesterday are preserved."
+    },
+    {
+      "id": "R209",
+      "assessment": "Declined",
+      "review": "The input contrasts hearing with a past failure to understand. The combined structure is declined."
+    },
+    {
+      "id": "R210",
+      "assessment": "Declined",
+      "review": "The general English expression is declined."
+    },
+    {
+      "id": "R301",
+      "assessment": "Provisional fit",
+      "review": "The listener owns the lamp, the speaker carries it and La benefits. An additional choice checks ability."
+    },
+    {
+      "id": "R302",
+      "assessment": "Provisional fit",
+      "review": "The bowl is near the speaker. Yalin keeps the beneficiaries plural. Plain Ra retains the permission or offer reading."
+    },
+    {
+      "id": "R303",
+      "assessment": "Provisional fit",
+      "review": "Yako fixes two actors. The rope, teacher, tomorrow and evening are explicit in both readings."
+    },
+    {
+      "id": "R304",
+      "assessment": "Provisional fit",
+      "review": "Vael and ver retain courtesy and the negative instruction. I-ka marks the lamp’s owner, and La receives it."
+    },
+    {
+      "id": "R305",
+      "assessment": "Provisional fit",
+      "review": "The command names one actor, the speaker as rope owner and Yako as recipients."
+    },
+    {
+      "id": "R306",
+      "assessment": "Declined",
+      "review": "The duration is essential. A permission question without it would omit a supplied detail."
+    },
+    {
+      "id": "R307",
+      "assessment": "Declined",
+      "review": "The help, group beneficiary and moving action are outside the supported complement pattern."
+    },
+    {
+      "id": "R308",
+      "assessment": "Declined",
+      "review": "The engine declines while asking about modal scope. The input’s intended lack of ability is clear in the recorded goal."
+    },
+    {
+      "id": "R309",
+      "assessment": "Provisional fit",
+      "review": "The open request and explicit future plan both retain the person to wait for and the day phase."
+    },
+    {
+      "id": "R310",
+      "assessment": "Provisional fit",
+      "review": "Vael retains courtesy. Ser I-ka serilin keeps company with the speaker’s sister."
+    },
+    {
+      "id": "R401",
+      "assessment": "Provisional fit",
+      "review": "The feeling of illness maps to the reviewed stative construction."
+    },
+    {
+      "id": "R402",
+      "assessment": "Provisional fit",
+      "review": "The same person and both bodily states are retained in separate linked clauses."
+    },
+    {
+      "id": "R403",
+      "assessment": "Provisional fit",
+      "review": "Felin keeps the small amount. The two forms distinguish receiving from taking."
+    },
+    {
+      "id": "R404",
+      "assessment": "Provisional fit",
+      "review": "Vael, felin, sera and the two time components preserve the request."
+    },
+    {
+      "id": "R405",
+      "assessment": "Provisional fit",
+      "review": "The small amount, cooking pot and additive reading survive across listener counts."
+    },
+    {
+      "id": "R406",
+      "assessment": "Declined",
+      "review": "The nearby wording “some more water for cooking” is supported, but “a little” fails here."
+    },
+    {
+      "id": "R407",
+      "assessment": "Declined",
+      "review": "The prepared-food sense exists, but this question is declined."
+    },
+    {
+      "id": "R408",
+      "assessment": "Declined",
+      "review": "The meal, evening and sister as beneficiary are not combined here."
+    },
+    {
+      "id": "R409",
+      "assessment": "Provisional fit",
+      "review": "Inko retains the pair and ver denies thirst."
+    },
+    {
+      "id": "R410",
+      "assessment": "Provisional fit",
+      "review": "The child, continued illness and today are all explicit."
+    },
+    {
+      "id": "R501",
+      "assessment": "Provisional fit",
+      "review": "The child is the holder, the listener is the owner and tren preserves three."
+    },
+    {
+      "id": "R502",
+      "assessment": "Provisional fit",
+      "review": "Inko keeps the holders at two. Nara-ka retains the owner and senar keeps six."
+    },
+    {
+      "id": "R503",
+      "assessment": "Provisional fit",
+      "review": "Imani remains the holder while I-ka marks the speaker as owner."
+    },
+    {
+      "id": "R504",
+      "assessment": "Provisional fit",
+      "review": "Yalin keeps a group of listeners, and nevar keeps nine as the number owned."
+    },
+    {
+      "id": "R505",
+      "assessment": "Provisional fit",
+      "review": "The book is speaker-anchored and accompanies La. The owner is left open."
+    },
+    {
+      "id": "R506",
+      "assessment": "Provisional fit",
+      "review": "Vael gives a gentle instruction. Both the day and morning remain explicit."
+    },
+    {
+      "id": "R507",
+      "assessment": "Declined",
+      "review": "The engine supports “at most”, but this equivalent English form is declined."
+    },
+    {
+      "id": "R508",
+      "assessment": "Declined",
+      "review": "An unknown count of bowls owned by someone is unsupported."
+    },
+    {
+      "id": "R509",
+      "assessment": "Declined",
+      "review": "The location and question about the speaker’s ownership need more support."
+    },
+    {
+      "id": "R510",
+      "assessment": "Declined",
+      "review": "The contrast explicitly separates holder and owner. The combined sentence is declined."
+    },
+    {
+      "id": "R601",
+      "assessment": "Provisional fit",
+      "review": "Lako keeps two third persons. Future travel, village and both time components remain."
+    },
+    {
+      "id": "R602",
+      "assessment": "Provisional fit",
+      "review": "Inko fixes the pair. The beach, tomorrow and morning remain explicit."
+    },
+    {
+      "id": "R603",
+      "assessment": "Provisional fit",
+      "review": "The friend’s trip is the condition and the speaker’s future stay is the consequence."
+    },
+    {
+      "id": "R604",
+      "assessment": "Provisional fit",
+      "review": "The subject of staying and the tired sister remain separate. Both clauses mark past time."
+    },
+    {
+      "id": "R605",
+      "assessment": "Provisional fit",
+      "review": "Yako retains the pair of listeners and servok retains company."
+    },
+    {
+      "id": "R606",
+      "assessment": "Partly resolved",
+      "review": "The proposal branch keeps the listener-anchored item. The permission branch explains the missing construction. The full ambiguity remains partly unresolved."
+    },
+    {
+      "id": "R607",
+      "assessment": "Resolved after clarification",
+      "review": "Both location choices retain courtesy, the recipient, tomorrow and evening. This clarification resolves the original reference."
+    },
+    {
+      "id": "R608",
+      "assessment": "Declined",
+      "review": "The two-person proposal could be expressed through a nearby pattern, but this input is declined."
+    },
+    {
+      "id": "R609",
+      "assessment": "Declined",
+      "review": "Meeting, home and the after-sunset time are unsupported as a combination."
+    },
+    {
+      "id": "R610",
+      "assessment": "Declined",
+      "review": "The negative instruction concerns leaving a door in a state. The engine declines."
+    }
+  ]
+}
