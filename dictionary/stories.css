@@ -1,0 +1,17 @@
+#storiesView { max-width: 46rem; margin: 0 auto; padding-bottom: 2rem; }
+#storyTitle { font: 500 clamp(1.85rem, 5vw, 2.8rem)/1.15 Georgia, serif; margin: 0; }
+#storiesView header p, #storyIntro, .story-translation { color: var(--secondary-ink); line-height: 1.6; }
+.story-tools, #storiesView footer { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 16px 0; border-block: 1px solid var(--line); }
+#storyChapter, #storiesView footer button, #storyGloss button { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 9px; padding: 10px; width: auto; max-width: 100%; cursor: pointer; }
+#storyChapter { scroll-margin-top: 16px; }
+#storiesView button:disabled { opacity: .4; cursor: default; }
+#storyHeading { font: 500 1.55rem Georgia, serif; margin: 1.6rem 0 .5rem; }
+.story-hint { font-size: .85rem; color: var(--muted); }
+#storyLines p { margin: 0 0 1.5rem; }
+#storyLines p:not(.story-translation) { font: 1.22rem/1.75 Georgia, serif; margin: 1.5rem 0 .35rem; }
+#storyLines button { display: inline; font: inherit; color: inherit; background: transparent; border: 0; padding: 0; margin: 0; cursor: pointer; text-decoration: underline dotted var(--reading-line); text-underline-offset: .2em; }
+#storyLines button:is(:hover,:focus-visible) { background: var(--reading); color: var(--blue); }
+#storiesView.celan-only :is(#storyIntro,.story-translation) { display: none; }
+#storyGloss { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 24px; width: min(90vw, 26rem); line-height: 1.5; }
+#storyGloss::backdrop { background: #131c2280; }
+#storyTerm { margin: 0; font: 1.6rem Georgia, serif; }

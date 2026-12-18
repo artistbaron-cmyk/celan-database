@@ -133,6 +133,12 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       note:'Here “it” is the wood for the hearth. Inko invites the listener to join the speaker as a pair.'
     });
   }
+  const hotTea=scenes.find(scene=>scene.id==='volume-01-scene-24')?.turns[3];
+  if(hotTea?.celan==='Nolaen I phelmorin. Rinaen vaareth.'&&hotTea.english==='It smells good.'){
+    record(hotTea.celan,'The tea smells good.','volume-01-scene-24 · 4','Conversation',{
+      translation:hotTea.english,note:'Nara responds to the tea Toren offered her.'
+    });
+  }
 
   // Creator review §12 licenses these clauses independently. Check the
   // original wording and never transfer parent audio to a shorter request.
@@ -160,17 +166,21 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     'honored guardian':{text:'Li-Seren-en',person:'Li-Ya',sense:'seren-s1'}
   };
   function repeatRequest(key,asked){
-    const m=/^(?:(can you|will you|are you able to|please) )?(?:say (?:it|that) again|repeat (?:it|that))(?:, (honored teacher|honored elder|honored guardian))?$/.exec(key);
+    const m=/^(?:((?:can|will) you(?: two| all)?|are you(?: two| all)? able to|please) )?(?:say (?:it|that) again|repeat (?:it|that))(?:, (honored teacher|honored elder|honored guardian))?$/.exec(key);
     if(!m||(!m[1]&&asked))return null;
     const title=addressTitles[m[2]];
-    const ability=m[1]==='are you able to';
+    const group=/\byou (two|all)\b/.exec(m[1]||'');
+    const groupPerson=group?(group[1]==='two'?'Yako':'Yalin'):'';
+    if(title&&groupPerson)return null;
+    const ability=m[1]?.startsWith('are you');
     const opener=!m[1]?'Va':m[1]==='please'?'Vael':'Ra';
     const explanation=ability?'Lianeth checks whether the listener can repeat the words.':
       opener==='Ra'?'Ra asks an open question. The listener has room to respond.':
       opener==='Vael'?'Vael makes this a gentle, slightly elevated request.':
       'Va gives a direct instruction. Between equals it can sound straightforward and friendly.';
     const lines=[];
-    for(const person of title?[title.person]:['Ya','Li-Ya']){
+    const listeners=title?[title.person]:groupPerson?[groupPerson]:['Ya','Li-Ya'];
+    for(const person of listeners){
       for(const r of repetition){
         if(title&&r.verb!=='aen')continue;
         const respectful=person==='Li-Ya';
@@ -181,11 +191,12 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
           title&&title.text+' honors the person addressed.');
         const excerpt=opener==='Va'&&!respectful&&!title;
         const source=excerpt?{entry_id:r.id,label:'Reviewed excerpt',celan_text:text,translation:r.parent+' — '+r.english}:undefined;
-        lines.push({text,source,note:excerpt?r.note:note,intent:r.intent,address:person,
+        lines.push({text,source,note:excerpt?r.note:note,intent:r.intent,address:groupPerson?'':person,
+          ...(groupPerson?{person:groupPerson}:{}),
           basis:'Creator review · Repetition and address · '+r.id,
           rules:excerpt?[]:unique([opener==='Vael'?'GR-V4-0003':'RG-QUESTIONS-COMMANDS',
             ability&&'GR-V4-0002',(respectful||title)&&'GR-V3-0001',title&&'GR-V2-0002']),
-          senseIds:unique([sid(opener.toLowerCase()),sid(r.verb),'ya-s1',"wek'aen-s1",
+          senseIds:unique([sid(opener.toLowerCase()),sid(r.verb),groupPerson?sid(groupPerson.toLowerCase()):'ya-s1',"wek'aen-s1",
             respectful&&'li--s1',title?.sense,title&&'-en-s1',ability&&'lianeth-s1'])});
       }
     }
@@ -289,7 +300,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const container=noun(match[1]==='a bowl'?'one bowl':match[1]);
     if(!container)return null;
     const measure=Boolean(match[2]);
-    return {...container,text:join(container.text,measure?'':'ser','dren'),english:input,
+    return {...container,text:join(container.text,measure?'':'ser','dren'),english:input,contents:'dren',
       ids:[...container.ids,...(measure?[]:['ser-s2']),'dren-s1'],
       laws:[...container.laws,...(measure?[]:['RG-PREPOSITIONS'])],
       note:measure?'The bowls measure the amount of water.':'Ser dren describes the water in the physical bowls.'};
@@ -397,12 +408,22 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     return node(form,[sid(form)],[],pointingNotes[form]);
   }
 
-  function giveArguments(rest){
-    const last=recipientLast.exec(rest);
+  function transferWords(rest,firstPattern,lastPattern){
+    const last=lastPattern.exec(rest);
+    if(last)return {recipient:object(last[2]),itemWords:last[1]};
     // “Her book” by itself is a noun phrase with a possessor.
-    const first=!last&&!noun(rest)?recipientFirst.exec(rest):null;
-    if(!first&&!last)return null;
-    return {recipient:object(last?last[2]:first[1]),itemWords:last?last[1]:first[2]};
+    if(noun(rest))return null;
+    // In “give us two coins”, two counts the coins. Use “the two of us” to
+    // make the recipient a pair without changing the item count.
+    const countedItem=/^us (two .+)$/.exec(rest);
+    if(countedItem&&noun(countedItem[1])?.quantity===2)
+      return {recipient:object('us'),itemWords:countedItem[1]};
+    const first=firstPattern.exec(rest);
+    return first?{recipient:object(first[1]),itemWords:first[2]}:null;
+  }
+
+  function giveArguments(rest){
+    return transferWords(rest,recipientFirst,recipientLast);
   }
 
   function transferArguments(verb,rest){
@@ -419,11 +440,10 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     }
     if(verb.sense!=='vekaen-s1')return null;
     if(verb.frame==='delivery'){
-      const last=deliveryRecipientLast.exec(rest);
-      const first=!last&&!noun(rest)?deliveryRecipientFirst.exec(rest):null;
-      if(!first&&!last)return null;
-      const recipient=object(last?last[2]:first[1]);
-      const item=noun(last?last[1]:first[2]);
+      const args=transferWords(rest,deliveryRecipientFirst,deliveryRecipientLast);
+      if(!args)return null;
+      const {recipient,itemWords}=args;
+      const item=noun(itemWords);
       if(!recipient||!item||!portable.has(item.stem))return null;
       return {item,recipient,preposition:'an',delivery:true};
     }
@@ -686,6 +706,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(c.state==='state'){
       if(c.openQuestion)return {parts,outer,laws};
       if(['who','what'].includes(c.wh))return null;
+      if(rest==='home'&&!c.wh)rest='at home';
       if(has(stateWords,rest)){
         const id=stateWords[rest];
         return {parts:[node(id,[sid(id)])],outer,laws};
@@ -957,6 +978,13 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     return descriptions[person.text]||person.english||person.text;
   }
 
+  function phaseSetting(c){
+    if(!c.phaseWord)return '';
+    const bowlDelivery=c.transfer?.delivery&&c.transfer.item.contents==='dren'&&
+      c.timeWord==='shalkinn'&&c.phaseWord==='kinnmor';
+    return join(bowlDelivery?'an':'nor',c.phaseWord);
+  }
+
   function explainTransfer(c,transfer,person,action){
     const {item,recipient,beneficiary}=transfer;
     const details=[];
@@ -986,9 +1014,11 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       transfer.preposition+' '+target.text,
       beneficiary?'An marks the person the carrying is for.':'The preposition identifies the recipient.',
       [transfer.preposition+'-s2',...target.ids],['RG-PREPOSITIONS',...target.laws]);
-    if(c.timeWord)row('When',join(c.time,c.phase),join('nor',c.timeWord,c.phaseWord&&'nor '+c.phaseWord),
+    const phase=phaseSetting(c);
+    if(c.timeWord)row('When',join(c.time,c.phase),join('nor',c.timeWord,phase),
       c.phaseWord?'The day and time of day are both explicit.':'Nor introduces the time setting.',
-      ['nor-s2',c.timeWord==='aenor'?'aenor-s2':sid(c.timeWord),c.phaseWord&&sid(c.phaseWord)].filter(Boolean),['RG-PREPOSITIONS']);
+      ['nor-s2',c.timeWord==='aenor'?'aenor-s2':sid(c.timeWord),c.phaseWord&&sid(c.phaseWord),
+        phase.startsWith('an ')&&'an-s2'].filter(Boolean),['RG-PREPOSITIONS']);
     return details;
   }
 
@@ -1003,7 +1033,8 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const passive=c.state==='passive';
     const gentle=c.force==='Vael';
     const front=join(c.force|| (c.suggestion?'Vael':c.command?'va':c.question?'ra':''),c.negative?'ver':'');
-    const time=c.timeWord?join('nor',c.timeWord,c.phaseWord&&'nor '+c.phaseWord):'';
+    const phase=phaseSetting(c);
+    const time=c.timeWord?join('nor',c.timeWord,phase):'';
     const tail=c.wh==='how far'?'sha':tails[c.wh];
     const all=[...parts,...outer];
     const tags=unique(['RG-VSO',...laws,...all.flatMap(n=>n.laws),
@@ -1013,7 +1044,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       passive&&'GR-V4-0004',c.modal&&'GR-V4-0002',time&&'RG-PREPOSITIONS',secondary&&'GR-DR1-0002']);
     const ids=unique([c.verb.sense,c.phaseWord&&sid(c.phaseWord),c.ongoing&&'-al-s1',c.habitual&&'-as-s1',c.perfect&&'-ath-s1',
       prefix==='tha-'&&'tha--s1',prefix==='nor-'&&'nor--s2',c.complement?.sense,...all.flatMap(n=>n.ids),
-      c.timeWord&&(c.timeWord==='aenor'?'aenor-s2':sid(c.timeWord)),time&&'nor-s2',c.negative&&'ver-s1',c.still&&'nethnor-s1',
+      c.timeWord&&(c.timeWord==='aenor'?'aenor-s2':sid(c.timeWord)),time&&'nor-s2',phase.startsWith('an ')&&'an-s2',c.negative&&'ver-s1',c.still&&'nethnor-s1',
       (c.suggestion||gentle)&&'vael-s1',c.question&&'ra-s1',c.command&&!gentle&&'va-s1',passive&&'nor-ka-s1',tail&&(c.wh==='how far'?'sha-s2':sid(tail)),
       c.title?.sense,c.title&&'-en-s1',
       c.modal&&({must:'belshara-s3',can:'lianeth-s1',may:'rethlian-s1','want to':'thar-ka-s1'})[c.modal]]);
@@ -1037,7 +1068,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
           c.wh&&(implicit?'Use only when context makes “'+c.wh+'” clear.':'The ending '+tail+' asks “'+c.wh+'”.'),
           c.lackOfDesire&&'The speaker lacks the desire to go. A decision to stay would be stronger.',
           seesListener&&person.text==='Inko'&&'The other person in this pair must be someone other than the listener.',
-          c.phaseWord?'Nor '+c.timeWord+' gives the day and nor '+c.phaseWord+' gives the '+c.phase+'.':
+          phase?'Nor '+c.timeWord+' gives the day and '+phase+' gives the '+c.phase+'.':
             c.planned&&'This reads as a plan for tomorrow.');
         const form={text,note,person:c.subjects.length>1?person.text:'',rules:unique([...tags,...person.laws]),senseIds:unique([...ids,...person.ids])};
         if(layout.transfer){
@@ -1077,7 +1108,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
           for(const part of outer)slot('outer modifier',part.text);
           slot('continuation',c.still&&'nethnor');
           slot('day',c.timeWord&&'nor '+c.timeWord);
-          slot('time of day',c.phaseWord&&'nor '+c.phaseWord);
+          slot('time of day',phase);
           slot('question focus',!implicit&&tail);
           form.validation=Object.freeze({
             slots:Object.freeze(slots),negative:!!c.negative,question:!!c.question,
@@ -1455,6 +1486,11 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
   }
 
   function clarificationPaths(key,asked){
+    const readyFor=/^are (you(?: two| all)?) ready for (the (?:meal|song|listening circle))$/.exec(key);
+    if(readyFor)return {
+      mode:'clarify',choices:[],message:'Do you want to check whether the listener is going to the activity now or whether they have finished preparing?',
+      alternatives:['Are '+readyFor[1]+' going to '+readyFor[2]+' now?','Have '+readyFor[1]+' finished preparing?']
+    };
     const bowlPhrase=ambiguousBowlWater.exec(key);
     if(bowlPhrase&&noun(bowlPhrase[1])){
       const [,count]=bowlPhrase;
@@ -1464,7 +1500,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       };
       const alternatives=[replace(count+(count.endsWith('bowls')?"'":"'s")+' worth of water'),replace(count+' containing water')];
       const standalone=bowlPhrase[0]===key&&!asked;
-      const transfer=/^(?:(?:can|will|may) you(?: two| all)? |please )?(?:give|bring) /.test(key)&&alternatives.every(input=>{
+      const transfer=/^(?:(?:can|will|may) you(?: two| all)? |are you(?: two| all)? able to |please )?(?:give|bring) /.test(key)&&alternatives.every(input=>{
         const clause=parseClause(phraseKey(input),input.endsWith('?'));
         return clause?.transfer&&(actionRequest(clause)||compose(clause)).length;
       });
@@ -1498,12 +1534,58 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
         ]
       };
     }
-    if(['what does that mean','what does this mean'].includes(key))return {
+    if(['what does that mean','what does this mean','what does it mean'].includes(key))return {
       mode:'clarify',choices:[],
       message:'Do you want the meaning of a word, a clearer version of the speaker’s point, or an explanation of the idea?',
       alternatives:['What is this word?','Clarify what was said.','Explain it.']
     };
     return null;
+  }
+
+  function availability(key){
+    const question=/^(?:are (you(?: two| all)?) (?:free|available|without duties)|do (you(?: two| all)?) have (?:time|duties)) today$/.exec(key);
+    if(!question)return [];
+    const alternatives=key.includes('without duties')?['without duties']:key.includes('have duties')?['have duties']:
+      key.includes('have time')?['have time']:['have time','without duties','have duties'];
+    return alternatives.flatMap(reading=>subject(question[1]||question[2]).map(person=>{
+      const [body,ids,intent,note]={
+        'have time':['nor an '+person.text,['nor-s1','an-s2'],'Ask if they have time','Ask whether the listener has time available today.'],
+        'without duties':[person.text+' ka belshara',['ka-s1','belshara-s2'],'Ask if they are free of duties','Ka belshara means being without obligations.'],
+        'have duties':['belshara an '+person.text,['belshara-s2','an-s2'],'Ask if they have duties','A yes means the listener has obligations today.']
+      }[reading];
+      return {
+        text:'Ra rinaen '+body+' nor thalkinn?',intent:alternatives.length>1?intent:'',
+        person:!(question[1]||question[2]).includes(' ')?person.text:'',
+        senseIds:['ra-s1','rinaen-s1','nor-s2','thalkinn-s1',...person.ids,...ids],
+        rules:['RG-VSO','RG-QUESTIONS-COMMANDS','RG-PREPOSITIONS',...person.laws],
+        basis:'Creator review · Asking about availability',note
+      };
+    }));
+  }
+
+  function readiness(key){
+    const alignment=/^are we (two )?in sync( as a group)?$/.exec(key);
+    if(alignment){
+      const group=alignment[1]?['Inko']:alignment[2]?['Ilin']:['Inko','Ilin'];
+      if(alignment[1]&&alignment[2])return [];
+      return realize({verb:{sense:'belnoraen-s1'},subjects:group.map(pronoun),tense:'present',question:true,force:'Ra'},
+        {parts:[],outer:[],laws:[]}).map(line=>({...line,basis:'Creator review · Shared readiness',
+          note:join(line.note,'Belnoraen asks if you are aligned and ready together.')}));
+    }
+    const start=/^are (you(?: two| all)?) starting now$/.exec(key);
+    const preparing=/^have (you(?: two| all)?) finished preparing(?: already)?$/.exec(key);
+    const activity=/^are (you(?: two| all)?) going to (the (?:meal|song|listening circle)) now$/.exec(key);
+    if(!start&&!preparing&&!activity)return [];
+    const actor=(start||preparing||activity)[1];
+    const now=node('an nor-ka',['an-s2','nor-ka-s2'],['RG-PREPOSITIONS']);
+    const destination=activity&&noun(activity[2]);
+    const parts=activity?[node('an '+destination.text,['an-s2',...destination.ids],['RG-PREPOSITIONS',...destination.laws]),now]:
+      preparing?[node('athnor',['athnor-s1'])]:[now];
+    const sense=activity?'var-s1':preparing?'pralaen-s1':'jor-s2';
+    return realize({verb:{sense},subjects:subject(actor),tense:preparing?'past':'present',question:true,force:'Ra'},
+      {parts,outer:[],laws:[]}).map(line=>({...line,basis:'Creator review · Checking readiness',
+        note:join(line.note,activity?'This checks whether the listener is going to the activity now.':
+          preparing?'Athnor checks whether preparations are already finished.':'This checks whether the listener is starting now.')}));
   }
 
   function everydayForms(key,asked,raw){
@@ -1513,7 +1595,44 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(loan.length)return loan;
     const share=sharing(key,asked);
     if(share.length)return share;
+    const available=availability(key);
+    if(available.length)return available;
+    const ready=readiness(key);
+    if(ready.length)return ready;
+    const meeting=/^(let's|let us|shall we(?: two)?) meet tomorrow$/.exec(key);
+    if(meeting){
+      const invite=meeting[1].startsWith('let');
+      if(!invite||!asked)return realize({
+        verb:{sense:'rinaen-s1'},subjects:[pronoun('Inko')],tense:'present',suggestion:invite,
+        force:invite?'Vael':'Ra',question:!invite,time:'tomorrow',timeWord:'shalkinn'
+      },{parts:[node('servok',['servok-s1'])],outer:[],laws:[]})
+        .map(line=>({...line,basis:'Creator review · Meeting tomorrow',
+          note:'Inko proposes a meeting for two. Servok says you’ll be together. The place is understood.'}));
+    }
+    if(key==='water'&&asked)return [{
+      text:'Dro?',rules:['RG-QUESTIONS-COMMANDS'],senseIds:['dro-s2'],
+      basis:'Creator review · Everyday care',note:'An informal offer of water, with the offer itself understood from the situation.'
+    }];
     if(!asked){
+      if(key==='please speak slowly')return [
+        {text:'Vael kel Ya veleth.',intent:'Everyday speech',senseIds:['kel-s1','veleth-s1'],
+          note:'Kel suits everyday talk. Veleth describes slower delivery.'},
+        {text:'Vael aen Ya veleth.',intent:'Measured speech',senseIds:['aen-s1','veleth-s1'],
+          note:'Aen suits more formal or measured speech. Veleth describes the pace.'},
+        {text:'Vael kel Ya ser vel.',intent:'Ask for calm delivery',senseIds:['kel-s1','ser-s2','vel-s1'],
+          note:'Ser vel asks for speech with slowness or calm.'}
+      ].map(line=>({...line,rules:['RG-VSO','GR-V4-0003',...(line.senseIds.includes('ser-s2')?['RG-PREPOSITIONS']:[])],
+        senseIds:['vael-s1','ya-s1',...line.senseIds],basis:'Creator review · Pace of speech'}));
+      const reviewed=reviewedContextLines.get(key);
+      if(reviewed)return [reviewed];
+      if(['i lost my shoes','my shoes are missing','my shoes are gone'].includes(key))return [
+        {text:'Rinaen trakorin-ian vrak.',intent:'Personal possessive',senseIds:['ian-s1']},
+        {text:'Rinaen I-ka trakorin vrak.',intent:'General possessive',senseIds:['i-s1','-ka-s1']}
+      ].map(line=>({...line,rules:['RG-VSO','GR-DR1-0001','GR-V2-0001'],
+        senseIds:['rinaen-s1','trakor-s1','-in-s1','vrak-s1',...line.senseIds],
+        basis:'Creator review · Reporting a missing item',note:'Vrak reports that the shoes are missing.'}));
+      const name=/^nice to meet you,\s+(.+)$/iu.exec(raw.trim());
+      if(name)return greeting('Hello, '+name[1],false);
       const bowlPhrase=bowlItem(key);
       if(bowlPhrase)return [{text:bowlPhrase.text,note:bowlPhrase.note,rules:bowlPhrase.laws,senseIds:bowlPhrase.ids}];
       const inside=waterInBowls.exec(key), full=fullBowls.exec(key);
@@ -1706,7 +1825,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const name=intro?.[2];
     const explicit=intro?.[1].toLowerCase()==='my name is';
     // Unknown English states and locations can look like capitalized names.
-    const possibleState=/^(?:here|there|home|away|ready|fine|okay|ok|well|scared|afraid|sorry|safe|busy|lost|late|early|alone|awake|asleep|hurt|angry|sad|upset|worried|excited|confused|sick|free|back|done|sure|right|wrong|new|exhausted|nervous|available|frightened|terrified|bored|warm|hot|unwell|at|in|on|very|so|too|still|really|quite)\b/i;
+    const possibleState=/^(?:here|there|home|away|ready|fine|okay|ok|well|scared|afraid|sorry|safe|busy|lost|late|early|alone|awake|asleep|hurt|angry|sad|upset|worried|excited|glad|confused|sick|free|back|done|sure|right|wrong|new|exhausted|nervous|available|frightened|terrified|bored|warm|hot|unwell|at|in|on|very|so|too|still|really|quite)\b/i;
     const nameLike=name&&name.split(' ').every(part=>/^\p{Lu}/u.test(part)&&
       !verbs.has(part.toLowerCase())&&!glossary.has(part.toLowerCase()));
     const clause=parseClause(requestKey,asked);
@@ -1900,10 +2019,6 @@ guide(['I want food','I want some food'],'Do you want to eat, feel hungry, or wa
   ['I want to eat some food.','I want to eat food.','I’m hungry.','Can I have some food?']);
 guide(['Are you okay?','Are you OK?'],'Are you checking for a problem, offering help, or checking that you were heard?',
   ['Is there a problem?','May I help you?','Did you hear me?']);
-guide(['I like tea'],'I can’t verify a neutral way to say “I like tea.” These options praise the tea or express stronger affection.',
-  ['Tea is good.','This tea is good.','I love tea.'],'unsupported');
-guide(['I lost my shoes'],'I can help you ask where your shoes are. That leaves out how they went missing.',
-  ['Where are my shoes?'],'unsupported');
 guide(['How much is this?'],'Are you asking the price or the quantity? At a stall you can ask the price while pointing. I can’t verify a general question for quantity.',
   ['What’s the price?','How much of this is there?']);
 guide(['How much of this is there?'],'You’re asking for an amount, not a price. I can’t verify a general quantity question yet.',[],'unsupported');
@@ -1914,30 +2029,74 @@ guide(['That’s enough','That is enough'],'Is someone pouring water, or do you 
 guide(['Can we split this?'],'Do you mean sharing the item or dividing it into separate portions?',
   ['Can we share this?','Can we divide this into portions?']);
 guide(['Can we divide this into portions?'],'You want separate portions. The reviewed sharing phrase leaves how the item is divided open.',[],'unsupported');
-guide(['Are you free today?'],'Which activity do you have in mind? You can propose a specific plan for today instead of asking about availability.',
-  ['Will you help me today?','Will you go to the market today?'],'unsupported');
-guide(['Let’s meet tomorrow'],'Where should you meet? A plan to go somewhere together adds a destination and leaves the meeting implicit.',
-  ['Let’s go to the market tomorrow.','Let’s go home tomorrow.'],'unsupported');
-guide(['Are you ready?'],'What are you about to do? You can suggest the action directly. Readiness for a person differs from a prepared meal.',
-  ['Let’s go home.','Let’s eat.'],'unsupported');
+guide(['Are you ready?'],'Do you want to check that you’re ready together, that the listener is starting now, or that preparation is finished?',
+  ['Are we two in sync?','Are we in sync as a group?','Are you starting now?','Have you finished preparing?']);
 guide(['Don’t leave me'],'Do you want company or want someone to stay here? Neither request explicitly names abandonment.',
   ['Stay with me.','Please stay with me.','Stay here.']);
-guide(['Please speak slowly','Speak slowly'],'You can pause the conversation or ask for another pass. These options do not specify a slower speaking speed.',
-  ['Hold on; one thing at a time.','Please say it again.','Clarify what was said.'],'unsupported');
-guide(['I’m sorry','Sorry'],'Are you apologizing or expressing sympathy? You can name a mistake or feeling. Neither phrase is a general apology or condolence.',
-  ['I misunderstood you.','I am embarrassed.'],'unsupported');
-guide(['Thank you','Thanks'],'I can’t verify a general thanks formula. “I see” acknowledges what happened and carries no automatic promise of gratitude.',
-  ['I see.'],'unsupported');
-guide(['You’re welcome'],'After a favor you may affirm the exchange or move on. “Certainly” is an affirmation, with no fixed reply to thanks established.',
-  ['Certainly.'],'unsupported');
+guide(['I’m sorry','Sorry'],'Are you acknowledging your own mistake or offering comfort to someone?',
+  ['I’m apologizing for a mistake.','I’m offering sympathy.']);
+guide(['I’m apologizing for a mistake.'],'Name what happened or how you feel about it.',
+  ['I misunderstood you.','Pardon. I understand.','I made a mistake.','I feel ashamed about the mistake.']);
+guide(['I’m offering sympathy.'],'Choose how to express what you feel or how you want to support the listener.',
+  ['I feel sadness with you.','There is grief in my heart.','I’m with you in compassion.','Water?']);
+guide(['Thank you','Thanks'],'Choose how you want to respond to the gift or help.',
+  ['The tea smells good.','All right.','I feel relief.','May peace be on your path.']);
+guide(['You’re welcome'],'Choose how you want to close the exchange.',
+  ['All right.','It’s good.','Certainly.']);
 guide(['How are you?'],'Are you greeting a friend or checking on a concern?',
   ['Hi!','Hello!','Is there a problem?']);
-guide(['I’m fine'],'Are you returning a greeting or reassuring someone? A greeting can be echoed. To reassure, you can deny a specific concern.',
-  ['Hello!','I’m not sick.'],'unsupported');
-guide(['Nice to meet you'],'You can greet the other person or ask their name. I can’t verify a fixed phrase for pleasure at meeting someone.',
-  ['Hello!','Will you tell me your name?'],'unsupported');
-guide(['I want you to help me'],'You want the help and the listener would provide it. A direct request leaves your desire implicit. Thar-ka on the listener’s action would change whose desire you express.',
-  ['Can you help me?','Please help me.','I need help.'],'unsupported');
+guide(['I’m fine'],'Were you asked about your wellbeing, your peace of mind, or whether you’re in pain?',
+  ['I’m well.','My heart is peaceful.','There is no pain.']);
+guide(['Nice to meet you'],'Choose a first greeting or express gladness at meeting the listener. You can add their name to the greeting.',
+  ['Hello!','I’m joyful with you.','There is joy in my heart.']);
+guide(['I want you to help me'],'You hold the desire and the listener would help. Choose an everyday request, a wish, or a line that states the desire before asking.',
+  ['Can you help me?','I wish you would help me.','I feel a desire in my heart. Please help me.','I feel a desire in my heart. Help me.']);
+
+const desireInHeart={
+  text:'Rinaen thar-ka an thar-ian.',
+  senseIds:['rinaen-s1','thar-ka-s2','an-s2','thar-s1','ian-s1']
+};
+const reviewedContextLines=new Map([
+  ['I like tea','Rinaen phelmorin vaareth an I.',
+    ['rinaen-s1','phelmorin-s1','vaareth-s1','an-s2','i-s1'],
+    'An I makes this a personal preference. Phelmorin is warm desert tea.',['RG-PREPOSITIONS']],
+  ['I choose tea','Tharsharaen I phelmorin.',
+    ['tharsharaen-s1','i-s1','phelmorin-s1'],'This expresses a choice in the moment.'],
+  ['I forgot my shoes','Kavelzhiraen I trakorin-ian.',
+    ['kavelzhiraen-s1','i-s1','trakor-s1','-in-s1','ian-s1'],'This says you forgot the shoes.',['GR-DR1-0001','GR-V2-0001']],
+  ['I wish you would help me','Vael mbaen Ya I.',
+    ['vael-s1','mbaen-s1','ya-s1','i-s1'],'Vael frames the listener’s help as the speaker’s wish.',['GR-V4-0003']],
+  ...['Please help me','Help me'].map((request,index)=>[
+    'I feel a desire in my heart. '+request,
+    desireInHeart.text.slice(0,-1)+(index?'; va ':'; vael ')+'mbaen Ya I.',
+    [...desireInHeart.senseIds,index?'va-s1':'vael-s1','mbaen-s1','ya-s1','i-s1'],
+    'The first clause places the desire in the speaker’s heart. In the second, the listener helps the speaker.',
+    ['RG-PREPOSITIONS','GR-DR1-0001',index?'RG-QUESTIONS-COMMANDS':'GR-V4-0003']
+  ]),
+  ['I’m well','Rinaen I vaareth.',['rinaen-s1','i-s1','vaareth-s1'],'Answer a check on your wellbeing.'],
+  ['My heart is peaceful','Rinaen thar-ian vaareth.',
+    ['rinaen-s1','thar-s1','ian-s1','vaareth-s1'],'This names the speaker’s peace of mind.',['GR-DR1-0001']],
+  ['There is no pain','Rinaen aiv ka.',
+    ['rinaen-s1','aiv-s1','ka-s1'],'Use when the listener asks about physical pain.'],
+  ['I’m joyful with you','Vialaen I ser Ya.',
+    ['vialaen-s1','i-s1','ser-s2','ya-s1'],'This expresses gladness in the listener’s company.',['RG-PREPOSITIONS']],
+  ['I made a mistake','Tha-pralaen I rethpral.',
+    ['tha--s1','pralaen-s1','i-s1','rethpral-s1'],'The speaker owns the mistake.',['GR-V1-0014']],
+  ['I feel ashamed about the mistake',"Veth'tharaen I nor rethpral.",
+    ["veth'tharaen-s1",'i-s1','nor-s2','rethpral-s1'],'The speaker expresses shame about the mistake.',['RG-PREPOSITIONS']],
+  ['I feel sadness with you','Rinaen nkathal an thar-ian ser Ya.',
+    ['rinaen-s1','nkathal-s1','an-s2','thar-s1','ian-s1','ser-s2','ya-s1'],
+    'The speaker names sadness shared with the listener.',['GR-DR1-0001','RG-PREPOSITIONS']],
+  ['I’m with you in compassion','Rinaen I ser Ya ser khumrel.',
+    ['rinaen-s1','i-s1','ser-s2','ya-s1','khumrel-s1'],'Khumrel expresses compassionate listening.',['RG-PREPOSITIONS']],
+  ['All right',"Lia'ser.",["lia'ser-s1"],'This acknowledges the exchange.'],
+  ['I feel relief',"Vaar'kelaen I.",["vaar'kelaen-s1",'i-s1'],'This names the relief the speaker feels.'],
+  ['It’s good','Rinaen vaareth.',['rinaen-s1','vaareth-s1'],'This can close an everyday exchange.'],
+  ['The tea smells good','Nolaen I phelmorin. Rinaen vaareth.',
+    ['nolaen-s1','i-s1','phelmorin-s1','rinaen-s1','vaareth-s1'],'The speaker responds to tea by appreciating its scent.']
+].map(([english,text,senseIds,note,rules=[]])=>[phraseKey(english),{
+  text,senseIds,note,rules:['RG-VSO',...rules],basis:'Creator review · Wording in context'
+}]));
 
 const responseChoices=[
   {label:'Acknowledge',query:'I see.'},

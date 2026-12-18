@@ -1,5 +1,7 @@
 # Celan Language Engine | Offline Phrase Builder
 
+Start with [What we’re building with Celan](project-guide.md) for the purpose, people, worked example, progress and release path.
+
 **Phrase Builder development** · [Start with the working roadmap](roadmap.md) for current decisions, the next experiment and verification.
 
 The [60-sentence engineering review](engineering-review.html) records the first seven-milestone test cycle. The [offline creator review](creator-review.txt) collects the outstanding naturalness checks.

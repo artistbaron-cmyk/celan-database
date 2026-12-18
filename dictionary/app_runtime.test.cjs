@@ -9,7 +9,7 @@ function element(){
   get innerHTML(){return markup},set innerHTML(value){markup=value;this.children=[];queries=new Map()},
   classList:{add(name){classes.add(name)},remove(name){classes.delete(name)},toggle(name,on=!classes.has(name)){if(on)classes.add(name);else classes.delete(name)},contains(name){return classes.has(name)}},
   append(...children){this.children.push(...children)},appendChild(child){this.children.push(child);return child},
-  addEventListener(type,fn){(listeners[type]||=[]).push(fn)},emit(type){for(const fn of [...(listeners[type]||[])])fn({target:this})},
+  addEventListener(type,fn){(listeners[type]||=[]).push(fn)},emit(type,target=this){for(const fn of [...(listeners[type]||[])])fn({target})},
   setAttribute(name,value){attributes[name]=value},getAttribute(name){return attributes[name]??null},
   contains(target){return this.children.some(child=>child===target||child.contains?.(target))||[...queries.values()].flat().some(child=>child===target||child.contains?.(target))},
   querySelectorAll(selector){
@@ -20,7 +20,8 @@ function element(){
     if(selector==='.audio-play'?!/class="audio-play(?:\s|")/.test(tag):!tag.includes(selector.slice(1,-1)+'='))continue;
     const node=element();
     node.hidden=/\shidden\b/.test(tag);
-    for(const [,name,value] of tag.matchAll(/([\w-]+)="([^"]*)"/g)){
+    for(const [,name,encoded] of tag.matchAll(/([\w-]+)="([^"]*)"/g)){
+     const value=encoded.replace(/&(amp|lt|gt|quot);/g,(_,entity)=>({amp:'&',lt:'<',gt:'>',quot:'"'}[entity]));
      node.setAttribute(name,value);
      if(name.startsWith('data-'))node.dataset[name.slice(5).replace(/-([a-z])/g,(_,letter)=>letter.toUpperCase())]=value;
     }
@@ -56,23 +57,93 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  api.setTheme('dark');
  for(let i=0;i<100&&!api.state.groupedEntries.length;i++)await new Promise(resolve=>setTimeout(resolve,50));
  assert.equal(api.state.groupedEntries.length,1503);
- if(process.argv.includes('--review-audit')){
-   const prompts=require('../docs/celan_engine/review-prompts.json');
-   const inspect=input=>{
+ const story=id=>document.getElementById(id);
+ story('storiesViewBtn').emit('click');
+ assert.equal(story('workspaceTitle').textContent,'Stories');
+ assert.equal(story('storyChapter').children.length,5);
+ assert.match(story('storyLines').innerHTML,/>mahrwek<\/button>/);
+ assert.match(story('storyLines').innerHTML,/The five friends climbed aboard/);
+ let glossOpened=false;
+ story('storyGloss').showModal=()=>{glossOpened=true};
+ const checkStoryGloss=(surface, term, meaning)=>{
+   glossOpened=false;
+   story('storyLines').emit('click',{tagName:'BUTTON',textContent:surface});
+   assert.ok(glossOpened);
+   assert.equal(story('storyTerm').textContent,term);
+   assert.match(story('storyMeanings').innerHTML,meaning);
+ };
+ checkStoryGloss('mahrwek','Mahrowek',/Tide/);
+ story('storyEnglish').checked=false;
+ story('storyEnglish').emit('change');
+ assert.ok(story('storiesView').classList.contains('celan-only'));
+ for(let i=0;i<5;i++){
+   if(i)story('storyNext').emit('click');
+   assert.equal(story('storyCount').textContent,(i+1)+' / 5');
+   assert.equal(story('storyLines').innerHTML.match(/story-translation/g).length,8);
+ }
+ assert.ok(story('storyNext').disabled);
+ assert.match(story('storyLines').innerHTML,/the village gate/);
+ assert.match(story('storyLines').innerHTML,/every friend went home/);
+ checkStoryGloss('drenvorin','Drenvor',/Bowl/);
+ checkStoryGloss('tha-kaxaraen','Kaxaraen',/open uncover/);
+ checkStoryGloss('Yako-ka','Yako',/you two/i);
+ story('storyEnglish').checked=true;
+ story('storyEnglish').emit('change');
+ assert.ok(!story('storiesView').classList.contains('celan-only'));
+ story('storyPrev').emit('click');
+ assert.equal(story('storyHeading').textContent,'Evening Feast and Starlight');
+ story('storyChapter').value='0';
+ story('storyChapter').emit('change');
+ assert.ok(story('storyPrev').disabled);
+ story('dictionaryViewBtn').emit('click');
+ assert.ok(story('storiesView').classList.contains('hidden'));
+ const acceptance=process.argv.includes('--acceptance-audit');
+ if(acceptance||process.argv.includes('--review-audit')){
+   const prompts=acceptance?require('../docs/celan_engine/acceptance-prompts.json'):
+     require('../docs/celan_engine/review-prompts.json');
+   const verifyDisplay=(input,ancestors,result)=>{
+     const box=elements.get('forgeInput');
+     const output=elements.get('forgeOutput');
+     const escape=vm.runInContext('escapeMarkup',context);
+     const [first,...steps]=[...ancestors,input];
+     box.value=first;
+     elements.get('forgeCultureSelect').emit('change');
+     for(const step of steps){
+       const button=output.querySelectorAll('[data-try-phrase]').find(node=>node.dataset.tryPhrase===step);
+       assert.ok(button,'Missing follow-up control: '+step);
+       button.emit('click');
+     }
+     const cards=output.querySelectorAll('[data-reading]');
+     assert.equal(cards.length,result.choices.length,input);
+     if(result.choices.length){
+       for(const choice of result.choices)
+         assert.ok(output.innerHTML.includes('<strong>'+escape(choice.text)+'</strong>'),input);
+     }else{
+       assert.deepEqual(output.querySelectorAll('[data-try-phrase]').map(node=>node.dataset.tryPhrase),
+         Array.from(result.alternatives||[]),input);
+       assert.ok(output.innerHTML.includes(escape(result.message)),input);
+     }
+     const audio=output.querySelectorAll('.audio-play').map(node=>node.dataset.audioPath);
+     assert.ok(audio.length<=result.choices.filter(choice=>choice.source).length,input+' has unlicensed audio');
+     return {cards:cards.length,initiallyVisible:cards.filter(card=>!card.hidden).length,audio};
+   };
+   const inspect=(input,ancestors)=>{
      const result=api.analyzeForgeTerm(input);
+     const display=acceptance?verifyDisplay(input,ancestors,result):undefined;
      return {
        input,mode:result.mode,message:result.message,explanation:result.explanation,
        choices:result.choices.map(choice=>({
          text:choice.text,note:choice.note,intent:choice.intent,person:choice.person,
-         source:choice.source?.entry_id,rules:choice.rules,senseIds:choice.senseIds,
+         source:choice.source?.entry_id,sourceGloss:acceptance?choice.source?.translation:undefined,
+         rules:choice.rules,senseIds:choice.senseIds,
          meaning:choice.meaning,participants:choice.participants,possession:choice.possession,
          validation:context.validateCelanCandidate(choice)
        })),
-       alternatives:result.alternatives||[]
+       alternatives:result.alternatives||[],display
      };
    };
    const follow=(input,depth=0,ancestors=[])=>{
-     const result=inspect(input);
+     const result=inspect(input,ancestors);
      if(ancestors.includes(input))return {...result,cycle:true};
      if(depth>=3)return {...result,truncated:result.alternatives.length>0};
      const path=[...ancestors,input];
@@ -81,7 +152,12 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
    const hash=require('node:crypto').createHash('sha256');
    for(const name of ['app_data/phrase_builder_content.js','script.js','app_data/embedded_data.js','app_data/conversations.js'])
      hash.update(fs.readFileSync(path.join(__dirname,name)));
-   console.log(JSON.stringify({engineHash:hash.digest('hex'),results:prompts.map(prompt=>({...prompt,...follow(prompt.input)}))},null,2));
+   const report={engineHash:hash.digest('hex'),results:prompts.map(prompt=>({...prompt,...follow(prompt.input)}))};
+   if(acceptance){
+     console.log(JSON.stringify(report));
+   }else{
+     console.log(JSON.stringify(report,null,2));
+   }
    return;
  }
  if(process.argv.includes('--transfer-audit')){
@@ -804,7 +880,26 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.equal(phrase.querySelectorAll('.audio-play').length,0);
  field.value='Can you bring my sister two bowls of water tomorrow morning?';lens.emit('change');
  phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Can you bring my sister two bowls containing water tomorrow morning?').emit('click');
- assert.match(phrase.innerHTML,/Ra vekaen Ya del drenvorin ser dren an I-ka serilin nor shalkinn nor kinnmor\?/);
+ assert.match(phrase.innerHTML,/Ra vekaen Ya del drenvorin ser dren an I-ka serilin nor shalkinn an kinnmor\?/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='I want you to help me.';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(button=>button.dataset.tryPhrase==='I feel a desire in my heart. Please help me.').emit('click');
+ assert.match(phrase.innerHTML,/Rinaen thar-ka an thar-ian; vael mbaen Ya I\./);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='I’m sorry.';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(button=>button.dataset.tryPhrase==='I’m offering sympathy.').emit('click');
+ phrase.querySelectorAll('[data-try-phrase]').find(button=>button.dataset.tryPhrase==='I feel sadness with you.').emit('click');
+ assert.match(phrase.innerHTML,/Rinaen nkathal an thar-ian ser Ya\./);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
+ field.value='Are you free today?';lens.emit('change');
+ phrase.querySelectorAll('[data-intent]').find(x=>x.dataset.intent==='Ask if they have duties').emit('click');
+ assert.match(phrase.innerHTML,/A yes means the listener has obligations today/);
+ const dutyQuestions=phrase.querySelectorAll('[data-reading]').filter(x=>!x.hidden);
+ assert.deepEqual(dutyQuestions.map(x=>x.dataset.reading),['Ya','Yako','Yalin']);
+ assert.ok(dutyQuestions.every(x=>x.dataset.purpose==='Ask if they have duties'));
+ field.value='Are you ready?';lens.emit('change');
+ phrase.querySelectorAll('[data-try-phrase]').find(x=>x.dataset.tryPhrase==='Are we two in sync?').emit('click');
+ assert.match(phrase.innerHTML,/Ra belnoraen Inko\?/);
  assert.equal(phrase.querySelectorAll('.audio-play').length,0);
  field.value='Can you two bring three bowls to my sister tomorrow morning?';lens.emit('change');
  assert.match(phrase.innerHTML,/Ra vekaen Yako tren drenvorin an I-ka serilin nor shalkinn nor kinnmor\?/);

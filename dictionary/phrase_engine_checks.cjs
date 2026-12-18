@@ -122,6 +122,9 @@ module.exports=function checkLanguageEngine(analyze,entries,key){
       assert.ok(!line.source?.clipId);
     }
   }
+  const groupRepeat=analyze('Can you all repeat that?').choices;
+  assert.deepEqual(Array.from(groupRepeat,c=>c.text),["Ra kel Yalin wek'aen?","Ra aen Yalin wek'aen?"]);
+  assert.ok(groupRepeat.every(c=>!c.source&&c.senseIds.includes('yalin-s1')&&!c.senseIds.includes('ya-s1')));
   check('Please say it again, honored teacher.',"Vael aen Ya wek'aen, Liorinen.");
   check('Can you repeat that, honored guardian?', "Ra aen Li-Ya wek'aen, Li-Seren-en?");
   for(const q of ['Say it again slowly','Do not say it again','Could you repeat that?','Please repeat it tomorrow','Say it again, Commander']){
@@ -183,6 +186,7 @@ module.exports=function checkLanguageEngine(analyze,entries,key){
     assert.equal(analyze(input).choices[0].source?.entry_id,source);
   }
   assert.equal(analyze('What does this mean?').mode,'clarify');
+  assert.deepEqual(Array.from(analyze('What does it mean?').alternatives),Array.from(clarification.alternatives));
   assert.equal(analyze('What does "this whole sentence" mean?').choices.length,0);
   check('I don’t know.','ver varin I.');
   check('I don’t know the song.','ver varin I aenthael.');
@@ -424,7 +428,53 @@ module.exports=function checkLanguageEngine(analyze,entries,key){
     'Will you pour more water into the cooking pot again?']){
     assert.equal(analyze(q).choices.length,0,q);
   }
-  assert.equal(analyze('I like tea').mode,'unsupported');
+  check('I like tea','Rinaen phelmorin vaareth an I.');
+  check('I choose tea','Tharsharaen I phelmorin.');
+  assert.deepEqual(texts('Please speak slowly.'),[
+    'Vael kel Ya veleth.','Vael aen Ya veleth.','Vael kel Ya ser vel.'
+  ]);
+  const desire=analyze('I want you to help me.');
+  assert.equal(desire.mode,'clarify');
+  assert.equal(desire.choices.length,0);
+  check(desire.alternatives[0],'Ra mbaen Ya I?');
+  check(desire.alternatives[1],'Vael mbaen Ya I.');
+  for(const [i,force] of ['vael','va'].entries()){
+    const option=analyze(desire.alternatives[2+i]).choices[0];
+    assert.equal(option.text,'Rinaen thar-ka an thar-ian; '+force+' mbaen Ya I.');
+    assert.ok(option.senseIds.includes('thar-ka-s2')&&!option.senseIds.includes('thar-ka-s1'));
+    assert.ok(!option.source);
+  }
+  assert.equal(analyze('She wants me to help him.').choices.length,0);
+  assert.match(analyze('I’m glad to see you again.').message,/describe how you feel/);
+  check('Will you two be home tomorrow evening?','ra nor-rinaen Yako an teremil nor shalkinn nor kilveth?');
+  const freeToday=analyze('Are you free today?').choices.filter(c=>c.person==='Ya');
+  assert.deepEqual(Array.from(freeToday,c=>c.text),[
+    'Ra rinaen nor an Ya nor thalkinn?',
+    'Ra rinaen Ya ka belshara nor thalkinn?',
+    'Ra rinaen belshara an Ya nor thalkinn?'
+  ]);
+  check('Do you two have time today?','Ra rinaen nor an Yako nor thalkinn?');
+  const readiness=analyze('Are you ready?');
+  assert.equal(readiness.mode,'clarify');
+  for(const [i,form] of ['Ra belnoraen Inko?','Ra belnoraen Ilin?','Ra jor Ya an nor-ka?','Ra tha-pralaen Ya athnor?'].entries()){
+    check(readiness.alternatives[i],form);
+  }
+  const readyFor=analyze('Are you two ready for the listening circle?');
+  assert.equal(readyFor.mode,'clarify');
+  check(readyFor.alternatives[0],'Ra var Yako an khum an nor-ka?');
+  check('Let’s meet tomorrow.','Vael rinaen Inko servok nor shalkinn.');
+  check('Shall we two meet tomorrow?','Ra rinaen Inko servok nor shalkinn?');
+  assert.equal(analyze('Let’s all meet tomorrow.').choices.length,0);
+  assert.deepEqual(texts('I lost my shoes.'),['Rinaen trakorin-ian vrak.','Rinaen I-ka trakorin vrak.']);
+  check('I forgot my shoes.','Kavelzhiraen I trakorin-ian.');
+  check('Nice to meet you, Nara.','Zhilva, Nara.');
+  check('I’m well.','Rinaen I vaareth.');
+  check('I made a mistake.','Tha-pralaen I rethpral.');
+  check('I feel sadness with you.','Rinaen nkathal an thar-ian ser Ya.');
+  check('Water?','Dro?');
+  const teaThanks=analyze('The tea smells good.').choices[0];
+  assert.equal(teaThanks.text,'Nolaen I phelmorin. Rinaen vaareth.');
+  assert.equal(teaThanks.source.entry_id,'volume-01-scene-24 · 4');
   const bookLoan=analyze('Can I borrow your book?').choices;
   assert.deepEqual(Array.from(bookLoan,c=>c.text),[
     'Ra talaen I Ya-ka lianbelrin? Nor-shan I an Ya.',
@@ -448,6 +498,12 @@ module.exports=function checkLanguageEngine(analyze,entries,key){
   check('There is water in two bowls.','Rinaen dren an del drenvorin.');
   check('Two bowls are full of water.','Rinaen del drenvorin woreth ser dren.');
   check("Please give me two bowls' worth of water.",'Vael tal Ya del drenvorin dren an I.');
+  const groupBowls=analyze('Can you give us two bowls of water?');
+  assert.equal(groupBowls.mode,'clarify');
+  const physicalBowls=analyze(groupBowls.alternatives[1]).choices;
+  assert.ok(physicalBowls.length&&physicalBowls.every(c=>c.quantity===2&&c.participants.recipient==='Ilin'));
+  const pairGift=analyze('Will you give the two of us three coins?').choices;
+  assert.ok(pairGift.length&&pairGift.every(c=>c.quantity===3&&c.participants.recipient==='Inko'));
   const delivery=analyze('Can you bring my sister two bowls of water tomorrow morning?');
   assert.equal(delivery.mode,'clarify');
   for(const [i,water] of ['dren','ser dren'].entries()){
@@ -455,7 +511,9 @@ module.exports=function checkLanguageEngine(analyze,entries,key){
     assert.equal(choices.length,6);
     for(const line of choices){
       const ability=line.intent==='Check ability'?' lianeth':'';
-      assert.equal(line.text,'Ra vekaen '+line.person+' del drenvorin '+water+' an I-ka serilin'+ability+' nor shalkinn nor kinnmor?');
+      assert.equal(line.text,'Ra vekaen '+line.person+' del drenvorin '+water+' an I-ka serilin'+ability+' nor shalkinn an kinnmor?');
+      assert.equal(line.validation.slots.find(slot=>slot.role==='time of day').forms[0],'an kinnmor');
+      assert.equal(line.meaning.find(detail=>detail.label==='When').form,'nor shalkinn an kinnmor');
       assert.equal(line.quantity,2);
       assert.equal(line.participants.recipient,'I-ka serilin');
       assert.ok(!line.source);
@@ -487,8 +545,10 @@ module.exports=function checkLanguageEngine(analyze,entries,key){
   assert.ok(analyze('What time is it?').choices[0].senseIds.includes('nor-ka-s2'));
   for(const q of ['I need water','I want some food','How are you?','What does that mean?','How do I get home?'])
     assert.equal(analyze(q).mode,'clarify',q);
+  for(const q of ['I’m fine','Nice to meet you','I’m sorry','Thank you','You’re welcome'])
+    assert.equal(analyze(q).mode,'clarify',q);
   for(const q of ['I want you to help me','Thank you','I need more water',
-    'Can I have water tomorrow?','I have enough water','I lost my shoes','I’m on my way to the market',
+    'Can I have water tomorrow?','I have enough water','I’m on my way to the market',
     'I have two books','I don’t want to see you','I don’t have water','I’m hungry and somewhere']){
     assert.equal(analyze(q).choices.length,0,q);
   }

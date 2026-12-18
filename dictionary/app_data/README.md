@@ -1,6 +1,6 @@
 # Dictionary App content
 
-This folder contains **everything the current app reads to display dictionary entries, examples, grammar, expressions, and Phrase Builder responses**. Edit these files to change what students see. The older lexicon and working files are preserved in `../source_history/` and the project `data/` folder; the app does not read them.
+This folder contains **everything the current app reads to display dictionary entries, examples, grammar, expressions, stories, and Phrase Builder responses**. Edit these files to change what students see. The older lexicon and working files are preserved in `../source_history/` and the project `data/` folder; the app does not read them.
 
 `audio_catalog.js` is a generated link map for approved MP3s in the project `audio/` folder. It is not a dictionary content source. After adding or replacing an active recording, update its volume manifest and run `python3 dictionary/build_audio_catalog.py` from the project root. The builder checks file hashes and source IDs and leaves `ERROR_` clips out. See [audio integration notes](../AUDIO_INTEGRATION.md).
 
@@ -12,6 +12,7 @@ This folder contains **everything the current app reads to display dictionary en
 | `dictionary_families.json` | Built-from components, roots, affixes, related words, and family notes |
 | `grammar_guide.csv` | The complete Grammar Guide: one row per rule, lesson card, or companion page |
 | `expressions_app.json` | Every entry in the Expressions view |
+| `raft_story.js` | The bilingual story in the Stories view |
 | `phrase_builder.json` | Phrase Builder root data, word parts, culture descriptions, and retrieval packs |
 | `phrase_builder_content.js` | Phrase Builder's conditional example responses and explanation text |
 

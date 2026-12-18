@@ -22,6 +22,10 @@ In the separate 60-prompt run, [R406](engineering-review.html#R406) was the only
 
 After the [borrowing and sharing rulings](review.md#20-borrowing-permission-to-share-and-bowls-of-water), the fixed 120 return **96 direct answers**, 11 clarifications and 13 declines. The current path audit gives 34 wordings after clarification, 29 related rewrites and one explicit stop for a general quantity question. The 48-prompt set gains one direct answer for permission to share the listener’s bread. In the 60-prompt set, R606 now reaches a permission result while still keeping the item by the listener.
 
+The [rulings on desire, pace and social replies](review.md#21-desire-speaking-pace-and-social-replies) bring the fixed set to **98 direct answers**, 17 clarifications and five declines. The path audit now has 59 wordings after clarification, 12 related rewrites and one explicit stop for a general quantity question. The 48- and 60-prompt outputs and all 15 controls retained their results.
+
+With the [last four rulings](review.md#22-availability-readiness-meeting-and-missing-items) applied, the fixed set returns **101 direct answers**, 18 clarifications and one decline, “How many coins do you have?” The path audit has 63 wordings after clarification, five related rewrites and one explicit stop for a general quantity question. Results for all 48 transfer prompts, all 60 review prompts and the 360 conversation turns retained their prior counts. All 15 controls passed.
+
 To replay the path check offline:
 
 ```sh

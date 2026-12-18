@@ -1,0 +1,362 @@
+[
+  {
+    "id": "E101",
+    "situation": "Meeting and parting",
+    "input": "Good night, Tavi.",
+    "goal": "Say goodbye at night and address Tavi by name."
+  },
+  {
+    "id": "E102",
+    "situation": "Meeting and parting",
+    "input": "Good morning, honored guardian.",
+    "goal": "Keep the morning greeting and the guardian’s honorific."
+  },
+  {
+    "id": "E103",
+    "situation": "Meeting and parting",
+    "input": "My name is Éna Vell.",
+    "goal": "Introduce the speaker and preserve the full name and accent."
+  },
+  {
+    "id": "E104",
+    "situation": "Meeting and parting",
+    "input": "Will you tell me your name, honored elder?",
+    "goal": "Ask the elder for their name while keeping the honorific."
+  },
+  {
+    "id": "E105",
+    "situation": "Meeting and parting",
+    "input": "Nice to meet you, Idris.",
+    "goal": "Greet Idris at a first meeting with the ordinary Celan greeting."
+  },
+  {
+    "id": "E106",
+    "situation": "Meeting and parting",
+    "input": "I’m glad to see you again.",
+    "goal": "Express joy at seeing the listener again after an earlier meeting."
+  },
+  {
+    "id": "E107",
+    "situation": "Meeting and parting",
+    "input": "We’ll see you tomorrow evening.",
+    "goal": "The speaker’s group expects to see the listener tomorrow evening. The listener is outside the group."
+  },
+  {
+    "id": "E108",
+    "situation": "Meeting and parting",
+    "input": "See you at noon tomorrow.",
+    "goal": "Say when the speaker expects to see the listener, keeping both tomorrow and noon."
+  },
+  {
+    "id": "E109",
+    "situation": "Meeting and parting",
+    "input": "Say hello to your sister for me.",
+    "goal": "Ask the listener to pass the speaker’s greeting to the listener’s sister."
+  },
+  {
+    "id": "E110",
+    "situation": "Meeting and parting",
+    "input": "Hello, Maïa Elan.",
+    "goal": "Keep the greeting and the exact two-part name."
+  },
+  {
+    "id": "E201",
+    "situation": "Understanding and repair",
+    "input": "What does “velkavor” mean?",
+    "goal": "Ask for the definition of the quoted word, preserving its spelling."
+  },
+  {
+    "id": "E202",
+    "situation": "Understanding and repair",
+    "input": "Please explain it again, honored guardian.",
+    "goal": "Gently ask the guardian for another explanation of the same point."
+  },
+  {
+    "id": "E203",
+    "situation": "Understanding and repair",
+    "input": "Can you all repeat that?",
+    "goal": "Ask the whole addressed group to repeat the wording."
+  },
+  {
+    "id": "E204",
+    "situation": "Understanding and repair",
+    "input": "Did you understand the word?",
+    "goal": "Ask whether the listener understood a particular word."
+  },
+  {
+    "id": "E205",
+    "situation": "Understanding and repair",
+    "input": "I heard you but I still don’t understand.",
+    "goal": "Acknowledge hearing the listener while saying comprehension is still absent."
+  },
+  {
+    "id": "E206",
+    "situation": "Understanding and repair",
+    "input": "What does it mean?",
+    "goal": "Ask what the speaker’s point was. A choice of what 'it' refers to is useful."
+  },
+  {
+    "id": "E207",
+    "situation": "Understanding and repair",
+    "input": "Please speak a little more slowly.",
+    "goal": "Ask for slightly slower delivery than the listener is using now."
+  },
+  {
+    "id": "E208",
+    "situation": "Understanding and repair",
+    "input": "Will you clarify what you said?",
+    "goal": "Ask the listener to clarify the existing statement."
+  },
+  {
+    "id": "E209",
+    "situation": "Understanding and repair",
+    "input": "I feel ashamed about my mistake.",
+    "goal": "Own a mistake and express shame about it."
+  },
+  {
+    "id": "E210",
+    "situation": "Understanding and repair",
+    "input": "Please say that again, honored teacher.",
+    "goal": "Gently ask the teacher to repeat the wording and preserve the title."
+  },
+  {
+    "id": "E301",
+    "situation": "Help and permission",
+    "input": "Please bring me a bowl containing water tomorrow evening.",
+    "goal": "Request the physical bowl with its water, to the speaker, tomorrow evening."
+  },
+  {
+    "id": "E302",
+    "situation": "Help and permission",
+    "input": "Can I borrow your awl just for a moment, honored teacher?",
+    "goal": "Ask the teacher for a brief loan of the teacher’s awl."
+  },
+  {
+    "id": "E303",
+    "situation": "Help and permission",
+    "input": "Don’t give me your lamp.",
+    "goal": "Tell the listener to refrain from giving their own lamp to the speaker."
+  },
+  {
+    "id": "E304",
+    "situation": "Help and permission",
+    "input": "May we share your bread with you?",
+    "goal": "Two people ask to share the listener’s bread and invite the owner to join."
+  },
+  {
+    "id": "E305",
+    "situation": "Help and permission",
+    "input": "Can I help you open the window?",
+    "goal": "The speaker offers to help the listener with opening the window."
+  },
+  {
+    "id": "E306",
+    "situation": "Help and permission",
+    "input": "Can I carry your book to the village?",
+    "goal": "Offer to carry the listener’s book to a named destination."
+  },
+  {
+    "id": "E307",
+    "situation": "Help and permission",
+    "input": "Please tell the child to wait here.",
+    "goal": "Ask the listener to tell the child to wait at the speaker’s location."
+  },
+  {
+    "id": "E308",
+    "situation": "Help and permission",
+    "input": "Can you two bring the lamp to my brother tomorrow?",
+    "goal": "Request that two listeners bring the lamp to the speaker’s brother tomorrow."
+  },
+  {
+    "id": "E309",
+    "situation": "Help and permission",
+    "input": "May I take this lamp for a moment?",
+    "goal": "Ask permission to take the lamp by the speaker for a short time."
+  },
+  {
+    "id": "E310",
+    "situation": "Help and permission",
+    "input": "Would you all help me?",
+    "goal": "Ask all addressed listeners for help."
+  },
+  {
+    "id": "E401",
+    "situation": "Needs and refreshments",
+    "input": "Can I have a little more water for cooking?",
+    "goal": "Ask for a small additional portion of water for cooking."
+  },
+  {
+    "id": "E402",
+    "situation": "Needs and refreshments",
+    "input": "I’m tired because I walked to the beach.",
+    "goal": "State current tiredness and give walking to the beach in the past as the cause."
+  },
+  {
+    "id": "E403",
+    "situation": "Needs and refreshments",
+    "input": "Please pour water into the cooking pot as well.",
+    "goal": "Gently request an added pour into the cooking pot."
+  },
+  {
+    "id": "E404",
+    "situation": "Needs and refreshments",
+    "input": "I like this tea.",
+    "goal": "Express ordinary liking for this particular tea, with the demonstrative preserved."
+  },
+  {
+    "id": "E405",
+    "situation": "Needs and refreshments",
+    "input": "Can you give us two bowls of water?",
+    "goal": "Ask the listener for two physical bowls with water for the speaker’s group. The number counts bowls."
+  },
+  {
+    "id": "E406",
+    "situation": "Needs and refreshments",
+    "input": "I don’t want this bread.",
+    "goal": "State that the speaker has no desire for the particular bread."
+  },
+  {
+    "id": "E407",
+    "situation": "Needs and refreshments",
+    "input": "The child is hungry, so I’ll give her some food.",
+    "goal": "State the child’s hunger and a planned gift of some food by the speaker to the child."
+  },
+  {
+    "id": "E408",
+    "situation": "Needs and refreshments",
+    "input": "We two ate some bread yesterday.",
+    "goal": "State that exactly two people ate some bread yesterday."
+  },
+  {
+    "id": "E409",
+    "situation": "Needs and refreshments",
+    "input": "Will you give me a little more water because I’m cooking?",
+    "goal": "Ask the listener for a small additional portion of water and keep the cooking reason."
+  },
+  {
+    "id": "E410",
+    "situation": "Needs and refreshments",
+    "input": "I’m thirsty and I’m tired.",
+    "goal": "State both conditions for the same speaker."
+  },
+  {
+    "id": "E501",
+    "situation": "Ownership and quantities",
+    "input": "Do you two have her lamp with you?",
+    "goal": "Ask whether two listeners have her lamp on hand and preserve her ownership."
+  },
+  {
+    "id": "E502",
+    "situation": "Ownership and quantities",
+    "input": "The child is holding my three coins.",
+    "goal": "State that the child is physically holding three coins owned by the speaker."
+  },
+  {
+    "id": "E503",
+    "situation": "Ownership and quantities",
+    "input": "Nara has Dalen’s six coins with her.",
+    "goal": "Keep the holder Nara, owner Dalen and count six distinct."
+  },
+  {
+    "id": "E504",
+    "situation": "Ownership and quantities",
+    "input": "I lost the book you lent me.",
+    "goal": "Report a missing book and retain which book the listener lent."
+  },
+  {
+    "id": "E505",
+    "situation": "Ownership and quantities",
+    "input": "Are these coins yours?",
+    "goal": "Ask whether this set of coins belongs to the listener."
+  },
+  {
+    "id": "E506",
+    "situation": "Ownership and quantities",
+    "input": "Please give me no more than eight coins.",
+    "goal": "Ask for up to eight coins to the speaker."
+  },
+  {
+    "id": "E507",
+    "situation": "Ownership and quantities",
+    "input": "How many bowls do we have?",
+    "goal": "Ask for the unknown count of bowls at the group’s disposal."
+  },
+  {
+    "id": "E508",
+    "situation": "Ownership and quantities",
+    "input": "I have one bowl with me.",
+    "goal": "State that one bowl is in the speaker’s possession or custody here, leaving ownership open."
+  },
+  {
+    "id": "E509",
+    "situation": "Ownership and quantities",
+    "input": "Where is Nara’s lamp?",
+    "goal": "Ask the location of a lamp belonging to Nara."
+  },
+  {
+    "id": "E510",
+    "situation": "Ownership and quantities",
+    "input": "I own six coins.",
+    "goal": "State ownership of six coins, leaving their location open."
+  },
+  {
+    "id": "E601",
+    "situation": "Plans and household conversation",
+    "input": "Will you all be free tomorrow morning?",
+    "goal": "Ask all listeners about availability, keeping tomorrow morning explicit."
+  },
+  {
+    "id": "E602",
+    "situation": "Plans and household conversation",
+    "input": "Shall we meet at the market tomorrow?",
+    "goal": "Propose a meeting for the pair at the market tomorrow."
+  },
+  {
+    "id": "E603",
+    "situation": "Plans and household conversation",
+    "input": "Are you two ready for the meal?",
+    "goal": "Check whether the two listeners are ready to go to the meal now."
+  },
+  {
+    "id": "E604",
+    "situation": "Plans and household conversation",
+    "input": "I’m staying here because my brother is coming.",
+    "goal": "State that the speaker is staying here and give the brother’s arrival as the reason."
+  },
+  {
+    "id": "E605",
+    "situation": "Plans and household conversation",
+    "input": "Will you bring my brother two bowls of water tomorrow evening?",
+    "goal": "Ask for the physical bowls and water to be brought to the speaker’s brother tomorrow evening."
+  },
+  {
+    "id": "E606",
+    "situation": "Plans and household conversation",
+    "input": "Let’s not go to the shop tomorrow evening.",
+    "goal": "Propose that the group refrain from going to the shop tomorrow evening."
+  },
+  {
+    "id": "E607",
+    "situation": "Plans and household conversation",
+    "input": "Before we eat, can you help me?",
+    "goal": "Ask for help before the group eats."
+  },
+  {
+    "id": "E608",
+    "situation": "Plans and household conversation",
+    "input": "I’ll go home with you two tomorrow morning.",
+    "goal": "The speaker plans to accompany two listeners home tomorrow morning."
+  },
+  {
+    "id": "E609",
+    "situation": "Plans and household conversation",
+    "input": "Will you two be home tomorrow evening?",
+    "goal": "Ask about two listeners being home tomorrow evening."
+  },
+  {
+    "id": "E610",
+    "situation": "Plans and household conversation",
+    "input": "Are we ready to start now?",
+    "goal": "Check whether the speaker and companion are ready to start now."
+  }
+]

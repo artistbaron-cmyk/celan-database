@@ -405,11 +405,11 @@ function renderWordTypeFilter() {
 function renderActiveView() {
   const gameOpen = ["pop", "rush", "flow"].includes(state.activeView);
   const tab = gameOpen ? "games" : state.activeView;
-  const titles = { games: "Games", dictionary: "Dictionary", expressions: "Expressions", conversations: "Conversations", rules: "Grammar Guide", forge: "Phrase Builder" };
+  const titles = { stories: "Stories", games: "Games", dictionary: "Dictionary", expressions: "Expressions", conversations: "Conversations", rules: "Grammar Guide", forge: "Phrase Builder" };
   const title = document.getElementById("workspaceTitle");
   if (title) title.textContent = titles[tab] || "Dictionary";
   for (const view of Object.keys(titles)) {
-    const buttonId = { games: "gamesViewBtn", dictionary: "dictionaryViewBtn", expressions: "expressionsViewBtn", conversations: "conversationsViewBtn", rules: "rulesViewBtn", forge: "forgeViewBtn" }[view];
+    const buttonId = { stories: "storiesViewBtn", games: "gamesViewBtn", dictionary: "dictionaryViewBtn", expressions: "expressionsViewBtn", conversations: "conversationsViewBtn", rules: "rulesViewBtn", forge: "forgeViewBtn" }[view];
     document.getElementById(buttonId)?.setAttribute("aria-current", view === tab ? "page" : "false");
   }
   const dictionaryActive = state.activeView === "dictionary";
@@ -422,6 +422,8 @@ function renderActiveView() {
   els.expressionsView.classList.toggle("hidden", !expressionsActive);
   els.rulesView.classList.toggle("hidden", !rulesActive);
   els.forgeView.classList.toggle("hidden", !forgeActive);
+  document.getElementById("storiesView").classList.toggle("hidden", tab !== "stories");
+  document.getElementById("storiesViewBtn").classList.toggle("active", tab === "stories");
   els.conversationsView.classList.toggle("hidden", !conversationsActive);
   els.dictionaryViewBtn.classList.toggle("active", dictionaryActive);
   els.expressionsViewBtn.classList.toggle("active", expressionsActive);
@@ -443,7 +445,7 @@ function renderActiveView() {
   const flowing = state.activeView === "flow";
   document.getElementById("flowView").classList.toggle("hidden", !flowing);
   window.CelanFlow?.activate(flowing);
-  if (tab === "games" || conversationsActive) {
+  if (tab === "games" || conversationsActive || tab === "stories") {
     audioPlayer?.pause();
     resetAudioButton();
   }

@@ -24,7 +24,9 @@ assert.deepEqual(scripts, [
   './rush.js',
   './flow.js',
   './script.js',
-  './conversations.js'
+  './conversations.js',
+  './app_data/raft_story.js',
+  './stories.js'
 ]);
 const bundleContext = vm.createContext({window:{}});
 vm.runInContext(fs.readFileSync(path.join(dataDir,'embedded_data.js'),'utf8'),bundleContext);

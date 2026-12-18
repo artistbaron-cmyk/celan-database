@@ -1,6 +1,6 @@
 # Sentence composition engineering roadmap
 
-16 December 2026 · Borrowing, sharing permission and container contents integrated
+16 December 2026 · First release acceptance exercise run and reviewed
 
 [Product roadmap](roadmap.md) · [Architecture](architecture.md) · [Language decisions](review.md) · [48-sentence review](transfer-audit.html)
 
@@ -48,6 +48,9 @@ Each milestone should leave a working builder. Start with a single family of sen
 | **7 · Test independent use** | Give a reviewer fresh situations with the intended meanings recorded before the run. Include unfamiliar combinations and deliberate near misses. | [First 60-prompt engineering run completed](#seventh-milestone). The implementing assistant assessed the results. Creator review remains open. |
 | **8 · Test the paths after clarification** | Follow every suggested choice. Keep the original details and distinguish supported readings from related rewrites and open wording gaps. | [Implemented and audited](#eighth-milestone). Directions share a construction, extra water stays extra through all choices, and price and quantity have separate outcomes. |
 | **9 · Combine the reviewed wording** | Express borrowing, permission to share and the distinction between measuring water and carrying its containers. | [Implemented and verified](#ninth-milestone) through the whole delivery request and the everyday and transfer audits. |
+| **10 · Apply contextual wording** | Keep the roles in a wish explicit, express preference and speech pace, and help the learner choose social wording that fits the exchange. | [Implemented and verified](#tenth-milestone) in the app and through every everyday follow-up path. |
+| **11 · Complete the wording review** | Ask about availability and readiness, propose a meeting and report a missing item. | [Implemented and verified](#eleventh-milestone). Availability, meeting and loss add direct results. Readiness offers contextual choices. |
+| **12 · Exercise everyday use on fresh prompts** | Give each of the six situations ten new prompts and assess wording reached through the app. | [First pass completed](#twelfth-milestone). The first run found 34 provisional fits. Five prompts improved after targeted fixes, and the same set reached 37 provisional fits. |
 
 ## First milestone
 
@@ -164,6 +167,24 @@ The [three creator rulings](review.md#20-borrowing-permission-to-share-and-bowls
 
 The fixed set now has 96 of 120 direct answers, including the book loan. The transfer set has 37 direct answers of 48, including permission to share the listener’s bread. All 15 controls and both 360-turn comparisons retained their results.
 
+## Tenth milestone
+
+The [creator rulings](review.md#21-desire-speaking-pace-and-social-replies) add direct wording for liking tea and asking someone to speak slowly. A learner expressing a desire for the listener to help can choose a request, wish or the explicit two-clause form. The social prompts lead to context choices, including a separate path for apology and sympathy.
+
+For the bowl delivery, both readings use the reviewed *nor shalkinn an kinnmor*. The sentence, time explanation and validation agree on that wording. The fixed set now has 98 direct answers, 17 clarifications and five declines. The 48- and 60-prompt sets retained their results. [Current path audit](clarification-audit.md)
+
+## Eleventh milestone
+
+The [last rulings](review.md#22-availability-readiness-meeting-and-missing-items) complete the eight-item wording review. Availability keeps today explicit and distinguishes having time from having duties. Readiness offers separate questions for alignment, starting and finished preparations. The meeting proposal commits to tomorrow without naming travel or a destination. The missing-shoes report uses *vrak*.
+
+The everyday set returns 101 direct answers of 120, with 18 context choices and one decline. Progress toward the release target still depends on fresh prompts with independently assessed meanings.
+
+## Twelfth milestone
+
+The [acceptance exercise](acceptance-review.md) recorded the intended meaning of 60 new prompts before running them through the offline interface. The first run had 34 provisional fits. The rerun, after targeted fixes, had 33 direct fits and four fits after a clarification. One additional path preserves the bowls and their contents while still assuming the listener is in the receiving group.
+
+The rerun reaches seven usable results per ten prompts for meeting, repair and help, six for refreshments, and five each for ownership and plans. The original 120 still return 101 direct answers. Continue the release work with new results for ownership and plans, then have another reader assess meaning before the phone check.
+
 ## How to measure each change
 
 Run these from the project root before and after each implementation.
@@ -174,6 +195,7 @@ node dictionary/app_data.test.cjs
 node dictionary/app_runtime.test.cjs --everyday-audit
 node dictionary/app_runtime.test.cjs --clarification-audit
 node dictionary/app_runtime.test.cjs --transfer-audit
+node dictionary/app_runtime.test.cjs --acceptance-audit
 ```
 
 Compare the exact answers, notes and follow-up choices. A direct answer can still mislead. A clarification counts as useful only when it resolves a real ambiguity and preserves the original intent. Record results separately for documented wording, constructed wording, clarification, safe decline and misleading output.

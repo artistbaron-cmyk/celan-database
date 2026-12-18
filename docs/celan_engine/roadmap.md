@@ -1,6 +1,6 @@
 # Celan Language Engine — working roadmap
 
-**Updated 16 December 2026 · Borrowing, permission to share and bowls of water implemented**
+**Updated 16 December 2026 · First release acceptance exercise complete**
 
 Use the [sentence composition engineering roadmap](engineering-roadmap.md) for implementation milestones, acceptance checks and the division between engineering and language review.
 
@@ -10,7 +10,7 @@ Read the [design philosophy](design-philosophy.md) for the reasoning behind the 
 
 Build an offline Phrase Builder that helps someone express a thought in contemporary Celan, understand why the wording fits, and choose among genuinely different readings. Keep the language knowledge reusable across the app. Start with ordinary conversations on a phone.
 
-**Next session** — The [offline review sheet](next-language-review.md) has five remaining areas, including availability, arranging a meeting and expressing one person’s desire for another person to act. Borrowing, permission to share and the two bowl readings are complete. The fixed audit now has 96 direct results in 120 prompts. [Current clarification and coverage results](clarification-audit.md)
+**Next session** — Work through the ownership and plans gaps from the [acceptance exercise](acceptance-review.md), starting with named possession and meeting details. The first run had 34 provisional fits on 60 new prompts. The rerun reached 37, with ownership and plans each at five of ten. The fixed benchmark still has 101 direct results in 120 prompts.
 
 **Latest results** · [48 unfamiliar sentences and five learner reports](transfer-audit.html) · [All 50 workbook answers](workbook-review.md) · [Request audit](request-audit.md) · [Creator rulings](review.md#16-knowledge-certainty-and-comprehension) · [Repetition audit](repetition-audit.md) · [Offers and permission audit](offer-audit.md) · [Turn review](turn-review.md)
 
@@ -91,3 +91,6 @@ The second command prints JSON for the 120 prompts, 15 controls and 360 conversa
 | 16 Dec 2026 | [Kadzhiren](brother-proposal.md) adds an everyday word for brother, with the creator's Braon pronunciation and two Ayinde examples. The fixed set reaches 95 direct results. | Follow the learner choices on the other 25 prompts. |
 | 16 Dec 2026 | [Clarification paths](clarification-audit.md) preserve destinations, additional water and the requested kind of explanation. The 95 direct results remain. | Review open wording in one [offline batch](next-language-review.md). |
 | 16 Dec 2026 | [Borrowing, sharing and bowls of water](engineering-roadmap.md#ninth-milestone) combine the new rulings with the existing request and time patterns. Coverage rises to 96/120 everyday prompts and 37/48 transfer prompts. | Continue with the unsettled meanings on the [offline review sheet](next-language-review.md). |
+| 16 Dec 2026 | [Desire, pace and social replies](engineering-roadmap.md#tenth-milestone) add two direct answers and six new context paths. | Keep L2 and L3 together on the [offline review sheet](next-language-review.md). |
+| 16 Dec 2026 | [Availability, readiness, meeting and missing items](engineering-roadmap.md#eleventh-milestone) finish the wording review. The fixed benchmark reaches 101 direct results. | Check the wider experience with fresh prompts and review the answers for meaning. |
+| 16 Dec 2026 | [Acceptance exercise](acceptance-review.md) checks 60 new prompts through the form and its follow-up choices. The rerun reaches 37 provisional fits. | Improve the ownership and plans cases, then assess a fresh set. |

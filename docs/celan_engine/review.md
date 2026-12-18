@@ -194,7 +194,25 @@ Baron reviewed R108, R203, R301, R404, R501 and R604 from the [60-prompt run](en
 
 **L6 · Permission to share.** *Ra welaen Inko Ya-ka morlak?* asks the bread’s owner for permission for a pair. *Inko* gives the exact group size and context identifies the companion. *Ya-ka* identifies the owner. To invite the owner to join, add *ser Ya*. Asking to take a portion uses *Ra talaen Inko som Ya-ka morlak?* and asking to eat the bread uses *Ra velaen Inko Ya-ka morlak?*
 
-**L5 · Container and contents.** *Del drenvorin dren* measures two bowls’ worth of water. The compact ordering follows measure phrases such as *peth shen morlak*. *Del drenvorin ser dren* names two physical bowls containing water. To state where the water is, use *Rinaen dren an del drenvorin.*, following PE-FAP1-0044 and PE-FAP1-0060. To state that both bowls are full, use *Rinaen del drenvorin woreth ser dren.* The builder uses the reviewed plural *drenvorin* for two or more bowls and asks which reading applies to “two bowls of water.” It reserves *woreth* for explicit fullness.
+**L5 · Container and contents.** *Del drenvorin dren* measures two bowls’ worth of water. The compact ordering follows measure phrases such as *peth shen morlak*. *Del drenvorin ser dren* names two physical bowls containing water. To state where the water is, use *Rinaen dren an del drenvorin.*, following PE-FAP1-0044 and PE-FAP1-0060. To state that both bowls are full, use *Rinaen del drenvorin woreth ser dren.* The builder uses the reviewed plural *drenvorin* for two or more bowls and asks which reading applies to “two bowls of water.” It reserves *woreth* for explicit fullness. The reviewed delivery uses *nor shalkinn an kinnmor* for tomorrow morning in both readings. Plain *Ra* asks for the delivery. *Lianeth* belongs to the ability reading.
+
+## 21. Desire, speaking pace and social replies
+
+**L4 · Who wants and who acts.** Clause-final modal *thar-ka* attributes the desire to the actor of that clause. In *mbaen Ya I thar-ka*, the listener wants to help the speaker. For a speaker who wants the listener’s help, the builder offers the ordinary question *Ra mbaen Ya I?*, the wish *Vael mbaen Ya I.*, and the two-clause wording *Rinaen thar-ka an thar-ian; vael mbaen Ya I.* The more direct version uses *va mbaen Ya I*. The first clause uses the noun sense of *thar-ka* and locates the desire in the speaker’s heart. A general transitive “want someone to act” construction remains open.
+
+**L7 · Preference and pace.** *Rinaen phelmorin vaareth an I.* expresses a personal preference. *Phelmorin* names warm desert tea. *Tharsharaen I phelmorin.* records an immediate choice. *Vael kel Ya veleth.* asks for slower speech between equals. *Vael aen Ya veleth.* uses a measured register. *Vael kel Ya ser vel.* asks for slow or calm delivery.
+
+**L8 · Replies in context.** A check on wellbeing can lead to *Rinaen I vaareth.*, *Rinaen thar-ian vaareth.* or *Rinaen aiv ka.*, according to the concern. A first meeting can use a greeting with a name or express gladness. An apology names the mistake or misunderstanding. Sympathy can express shared sadness, grief or compassion, or offer water in an informal caring moment. A gift or favor can be acknowledged with appreciation, relief or a blessing. The giver can close with *Lia'ser.*, *Rinaen vaareth.* or *Lialor.* The builder asks which situation applies to the English formulas. [The hot tea](../../dictionary/app_data/conversations.js#L350) supplies the complete example for appreciating the tea’s scent.
+
+## 22. Availability, readiness, meeting and missing items
+
+**L2 · Availability.** *Ra rinaen nor an Ya nor thalkinn?* asks if the listener has time today. *Ra rinaen Ya ka belshara nor thalkinn?* asks whether they are without obligations. *Ra rinaen belshara an Ya nor thalkinn?* asks whether they have duties, so an affirmative reply indicates obligations. The learner can choose the question that fits before proposing any activity.
+
+**L2 · Readiness.** Shared readiness uses *Ra belnoraen Inko?* for a pair or *Ra belnoraen Ilin?* for an inclusive group. *Ra jor Ya an nor-ka?* checks whether the listener is starting now. For a named activity, *Ra var Ya an [activity] an nor-ka?* checks whether the listener is going to it now. *Ra tha-pralaen Ya athnor?* checks whether preparation is already finished.
+
+**L3 · Meeting.** Two people with a shared destination can propose *Vael rinaen Inko servok nor shalkinn.* The open question uses *Ra rinaen Inko servok nor shalkinn?* Both name tomorrow and leave the known meeting place to context. *Servok* gives the shared company.
+
+**L3 · Missing shoes.** *Rinaen trakorin-ian vrak.* reports that the speaker’s shoes are missing. *Rinaen I-ka trakorin vrak.* uses general possession. The pattern follows PE-DR2-0008, *rinaen shena vrak.* If the speaker means they forgot their shoes, use *Kavelzhiraen I trakorin-ian.*, following Nara’s report about her coins.
 
 ## Narrow questions still open
 
