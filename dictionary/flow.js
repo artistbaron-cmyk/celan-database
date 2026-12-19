@@ -130,6 +130,7 @@
       <div>${message}</div>
     </div>`;
   function init(rows,rules,body,catalog,base) {
+    const flowTakes = new Set(['PE-FAP1-0058','PE-PSAC1-0002']);
     const examples = new Map(rows.map(row=>[row.entry_id,row]));
     levels = lessons.map(([title,id,tip,pattern,list])=>{
       const rule = rules.find(r=>r.id===id);
@@ -137,7 +138,8 @@
         const [code,order] = spec.split(':');
         const entry = 'PE-'+code;
         const row = examples.get(entry);
-        const path = catalog.phrases?.[catalog.exampleAliases?.[entry] || entry]?.path;
+        const path = flowTakes.has(entry) ? 'flow/celan/'+entry+'.mp3'
+          : catalog.phrases?.[catalog.exampleAliases?.[entry] || entry]?.path;
         if (!row || !path) return null;
         const narration = base+'/flow/english/instructional/'+entry+'.mp3';
         return {order,narration,pattern:[...order].map(role=>labels[role]).join(' → '),src:base+'/'+path,text:row.celan_text,english:row.translation.replace(/^[“"]|[”"]$/g,''),

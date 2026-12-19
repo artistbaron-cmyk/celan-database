@@ -50,6 +50,7 @@ for(const [id,level] of test.levels.entries()){
     assert.equal(player.src,card.narration);
     card.words.forEach((_,i)=>tap('tile'+i));
     tap('check');assert.ok(root.innerHTML.includes(card.text));
+    assert.equal(player.src,card.src);
     assert.match(root.innerHTML,/flow-nicola.svg\?v=2#pleased/);
     const reading=test.readings.get(card.words.join(' '));
     assert.ok(reading,card.text);
@@ -108,4 +109,16 @@ tap('level0');assert.match(root.innerHTML,/English autoplay off/);tap('home');
 tap('Echo');
 assert.match(root.innerHTML,/level5"[^>]*>[^]*?★★☆/);
 assert.equal(saved,beforeReload);
+for(const [lesson,index,entry] of [[0,0,'PE-FAP1-0058'],[9,4,'PE-PSAC1-0002']]){
+  tap('level'+lesson);tap('start');
+  for(const card of test.levels[lesson].cards.slice(0,index)){
+    card.words.forEach((_,n)=>tap('tile'+n));
+    tap('check');tap('next');
+  }
+  const expected='../audio/flow/celan/'+entry+'.mp3';
+  assert.equal(test.levels[lesson].cards[index].src,expected);
+  assert.equal(player.src,expected);
+  tap('slow');assert.equal(player.src,expected);
+  tap('home');
+}
 console.log('PASS Celan Flow recordings, lessons, Build, Echo, hints, retries and progress');
