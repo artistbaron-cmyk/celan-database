@@ -1,6 +1,6 @@
 # Celan Language Engine — working roadmap
 
-**Updated 16 December 2026 · First release acceptance exercise complete**
+**Updated 18 December 2026 · Addressing the first release acceptance gaps**
 
 Use the [sentence composition engineering roadmap](engineering-roadmap.md) for implementation milestones, acceptance checks and the division between engineering and language review.
 
@@ -10,7 +10,15 @@ Read the [design philosophy](design-philosophy.md) for the reasoning behind the 
 
 Build an offline Phrase Builder that helps someone express a thought in contemporary Celan, understand why the wording fits, and choose among genuinely different readings. Keep the language knowledge reusable across the app. Start with ordinary conversations on a phone.
 
-**Next session** — Work through the ownership and plans gaps from the [acceptance exercise](acceptance-review.md), starting with named possession and meeting details. The first run had 34 provisional fits on 60 new prompts. The rerun reached 37, with ownership and plans each at five of ten. The fixed benchmark still has 101 direct results in 120 prompts.
+**Current work** — The Phrase Builder now asks where the village gate and Nara’s lamp are using the same `possessor-ka` rule. The acceptance rerun now returns wording for the lamp question (E509). [Village gate review](../raft-story-review.md) · [Acceptance exercise](acceptance-review.md)
+
+“Nara has Dalen’s six coins with her” (E503) now yields *rinaen Dalen-ka senar shena an Nara.* The builder reads “with her” as referring to the named holder, while keeping Dalen as the owner and six as the count. It also offers *ser Nara* for accompaniment. [Holder and owner review](review.md#f04--the-holder-and-the-owner)
+
+Two people can now propose a meeting at an explicit place. The acceptance prompt “Shall we meet at the market tomorrow?” (E602) yields *Ra rinaen Inko servok an evan nor shalkinn?* The fixed benchmark still has 101 direct results in 120 prompts. [Meeting review](review.md#22-availability-readiness-meeting-and-missing-items)
+
+“Will you all be free tomorrow morning?” (E601) now opens with *Ra nor-rinaen nor an Yalin nor shalkinn nor kinnmor?* A second option asks specifically about being free of duties. Both keep the group, the day, and the morning. [Availability review](review.md#22-availability-readiness-meeting-and-missing-items)
+
+**Next** — Continue with the remaining ownership and plans gaps. The December 16 acceptance snapshot recorded 37 provisional fits on 60 prompts, with ownership and plans each at five of ten.
 
 **Latest results** · [48 unfamiliar sentences and five learner reports](transfer-audit.html) · [All 50 workbook answers](workbook-review.md) · [Request audit](request-audit.md) · [Creator rulings](review.md#16-knowledge-certainty-and-comprehension) · [Repetition audit](repetition-audit.md) · [Offers and permission audit](offer-audit.md) · [Turn review](turn-review.md)
 

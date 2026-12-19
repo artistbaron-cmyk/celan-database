@@ -61,6 +61,10 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  story('storiesViewBtn').emit('click');
  assert.equal(story('workspaceTitle').textContent,'Stories');
  assert.equal(story('storyChapter').children.length,5);
+ const chapters=story('storyContents').children.map(row=>row.children[0]);
+ assert.equal(chapters.length,5);
+ assert.equal(chapters[0].getAttribute('aria-current'),'step');
+ assert.match(story('storyLines').innerHTML,/class="story-passage"><p class="story-celan" lang="x-celan">/);
  assert.match(story('storyLines').innerHTML,/>mahrwek<\/button>/);
  assert.match(story('storyLines').innerHTML,/The five friends climbed aboard/);
  let glossOpened=false;
@@ -79,6 +83,7 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  for(let i=0;i<5;i++){
    if(i)story('storyNext').emit('click');
    assert.equal(story('storyCount').textContent,(i+1)+' / 5');
+   assert.equal(chapters.findIndex(button=>button.getAttribute('aria-current')==='step'),i);
    assert.equal(story('storyLines').innerHTML.match(/story-translation/g).length,8);
  }
  assert.ok(story('storyNext').disabled);
@@ -95,6 +100,12 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  story('storyChapter').value='0';
  story('storyChapter').emit('change');
  assert.ok(story('storyPrev').disabled);
+ chapters[1].emit('click');
+ assert.equal(story('storyChapter').value,'1');
+ assert.equal(story('storyHeading').textContent,'Into the Coastal Forest');
+ assert.match(story('storyLines').innerHTML,/<span class="story-word-with-punctuation"><button[^>]+>deni<\/button>,&quot;<\/span>/);
+ assert.equal(story('storyPrevTitle').textContent,'Dawn at the Canal and Dock');
+ assert.ok(story('storyHeading').focused&&story('storyReader').scrolls);
  story('dictionaryViewBtn').emit('click');
  assert.ok(story('storiesView').classList.contains('hidden'));
  const acceptance=process.argv.includes('--acceptance-audit');
@@ -665,6 +676,24 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.match(api.analyzeForgeTerm('Where is my friend going tomorrow?').choices[0].text,/I-ka ser nor shalkinn lo/);
  assert.match(api.analyzeForgeTerm('Where is my friend going tomorrow?').choices[1].text,/ser-ian nor shalkinn lo/);
  const field=elements.get('forgeInput'),lens=elements.get('forgeCultureSelect');
+ for(const [query,subject] of [
+   ['Where is the village gate?','theren-ka vorkor'],
+   ['Where is the city’s gate?','varthas-ka vorkor'],
+   ['Where is Nara’s lamp?','Nara-ka shalkor'],
+   ["where is nara's lamp",'Nara-ka shalkor'],
+   ['Where is Léa D’Avril’s book?','Léa D’Avril-ka lianbelrin']
+ ]){
+   const {choices}=api.analyzeForgeTerm(query);
+   assert.deepEqual(Array.from(choices,c=>c.text),[`Ra rinaen ${subject} lo?`,`Ra rinaen ${subject}?`],query);
+   assert.ok(choices.every(c=>!c.source&&c.rules.includes('GR-DR1-0001')),query);
+ }
+ for(const query of ['Where is Nara’s lamp from yesterday?', 'Where are Nara’s lamp and book?']){
+   assert.equal(api.analyzeForgeTerm(query).mode,'unsupported',query);
+ }
+ field.value='Where is Nara’s lamp?';lens.emit('change');
+ assert.match(phrase.innerHTML,/Ra rinaen Nara-ka shalkor lo\?/);
+ assert.match(phrase.innerHTML,/Built from rules/);
+ assert.equal(phrase.querySelectorAll('.audio-play').length,0);
  for(const [query,line,id] of [
    ['Can you open the door?','Ra kaxaraen Ya vorkor?','volume-02-scene-25 · 1'],
    ['Will you sing with me?','Ra aenthaelaen Ya ser I?','volume-01-scene-12 · 1']

@@ -28,7 +28,20 @@
 #flowView .fl-tiles button {margin:0;font-size:1.12rem;box-shadow:0 3px var(--reading-line);max-width:100%}
 #flowView .fl-answer button {background:var(--accent-soft)}
 #flowView summary {cursor:pointer;padding:12px 0}
-#flowView details p {white-space:pre-line}
+.fl-tip {color:var(--secondary-ink);font-size:.95rem;margin:14px 4px}
+.fl-review {margin-top:12px;padding:clamp(14px,3vw,22px);border:1px solid var(--reading-line);border-radius:22px;background:var(--card)}
+#flowView .fl-review h3 {display:flex;align-items:center;gap:9px;font-size:1.1rem;font-weight:600;margin:0}
+.fl-review h3 span {display:grid;place-items:center;border-radius:50%;background:var(--sun);color:#172c36;width:26px;height:26px}
+.fl-review dl {display:flex;flex-wrap:wrap;gap:12px 20px;margin:16px 0 18px}
+.fl-review dl div {border-left:3px solid var(--reading-line);padding-left:10px;max-width:100%}
+.fl-review dt {font-weight:600;font-size:1.1rem}
+.fl-review dd {margin:2px 0 0;color:var(--secondary-ink);font:italic 1rem/1.35 Georgia,serif}
+.fl-review .fl-coach {background:var(--reading);font-size:1rem;border-radius:15px}
+.fl-review .fl-coach img {width:44px}
+@media(max-width:480px) {
+  .fl-review dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+  .fl-review dt {font-size:1rem}
+}
 @media(max-width:580px) {
   .fl-levels {grid-template-columns:1fr}
   #flowView .fl-modes button {padding:8px;font-size:.9rem}

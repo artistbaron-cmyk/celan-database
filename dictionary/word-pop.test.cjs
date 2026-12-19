@@ -6,7 +6,8 @@ const read = file=>fs.readFileSync(path.join(__dirname,file),'utf8');
 const nodes = new Map();
 function node(){
   return {children:[],style:{setProperty(){}},classList:{add(){},remove(){},toggle(){}},
-    append(b){this.children.push(b)},replaceChildren(){this.children=[]},focus(){},
+    append(b){this.children.push(b);b.remove=()=>{this.children=this.children.filter(x=>x!==b)}},
+    querySelectorAll(sel){return this.children.filter(x=>x.className?.split(' ').includes(sel.slice(1)))},replaceChildren(){this.children=[]},focus(){},
     getBoundingClientRect(){return {top:1}},addEventListener(event,handler){this[event]=handler},
     querySelector:lookup};
 }
@@ -34,17 +35,28 @@ for(const {id,word} of all){
   assert.ok(fs.statSync(path.join(__dirname,'../audio',decodeURIComponent(clip))).size>0);
 }
 const click=action=>root.click({target:{closest:()=>({dataset:{do:action}})}});
+const promptText=()=>lookup('.wp-prompt').innerHTML;
+const suns=()=>lookup('.wp-field').querySelectorAll('.wp-sun');
+const modes=new Set();
 function pop(miss=false){
+  if(promptText().includes('Show word'))click('reveal');
+  const reverse=promptText().includes('Reverse Pop');
+  modes.add(promptText().split('wp-title">')[1].split('<')[0]);
   const hint=lookup('.wp-prompt').innerHTML.split('<strong>')[1].split('<')[0];
-  const target=all.find(w=>w.hint===hint);
-  assert.equal(player.src,'../audio/games/english/'+encodeURIComponent(target.id)+'.mp3');
-  const choices=lookup('.wp-field').children;
-  const right=choices.filter(b=>all.some(w=>w.word===b.textContent && w.hint===hint));
+  const target=all.find(w=>(reverse?w.word:w.hint)===hint);
+  if(reverse)assert.ok(player.src.endsWith(catalog.headwords[target.word.toLowerCase()].path));
+  else assert.equal(player.src,'../audio/games/english/'+encodeURIComponent(target.id)+'.mp3');
+  const choices=lookup('.wp-field').children.filter(b=>!b.disabled);
+  const right=choices.filter(b=>b.textContent===(reverse?target.hint:target.word));
   assert.equal(right.length,1,hint);
   (miss?choices.find(b=>b!==right[0]):right[0]).onclick();
   assert.ok(player.src.endsWith(catalog.headwords[target.word.toLowerCase()].path));
   advance();
-  return right[0].textContent;
+  if(suns().length){
+    assert.equal(suns().length,3);
+    now+=3000;advance();
+  }
+  return target.word;
 }
 WordPop.activate(true);
 for(const [errors,expected] of [[5,0],[4,1],[2,2],[0,3]]){
@@ -87,6 +99,49 @@ for(let i=0;i<10;i++){
     assert.equal(JSON.parse(saved).stars[r],3);
   }
 }
+assert.deepEqual([...modes].sort(),['Double Pop','Listen Up','Pop the word for','Reverse Pop','Whirlwind']);
+click('play:0');
+click('freeze');
+now+=2000;
+click('pause');
+now+=17000;
+click('pause');
+assert.equal(lookup('.wp-clock').textContent,'12s');
+now+=3000;advance();
+assert.equal(lookup('.wp-clock').textContent,'11s');
+click('freeze');
+assert.equal(lookup('.wp-freeze').disabled,true);
+pop();pop();
+const third=promptText();
+if(third.includes('Show word'))click('reveal');
+const hint=promptText().split('<strong>')[1].split('<')[0];
+const reverse=third.includes('Reverse Pop');
+const findTarget=all.find(w=>(reverse?w.word:w.hint)===hint);
+lookup('.wp-field').children.find(b=>b.textContent===(reverse?findTarget.hint:findTarget.word)).onclick();
+advance();
+const doubled=third.includes('Double Pop');
+if(doubled){
+  assert.equal(suns().length,0);
+  assert.match(promptText(),/Double Pop/);
+  const second=promptText().split('<strong>')[1].split('<')[0];
+  const word=all.find(w=>w.hint===second).word;
+  lookup('.wp-field').children.find(b=>b.textContent===word).onclick();
+  advance();
+}
+assert.equal(suns().length,3);
+click('pause');
+suns()[0].onclick();
+assert.ok(!suns()[0].disabled);
+now+=5000;click('pause');
+for(const b of suns()){b.onclick();b.onclick()}
+assert.match(lookup('.wp-score').innerHTML,doubled?/4 streak.*550 pts/:/3 streak.*450 pts/);
+for(let i=doubled?4:3;i<10;i++)pop();
+assert.equal(JSON.parse(saved).stars[0],3);
+assert.match(root.innerHTML,/150 of your points/);
+click('home');click('effects');click('narrator');
+assert.equal(JSON.parse(saved).silent,true);
+assert.equal(JSON.parse(saved).quiet,true);
+click('narrator');
 vm.runInContext(read('word-pop.js'),context);
 context.window.WordPop.activate(true);
 assert.match(root.innerHTML,/150 \/ 150/);

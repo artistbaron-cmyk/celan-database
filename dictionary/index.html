@@ -9,13 +9,13 @@
   <link rel="stylesheet" href="./themes.css?v=20261206-mobile-entry" />
   <link rel="stylesheet" href="./conversations.css?v=20261115-mobile-reader" />
   <link rel="stylesheet" href="./practice.css?v=20261115-mobile-reader" />
-  <link rel="stylesheet" href="./word-pop.css?v=2">
-  <link rel="stylesheet" href="./rush.css?v=3">
-  <link rel="stylesheet" href="./flow.css?v=4">
+  <link rel="stylesheet" href="./word-pop.css?v=3">
+  <link rel="stylesheet" href="./rush.css?v=4">
+  <link rel="stylesheet" href="./flow.css?v=5">
   <link rel="stylesheet" href="./grammar.css">
   <link rel="stylesheet" href="./expressions.css">
   <link rel="stylesheet" href="./discovery.css?v=4">
-  <link rel="stylesheet" href="./stories.css">
+  <link rel="stylesheet" href="./stories.css?v=reader">
 </head>
 <body>
   <div class="bg"></div>
@@ -50,27 +50,40 @@
     <header class="workspace-header"><h2 id="workspaceTitle">Dictionary</h2></header>
 
     <article id="storiesView" class="hidden" aria-labelledby="storyTitle">
-      <header>
-        <h2 id="storyTitle">Kinnshara ser Mahrpral</h2>
-        <p>A Day’s Journey with the Raft — An Original Celan Story Among Friends</p>
+      <header class="story-cover">
+        <h3 id="storyTitle" lang="x-celan">Kinnshara ser Mahrpral</h3>
+        <p>A Day’s Journey with the Raft</p>
       </header>
-      <div class="story-tools">
-        <select id="storyChapter" aria-label="Choose chapter"></select>
-        <label><input id="storyEnglish" type="checkbox" checked> Show English</label>
+      <div class="story-layout">
+        <nav class="story-library" aria-labelledby="storyContentsHeading">
+          <h4 id="storyContentsHeading">Chapters</h4>
+          <ol id="storyContents"></ol>
+        </nav>
+        <section id="storyReader" class="story-reader" aria-labelledby="storyHeading" aria-describedby="storyHint">
+          <div class="story-tools">
+            <select id="storyChapter" aria-label="Choose chapter"></select>
+            <span class="story-position">Chapter <span id="storyCount"></span></span>
+            <label class="story-language"><input id="storyEnglish" type="checkbox" checked> Show English</label>
+          </div>
+          <header class="story-chapter-header">
+            <h4 id="storyHeading" tabindex="-1"></h4>
+            <p id="storyIntro"></p>
+          </header>
+          <p class="story-hint" id="storyHint">Select an underlined word to see its meaning.</p>
+          <div class="story-column-labels" aria-hidden="true"><span>Celan</span><span>English</span></div>
+          <div id="storyLines"></div>
+          <nav class="story-navigation" aria-label="Previous and next chapter">
+            <button id="storyPrev" type="button"><span>← Previous</span><span id="storyPrevTitle"></span></button>
+            <button id="storyNext" type="button"><span>Next →</span><span id="storyNextTitle"></span></button>
+          </nav>
+        </section>
       </div>
-      <h3 id="storyHeading" tabindex="-1"></h3>
-      <p id="storyIntro"></p>
-      <p class="story-hint">Tap an underlined word for its dictionary meaning.</p>
-      <div id="storyLines"></div>
-      <footer>
-        <button id="storyPrev" type="button">← Previous</button>
-        <span id="storyCount"></span>
-        <button id="storyNext" type="button">Next →</button>
-      </footer>
       <dialog id="storyGloss" aria-labelledby="storyTerm">
-        <h3 id="storyTerm"></h3>
+        <header class="story-gloss-header">
+          <h4 id="storyTerm" lang="x-celan"></h4>
+          <form method="dialog"><button type="submit" autofocus>Close</button></form>
+        </header>
         <div id="storyMeanings"></div>
-        <form method="dialog"><button>Close</button></form>
       </dialog>
     </article>
 
@@ -335,16 +348,16 @@
   </main>
   <script src="./app_data/embedded_data.js?v=20261215-relative-days"></script>
   <script src="./app_data/audio_catalog.js?v=20261215-relative-days-audio"></script>
-  <script src="./app_data/phrase_builder_content.js?v=31"></script>
+  <script src="./app_data/phrase_builder_content.js?v=35"></script>
   <script src="./app_data/conversations.js?v=20261115-ten-per-category"></script>
   <script src="./word-pop-data.js"></script>
   <script src="./game-voice.js"></script>
-  <script src="./word-pop.js?v=2"></script>
-  <script src="./rush.js?v=3"></script>
-  <script src="./flow.js?v=6"></script>
+  <script src="./word-pop.js?v=3"></script>
+  <script src="./rush.js?v=4"></script>
+  <script src="./flow.js?v=7"></script>
   <script src="./script.js?v=20261218-stories"></script>
   <script src="./conversations.js?v=20261215-discovery"></script>
   <script src="./app_data/raft_story.js?v=reviewed-edition"></script>
-  <script src="./stories.js"></script>
+  <script src="./stories.js?v=reader"></script>
 </body>
 </html>

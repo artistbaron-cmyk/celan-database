@@ -378,6 +378,21 @@ module.exports=function checkLanguageEngine(analyze,entries,key){
   assert.deepEqual(texts('I own two coins'),['rinaen I-ka del shena.']);
   assert.deepEqual(texts('I have Nara’s two coins with me'),['rinaen Nara-ka del shena an I.','rinaen Nara-ka del shena ser I.']);
   assert.deepEqual(texts('She has Toren’s one coin with her'),['rinaen Toren-ka unar shena an La.','rinaen Toren-ka unar shena ser La.']);
+  const namedCustody=analyze('Nara has Dalen’s six coins with her.').choices;
+  assert.deepEqual(Array.from(namedCustody,c=>c.text),[
+    'rinaen Dalen-ka senar shena an Nara.','rinaen Dalen-ka senar shena ser Nara.'
+  ]);
+  for(const [i,relation] of ['an','ser'].entries()){
+    const choice=namedCustody[i];
+    assert.deepEqual({...choice.validation.possession},
+      {item:'shena',quantity:6,reference:null,holder:'Nara',owner:'Dalen',relation});
+    assert.equal(choice.meaning.find(row=>row.label==='Owner').form,'Dalen-ka');
+    assert.equal(choice.meaning.find(row=>row.label==='Who has it').form,relation+' Nara');
+    assert.equal(choice.source,undefined);
+  }
+  check('Does Éna Vell have Dalen’s seven coins with her?','Ra rinaen Dalen-ka sethe shena an Éna Vell?');
+  check('Toren has Nara’s book with him.','rinaen Nara-ka lianbelrin an Toren.');
+  assert.deepEqual(texts('Nara has Dalen’s six coins with me.'),[]);
   for(const q of ['Do you have 4 coins with you?','Does he have five coins with him?']){
     assert.ok(texts(q).length);
     assert.ok(texts(q).every(t=>!t.includes('-ka')));
@@ -454,6 +469,20 @@ module.exports=function checkLanguageEngine(analyze,entries,key){
     'Ra rinaen belshara an Ya nor thalkinn?'
   ]);
   check('Do you two have time today?','Ra rinaen nor an Yako nor thalkinn?');
+  const freeTomorrow=analyze('Will you all be free tomorrow morning?').choices;
+  assert.deepEqual(Array.from(freeTomorrow,c=>c.text),[
+    'Ra nor-rinaen nor an Yalin nor shalkinn nor kinnmor?',
+    'Ra nor-rinaen Yalin ka belshara nor shalkinn nor kinnmor?'
+  ]);
+  assert.ok(freeTomorrow.every(c=>!c.source&&c.validation.slots.some(slot=>slot.role==='time of day')));
+  assert.deepEqual(texts('Are you two available tomorrow morning?'),[
+    'Ra rinaen nor an Yako nor shalkinn nor kinnmor?',
+    'Ra rinaen Yako ka belshara nor shalkinn nor kinnmor?'
+  ]);
+  assert.deepEqual(Array.from(analyze('Do you have time tomorrow morning?').choices,c=>c.person),['Ya','Yako','Yalin']);
+  assert.deepEqual(texts('Will you two have duties tomorrow morning?'),['Ra nor-rinaen belshara an Yako nor shalkinn nor kinnmor?']);
+  check('Are you all without duties tomorrow evening?','Ra rinaen Yalin ka belshara nor shalkinn nor kilveth?');
+  assert.equal(analyze('Are you free tomorrow morning at the market?').choices.length,0);
   const readiness=analyze('Are you ready?');
   assert.equal(readiness.mode,'clarify');
   for(const [i,form] of ['Ra belnoraen Inko?','Ra belnoraen Ilin?','Ra jor Ya an nor-ka?','Ra tha-pralaen Ya athnor?'].entries()){
@@ -464,7 +493,21 @@ module.exports=function checkLanguageEngine(analyze,entries,key){
   check(readyFor.alternatives[0],'Ra var Yako an khum an nor-ka?');
   check('Let’s meet tomorrow.','Vael rinaen Inko servok nor shalkinn.');
   check('Shall we two meet tomorrow?','Ra rinaen Inko servok nor shalkinn?');
-  assert.equal(analyze('Let’s all meet tomorrow.').choices.length,0);
+  for(const [input,expected] of [
+    ['Shall we meet at the market tomorrow?','Ra rinaen Inko servok an evan nor shalkinn?'],
+    ['Shall we two meet tomorrow at the market?','Ra rinaen Inko servok an evan nor shalkinn?'],
+    ['Let’s meet in the village tomorrow morning.','Vael rinaen Inko servok an theren nor shalkinn nor kinnmor.'],
+    ['Let’s meet at the beach.','Vael rinaen Inko servok an terlin.'],
+    ['Shall we meet at the village gate at noon?','Ra rinaen Inko servok an theren-ka vorkor nor kinnlin?'],
+    ['Shall we meet at noon at the village’s gate?','Ra rinaen Inko servok an theren-ka vorkor nor kinnlin?']
+  ]){
+    const {choices}=analyze(input);
+    assert.deepEqual(Array.from(choices,c=>c.text),[expected],input);
+    assert.ok(!choices[0].source&&choices[0].rules.includes('RG-PREPOSITIONS'),input);
+  }
+  for(const input of ['Let’s all meet tomorrow.','Let’s all meet at the market tomorrow.',
+    'Let’s meet at the market yesterday.','Let’s meet at the market or beach tomorrow.',
+    'Shall we meet at Nara tomorrow?'])assert.equal(analyze(input).choices.length,0,input);
   assert.deepEqual(texts('I lost my shoes.'),['Rinaen trakorin-ian vrak.','Rinaen I-ka trakorin vrak.']);
   check('I forgot my shoes.','Kavelzhiraen I trakorin-ian.');
   check('Nice to meet you, Nara.','Zhilva, Nara.');

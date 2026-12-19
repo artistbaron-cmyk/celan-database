@@ -45,7 +45,37 @@
   ];
   const art = i => `<svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="67" cy="31" r="25" fill="var(--sun)"/><path d="${motifs[i]}" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
   const button = (label,action,cls='',locked=false)=>`<button type="button" class="${cls}" data-do="${action}" ${locked?'disabled':''}>${label}</button>`;
-  let game, timer, active=false;
+  let game, timer, active=false, audio;
+  function enableEffects(){
+    const AudioEngine=window.AudioContext||window.webkitAudioContext;
+    if(save.silent||!AudioEngine)return;
+    try{
+      audio??=new AudioEngine();
+      if(audio.state==='suspended')audio.resume().catch(()=>{});
+    }catch{}
+  }
+  function chime(notes){
+    if(save.silent||audio?.state!=='running')return;
+    notes.forEach((hz,i)=>{
+      const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+i*.085;
+      osc.frequency.setValueAtTime(hz*.76,t);
+      osc.frequency.exponentialRampToValueAtTime(hz,t+.035);
+      gain.gain.setValueAtTime(.001,t);
+      gain.gain.exponentialRampToValueAtTime(.055,t+.012);
+      gain.gain.exponentialRampToValueAtTime(.001,t+.17);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(t);
+      osc.stop(t+.18);
+    });
+  }
+  const effectLabel=()=>save.silent?'Effects off':'Effects on';
+  const events={reverse:'Reverse Pop',listen:'Listen Up',double:'Double Pop',wind:'Whirlwind'};
+  function schedule(showdown){
+    const modes=shuffle(['reverse','double','wind',...(save.quiet?[]:['listen'])]);
+    const slots=showdown?[1,3,5,7,9]:[2,5,8];
+    // Leave room for the second word of a double.
+    return Object.fromEntries(slots.map((slot,i)=>[slot,slot===9?'reverse':modes[i%modes.length]]));
+  }
   function stop(){
     clearTimeout(timer);
     voice.stop();
@@ -64,7 +94,10 @@
     const total=Object.values(save.stars).reduce((a,b)=>a+b,0);
     page(`<div class="wp-bar"><div><h3>Your path</h3>${f} of 50 rounds · ★ ${total} / 150</div>
     ${button('Arcade · ♥♥♥','arcade')}${button(f===50?'Mixed Pop':f?'Continue':'Play Nature',f===50?'mixed':'play:'+f,'wp-primary')}</div>
-    <div class="wp-bar">${button(narratorLabel(),'narrator')}<span>Hear the English prompt automatically</span></div>
+    <div class="wp-bar wp-settings">${button(narratorLabel(),'narrator')}${button(effectLabel(),'effects')}
+    <details><summary>Special pops</summary><p>Three in a row unlock Sunburst. Tap the suns for extra points. Gold is worth 100!</p>
+    <p>Reverse Pop flips the languages. Double Pop asks for two words in order. Whirlwind adds a sideways swirl. Listen Up uses Nicola’s voice, with a free reveal.</p>
+    <p>Freeze gives you four extra seconds once per round. Every fifth round is a Showdown.</p></details></div>
     <div class="wp-grid">${decks.map((d,i)=>{
       const done=f>=5*i+5,locked=f<5*i;
       return button(`${art(i)}<strong>${d.name}</strong><small>${locked?'Locked · Finish '+decks[i-1].name:done?'Card earned · View rounds':Math.max(0,f-5*i)+' of 5 rounds'}</small>`,'deck:'+i,'wp-card '+(done?'earned':''),locked);
@@ -77,20 +110,23 @@
       <p>${f>=i*5+5?'Card earned! ':''}Get 6 of 10 right on your first try to earn a star and advance. Missed words come back.</p>
       ${Array.from({length:5},(_,j)=>{
         const r=i*5+j;
-        return button(`<span>${j===4?'Review':'Round '+(j+1)}</span><span>${r>f?'Locked':stars(r)?'★'.repeat(stars(r))+'☆'.repeat(3-stars(r)):j?'7 new · 3 returning':'10 new words'}</span>`,'play:'+r,'wp-row',r>f);
+        return button(`<span>${j===4?'Showdown':'Round '+(j+1)}</span><span>${r>f?'Locked':stars(r)?'★'.repeat(stars(r))+'☆'.repeat(3-stars(r)):j?'7 new · 3 returning':'10 new words'}</span>`,'play:'+r,'wp-row',r>f);
       }).join('')}</div>`);
   }
   function speak(item){voice.pronounce(item);}
   function narratorLabel(){return 'Nicola '+(save.quiet?'off':'on');}
   function start(r){
     stop();
-    const arcade=r==='arcade';
+    enableEffects();
+    const arcade=r==='arcade',showdown=typeof r==='number'&&r%5===4;
     const pool=arcade||r==='mixed'?shuffle(decks.slice(0,Math.min(10,1+Math.floor(frontier()/5))).flatMap(d=>d.words)).slice(0,10):deal(r);
-    game={r,arcade,pool,queue:pool.slice(),missed:new Set(),score:0,combo:0,lives:3,count:0};
+    game={r,arcade,pool,queue:pool.slice(),missed:new Set(),score:0,combo:0,lives:3,count:0,showdown,events:schedule(showdown),turn:0,bonus:0,freeze:true};
     document.body.classList.add('wp-playing');
-    root.innerHTML=`<div class="wp-screen"><div class="wp-phone"><div class="wp-bar">${button('‹ Exit','exit')}<strong>${arcade?'Arcade':r==='mixed'?'Mixed Pop':decks[Math.floor(r/5)].name+' · '+(r%5+1)}</strong>${button('Pause','pause')}</div>
-      <div class="wp-bar wp-score"></div><div class="wp-board"><div class="wp-prompt" aria-live="polite"></div><div class="wp-field"></div></div>
-      <div class="wp-note" role="status"></div></div></div>`;
+    root.innerHTML=`<div class="wp-screen"><div class="wp-phone"><div class="wp-bar">${button('‹ Exit','exit')}<strong>${arcade?'Arcade':r==='mixed'?'Mixed Pop':showdown?'Showdown':decks[Math.floor(r/5)].name+' · '+(r%5+1)}</strong>${button('Pause','pause')}</div>
+      <div class="wp-bar wp-score"></div><div class="wp-board${showdown?' showdown':''}"><div class="wp-prompt" aria-live="polite"></div><div class="wp-field"></div></div>
+      <div class="wp-footer"><div class="wp-note" role="status"></div>${button('❄ Freeze','freeze','wp-freeze')}</div></div></div>`;
+    get('freeze').textContent='❄ Freeze';
+    get('freeze').disabled=false;
     question();
   }
   const get = cls=>root.querySelector('.wp-'+cls);
@@ -98,123 +134,237 @@
     const g=game;
     get('score').innerHTML=`<span>${g.arcade?'♥'.repeat(g.lives):g.count+' / 10'}</span><span>${g.combo} streak</span><b>${g.score} pts</b>`;
   }
-  const limit = 12000;
   function tick(){
     const g=game;
-    if(!g || g.paused || g.busy || g.arcade)return;
-    const left=g.deadline-performance.now();
+    if(!g||g.paused||g.busy)return;
+    const now=performance.now();
+    if(g.frozen&&now>=g.thaw){
+      g.frozen=false;
+      get('field').classList.remove('frozen');
+      get('freeze').textContent='Used';
+    }
+    if(g.frozen)get('freeze').textContent='❄ '+Math.ceil((g.thaw-now)/1000)+'s';
+    const left=g.deadline-now;
     if(left<=0){
-      answer(null,null);
-      return;
+      if(g.sun)return endSun();
+      return answer(null);
     }
     const clock=get('clock');
-    clock.textContent=Math.ceil(left/1000)+'s';
-    clock.classList.toggle('urgent',left<=3000);
+    clock.textContent=Math.ceil((g.frozen?g.deadline-g.thaw:left)/1000)+'s';
+    clock.classList.toggle('urgent',!g.sun&&!g.frozen&&left<=3000);
     timer=setTimeout(tick,Math.min(left,100));
+  }
+  function beginClock(ms){
+    get('score').innerHTML+='<span class="wp-clock" role="timer" aria-label="Time remaining"></span>';
+    game.deadline=performance.now()+ms;
+    tick();
+  }
+  function freeze(){
+    const g=game;
+    if(!g||!g.freeze||g.sun||g.paused||g.busy||performance.now()>=g.deadline)return;
+    g.freeze=false;
+    g.frozen=true;
+    g.thaw=performance.now()+4000;
+    g.deadline+=4000;
+    get('freeze').disabled=true;
+    get('field').classList.add('frozen');
+    chime([880,1175]);
+    clearTimeout(timer);
+    tick();
+  }
+  function readPrompt(manual=false){
+    const g=game;
+    if(g.mode==='reverse')speak(g.target);
+    else if(manual||!save.quiet)voice.prompt(g.target);
+    else voice.stop();
+  }
+  function prompt(){
+    const {mode,target,revealed,second}=game;
+    const reverse=mode==='reverse',hidden=mode==='listen'&&!revealed;
+    const title=events[mode]||'Pop the word for';
+    const label=hidden?'Which word did you hear?':reverse?target.word:target.hint;
+    get('prompt').innerHTML='<span class="wp-title">'+title+'</span><strong>'+label+'</strong>'+
+      button(reverse?'▶ Celan':'▶ English','replay','wp-replay')+
+      (hidden?button('Show word','reveal','wp-replay'):'');
+    get('note').textContent=mode==='double'?(second?'Now pop the second word':'Pop this one first, then '+game.queue[0].hint):
+      reverse?'Pop the English meaning':hidden?'Replay or reveal for free':mode==='wind'?'Follow the moving bubbles':
+      game.arcade?'Beat the clock · Three lives':'Missed words return';
   }
   function question(){
     const g=game;
     if(!g.queue.length){
       if(!g.arcade)return finish();
       g.queue=shuffle(g.pool);
+      g.events=schedule(false);
+      g.turn=0;
+      g.freeze=true;
+      get('freeze').textContent='❄ Freeze';
     }
-    g.busy=false;
+    g.busy=g.revealed=g.second=false;
+    g.mode=g.events[g.turn++]||'';
     g.target=g.queue.shift();
+    get('freeze').disabled=!g.freeze;
+    get('board').classList.toggle('special',!!g.mode);
     score();
-    if(!save.quiet)voice.prompt(g.target);
-    else voice.stop();
-    get('prompt').innerHTML='Pop the word for<strong>'+g.target.hint+'</strong>'+button('▶ English','replay','wp-replay');
-    get('note').textContent=g.arcade?'Three lives · Pop before it escapes':'Missed words return';
-    const options=shuffle([g.target,...shuffle(g.pool.filter(x=>x!==g.target)).slice(0,2)]);
+    prompt();
+    readPrompt();
+    const options=[g.target];
+    if(g.mode==='double')options.push(g.queue[0]);
+    options.push(...shuffle(g.pool.filter(x=>!options.includes(x))).slice(0,3-options.length));
     const field=get('field');
     field.replaceChildren();
-    field.classList.remove('hold');
-    field.style.setProperty('--speed',(g.arcade?Math.max(6,18-g.count*.5):12)+'s');
-    options.forEach((item,i)=>{
+    field.classList.remove('hold','frozen','sunburst');
+    field.classList.toggle('wind',g.mode==='wind');
+    const speed=g.arcade?Math.max(6,18-g.count*.5):12;
+    field.style.setProperty('--speed',speed+'s');
+    shuffle(options).forEach((item,i)=>{
       const b=document.createElement('button');
       b.className='wp-bubble';
-      b.textContent=item.word;
+      b.textContent=g.mode==='reverse'?item.hint:item.word;
+      if(b.textContent.length>13)b.classList.add('long');
       b.style.setProperty('--lane',i);
-      b.onclick=()=>answer(item,b);
-      if(g.arcade && item===g.target){
-        b.style.animationIterationCount='1';
-        b.style.animationFillMode='forwards';
-        b.onanimationend=e=>{if(e.target===b && game===g)answer(null,b);};
-        if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-          b.style.animationName='wp-clock';
-          b.style.animationDuration='var(--speed)';
-          b.style.animationDelay='0s';
-        }
-      }
+      b.onclick=()=>{if(game===g&&!b.disabled&&field.children[i]===b)answer(item,b);};
+      if(item===g.target)g.right=b;
+      if(g.mode==='double'&&item===g.queue[0])g.nextBubble=b;
       field.append(b);
     });
-    if(!g.arcade){
-      get('score').innerHTML+='<span class="wp-clock" role="timer" aria-label="Time remaining"></span>';
-      g.deadline=performance.now()+limit;
-      tick();
-    }
+    beginClock(speed*1000);
     root.querySelector('[data-do=pause]').focus({preventScroll:true});
   }
-
+  function continuePlay(){
+    if(!game.lives)return finish();
+    // Finish both words before awarding a streak bonus.
+    if(game.mode==='double'&&!game.second&&game.completed){
+      const g=game;
+      g.second=true;
+      g.busy=false;
+      g.target=g.queue.shift();
+      g.turn++;
+      g.right.disabled=true;
+      g.right.classList.add('spent');
+      g.right=g.nextBubble;
+      root.querySelector('[data-do=pause]').focus({preventScroll:true});
+      get('field').classList.remove('hold');
+      get('freeze').disabled=!g.freeze;
+      prompt();
+      readPrompt();
+      beginClock(g.arcade?8000:12000);
+      return;
+    }
+    if(game.sunDue)return sunburst();
+    question();
+  }
   function answer(item,b){
     const g=game;
-    if(!g||g.busy||g.paused)return;
+    if(!g||g.busy||g.paused||g.sun)return;
     clearTimeout(timer);
-    if(!g.arcade && performance.now()>=g.deadline)item=null;
+    if(performance.now()>=g.deadline)item=null;
     g.idle=item?0:(g.idle||0)+1;
     g.busy=true;
-    const field=get('field');
-    field.classList.add('hold');
-    const right=[...field.children].find(el=>el.textContent===g.target.word);
-    right.classList.add('correct');
+    if(g.frozen)get('freeze').textContent='Used';
+    g.frozen=false;
+    get('freeze').disabled=true;
+    get('field').classList.add('hold');
+    g.right.classList.add('correct');
     const ok=item===g.target;
+    g.completed=ok;
     if(ok){
       g.combo++;
       g.count++;
       const points=100*(g.combo>=20?5:g.combo>=10?3:g.combo>=5?2:1);
       g.score+=points;
-      right.classList.add('burst');
-      get('note').textContent=g.target.word+' · '+g.target.hint+'   +'+points;
+      g.right.classList.add('burst');
+      const scale=[392,494,587,659,784,988];
+      chime([scale[(g.combo-1)%scale.length]]);
+      if(g.combo%3===0)g.sunDue=g.combo;
+      get('note').textContent=g.target.word+' · '+g.target.hint+'   +'+points+(g.sunDue?'  ☀':'');
     }else{
       if(item)b.classList.add('wrong');
       g.combo=0;
       g.missed.add(g.target);
       if(g.arcade)g.lives--;
       else g.queue.push(g.target);
+      chime([247,196]);
       get('note').textContent=(item?'':'Time’s up · ')+g.target.hint+'  →  '+g.target.word;
     }
     score();
     speak(g.target);
     timer=setTimeout(()=>{
-      if(!g.arcade && g.idle>=2 && !g.paused)pause();
+      if(game!==g)return;
+      if(!g.arcade&&g.idle>=2&&!g.paused)pause();
       if(g.paused){g.pending=true;return;}
-      if(!g.lives)finish();else question();
-    },ok?1100:2200);
+      continuePlay();
+    },ok?1300:2400);
+  }
+  function sunburst(){
+    const g=game,field=get('field');
+    const streak=g.sunDue;
+    g.busy=g.sunDue=false;
+    g.sun=true;
+    g.collected=0;
+    g.extra=0;
+    get('board').classList.add('solar');
+    get('prompt').innerHTML='<span class="wp-title">Bonus · '+streak+' in a row</span><strong>Sunburst!</strong>Tap the suns';
+    get('note').textContent='Blue +25 · Gold +100';
+    field.classList.add('sunburst');
+    chime([523,659,784,1047]);
+    shuffle([25,25,100]).forEach((value,i)=>{
+      const sun=document.createElement('button');
+      sun.className='wp-sun'+(value===100?' gold':'');
+      sun.style.setProperty('--pos',i);
+      sun.textContent='+'+value;
+      sun.onclick=()=>{
+        if(game!==g||!g.sun||g.paused||sun.disabled||performance.now()>=g.deadline)return;
+        sun.disabled=true;
+        sun.classList.add('caught');
+        g.score+=value;
+        g.extra+=value;
+        g.bonus+=value;
+        get('note').textContent='Sunburst +'+g.extra+' · '+g.score+' pts';
+        chime(value===100?[880,1319]:[784]);
+        if(++g.collected===3)endSun();
+      };
+      field.append(sun);
+    });
+    root.querySelector('[data-do=pause]').focus({preventScroll:true});
+    beginClock(3000);
+  }
+  function endSun(){
+    clearTimeout(timer);
+    const field=get('field');
+    field.querySelectorAll('.wp-sun').forEach(b=>b.remove());
+    field.classList.remove('sunburst');
+    get('board').classList.remove('solar');
+    game.sun=false;
+    score();
+    continuePlay();
   }
   function pause(){
     if(!game)return;
-    game.paused=!game.paused;
-    get('board').classList.toggle('paused',game.paused);
-    root.querySelector('[data-do=pause]').textContent=game.paused?'Resume':'Pause';
-    if(!game.arcade && !game.busy){
-      if(game.paused){
-        clearTimeout(timer);
-        game.remaining=game.deadline-performance.now();
-      }else{
-        game.deadline=performance.now()+game.remaining;
-        tick();
-      }
-    }
-    if(game.paused)voice.stop();
-    else if(!game.busy&&!save.quiet)voice.prompt(game.target);
-    else if(game.pending){
-      game.pending=false;
-      game.idle=0;
-      if(!game.lives)finish();else question();
+    const g=game;
+    g.paused=!g.paused;
+    get('board').classList.toggle('paused',g.paused);
+    get('board').inert=g.paused;
+    root.querySelector('[data-do=pause]').textContent=g.paused?'Resume':'Pause';
+    get('freeze').disabled=g.paused||!g.freeze||g.busy||g.sun;
+    if(g.paused){
+      voice.stop();
+      g.pausedAt=performance.now();
+      if(!g.busy)clearTimeout(timer);
+    }else if(g.pending){
+      g.pending=false;
+      g.idle=0;
+      continuePlay();
+    }else if(!g.busy){
+      const elapsed=performance.now()-g.pausedAt;
+      g.deadline+=elapsed;
+      if(g.frozen)g.thaw+=elapsed;
+      if(!g.sun)readPrompt();
+      tick();
     }
   }
   function finish(){
-    const {r,arcade,score:points,missed,pool,count}=game;
+    const {r,arcade,score:points,missed,count,bonus,showdown,pool}=game;
     const first=10-missed.size;
     const n=rating(first);
     const normal=typeof r==='number';
@@ -230,9 +380,10 @@
     persist();
     page(`<div class="wp-panel">
       ${earned?art(Math.floor(r/5))+'<p>'+decks[Math.floor(r/5)].name+' card earned</p>':''}
-      <h3>${arcade?'Arcade':n?'Round complete':'Keep practicing'}</h3>
+      <h3>${arcade?'Arcade':n?(showdown?'Showdown complete':'Round complete'):'Keep practicing'}</h3>
       ${arcade?'':`<div class="wp-stars">${'★'.repeat(n)+'☆'.repeat(3-n)}</div>`}
       <p>${points} points · ${arcade?count+' pops · Best '+save.high:first+'/10 on the first try'}</p>
+      ${bonus?'<p>☀ '+bonus+' of your points came from Sunburst</p>':''}
       ${normal&&!n?'<p>Get 6 on the first try to earn a star.</p>':''}
       ${normal&&n?button(r===49?'Play Mixed Pop':r%5===4?'Play '+decks[(r+1)/5].name:'Next round',r===49?'mixed':'play:'+(r+1),'wp-primary'):''}
       ${button('Play again',normal?'play:'+r:r)} ${button('All categories','home')}
@@ -242,6 +393,15 @@
     const el=event.target.closest('[data-do]');
     if(!el)return;
     const [action,arg]=el.dataset.do.split(':');
+    if(action==='effects'){
+      save.silent=!save.silent;
+      persist();
+      el.textContent=effectLabel();
+      enableEffects();
+      chime([523,784]);
+    }
+    if(action==='freeze')freeze();
+    if(action==='reveal'&&game&&!game.busy&&!game.paused&&!game.sun){game.revealed=true;prompt();}
     if(action==='narrator'){
       save.quiet=!save.quiet;
       persist();
@@ -252,7 +412,7 @@
     if(action==='play' && +arg<=frontier())start(+arg);
     if(action==='arcade'||action==='mixed')start(action);
     if(action==='exit')typeof game.r==='number'?deck(Math.floor(game.r/5)):home();
-    if(action==='replay'&&game&&!game.paused&&!game.busy)voice.prompt(game.target);
+    if(action==='replay'&&game&&!game.paused&&!game.busy&&!game.sun)readPrompt(true);
     if(action==='pause')pause();
     if(action==='listen')speak(decks.flatMap(d=>d.words).find(w=>w.id===arg));
   });

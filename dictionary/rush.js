@@ -1,7 +1,7 @@
 (() => {
   const root=document.getElementById('rushView');
   const key='celan.rush.v1';
-  const levels=['Beginner','Familiar','Intermediate','Advanced','Expert'];
+  const levels=['Warm up','Picking up','Close calls','Quick draw','Expert'];
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   const clean=s=>s.toLowerCase().replace(/[^a-z]+/g,' ').trim();
   // Topics provide a memory cue even when there is no recorded derivation.
@@ -270,6 +270,7 @@
         ${btn(selected,'<span aria-hidden="true">▶</span> Play '+window.wordPopDecks[selected].name)}
         <div class="cr-records"><span><b>${stats.high}</b>Best score</span><span><b>${stats.streak}</b>Best streak</span><span><b>${mastered()}</b>Mastered</span></div>
       </div>
+      <div class="cr-milestones"><span><b>10 in a row</b>Golden Rush</span><span><b>15 in a row</b>Triple Rush</span><span><b>30 in a row</b>Sudden death</span></div>
       <div>${btn('narrator',narrationLabel())} Hear Celan first, then the English option.</div>
       <details class="cr-picker"><summary>Choose category <small>${decks.length} / 10 unlocked</small></summary>
         <div class="cr-decks">${window.wordPopDecks.map((d,i)=>i<decks.length?btn(i,d.name):`<button disabled>${d.name} · Locked</button>`).join('')}</div>
@@ -279,6 +280,8 @@
         <p>Swipe right if the English meaning matches the Celan word. Swipe left if it doesn’t. You can also tap the buttons or use the arrow keys.</p>
         <p>You have three lives. A mistake or timeout costs one life. The clock waits for the first reading. Replays use time. Use one of three hints to pause the clock and play for half points.</p>
         <p>Every 10 correct answers without hints earns a hint and 15 seconds of double points. A mistake ends the bonus.</p>
+        <p>On your last heart, get three right in a row without hints to recover a heart once per run. A hint resets the rescue count.</p>
+        <p>At a 15 streak, try five cards for triple points. At 30, risk sudden death for quadruple points. You can skip either. Both pause Golden Rush and lock hints for five cards.</p>
         <p>To master a word, recognize a match and reject two different mismatches without hints.</p>
       </details>
       ${temporary?'Progress lasts for this visit only.':''}</div>`;
@@ -290,12 +293,12 @@
     enableSound();
     stats.last=i;
     persist();
-    g={pool:decks[i],i,lives:3,hints:3,used:0,points:0,combo:0,best:0,rush:0,correct:0,total:0,missed:new Map(),bag:[],reviews:[]};
+    g={pool:decks[i],i,lives:3,hints:3,used:0,points:0,combo:0,best:0,rush:0,correct:0,total:0,missed:new Map(),bag:[],reviews:[],savedHeart:false,rescue:0,newMasters:0,offered:new Set(),wins:[],trial:null};
     document.body.classList.add('cr-open');
     root.innerHTML=`<div class="cr-screen"><div class="cr-phone">
       <div class="cr-row">${btn('exit','‹ Exit')}${btn('effects',effectsLabel())}${btn('pause','Pause')}</div>
       <div class="cr-row cr-info"></div><div class="cr-meter"><div></div></div>
-      <div class="cr-row cr-clock"></div>
+      <div><div class="cr-row cr-clock"></div><div class="cr-track"></div></div>
       <div class="cr-stack"><div class="cr-card" aria-live="polite"></div></div>
       <div class="cr-message" role="status"></div>
       <div class="cr-row cr-tools">${btn('audio','▶ Listen')}${btn('hint','Hint')}</div>
@@ -311,6 +314,8 @@
     card.onpointermove=e=>{
       if(drag===null||!e.isPrimary)return;
       const dx=e.clientX-drag;
+      find('answers').classList.toggle('left',dx<-28);
+      find('answers').classList.toggle('right',dx>28);
       card.style.transform='translateX('+dx+'px) rotate('+dx/15+'deg)';
     };
     card.onpointercancel=resetDrag;
@@ -324,15 +329,46 @@
   }
   function resetDrag(){
     drag=null;
+    find('answers').classList.remove('left','right');
     find('card').style.transform='';
   }
 
+  const trials={
+    triple:{name:'Triple Rush',rate:3,rule:'A miss costs one heart and ends the challenge.'},
+    sudden:{name:'Sudden death',rate:4,rule:'One miss or timeout ends your run, even with hearts left.'}
+  };
+  function offer(kind){
+    const challenge=trials[kind];
+    g.offered.add(kind);
+    g.offer=kind;
+    voice.stop();
+    find('phone').classList.remove('gold');
+    find('phone').classList.add('choosing');
+    find('card').className='cr-card cr-offer';
+    find('card').innerHTML=`<small>${g.combo} in a row</small><strong>${challenge.name}</strong><span>5 cards · ${challenge.rate}× points · No hints</span>`;
+    find('clock').textContent='Take a breath · Clock paused';
+    find('message').className='cr-message';
+    find('message').textContent=challenge.rule+(g.rush?' Golden Rush waits for you.':'');
+    find('answers').innerHTML=btn('skip','Keep playing')+btn('accept','I’m in →');
+    root.querySelector('[data-rush="skip"]').focus();
+    cue([392,523,659]);
+  }
+  function choose(accept){
+    if(accept)g.trial={...trials[g.offer],left:5};
+    g.offer=null;
+    find('phone').classList.remove('choosing');
+    next();
+    root.querySelector('[data-rush="pause"]').focus();
+  }
   function next(){
     if(!g.lives)return finish();
+    if(g.combo===15&&!g.offered.has('triple'))return offer('triple');
+    if(g.combo===30&&!g.offered.has('sudden'))return offer('sudden');
     g.busy=g.hinted=false;
     find('answers').innerHTML=btn('no','← Mismatch')+btn('yes','Match →');
     find('message').className='cr-message';
     g.level=Math.min(4,Math.floor(g.total/10));
+    g.recovering=g.lives===1&&!g.savedHeart&&!g.trial;
     // Revisit a miss after three intervening cards, with a fresh pairing.
     let word;
     if(g.reviews[0]?.due<=g.total){
@@ -347,9 +383,13 @@
     // Only the automatic pair earns listening time. Bound the wait on stalled media.
     g.readingBudget=stats.quiet?0:5500;
     g.left=g.duration=([10,8,6,4,3][g.level]+Math.max(0,Math.ceil((word.word.length-8)/4))+Math.max(0,Math.ceil((g.shown.hint.length-15)/8)))*1000;
+    if(g.recovering)g.left=g.duration=Math.max(g.duration,8000);
     find('card').className='cr-card';
     find('card').innerHTML=`<small>${window.wordPopDecks[g.i].name}</small><strong>${word.word}</strong><span>${g.shown.hint}</span>`;
-    find('message').textContent='Does the meaning match?';
+    find('message').textContent=g.trial?g.trial.name+' · '+g.trial.left+' left · '+g.trial.rate+'× points':
+      g.recovering?'Get '+(3-g.rescue)+' more right without hints to win back a heart.':
+      g.rush?'Golden Rush · Double points':g.total===0?'Swipe left for a mismatch or right for a match.':
+      g.combo%10>=7?(10-g.combo%10)+' more to Golden Rush!':'Does the meaning match?';
     update();
     g.last=performance.now();
     tick();
@@ -357,9 +397,17 @@
   function update(){
     find('info').innerHTML=`<span>${'♥'.repeat(g.lives)}</span><span>${g.combo} streak</span><b>${g.points} pts</b>`;
     const hint=root.querySelector('[data-rush="hint"]');
-    hint.textContent='Hint · '+g.hints;
-    hint.disabled=g.hinted||!g.hints||g.busy;
-    find('phone').classList.toggle('gold',g.rush>0);
+    hint.textContent=g.trial?'Hints locked':'Hint · '+g.hints;
+    hint.disabled=!!(g.trial||g.hinted||!g.hints||g.busy);
+    const phone=find('phone');
+    phone.classList.toggle('gold',g.rush>0&&!g.trial);
+    phone.classList.toggle('trial',!!g.trial);
+    phone.classList.toggle('danger',g.lives===1||g.trial?.rate===4);
+    const rescue=g.lives===1&&!g.savedHeart&&!g.trial;
+    const size=g.trial?5:rescue?3:10;
+    const filled=g.trial?5-g.trial.left:rescue?g.rescue:g.combo%10||(g.combo?10:0);
+    const goal=g.trial?g.trial.name:rescue?'Heart rescue':'Golden Rush';
+    find('track').innerHTML=`<span>${goal}</span><div aria-label="${filled} of ${size}">${Array.from({length:size},(_,i)=>'<i class="'+(i<filled?'lit':'')+'"></i>').join('')}</div>`;
   }
   function tick(){
     if(!g||g.busy||g.paused||g.hinted)return;
@@ -373,14 +421,14 @@
     g.last=now;
     g.left=Math.max(0,g.left-elapsed);
     const wasGold=g.rush>0;
-    g.rush=Math.max(0,g.rush-elapsed);
+    if(!g.trial)g.rush=Math.max(0,g.rush-elapsed);
     if(wasGold&&!g.rush){
       find('message').textContent='Golden Rush complete · Regular points';
       cue([659,523]);
     }
-    find('phone').classList.toggle('gold',g.rush>0);
+    find('phone').classList.toggle('gold',g.rush>0&&!g.trial);
     find('meter').firstElementChild.style.width=(100*g.left/g.duration)+'%';
-    find('clock').innerHTML=`<span>${g.rush?'Golden Rush · 2× · '+Math.ceil(g.rush/1000)+'s':levels[g.level]}</span><span>${g.readingBudget>0?'Listening…':Math.ceil(g.left/1000)+'s'}</span>`;
+    find('clock').innerHTML=`<span>${g.trial?g.trial.name+' · '+g.trial.rate+'×':g.recovering?'Last heart · '+g.rescue+'/3':g.rush?'Golden Rush · 2× · '+Math.ceil(g.rush/1000)+'s':levels[g.level]}</span><span>${g.readingBudget>0?'Listening…':Math.ceil(g.left/1000)+'s'}</span>`;
     if(!g.left)return answer(null);
     frame=requestAnimationFrame(tick);
   }
@@ -392,17 +440,30 @@
     g.total++;
     const ok=choice===g.yes;
     const wasGold=g.rush>0;
-    let message,bonus=false;
+    const trial=g.trial;
+    let message,bonus=false,master=false,rescued=false,won=false;
     if(ok){
       g.correct++;
       if(!g.hinted){
         g.combo++;
         g.best=Math.max(g.best,g.combo);
         const seen=stats.practice[g.word.id]??={match:false,no:[]};
+        const known=seen.match&&seen.no.length>=2;
         if(g.yes)seen.match=true;
         else if(!seen.no.includes(g.shown.id)&&seen.no.length<2)seen.no.push(g.shown.id);
+        master=!known&&seen.match&&seen.no.length>=2;
+        if(master)g.newMasters++;
+        if(g.recovering&&++g.rescue===3){
+          g.savedHeart=rescued=true;
+          g.lives++;
+        }
       }
-      const points=(g.hinted?50:100)*(1+Math.min(2,Math.floor(g.combo/5)))*(g.rush?2:1);
+      const points=(g.hinted?50:100)*(1+Math.min(2,Math.floor(g.combo/5)))*(trial?trial.rate:g.rush?2:1);
+      if(trial&&--trial.left===0){
+        won=true;
+        g.wins.push(trial.name);
+        g.trial=null;
+      }
       g.points+=points;
       message=(g.yes?'Match':'Good catch')+' · +'+points;
       if(!g.hinted&&g.combo%10===0){
@@ -411,7 +472,9 @@
         bonus=true;
       }
     }else{
-      g.lives--;
+      g.lives=trial?.rate===4?0:g.lives-1;
+      g.trial=null;
+      g.rescue=0;
       g.combo=g.rush=0;
       g.missed.set(g.word.id,g.word);
       g.reviews.push({word:g.word,due:g.total+3});
@@ -426,22 +489,43 @@
     find('card').querySelector('span').textContent=g.word.hint;
     const changed=!g.yes;
     find('card').querySelector('small').textContent=changed?'Correct meaning':'Word & meaning';
-    find('clock').textContent=message;
+    find('clock').textContent=message+(master?' · Mastered!':'');
     find('meter').firstElementChild.style.width='100%';
     const status=find('message');
-    if(bonus){
+    if(rescued){
+      status.classList.add('cr-rescued');
+      status.innerHTML='<strong>♥ Heart restored!</strong><span>Three clean answers in a row</span>';
+      cue([392,494,587,784]);
+    }else if(bonus){
       status.classList.add('cr-bonus');
       status.innerHTML='<strong>✦ Golden Rush!</strong><span>Double points for 15 seconds</span>';
+      if(won)status.innerHTML='<strong>✦ Golden Rush!</strong><span>'+trial.name+' cleared · 2× for 15 seconds</span>';
       cue([523,659,784,1047]);
+    }else if(won||(!ok&&trial)){
+      status.textContent=trial.name+(won?' cleared!':trial.rate===4?' · Run over':' ended · One heart lost');
+      cue(won?[659,784,1047]:[440,330,247]);
+    }else if(!ok&&g.lives===1&&!g.savedHeart){
+      status.textContent='Last heart! Three clean answers earn one back.';
+      cue([330,247]);
+    }else if(master){
+      status.textContent='Mastered · '+g.word.word+' — '+g.word.hint;
+      cue([523,784,988]);
+    }else if(ok&&trial){
+      status.textContent=trial.name+' · '+trial.left+' left · '+trial.rate+'× points';
+      cue([659,988]);
+    }else if(ok&&g.recovering&&!g.hinted){
+      status.textContent='Heart rescue · '+g.rescue+' of 3';
+      cue([523,659+g.rescue*65]);
     }else{
       const explanation=g.word.parts.slice(0,2).map(p=>p.form+' '+p.meaning).join(' + ');
       status.textContent=wasGold&&!ok?'Golden Rush ended':(changed||!ok)&&explanation?explanation:
         g.rush?'Golden Rush · 2× · '+Math.ceil(g.rush/1000)+'s':ok?'✓ '+g.word.word+' — '+g.word.hint:'Listen and try this word again.';
-      cue(ok?[523,659]:[392,330]);
+      const pitch=[392,440,494,523,587,659,784,880,988,1047][Math.max(0,(g.combo-1)%10)];
+      cue(ok?[pitch,pitch*1.25]:[392,330]);
     }
     find('answers').innerHTML=btn('hold','Hold')+btn('next',g.lives?'Next →':'Results →');
     speak(g.word);
-    const delay=bonus?4100:!ok||changed?3500:1800;
+    const delay=bonus||rescued?4100:!ok||changed||won||master?3500:Math.max(1200,1800-g.level*150);
     wait=setTimeout(()=>{if(g.paused)g.pending=true;else next();},delay);
   }
   function holdMeaning(){
@@ -468,13 +552,14 @@
     }
   }
   function finish(){
-    const {i,points,total,correct,best,used,missed}=g;
+    const {i,points,total,correct,best,used,missed,newMasters,wins,savedHeart}=g;
     stats.plays++;
     persist();
     stop();
     root.innerHTML=`<div class="cr-home"><h3>${points} points</h3>
       <p>Personal best · ${stats.high} points</p>
       <p>${correct} / ${total} correct · ${Math.round(correct/total*100)}% accuracy · Best streak ${best} · ${used} hints used</p>
+      <p>${[newMasters?newMasters+' newly mastered':'',savedHeart?'♥ Heart restored':'',...wins.map(name=>name+' cleared')].filter(Boolean).join(' · ')}</p>
       ${btn(i,'Play again')} ${btn('exit','Home')}
       <h4>Listen again</h4>${[...missed.values()].map(w=>btn('hear:'+w.id,'▶ '+w.word+' · '+w.hint)).join('')}</div>`;
     root.scrollIntoView({block:'start'});
@@ -496,6 +581,10 @@
     }
     if(a==='pause')return pause();
     if(g.paused)return;
+    if(g.offer&&a!=='effects'){
+      if(a==='accept'||a==='skip')choose(a==='accept');
+      return;
+    }
     if(a==='effects'){
       stats.muted=!stats.muted;
       persist();
@@ -512,9 +601,10 @@
     if(a==='hold'&&g.busy)holdMeaning();
     if(a==='next'&&g.busy){clearTimeout(wait);next();return;}
     if(a==='yes'||a==='no')answer(a==='yes');
-    if(a==='hint'&&!g.hinted&&g.hints&&!g.busy){
+    if(a==='hint'&&!g.trial&&!g.hinted&&g.hints&&!g.busy){
       g.hints--;
       g.used++;
+      if(g.recovering)g.rescue=0;
       g.hinted=true;
       cancelAnimationFrame(frame);
       const hint=document.createElement('div');
@@ -528,7 +618,8 @@
   });
   window.addEventListener('keydown',e=>{
     if(!g||e.repeat||e.altKey||e.metaKey||e.ctrlKey)return;
-    if(e.key==='Escape')pause();
+    if(e.key==='Escape')return pause();
+    if(g.offer)return;
     if(g.busy&&!g.paused&&e.key==='ArrowRight'){
       e.preventDefault();
       clearTimeout(wait);

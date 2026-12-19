@@ -2,11 +2,26 @@
   const get = id => document.getElementById(id);
   const menu = get("storyChapter");
   let index = 0;
-  raftStory.forEach(({title}, i) => {
+  const chapterButtons = raftStory.map(({title}, i) => {
     const option = document.createElement("option");
     option.value = String(i);
     option.textContent = (i + 1) + ". " + title;
     menu.appendChild(option);
+
+    const row = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    const number = document.createElement("span");
+    number.className = "story-chapter-number";
+    number.textContent = String(i + 1).padStart(2, "0");
+    number.setAttribute("aria-hidden", "true");
+    const name = document.createElement("span");
+    name.textContent = title;
+    button.append(number, name);
+    button.addEventListener("click", () => renderChapter(i));
+    row.appendChild(button);
+    get("storyContents").appendChild(row);
+    return button;
   });
 
   const variants = new Map();
@@ -17,25 +32,36 @@
       || (base.endsWith("in") && appHeadwords.get(base.slice(0, -2)));
   }
 
+  function linkedPassage(celan) {
+    return celan.split(/(\s+)/).map(chunk => {
+      const parts = chunk.split(/([a-zA-Z]+(?:['’-][a-zA-Z]+)*)/);
+      const markup = parts.map((token, i) => i % 2 && entry(token)
+        ? '<button type="button" aria-haspopup="dialog">' + escapeMarkup(token) + '</button>'
+        : escapeMarkup(token)).join("");
+      return parts.length === 3 && (parts[0] || parts[2])
+        ? '<span class="story-word-with-punctuation">' + markup + '</span>' : markup;
+    }).join("");
+  }
+
   function renderChapter(i, move = true) {
     if (!raftStory[i]) return;
     index = i;
     menu.value = String(i);
+    chapterButtons.forEach((button, chapter) => button.setAttribute("aria-current", chapter === i ? "step" : "false"));
     const {title, intro, lines} = raftStory[i];
     get("storyHeading").textContent = title;
     get("storyIntro").textContent = intro;
     get("storyCount").textContent = (i + 1) + " / " + raftStory.length;
     get("storyPrev").disabled = i === 0;
     get("storyNext").disabled = i === raftStory.length - 1;
-    get("storyLines").innerHTML = lines.map(([celan, english]) => {
-      const words = celan.split(/([a-zA-Z]+(?:['’-][a-zA-Z]+)*)/).map(token =>
-        entry(token) ? '<button type="button" aria-haspopup="dialog">' + escapeMarkup(token) + '</button>'
-          : escapeMarkup(token)).join("");
-      return '<p>' + words + '</p><p class="story-translation">' + escapeMarkup(english) + '</p>';
-    }).join("");
+    get("storyPrevTitle").textContent = raftStory[i - 1]?.title || "";
+    get("storyNextTitle").textContent = raftStory[i + 1]?.title || "";
+    get("storyLines").innerHTML = lines.map(([celan, english]) =>
+      '<div class="story-passage"><p class="story-celan" lang="x-celan">' + linkedPassage(celan)
+      + '</p><p class="story-translation" lang="en">' + escapeMarkup(english) + '</p></div>').join("");
     if (move) {
       get("storyHeading").focus({preventScroll:true});
-      menu.scrollIntoView({block:"start"});
+      get("storyReader").scrollIntoView({block:"start"});
     }
   }
 
@@ -44,7 +70,8 @@
     const group = entry(event.target.textContent);
     get("storyTerm").textContent = group.term;
     get("storyMeanings").innerHTML = displayUses(group).map(s =>
-      '<p>' + escapeMarkup(s.type) + ' · ' + escapeMarkup(s.meaning) + '</p>').join("");
+      '<p><span class="story-word-type">' + escapeMarkup(s.type) + '</span> '
+      + escapeMarkup(s.meaning) + '</p>').join("");
     get("storyGloss").showModal();
   });
   get("storyEnglish").addEventListener("change", event =>

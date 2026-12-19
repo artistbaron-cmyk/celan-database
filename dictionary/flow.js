@@ -35,6 +35,84 @@
     ['Mix it up','RG-VSO','Read the meaning first. In the first sentence, “fail” and “open” are separate actions. Place the person between them. Watch for va when someone gives an instruction.',
       'Opening marker if needed → action → remaining details','CNE1-0023:vsxo UHEI1-0014:cvso UHEI1-0009:cvsow SRD1-0017:cvsl PSAC1-0002:vsopl']
   ];
+  // Each line groups the recorded words into meaning units. Match the full
+  // wording so an edited example cannot inherit a stale explanation.
+  const readings = new Map([
+    ['tal|ser|fennildren|an I','gives|the friend|tea|to me','Tal comes first. Ser tells you who gives the tea, and an I tells you who receives it.'],
+    ['dor|I|zornelar|an fennildren','put|I|honey|in the tea','The honey comes right after I. An introduces where the honey goes.'],
+    ['talaen|I|drenvor|thal pralor','take|I|the bowl|from the table','Thal points back to the place the bowl came from.'],
+    ['aenaen|I|eshlin|an velmarin','hear|I|a bird|in the ancient tree','Eshlin names what I hear. An velmarin tells you where the bird is.'],
+    ['shalaen|I|vethral|an verdor','see|I|the pack hunter|in the forest','After shalaen, I names the viewer and vethral names what they see.'],
+
+    ['pralaen|Ilin|krezor|servok','make|we|the hearth|together','Ilin tells you who makes the hearth. Servok adds that they do it together.'],
+    ['dor|I|eshtrakor|an vorkor','put|I|the sandals|by the door','I comes just after dor. Say it like “ee”.'],
+    ['dor|Ya|karvek|kaan vorkor','put|you|the toolkit|outside the door','English leaves “you” understood. Celan names the listener with Ya after dor.'],
+    ['rinaen|Ilin|ser welkrez','are|we|together by the communal fire','Ilin means “we”. Here ser connects the group to the communal fire.'],
+    ['vaarshanaen|Ilin|felka|thal krezor','rescue|we|the child|from the fire','Ilin names the rescuers. Felka names the person they rescue.'],
+
+    ['var|I|an dren','go|I|to the water','With var, an introduces the destination.'],
+    ['dar|I|an varbelor','wait|I|at the station','With dar, an tells you where the waiting happens.'],
+    ['var|belzhirvek|an zhirshara','travels|the train|on the railway','The train follows var because it does the travelling. An introduces the route.'],
+    ['var|sharavok|an vethdren','goes|the caravan|to the hidden water source','Sharavok names the group on the move. An vethdren tells you where it is headed.'],
+    ['rivaen|ser|an xarphelor','shivers|the friend|in the shelter','Here ser is the friend who shivers. An places the friend inside the shelter.'],
+
+    ['ra|rinaen|emil|an tera','question|is|the meal|at home','Ra turns the statement into a question. Rinaen still comes before emil.'],
+    ['ra|mbaen|I|Ya','question|help|I|you','Ra makes this an offer. I is the person offering help, and Ya is the person receiving it.'],
+    ['ra|aen|Yako|an I','question|speak|you two|to me','Yako addresses two people. An I tells you who they are speaking to.'],
+    ['ra|rethaen|Ya|nor Varash','question|worry|you|about the future','Ra opens the question. Nor Varash names what the listener is worried about.'],
+    ['ra|drenaen|Ya|dren|reth|phelvin','question|drink|you|water|or|the comfort-drink','Reth sits between the two choices. Drenaen is the action and dren is the water.'],
+
+    ['va|jekaen|Ya|naku','command|turn|you|left','Va introduces the instruction. Naku means left from the listener’s point of view.'],
+    ['va|jekaen|Ya|sora','command|turn|you|right','The direction comes last. Swap sora for naku to say “turn left”.'],
+    ['va|var|Ya|an deni','command|come|you|here','An deni points to the speaker’s location. That is why var reads as “come” here.'],
+    ['va|sharaen|Ya|sharavok|denla','command|follow|you|the caravan|over there','Denla comes after sharavok to point out which caravan to follow.'],
+    ['va|dar|Ya|an anor|nor eshjor','command|wait|you|inside|during the gale','Give the place first with an anor. Then give the time with nor eshjor.'],
+
+    ['ver|var|I|ka trakor','do not|go|I|without shoes','Ver negates the action. Ka means “without” and applies to the shoes.'],
+    ['ver|aen|I|unar|kelka','do not|speak|I|one|word','Ver goes before aen. Unar goes before the thing being counted.'],
+    ['ver|var|I|an dren','do not|go|I|to the water','Place ver directly before var to change “go” to “do not go”.'],
+    ['va|ver|havrathaen|Ya|ser','command|do not|mock|you|the friend','Va gives the instruction. Ver comes next to tell the listener what to avoid.'],
+    ['ra|ver|var|ser','question|does not|go|the friend','Ra opens the question. Ver stays next to the action it negates.'],
+
+    ['tha-var|La|thal Shalor','went|they|from the sanctuary of light','Tha- puts var in the past. The separate word thal tells you where they left from.'],
+    ['nor-var|I|an Eshvan','will go|I|to the shop','Nor- attaches to var to move the trip into the future.'],
+    ['tha-velaen|I|morlak|athnor','ate|I|the bread|already','Tha- marks the past. Athnor adds that the eating had already happened.'],
+    ['nor-vethoraen|Ilin|an nethlor','will sleep|we|on the beds','Nor- puts the sleeping in the future. Ilin tells you who will sleep.'],
+    ['nor-vaneshaen|Varadan|ser Ya','will trade|the merchant|with you','Nor- marks future trade. Here ser means “with” and introduces the trading partner.'],
+
+    ['kes|I|rav|an thar-ian','feel|I|the pull|in my heart','Thar means “heart”. Adding -ian makes it “my heart”.'],
+    ['vekaen|I|kavvek|an korkalvar-ian','carry|I|the jar|on my shoulder','The ending -ian belongs to korkalvar. It tells you whose shoulder carries the jar.'],
+    ['rinaen|riv|an korin-ian','there is|a tremor|in my hand','Riv names the tremor. The ending -ian on korin tells you whose hand is shaking.'],
+    ['rinaen|sadar|an trakor-ian','there is|sand|in my shoe','Trakor means “shoe”. The ending -ian makes it “my shoe”.'],
+    ['rinaen|vial|an thar-ian','there is|joy|in my heart','Rinaen introduces the feeling. An locates it in the heart, and -ian means “my”.'],
+
+    ['ra|kes|Ya|mu','question|notice|you|what','Ra opens the question. Mu at the end asks what you notice.'],
+    ['ra|rinaen|karvek|lo','question|is|the toolkit|where','Lo asks for the missing place. English puts “where” first and Celan puts lo last here.'],
+    ['ra|var|Ya|nu','question|go|you|when','Nu at the end asks for the time of the trip.'],
+    ['ra|pralaen|Ya|belkor|sha','question|make|you|the tunic|how','Sha follows belkor to ask how the tunic is made.'],
+    ['ra|mbaen|Ya|ser|zhe','question|help|you|the friend|why','Zhe comes after the friend and asks for the reason you help.'],
+
+    ['sivrethaen|I|kaxaraen|vorkor','fail|I|to open|the door','I sits between the two actions. Kaxaraen tells you what I tried to do.'],
+    ['va|mbaen|Ya|I','command|help|you|me','Ya names the helper. I comes after Ya and means “me” here.'],
+    ['va|kelnemaen|Ya|La|wek','command|explain|you|it|again','La stands for the thing being explained. Wek asks the listener to repeat the explanation.'],
+    ['va|anshanaen|Ya|xaror','command|come inside|you|the room','Anshanaen already carries the idea of entering. Xaror names the room.'],
+    ['aenaen|I|aennor|vethvar teremil','hear|I|music|behind the house','Aennor names what I hear. Vethvar places the music behind the house.']
+  ].map(([line, meanings, note]) => {
+    const parts = line.split('|');
+    const glosses = meanings.split('|');
+    return [parts.join(' '), {parts, glosses, note}];
+  }));
+
+  function review(card, level) {
+    const reading = readings.get(card.words.join(' '));
+    const pairs = reading ? reading.parts.map((part,i)=>
+      `<div><dt>${esc(part)}</dt><dd>${esc(reading.glosses[i])}</dd></div>`).join('') : '';
+    return `<section class="fl-review" tabindex="-1" aria-label="Correct. Grammar Guide">
+      <h3><span aria-hidden="true">✓</span> Grammar Guide</h3>
+      ${pairs ? `<dl>${pairs}</dl>` : ''}
+      ${coach(esc(reading?.note || level.tip),'pleased')}
+    </section>`;
+  }
   const root = document.getElementById('flowView');
   const key = 'celan-flow-v1';
   const narrationKey = key+'-english';
@@ -140,13 +218,12 @@
         ${mode==='Echo'||done?btn('play','▶ Celan')+btn('slow','▶ Slow','aria-label="Hear Celan slowly"'):''}
       </div>
       <div class="fl-tiles fl-answer${!done && !answer.length ? ' fl-empty' : ''}">${done?esc(card.text):answer.map(tile).join('')||'Tap a word to begin'}</div></div>
-      ${done?'':`<div class="fl-tiles">${pool.filter(n=>!answer.includes(n)).map(tile).join('')}</div>`}
-      <div role="status">${message?coach(esc(message),done?'pleased':react?'thinking':'thinking-still'):''}</div>
+      ${done ? review(card,level) : `<div class="fl-tiles">${pool.filter(n=>!answer.includes(n)).map(tile).join('')}</div>`}
+      <div role="status">${done ? '' : message ? coach(esc(message),react?'thinking':'thinking-still') : ''}</div>
       <div class="fl-actions">${done?btn('next',index===4?'See results →':'Next sentence →',primary):
         btn('hint',['Hint','Next clue','Place a word','Hints used'][hint],hint===3?'disabled':'')+
         btn('check','Check',answer.length===pool.length?primary:'disabled')}</div>
-      <details><summary>Grammar Guide · ${level.title}</summary><p>${level.tip}</p><strong>${card.pattern}</strong>
-      <p>${esc(level.guide||'')}</p></details>`;
+      ${done ? '' : `<p class="fl-tip">${esc(level.tip)}</p>`}`;
   }
   function render(action='') {
     // Rebuilding the tile bank must not restart a reaction on each tap.
@@ -179,7 +256,6 @@
       if(mismatch()===game.card.words.length) {
         game.done=true;
         if(!game.hint&&!game.tries) game.clean++;
-        game.message='That matches! '+game.card.pattern;
         play();
       } else {
         game.tries++;
@@ -195,11 +271,9 @@
         try {localStorage.setItem(key,JSON.stringify(scores));} catch {}
       }
     }
-    const guideOpen = root.querySelector?.('details')?.open;
     render(action);
-    if(guideOpen && game?.card && !game.result) root.querySelector('details').open=true;
-    const focus = action==='check' && game.done ? 'next' : action;
-    root.querySelector?.('[data-flow="'+focus+'"]:enabled')?.focus({preventScroll:true});
+    const focus = action==='check' && game.done ? '.fl-review' : '[data-flow="'+action+'"]:enabled';
+    root.querySelector?.(focus)?.focus({preventScroll:true});
     if(!action.startsWith('tile') && action!=='hint') root.scrollIntoView?.({block:'nearest'});
   }
   root.addEventListener('click',e=>{

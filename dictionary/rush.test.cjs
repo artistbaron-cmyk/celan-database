@@ -3,7 +3,7 @@ const read=name=>fs.readFileSync(__dirname+'/'+name,'utf8');
 const nodes={};
 function node(id){
   return nodes[id]??={style:{},classList:{toggle(){},add(){},remove(){}},firstElementChild:{style:{},focus(){}},
-    remove(){},append(child){this.child=child},scrollIntoView(){},querySelector:node,addEventListener(k,fn){this[k]=fn},clientWidth:300,setPointerCapture(){}};
+    focus(){},remove(){},append(child){this.child=child},scrollIntoView(){},querySelector:node,addEventListener(k,fn){this[k]=fn},clientWidth:300,setPointerCapture(){}};
 }
 let player;
 let now=0,frame,next,saved,delay;
@@ -100,3 +100,63 @@ for(let i=0;i<2;i++){now+=20000;frame();next()}
 assert.equal(api.game,null);
 assert.equal(JSON.parse(saved).streak,10);
 console.log('PASS: 310 Rush cards, sense checks, hints, swipe threshold, streaks, timeouts and results');
+
+// Exercise each offer through the real input handlers.
+function winCards(n){
+  for(let j=0;j<n;j++){assert.ok(!api.game.busy);correct();click('next')}
+}
+const wrong=()=>click(api.game.yes?'no':'yes');
+click('0');
+winCards(15);
+assert.equal(api.game.offer,'triple');
+const frozen=api.game.rush;
+click('pause');now+=20000;click('pause');
+click('next');click('yes');click('hint');
+assert.equal(api.game.total,15);
+assert.equal(api.game.rush,frozen);
+click('accept');
+assert.equal(api.game.trial.left,5);
+click('hint');assert.equal(api.game.hinted,false);
+hearPair();now+=900;frame();
+assert.equal(api.game.rush,frozen);
+const pts=api.game.points;
+winCards(5);
+assert.equal(api.game.points-pts,5*300*3);
+assert.equal(api.game.trial,null);
+assert.equal(api.game.wins[0],'Triple Rush');
+assert.equal(api.game.rush,15000);
+winCards(10);
+assert.equal(api.game.offer,'sudden');
+click('accept');
+const startPoints=api.game.points;
+winCards(1);
+assert.equal(api.game.points-startPoints,1200);
+now+=20000;frame();
+assert.equal(api.game.lives,0);
+click('next');assert.equal(api.game,null);
+click('0');winCards(15);
+click('skip');
+assert.equal(api.game.rush,15000);
+assert.equal(api.game.trial,null);
+click('hint');winCards(1);
+assert.ok(!api.game.offer);
+click('exit');click('0');winCards(15);click('accept');wrong();
+assert.equal(api.game.lives,2);
+assert.equal(api.game.trial,null);
+click('next');wrong();click('next');
+assert.equal(api.game.lives,1);
+assert.ok(api.game.duration>=8000);
+winCards(2);assert.equal(api.game.rescue,2);
+click('hint');winCards(1);
+assert.equal(api.game.rescue,0);
+winCards(2);correct();
+assert.match(node('.cr-message').innerHTML,/Heart restored/);
+assert.equal(api.game.lives,2);
+click('next');wrong();click('next');winCards(3);
+assert.equal(api.game.lives,1);
+click('exit');click('0');winCards(15);click('skip');winCards(15);click('accept');winCards(5);
+assert.equal(api.game.wins[0],'Sudden death');
+assert.equal(api.game.lives,3);
+assert.equal(api.game.trial,null);
+assert.equal(api.game.rush,15000);
+console.log('PASS: challenge choices, scoring, paused bonus, last-heart rescue and sudden death');

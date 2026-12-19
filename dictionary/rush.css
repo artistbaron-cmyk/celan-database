@@ -133,3 +133,41 @@ body.cr-open {overflow:hidden}
   #rushView .cr-row button {padding-inline:9px;font-size:13px}
   .game-library svg {width:82px}
 }
+
+/* The streak track stays separate from the countdown. */
+.cr-milestones {display:flex;justify-content:space-evenly;text-align:center;gap:6px;font-size:13px;color:var(--blue);margin:12px 0 18px}
+.cr-milestones b {display:block;color:var(--ink);font-size:15px}
+.cr-track,.cr-track div {display:flex;align-items:center;gap:5px}
+.cr-track {margin:5px 6px 0;gap:10px;font-size:12px;color:var(--blue)}
+.cr-track div {flex:1}
+.cr-track i {background:var(--reading-line);flex:1;height:7px;border-radius:8px}
+.cr-track i.lit {background:var(--sun)}
+.cr-phone .cr-info span:first-child {color:#df394c;font-size:20px}
+.cr-phone .cr-info b {background:var(--accent-soft);padding:3px 10px;border-radius:20px}
+.cr-phone.danger .cr-card {box-shadow:0 0 0 3px #eb425640,0 0 36px #ef344333}
+.cr-phone.danger .cr-meter div,.cr-phone.danger .cr-track .lit {background:#ed4254}
+.cr-phone.trial .cr-card,.cr-phone .cr-offer {background:linear-gradient(150deg,#15384a,#215d78);color:#fff;border-color:#75bfe3}
+.cr-phone.trial .cr-card small,.cr-phone .cr-offer small {color:#ffdd6c}
+.cr-phone .cr-offer {cursor:default;padding:0 10px}
+.cr-phone .cr-offer span {font:inherit;font-size:15px}
+.cr-phone.choosing .cr-tools {visibility:hidden}
+.cr-phone.choosing .cr-track {visibility:hidden}
+.cr-rescued {border-radius:16px;background:#ffe4e6;color:#852434;align-content:center}
+.cr-rescued strong {font-size:21px}
+#rushView .cr-answers [data-rush=accept],
+#rushView .cr-answers.left [data-rush=no],
+#rushView .cr-answers.right [data-rush=yes] {background:var(--sun);color:var(--sun-ink)}
+.cr-phone .cr-cover {z-index:4}
+@media(prefers-reduced-motion:no-preference){
+  .cr-phone .cr-card:not(.right,.wrong),.cr-rescued {animation:cr-deal .24s ease-out}
+  @keyframes cr-deal {from{opacity:.55;translate:0 7px}to{opacity:1;translate:0 0}}
+  .cr-track i.lit:last-of-type,.cr-phone.danger .cr-info span:first-child {animation:cr-beat .5s ease-out}
+  @keyframes cr-beat {50%{scale:1.15}}
+}
+@media(max-height:620px){
+ .cr-phone {min-height:530px}
+ .cr-track {margin-top:0}
+ .cr-card::before {top:-106px}
+ .cr-phone .cr-card {gap:5px}
+ #rushView .cr-answers button {min-height:48px}
+}

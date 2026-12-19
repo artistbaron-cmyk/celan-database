@@ -1185,8 +1185,23 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
   }
 
   const possessionItems=new Set(['lianbelrin','dren','emil','fennildren','morlak','drenvor','shalkor','zhirin','karvek']);
+  const englishGenitive=/^(.+)['’]s (.+)$/iu;
+  function originalPhrase(raw){
+    return raw.trim().replace(/^[“"]|[”"]$/g,'').replace(/[.!?]+$/,'').trim().replace(/\s+/g,' ');
+  }
+
+  function withPossessor(item,owner){
+    return node(owner.text+'-ka '+item.text,[...owner.ids,'-ka-s1',...item.ids],
+      ['GR-DR1-0001',...owner.laws,...item.laws]);
+  }
+
+  function settlementGateOwner(words){
+    // The Raft, passage 5.4, uses theren-ka vorkor for “the village gate”.
+    return /^(?:the )?(city|village)(?:'s)? gate$/.exec(words)?.[1];
+  }
+
   function possessedItem(input){
-    const named=/^(.+)['’]s (.+)$/iu.exec(input);
+    const named=englishGenitive.exec(input);
     const pronominal=/^(my|your|his|her|our|their) (.+)$/i.exec(input);
     const phrase=phraseKey(named?.[2]||pronominal?.[2]||input);
     const item=noun(phrase);
@@ -1199,6 +1214,25 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(named&&!owners.length)return null;
     const possessive=pronominal?.[1].toLowerCase();
     return {item,quantity,reference:phrase.startsWith('this ')?'deni':null,owners,possessive};
+  }
+
+  function ownedLocation(raw){
+    const question=/^where is (.+)$/iu.exec(originalPhrase(raw));
+    if(!question)return [];
+    const named=englishGenitive.exec(question[1]);
+    const gate=settlementGateOwner(phraseKey(question[1]));
+    if(!named&&!gate)return [];
+    const possessor=named?phraseKey(named[1]):gate;
+    const settlement=/^(?:the )?(city|village)$/.exec(possessor);
+    const owner=settlement?noun(settlement[1]):possessionPerson(named[1])[0];
+    const head=named?phraseKey(named[2]):'gate';
+    if(/^(?:the|a|an) /.test(head))return [];
+    const item=noun(head==='gate'?'door':head);
+    if(!owner||!item||item.owner||item.quantity!==undefined||item.text!==item.stem)return [];
+    const owned=withPossessor(item,owner);
+    owned.note=owner.text+'-ka tells you whose '+head+' it is.';
+    return realize({verb:{sense:'rinaen-s1'},subjects:[owned],tense:'present',question:true,force:'Ra',wh:'where'},
+      {parts:[],outer:[],laws:[]});
   }
 
   function possessionOwners(possession,holder,personKey){
@@ -1214,14 +1248,15 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
   }
 
   function holdingForms(raw,asked){
-    const original=raw.trim().replace(/^[“"]|[”"]$/g,'').replace(/[.!?]+$/,'').trim().replace(/\s+/g,' ');
+    const original=originalPhrase(raw);
     const pattern=/^(?:(do|does) )?(.+?) (have|has|own|owns) (.+)$/iu.exec(original);
     if(!pattern||asked&&!pattern[1])return [];
     const [,aux,person,verb,objectWords]=pattern;
     const key=phraseKey(person), people=possessionPerson(person);
     if(!people.length)return [];
     const owns=/^own/i.test(verb);
-    const third=['he','she'].includes(key)||!has(pronouns,key);
+    const pronominalHolder=has(pronouns,key);
+    const third=['he','she'].includes(key)||!pronominalHolder;
     const expected=(!aux&&third)?(owns?'owns':'has'):(owns?'own':'have');
     if(phraseKey(verb)!==expected||aux&&phraseKey(aux)!==(third?'does':'do'))return [];
     const withPerson=/^(.+) with (me|you|him|her|us|them|the two of us|the two of you|the two of them|you two|you all)$/iu.exec(objectWords);
@@ -1234,7 +1269,10 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
       'the two of us':['us','the two of us'],you:['you','you two','you all','the two of you'],
       'you two':['you','you two','the two of you'],'you all':['you','you all'],
       they:['them','the two of them'],'they two':['them','the two of them'],'the two of them':['them','the two of them']};
-    if(companion&&!companionForms[key]?.includes(companion))return [];
+    // In “Nara has the coins with her”, the singular pronoun echoes the named holder.
+    const namedHolder=!pronominalHolder&&!people[0].stem;
+    const companions=companionForms[key]||(namedHolder?['him','her']:[]);
+    if(companion&&!companions.includes(companion))return [];
     const explicitCount={'the two of us':'Inko','the two of you':'Yako','you two':'Yako','you all':'Yalin','the two of them':'Lako'};
     const holders=people.filter(p=>!explicitCount[companion]||p.text===explicitCount[companion]);
     const {item,quantity,reference}=possession;
@@ -1242,8 +1280,7 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     const forms=[];
     for(const person of holders){
       const emit=(holder,owner,relation,intent,note)=>{
-        const owned=owner?node(owner.text+'-ka '+item.text,[...owner.ids,'-ka-s1',...item.ids],
-          ['GR-DR1-0001',...owner.laws,...item.laws]):item;
+        const owned=owner?withPossessor(item,owner):item;
         const location=holder?node(relation+' '+holder.text,[relation+'-s2',...holder.ids],
           ['RG-PREPOSITIONS',...holder.laws]):null;
         const [line]=realize({verb:{sense:'rinaen-s1'},subjects:[owned],tense:'present',question:!!aux,force:aux?'Ra':''},
@@ -1309,6 +1346,8 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
   // Workbook C06, C09–12, C15 and C26. English “have” may introduce a
   // request, a possession or a perfect. Never intercept “I have eaten”.
   function possession(key,asked,raw){
+    const location=ownedLocation(raw);
+    if(location.length)return location;
     const holdings=holdingForms(raw,asked);
     if(holdings.length)return holdings;
     const questionRules=['RG-QUESTIONS-COMMANDS','GR-DR1-0001'];
@@ -1543,23 +1582,31 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
   }
 
   function availability(key){
-    const question=/^(?:are (you(?: two| all)?) (?:free|available|without duties)|do (you(?: two| all)?) have (?:time|duties)) today$/.exec(key);
-    if(!question)return [];
-    const alternatives=key.includes('without duties')?['without duties']:key.includes('have duties')?['have duties']:
-      key.includes('have time')?['have time']:['have time','without duties','have duties'];
-    return alternatives.flatMap(reading=>subject(question[1]||question[2]).map(person=>{
-      const [body,ids,intent,note]={
-        'have time':['nor an '+person.text,['nor-s1','an-s2'],'Ask if they have time','Ask whether the listener has time available today.'],
-        'without duties':[person.text+' ka belshara',['ka-s1','belshara-s2'],'Ask if they are free of duties','Ka belshara means being without obligations.'],
-        'have duties':['belshara an '+person.text,['belshara-s2','an-s2'],'Ask if they have duties','A yes means the listener has obligations today.']
+    const {rest,time,timeWord,phase,phaseWord}=readTime(key);
+    if(!['today','tomorrow'].includes(time))return [];
+    const free=/^(?:are (you(?: two| all)?)|will (you(?: two| all)?) be) (free|available|without duties)$/.exec(rest);
+    const have=/^(do|will) (you(?: two| all)?) (have time|have duties)$/.exec(rest);
+    if(!free&&!have)return [];
+    const people=subject(free?.[1]||free?.[2]||have[2]);
+    const requested=free?.[3]||have[3];
+    const future=Boolean(free?.[2])||have?.[1]==='will';
+    const when=join(time,phase);
+    const alternatives=['free','available'].includes(requested)
+      ? ['have time','without duties',...(time==='today'?['have duties']:[])] : [requested];
+    return alternatives.flatMap(reading=>people.flatMap(person=>{
+      const atListener=node('an '+person.text,['an-s2',...person.ids],['RG-PREPOSITIONS',...person.laws]);
+      const [actor,part,intent,note]={
+        'have time':[node('nor',['nor-s1']),atListener,'Ask if they have time',
+          'Ask whether the listener has time available '+when+'.'],
+        'without duties':[person,node('ka belshara',['ka-s1','belshara-s2'],['RG-PREPOSITIONS']),
+          'Ask if they are free of duties','Ka belshara means being without obligations.'],
+        'have duties':[node('belshara',['belshara-s2']),atListener,'Ask if they have duties',
+          'A yes means the listener has obligations '+when+'.']
       }[reading];
-      return {
-        text:'Ra rinaen '+body+' nor thalkinn?',intent:alternatives.length>1?intent:'',
-        person:!(question[1]||question[2]).includes(' ')?person.text:'',
-        senseIds:['ra-s1','rinaen-s1','nor-s2','thalkinn-s1',...person.ids,...ids],
-        rules:['RG-VSO','RG-QUESTIONS-COMMANDS','RG-PREPOSITIONS',...person.laws],
-        basis:'Creator review · Asking about availability',note
-      };
+      return realize({verb:{sense:'rinaen-s1'},subjects:[actor],question:true,force:'Ra',
+        tense:future?'future':'present',time,timeWord,phase,phaseWord},
+      {parts:[part],outer:[],laws:[]}).map(line=>({...line,note,intent:alternatives.length>1?intent:'',
+        person:people.length>1?person.text:'',basis:'Creator review · Asking about availability'}));
     }));
   }
 
@@ -1588,6 +1635,47 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
           preparing?'Athnor checks whether preparations are already finished.':'This checks whether the listener is starting now.')}));
   }
 
+  function meetingPlace(words){
+    const match=/^(?:at|in) (.+)$/.exec(words);
+    if(!match)return null;
+    const gateOwner=settlementGateOwner(match[1]);
+    const place=gateOwner?withPossessor(noun('door'),noun(gateOwner)):noun(match[1]);
+    if(!gateOwner&&!places.has(place?.stem))return null;
+    return node('an '+place.text,['an-s2',...place.ids],['RG-PREPOSITIONS',...place.laws],
+      'An '+place.text+' names the meeting place.');
+  }
+
+  function meetingPlans(key,asked){
+    const proposal=/^(let's|let us|shall we(?: two)?) meet (.+)$/.exec(key);
+    if(!proposal)return [];
+    const [,opening,details]=proposal;
+    const invite=opening.startsWith('let');
+    if(invite&&asked)return [];
+    let timing=readTime(' '+details);
+    let placeWords=timing.rest.trim();
+    // English can put the time on either side of the meeting place.
+    if(!timing.time){
+      const firstTime=/^(.+?) ((?:at|in) .+)$/.exec(details);
+      if(firstTime){
+        const earlier=readTime(' '+firstTime[1]);
+        if(earlier.time&&!earlier.rest.trim()){
+          timing=earlier;
+          placeWords=firstTime[2];
+        }
+      }
+    }
+    const place=meetingPlace(placeWords);
+    if(timing.time==='yesterday'||(placeWords&&!place)||(!place&&details!=='tomorrow'))return [];
+    const parts=[node('servok',['servok-s1'])];
+    if(place)parts.push(place);
+    const {time,timeWord,phase,phaseWord}=timing;
+    return realize({verb:{sense:'rinaen-s1'},subjects:[pronoun('Inko')],tense:'present',suggestion:invite,
+      force:invite?'Vael':'Ra',question:!invite,time,timeWord,phase,phaseWord},{parts,outer:[],laws:[]})
+      .map(line=>({...line,basis:place?'Meeting for two · Place and time':'Creator review · Meeting tomorrow',
+        note:join('Inko proposes a meeting for two. Servok says you’ll be together.',
+          place?line.note:'The place is understood.')}));
+  }
+
   function everydayForms(key,asked,raw){
     const salutation=greeting(raw,asked);
     if(salutation.length)return salutation;
@@ -1599,16 +1687,8 @@ function createCelanEngine({entries,examples,grammar,expressions,scenes}) {
     if(available.length)return available;
     const ready=readiness(key);
     if(ready.length)return ready;
-    const meeting=/^(let's|let us|shall we(?: two)?) meet tomorrow$/.exec(key);
-    if(meeting){
-      const invite=meeting[1].startsWith('let');
-      if(!invite||!asked)return realize({
-        verb:{sense:'rinaen-s1'},subjects:[pronoun('Inko')],tense:'present',suggestion:invite,
-        force:invite?'Vael':'Ra',question:!invite,time:'tomorrow',timeWord:'shalkinn'
-      },{parts:[node('servok',['servok-s1'])],outer:[],laws:[]})
-        .map(line=>({...line,basis:'Creator review · Meeting tomorrow',
-          note:'Inko proposes a meeting for two. Servok says you’ll be together. The place is understood.'}));
-    }
+    const plans=meetingPlans(key,asked);
+    if(plans.length)return plans;
     if(key==='water'&&asked)return [{
       text:'Dro?',rules:['RG-QUESTIONS-COMMANDS'],senseIds:['dro-s2'],
       basis:'Creator review · Everyday care',note:'An informal offer of water, with the offer itself understood from the situation.'
