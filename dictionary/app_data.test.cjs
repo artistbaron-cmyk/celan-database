@@ -19,6 +19,7 @@ assert.deepEqual(scripts, [
   './app_data/phrase_builder_content.js',
   './app_data/conversations.js',
   './word-pop-data.js',
+  './game-mix.js',
   './game-voice.js',
   './word-pop.js',
   './rush.js',

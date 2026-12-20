@@ -13,8 +13,9 @@
 .fl-banner .fl-coach {margin-bottom:16px}
 .fl-banner .fl-coach img {width:clamp(74px,14vw,104px)}
 .fl-banner .fl-pleased img {width:clamp(88px,18vw,120px)}
-.fl-modes,.fl-levels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
-.fl-modes strong {display:block;font-size:1.25rem}
+.fl-progress {display:flex;align-items:center;justify-content:center;gap:12px;font-size:.92rem;font-weight:600}
+.fl-progress progress {accent-color:var(--sun);width:55%;height:12px}
+.fl-levels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
 #flowView .fl-levels button {display:flex;align-items:center;gap:9px;text-align:left;padding:12px}
 .fl-levels b {border-radius:50%;background:var(--reading);min-width:30px;line-height:30px;text-align:center}
 .fl-levels span {margin-left:auto;font-size:.88rem;white-space:nowrap}
@@ -44,7 +45,6 @@
 }
 @media(max-width:580px) {
   .fl-levels {grid-template-columns:1fr}
-  #flowView .fl-modes button {padding:8px;font-size:.9rem}
   .fl-coach {padding:10px;font-size:1rem}
 }
 

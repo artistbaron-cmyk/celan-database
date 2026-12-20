@@ -1,3 +1,4 @@
+let mixSave;
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -20,11 +21,11 @@ let player;
 let saved,advance,now=0;
 const context=vm.createContext({
   performance:{now:()=>now},window:{addEventListener(){}},document:{body:node(),getElementById:lookup,createElement:node},
-  localStorage:{getItem:()=>saved,setItem:(k,v)=>saved=v},
+  localStorage:{getItem:k=>k.startsWith('celan.mix.')?mixSave:saved,setItem(k,v){if(k.startsWith('celan.mix.'))mixSave=v;else saved=v}},
   Audio:class {constructor(){player=this}pause(){} play(){return Promise.resolve()}},
   matchMedia:()=>({matches:false}),setTimeout(fn){advance=fn},clearTimeout(){}
 });
-for(const file of ['app_data/audio_catalog.js','word-pop-data.js','game-voice.js','word-pop.js'])vm.runInContext(read(file),context);
+for(const file of ['app_data/audio_catalog.js','word-pop-data.js','game-mix.js','game-voice.js','word-pop.js'])vm.runInContext(read(file),context);
 const {wordPopDecks:decks,CELAN_AUDIO_CATALOG:catalog,WordPop}=context.window;
 const all=decks.flatMap(d=>d.words);
 assert.equal(new Set(all.map(w=>w.word)).size,310);
@@ -59,6 +60,13 @@ function pop(miss=false){
   return target.word;
 }
 WordPop.activate(true);
+const openers=new Set();
+for(let i=0;i<8;i++){
+  click('play:0');
+  openers.add(promptText());
+  click('exit');
+}
+assert.equal(openers.size,8);
 for(const [errors,expected] of [[5,0],[4,1],[2,2],[0,3]]){
   click('play:0');
   for(let i=0;i<10+errors;i++)pop(i<errors);
@@ -87,6 +95,11 @@ assert.equal(lookup('[data-do=pause]').textContent,'Resume');
 click('pause');
 assert.equal(lookup('.wp-clock').textContent,'12s');
 click('exit');
+assert.equal(JSON.parse(saved).introduced[0].length,17);
+// Start a fresh course so every round below is a first pass.
+saved=undefined;
+vm.runInContext(read('word-pop.js'),context);
+context.window.WordPop.activate(true);
 for(let i=0;i<10;i++){
   const seen=new Set();
   for(let j=0;j<5;j++){
@@ -150,4 +163,10 @@ click('arcade');
 pop();
 pop(true);pop(true);pop(true);
 assert.equal(JSON.parse(saved).high,100);
+click('arcade');
+const firstWave=new Set(Array.from({length:10},()=>pop()));
+const secondWave=new Set(Array.from({length:10},()=>pop()));
+assert.equal(firstWave.size,10);
+assert.equal(secondWave.size,10);
+assert.ok([...secondWave].filter(w=>!firstWave.has(w)).length>=6);
 console.log('PASS: all recordings, 50 rounds, review mix, retries, stars, reload, Arcade');

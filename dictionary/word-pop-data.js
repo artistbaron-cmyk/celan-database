@@ -1,4 +1,4 @@
-// Teaching prompts keyed to dictionary sense IDs. Order determines introduction rounds.
+// Teaching prompts keyed to dictionary sense IDs. Keep the source order stable for older saves and Rush topics.
 window.wordPopDecks = [
   {
     "name": "Nature",

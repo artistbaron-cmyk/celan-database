@@ -1,6 +1,7 @@
 (() => {
   const root=document.getElementById('rushView');
   const key='celan.rush.v1';
+  const mix=window.gameMix.create('rush');
   const levels=['Warm up','Picking up','Close calls','Quick draw','Expert'];
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   const clean=s=>s.toLowerCase().replace(/[^a-z]+/g,' ').trim();
@@ -194,8 +195,10 @@
     if(!part)return 'Think about '+word.topic.toLowerCase()+'.';
     return 'Look for '+part.form+' — '+part.meaning.replace(/^\(|\)$/g,'')+'. What does the whole word add?';
   }
-  function pair(pool,word,level){
-    const options=pool.filter(other=>compatible(word,other));
+  function pair(pool,word,level,last){
+    const valid=pool.filter(other=>compatible(word,other));
+    const fresh=valid.filter(other=>other.id!==last);
+    const options=fresh.length?fresh:valid;
     const related=options.filter(x=>x.topic===word.topic);
     const roots=options.filter(x=>x.parts.some(p=>word.parts.some(q=>q.id && q.id===p.id)));
     const distant=options.filter(x=>x.topic!==word.topic);
@@ -245,10 +248,12 @@
     g=drag=null;
     document.body.classList.remove('cr-open');
   }
+  let preview;
   function home(){
     stop();
     const selected=Number.isInteger(stats.last)&&decks[stats.last]?stats.last:0;
-    const sample=decks[selected][0];
+    const [sample]=mix.begin('preview'+selected,window.gameMix.shuffle(decks[selected]));
+    preview=sample;
     root.innerHTML=`<div class="cr-launch">
       <div class="cr-scene">
         <svg class="cr-valley" aria-hidden="true" viewBox="0 0 800 300" preserveAspectRatio="none">
@@ -293,7 +298,7 @@
     enableSound();
     stats.last=i;
     persist();
-    g={pool:decks[i],i,lives:3,hints:3,used:0,points:0,combo:0,best:0,rush:0,correct:0,total:0,missed:new Map(),bag:[],reviews:[],savedHeart:false,rescue:0,newMasters:0,offered:new Set(),wins:[],trial:null};
+    g={pool:decks[i],i,luckyAt:3+Math.floor(Math.random()*6),lives:3,hints:3,used:0,points:0,combo:0,best:0,rush:0,correct:0,total:0,missed:new Map(),bag:[],remaining:[],reviews:[],savedHeart:false,rescue:0,newMasters:0,offered:new Set(),wins:[],trial:null};
     document.body.classList.add('cr-open');
     root.innerHTML=`<div class="cr-screen"><div class="cr-phone">
       <div class="cr-row">${btn('exit','‹ Exit')}${btn('effects',effectsLabel())}${btn('pause','Pause')}</div>
@@ -369,15 +374,31 @@
     find('message').className='cr-message';
     g.level=Math.min(4,Math.floor(g.total/10));
     g.recovering=g.lives===1&&!g.savedHeart&&!g.trial;
+    g.lucky=g.total===g.luckyAt&&!g.recovering;
     // Revisit a miss after three intervening cards, with a fresh pairing.
     let word;
     if(g.reviews[0]?.due<=g.total){
       word=g.reviews.shift().word;
     }else{
-      if(!g.bag.length)g.bag=g.pool.filter(w=>w!==g.word&&!g.reviews.some(r=>r.word===w));
-      [word]=g.bag.splice(Math.floor(Math.random()*g.bag.length),1);
+      if(!g.bag.length){
+        // Deal in waves without repeating a target until the category cycles.
+        if(!g.remaining.length)g.remaining=g.pool.filter(w=>!g.reviews.some(r=>r.word===w));
+        const priority=w=>{
+          const seen=stats.practice[w.id];
+          return seen?.match&&seen.no.length>=2?0:1;
+        };
+        const count=g.remaining.length<=11?g.remaining.length:10;
+        g.bag=mix.mix(g.remaining,count,priority);
+        if(!g.total){
+          const candidates=g.bag.filter(w=>w!==preview);
+          const [first]=mix.begin(g.i,candidates);
+          g.bag=[first,...g.bag.filter(w=>w!==first)];
+        }else if(g.bag[0]===g.word&&g.bag.length>1)g.bag.push(g.bag.shift());
+        g.remaining=g.remaining.filter(w=>!g.bag.includes(w));
+      }
+      word=g.bag.shift();
     }
-    Object.assign(g,pair(g.pool,word,g.level));
+    Object.assign(g,pair(g.pool,word,g.level,stats.lastPair?.[word.id]));
     if(!stats.quiet)voice.pair(word,g.shown);
     else voice.stop();
     // Only the automatic pair earns listening time. Bound the wait on stalled media.
@@ -388,7 +409,7 @@
     find('card').innerHTML=`<small>${window.wordPopDecks[g.i].name}</small><strong>${word.word}</strong><span>${g.shown.hint}</span>`;
     find('message').textContent=g.trial?g.trial.name+' · '+g.trial.left+' left · '+g.trial.rate+'× points':
       g.recovering?'Get '+(3-g.rescue)+' more right without hints to win back a heart.':
-      g.rush?'Golden Rush · Double points':g.total===0?'Swipe left for a mismatch or right for a match.':
+      g.lucky?'✦ Lucky card · +100 without a hint':g.rush?'Golden Rush · Double points':g.total===0?'Swipe left for a mismatch or right for a match.':
       g.combo%10>=7?(10-g.combo%10)+' more to Golden Rush!':'Does the meaning match?';
     update();
     g.last=performance.now();
@@ -439,6 +460,9 @@
     g.busy=true;
     g.total++;
     const ok=choice===g.yes;
+    mix.record(g.word,ok&&!g.hinted);
+    stats.lastPair??={};
+    stats.lastPair[g.word.id]=g.shown.id;
     const wasGold=g.rush>0;
     const trial=g.trial;
     let message,bonus=false,master=false,rescued=false,won=false;
@@ -458,14 +482,15 @@
           g.lives++;
         }
       }
-      const points=(g.hinted?50:100)*(1+Math.min(2,Math.floor(g.combo/5)))*(trial?trial.rate:g.rush?2:1);
+      const lucky=g.lucky&&!g.hinted;
+      const points=(lucky?100:0)+(g.hinted?50:100)*(1+Math.min(2,Math.floor(g.combo/5)))*(trial?trial.rate:g.rush?2:1);
       if(trial&&--trial.left===0){
         won=true;
         g.wins.push(trial.name);
         g.trial=null;
       }
       g.points+=points;
-      message=(g.yes?'Match':'Good catch')+' · +'+points;
+      message=(lucky?'✦ Lucky card':g.yes?'Match':'Good catch')+' · +'+points;
       if(!g.hinted&&g.combo%10===0){
         g.hints=Math.min(5,g.hints+1);
         g.rush=15000;

@@ -6,11 +6,14 @@
     n:'the negative marker', t:'the question ending', d:'the direction', m:'the word ending in -ian that means “my” plus the noun',
     a:'the word for “already”', u:'the number', r:'the person after the linking word',
     b:'the word for “together”', j:'the word for “or”', f:'the word meaning “over there”',
+    D:'the word pointing out which thing', B:'the description', O:'the extra detail',
+    P:'the possessor ending in -ka', N:'the word for “still”', T:'the time word', E:'the event',
     h:'the event that tells you when', x:'the second action', w:'the word for “again”'
   };
   const labels = {
     v:'Action or state', s:'Who or what', o:'Object', p:'Link', l:'Place', q:'ra', c:'va',
     n:'ver', t:'Question ending', d:'Direction', m:'Noun with -ian', a:'Already', u:'Number',
+    D:'Which one', B:'Description', O:'Detail', P:'Possessor', N:'Still', T:'Time', E:'Event',
     r:'Person', b:'Together', j:'Or', f:'Over there', h:'Event', x:'Second action', w:'Again'
   };
   const lessons = [
@@ -22,18 +25,31 @@
       'Action or state → who or what → an → place','V1-0001:vspl BSPI1-0053:vspl TVO1-0018:vspl NE1-0079:vspl DSL1-0040:vspl'],
     ['Ask a question','RG-QUESTIONS-COMMANDS','Open with ra to ask a question. Next comes the action or state, then who or what the question is about. In a choice, reth means “or”.',
       'ra → action or state → who or what → details','SP2-0005:qvspl UHEI1-0013:qvso V4-0013:qvspr V3-0062:qvspo V4-0083:qvsojo'],
-    ['Give directions','RG-QUESTIONS-COMMANDS','Start a direct command with va. The action comes next. Ya names the listener. In the final instruction, say where to wait before saying when.',
-      'va → action → Ya → details','SRD1-0001:cvsd SRD1-0003:cvsd SRD1-0008:cvspl SRD1-0012:cvsof SRD1-0013:cvsplph'],
+    ['Give directions','RG-QUESTIONS-COMMANDS','Va introduces a command. Look for the action next. Some directions name the listener with Ya and others leave it understood.',
+      'Command marker if present → action → listener if named → details','SRD1-0001:cvsd SRD1-0003:cvsd SRD1-0008:cvspl SRD1-0012:cvsof SRD1-0013:cvsplph'],
     ['Say it in the negative','GR-V1-0015','Put ver directly before the action or state you want to negate. For a negative command start with va ver. For a negative question start with ra ver.',
       'Optional va or ra → ver → action → who or what','V4-0045:nvspo V4-0077:nvsuo ER2-0014:nvspl HLPS1-0022:cnvso V1-0026:qnvs'],
     ['Past and future','GR-V1-0014','Look at the start of the verb. tha- points back to the past and nor- looks ahead. Each prefix travels with its verb.',
       'Time + action in one tile → who → details','V1-0041:vspl SP2-0002:vspl CNE1-0037:vsoa V4-0062:vspl V3-0118:vspr'],
     ['What belongs to me','GR-DR1-0001','Look for -ian at the end of a noun. It means “my” in these sentences. Keep it attached whether you are talking about your heart or your shoe.',
-      'Action or state → details → an → noun with -ian','ER2-0066:vsopm BIAOBF1-0010:vsopm DSL1-0081:vspm CWM2-0007:vspm SP2C-0011:vspm'],
+      'Action or state → details → link → noun with -ian','ER2-0066:vsopm BIAOBF1-0010:vsopm DSL1-0081:vspm CWM2-0007:vspm SP2C-0011:vspm'],
     ['Question endings','GR-SIP1-0001','Start with ra. These questions use an optional last word to specify what (mu), when (nu), why (zhe), how (sha) or where (lo).',
       'ra → action → subject and details → question ending','SIP1-0001:qvst SIP1-0010:qvst SIP1-0003:qvst SIP1-0007:qvsot SIP1-0006:qvsot'],
-    ['Mix it up','RG-VSO','Read the meaning first. In the first sentence, “fail” and “open” are separate actions. Place the person between them. Watch for va when someone gives an instruction.',
+    ['Mix it up','RG-VSO','Read the meaning first. In “I fail to open the door”, “fail” and “open” are separate actions. Place the person between them. Watch for va when someone gives an instruction.',
       'Opening marker if needed → action → remaining details','CNE1-0023:vsxo UHEI1-0014:cvso UHEI1-0009:cvsow SRD1-0017:cvsl PSAC1-0002:vsopl']
+  ];
+  // Five additional recorded examples per lesson, available after the first round.
+  const expansion = [
+    'FAP1-0035:vsopl WRT1-0021:vsopl RC1-0025:vsopr PSAC1-0031:vsopr NE1-0006:vsopr', // Action first
+    'V4-0012:vspl SP2-0001:vspr PSAC1-0048:vsph RC1-0042:vspl SRD1-0007:vsoDpl', // Who does it?
+    'V4-0078:vspl PSAC1-0032:vsprpl SP2C-0017:vspl PSAC1-0011:vspl RC1-0039:vspl', // Going places
+    'V4-0076:qvso SRD1-0010:qvsDB RD1-0002:qvsplpT RD1-0005:qvsplpT V2-0041:qvspl', // Ask a question
+    'UHEI1-0011:cvso V3-0110:cvOO V1-0027:cvpl V2-0037:cvpr SRD1-0009:vsoDpr', // Give directions
+    'OC1-0011:nvsO UHEI1-0031:nvspO UHEI1-0023:nvsvs V3-0145:qnvsBpl TVO1-0052:cnvspl', // Say it in the negative
+    'V1-0033:vspl V4-0089:vspuT RD1-0004:vsplpT RD1-0006:vsplpT V2-0039:vspl', // Past and future
+    'BIAOBF1-0004:vspOpm DR2-0016:vspm BIAOBF1-0038:vsopm RABFE2-0036:vsopm AUD104-0001:vspm', // What belongs to me
+    'SIP1-0002:qvst SIP1-0004:qvsot SIP1-0005:qvst SIP1-0008:qvsplt KIN1-0001:qvPst', // Question endings
+    'DSL1-0070:vsBN PSAC1-0028:vsopO CNE1-0069:vspr RC1-0038:vuspE SRD1-0016:vspl', // Mix it up
   ];
   // Each line groups the recorded words into meaning units. Match the full
   // wording so an edited example cannot inherit a stale explanation.
@@ -96,30 +112,83 @@
     ['va|mbaen|Ya|I','command|help|you|me','Ya names the helper. I comes after Ya and means “me” here.'],
     ['va|kelnemaen|Ya|La|wek','command|explain|you|it|again','La stands for the thing being explained. Wek asks the listener to repeat the explanation.'],
     ['va|anshanaen|Ya|xaror','command|come inside|you|the room','Anshanaen already carries the idea of entering. Xaror names the room.'],
-    ['aenaen|I|aennor|vethvar teremil','hear|I|music|behind the house','Aennor names what I hear. Vethvar places the music behind the house.']
+    ['aenaen|I|aennor|vethvar teremil','hear|I|music|behind the house','Aennor names what I hear. Vethvar places the music behind the house.'],
+    ["kes|I|zor|an shara","notice|I|an animal|on the path","Kes tells you what happens. Zor is what catches your eye, and an shara tells you where."],
+    ["thalvanesh|varadan|phelvin|an welpralor","sells|the merchant|a warm drink|in the plaza","Thalvanesh means “sells”. The seller comes before the drink being sold."],
+    ["tal|naklorral|naktal|an nakin","gives|the referee|the prize|to the competitor","The three words beginning with nak have different jobs. Naklorral gives, naktal is given, and nakin receives."],
+    ["aen|zhirkelral|zhirkel|an khumkes","tells|the storyteller|a story|to the audience","Zhirkel is the story. The ending on zhirkelral tells you which word names the storyteller."],
+    ["tal|droral|droshen|an serin","gives|the water keeper|water rations|to the friends","Tal comes first. Droral names the giver and droshen names what the friends receive."],
+    ["var|Inko|an Varthas","are going|we two|to the city","Inko tells you exactly how many people are going. The speaker is one of the two."],
+    ["vanesh|varadan|ser Ya","trades|the merchant|with you","The merchant follows vanesh. Ser introduces the other person in the trade."],
+    ["vialaen|Ilin|nor rim","rejoice|we|during the celebration","Ilin names the people celebrating. Nor introduces the occasion."],
+    ["trakshalilaen|felka|an welpralor","skates|the child|in the plaza","Felka is the skater. An welpralor places the action in the public square."],
+    ["dor|Ya|karvek deni|an pralor","put|you|this toolkit|on the table","Deni follows the thing you are pointing to. Keep karvek deni together before saying where to put it."],
+    ["rinaen|rathlor|an shara","there is|danger|on the path","Rinaen introduces what is there. An shara locates the danger."],
+    ["dar|zhirkelral|ser aennorral|an krezor","waits|the storyteller|with the musician|by the hearth","Ser introduces the other person. An introduces the place where they wait."],
+    ["nethaen|I|an terlin","rest|I|on the beach","An terlin gives the place. In English we say “on” for the beach."],
+    ["aenthaelaen|I|an teremil","sing|I|at home","Aenthaelaen is the singing. An teremil tells you where you hear it."],
+    ["jornakaen|Lalin|an shara","race|they|on the road","Lalin names the racers. An shara places the race on the road."],
+    ["ra|aen|Ya|kelrin-ya","question|speak|you|your name","Ya means “you”. The ending -ya on kelrin tells you whose name it is."],
+    ["ra|rinaen|karvek denya|lianeth","question|is|that toolkit by you|reliable","Denya points to something near the listener. Lianeth asks about the quality of that toolkit."],
+    ["ra|tha-nethaen|Ya|an terlin|nor vethkinn","question|rested|you|on the beach|yesterday","Tha- marks the past on the verb. Nor vethkinn tells you which day."],
+    ["ra|nor-var|Ya|an evan|nor shalkinn","question|will go|you|to the market|tomorrow","Nor- attaches to var for the future. A separate nor introduces the day."],
+    ["ra|var|rathvethor|an Verdor","question|is there|a hidden enemy|in the forest","Ra opens the question. An Verdor tells you where to look for the hidden enemy."],
+    ["va|selnemaen|Ya|kel","command|clarify|you|what was said","Ya names the person being asked to explain. Kel points back to the words that need explaining."],
+    ["va|var|kalor thal","command|go|in strength and balance","Kalor evokes strength of spirit. Here thal means balance."],
+    ["va|var|an dren","command|go|to the water","Va gives the command. The listener is understood, so an dren can follow var directly."],
+    ["va|jorkal|an rath","command|charge|the enemy","The short order begins with va jorkal. An rath identifies the target."],
+    ["talaen|Ya|drenvor denya|var I","give|you|that bowl beside you|to me","Denya puts the bowl near the listener. Var I points to the person who should receive it."],
+    ["ver rinaen|eshmekor|lorpel","is not|the tower|the target","Ver goes before rinaen. Eshmekor names the tower and lorpel is the role being denied."],
+    ["ver rinaen|daku|an neth","there is no|boredom|in the rest","Ver rinaen says something is absent. Daku names what is missing."],
+    ["ver rinaen|zev;|rinaen|fahohm","it is not|envy|it is|jealousy","Ver applies only to the first rinaen. The second rinaen introduces the feeling the speaker means."],
+    ["ra|ver rinaen|emil|emilpraleth|an teremil","question|is not|the meal|ready|at home","Ra asks the question. Ver stays next to rinaen, and emilpraleth describes the meal."],
+    ["va|ver jorvaraen|Ya|an felshara","command|do not accelerate|you|in the lane","Begin with va ver to tell someone what to avoid. An felshara names the lane."],
+    ["tha-var|La|thal Terra","went|they|from the living world","Tha- marks a past journey. Thal introduces the place they left."],
+    ["nor-var|Fenrek|an unar lunwek","will arrive|summer|in one month","Nor-var looks ahead. Unar counts one lunwek, a month."],
+    ["nor-nethaen|I|an teremil|nor thalkinn","will rest|I|at home|today","A future action can still happen today. Nor- marks the action and thalkinn names the day."],
+    ["nor-var|Inko|an teremil|nor shalkinn","will go|the two of us|home|tomorrow","Inko includes the speaker and one other person. The destination comes before the day."],
+    ["nor-var|Serenkal|thal morl","will advance|the Elite Warriors|from the mountain","Nor- looks ahead. Thal introduces the mountain where the advance begins."],
+    ["khosaen|I|ser aiv|an breka-ian","cough|I|with pain|in my chest","Ser aiv describes the pain that comes with the cough. Breka-ian tells you whose chest hurts."],
+    ["rinaen|terrarav|an thar-ian","there is|yearning for home|in my heart","Terrarav carries the whole idea of longing for home. The ending -ian on thar makes the heart personal."],
+    ["numaen|I|dren|shan numor-ian","swallow|I|water|through my throat","Shan traces the path of the water. Numor-ian means “my throat”."],
+    ["karethaen|I|mek|ser korpir-ian","use|I|the tool|with my thumb","Ser introduces what helps you use the tool. The ending -ian belongs to the thumb."],
+    ["shalil|dren|an thar-ian","flows gently|water|in my heart","Dren is what flows in this image. The ending -ian on thar gives you “my heart”."],
+    ["ra|tal|Ya|mu","question|give|you|what","Mu asks for the missing thing. The person giving it is already named by Ya."],
+    ["ra|tal|Ya|dren|nu","question|give|you|the water|when","Dren names what you give. Nu asks when you give it."],
+    ["ra|var|Ya|zhe","question|go|you|why","Zhe asks for a reason. Replace it with nu to ask about time instead."],
+    ["ra|var|Ya|an Varthas|sha","question|go|you|to Varthas|how","The destination is already known. Sha asks how you get there."],
+    ["Ra|rinaen|I-ka kadzhiren|lo","question|is|my brother|where","I-ka comes before kadzhiren to mark whose brother. Lo asks for his location."],
+    ["rinaen|felka|emilrav|nethnor","is|the child|hungry|still","Nethnor at the end tells you the hunger has continued."],
+    ["aennoraen|aennorral|aenzhir|ser karthael","performs|the musician|the melody|with a drum","Aennoraen is the action. Aennorral is the person performing it. Ser introduces the instrument."],
+    ["var|ser|vethvar I","goes|the friend|behind me","Ser names the friend here. Vethvar I places the friend behind the speaker."],
+    ["nakaen|del sivvok|an jornak","compete|two teams|in the race","Del comes before sivvok to count the teams. An jornak names the event."],
+    ["rinaen|felka|kaan mekor","is|the child|outside the building","Kaan places the child outside. Mekor names the building that gives you the reference point."]
   ].map(([line, meanings, note]) => {
     const parts = line.split('|');
     const glosses = meanings.split('|');
     return [parts.join(' '), {parts, glosses, note}];
   }));
 
-  function review(card, level) {
+  function review(card) {
     const reading = readings.get(card.words.join(' '));
     const pairs = reading ? reading.parts.map((part,i)=>
       `<div><dt>${esc(part)}</dt><dd>${esc(reading.glosses[i])}</dd></div>`).join('') : '';
     return `<section class="fl-review" tabindex="-1" aria-label="Correct. Grammar Guide">
       <h3><span aria-hidden="true">✓</span> Grammar Guide</h3>
       ${pairs ? `<dl>${pairs}</dl>` : ''}
-      ${coach(esc(reading?.note || level.tip),'pleased')}
+      ${coach(esc(reading?.note || card.tip),'pleased')}
     </section>`;
   }
   const root = document.getElementById('flowView');
+  const mix=window.gameMix.create('flow');
   const key = 'celan-flow-v1';
   const narrationKey = key+'-english';
   let autoEnglish = true;
   try { autoEnglish = localStorage.getItem(narrationKey)!=='off'; } catch {}
-  let scores = {}, mode = 'Build', levels, game, audio, active;
+  let scores = {}, levels, game, audio, active;
   try { scores = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+  // Keep the best result from either track in older saves.
+  const best = i => Math.max(scores['Build'+i] || 0, scores['Echo'+i] || 0);
   const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const btn = (action,label,attrs='') => `<button type="button" data-flow="${action}" ${attrs}>${label}</button>`;
   const primary = 'class="fl-primary"';
@@ -130,22 +199,25 @@
       <div>${message}</div>
     </div>`;
   function init(rows,rules,body,catalog,base) {
+    const trimmedEnglish=new Set(['PE-V3-0110','PE-UHEI1-0031']);
     const flowTakes = new Set(['PE-FAP1-0058','PE-PSAC1-0002']);
     const examples = new Map(rows.map(row=>[row.entry_id,row]));
-    levels = lessons.map(([title,id,tip,pattern,list])=>{
+    levels = lessons.map(([title,id,tip,pattern,list],index)=>{
       const rule = rules.find(r=>r.id===id);
-      const cards = list.split(' ').map(spec=>{
+      const buildCards = specs => specs.split(' ').map(spec=>{
         const [code,order] = spec.split(':');
         const entry = 'PE-'+code;
         const row = examples.get(entry);
         const path = flowTakes.has(entry) ? 'flow/celan/'+entry+'.mp3'
           : catalog.phrases?.[catalog.exampleAliases?.[entry] || entry]?.path;
         if (!row || !path) return null;
-        const narration = base+'/flow/english/instructional/'+entry+'.mp3';
-        return {order,narration,pattern:[...order].map(role=>labels[role]).join(' → '),src:base+'/'+path,text:row.celan_text,english:row.translation.replace(/^[“"]|[”"]$/g,''),
+        const narration = base+'/flow/english/instructional/'+entry+(trimmedEnglish.has(entry)?'.wav':'.mp3');
+        return {id:entry,tip,title,order,narration,pattern:[...order].map(role=>labels[role]).join(' → '),src:base+'/'+path,text:row.celan_text,english:row.translation.replace(/^[“"]|[”"]$/g,''),
           words:row.celan_text.replace(/[.!?]$/,'').split(/\s+/)};
       });
-      return {title,tip,pattern,cards,guide:rule && body(rule)};
+      const cards=buildCards(list);
+      const extra=buildCards(expansion[index]);
+      return {title,tip,pattern,cards,extra,guide:rule && body(rule)};
     });
   }
   function stop() { audio?.pause(); audio = null; }
@@ -157,28 +229,50 @@
       if (audio===player) root.querySelector('.fl-status').textContent = 'Audio unavailable. You can still use the written clues.';
     });
   }
+  function completed(){
+    return levels.reduce((n,_,i)=>n+(best(i)?5:0)+(scores['Extra'+i]?5:0),0);
+  }
   function home() {
     return `<div class="fl-banner"><small>CELAN FLOW</small><h2>One sentence at a time</h2>
-      ${coach('Five sentences per round. Take your time. Finish in either mode to unlock the next lesson.')}</div>
-      <div class="fl-modes">${['Build','Echo'].map(m=>btn(m,`<strong>${m}</strong>${m==='Build'?'Start with English':'Listen and rebuild'}`,`aria-pressed="${mode===m}"`)).join('')}</div>
+      ${coach(completed()===100?'You’ve built all 100 sentences! Pick a lesson for a fresh mix.':
+        levels.some((_,i)=>newSet(i))?'Choose a lesson marked +5 for five new sentences.':'Tap the words to build a Celan sentence. Finish five to unlock the next lesson and five more sentences here.')}
+      <div class="fl-progress"><progress aria-label="Sentences completed" value="${completed()}" max="100"></progress>${completed()} / 100</div></div>
       <details><summary>How to earn stars</summary>Finish for one star. Get three sentences right on the first try without hints for two stars, or all five for three. Listening again is always free.</details>
       <div class="fl-levels">${levels.map(({title,cards},i)=>{
-        const unlocked = !i || scores['Build'+(i-1)] || scores['Echo'+(i-1)];
+        const unlocked = !i || best(i-1);
         const ready = cards.every(Boolean);
-        return btn('level'+i,`<b>${i+1}</b> ${title}<span>${!ready?'Unavailable':unlocked?stars(scores[mode+i]||0):'Locked'}</span>`,ready&&unlocked?'':'disabled');
+        return btn('level'+i,`<b>${i+1}</b> ${title}<span>${!ready?'Unavailable':unlocked?(newSet(i)?'+5 · ':'')+stars(best(i)):'Locked'}</span>`,ready&&unlocked?'':'disabled');
       }).join('')}</div>`;
   }
+  function newSet(i){
+    return best(i)>0 && !scores['Extra'+i] && levels[i].extra.every(Boolean);
+  }
+  function learned(level,i){
+    return scores['Extra'+i] ? level.cards.concat(level.extra).filter(Boolean) : level.cards.filter(Boolean);
+  }
+  function reviewPool(id){
+    return levels.flatMap((level,i)=>i!==id&&best(i)?learned(level,i):[]);
+  }
+  function round(id,level){
+    // Both first passes cover their whole set before we start mixing lessons.
+    const focus=newSet(id)?level.extra:learned(level,id);
+    const [first,...rest]=mix.begin(id,window.gameMix.shuffle(focus));
+    if(!best(id)||newSet(id))return [first,...rest];
+    const extra=reviewPool(id);
+    const review=extra.length>=2?mix.draw(extra,2,{review:1,wild:1}):[];
+    const main=mix.draw(rest,4-review.length,{review:1});
+    return [first,...window.gameMix.shuffle([...main,...review])];
+  }
   function startCard() {
-    const card = game.level.cards[game.index];
+    const card = game.cards[game.index];
     const pool = card.words.map((_,i)=>i);
     for(let i=pool.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
       [pool[i],pool[j]]=[pool[j],pool[i]];
     }
-    if(pool.every((n,i)=>n===i)) pool.push(pool.shift());
+    if(pool.every((n,i)=>card.words[n]===card.words[i])) pool.push(pool.shift());
     Object.assign(game,{card,pool,answer:[],hint:0,tries:0,done:false,message:''});
-    if(mode==='Echo') play();
-    else if(autoEnglish && card.narration) play(1,card.narration);
+    if(autoEnglish && card.narration) play(1,card.narration);
   }
   function mismatch() {
     const {answer,card}=game;
@@ -191,9 +285,11 @@
     const role=roles[game.card.order[i]];
     if(place) {
       const answer=game.answer;
-      const from=answer.indexOf(i);
+      // An identical tile may already occupy a correct earlier position.
+      const tile=game.card.words.findIndex((word,n)=>word===game.card.words[i]&&!answer.slice(0,i).includes(n));
+      const from=answer.indexOf(tile);
       if(from>=0) answer.splice(from,1);
-      answer.splice(i,0,i);
+      answer.splice(i,0,tile);
       return `I placed “${game.card.words[i]}” in spot ${i+1}. It gives you ${role}.`;
     }
     return `For spot ${i+1}, look for ${role}.`;
@@ -201,31 +297,32 @@
   function screen(react) {
     if(!game) return home();
     const {level,index,card,answer,pool,done,hint,message}=game;
-    const top=`<div class="fl-top">${btn('home','‹ Lessons')} <strong>${mode} · ${level.title}</strong></div>`;
+    const top=`<div class="fl-top">${btn('home','‹ Lessons')} <strong>${card&&!game.result&&card.title!==level.title?'Review · '+card.title:level.title}</strong></div>`;
     if(game.result) return top+`<div class="fl-banner"><h2>${stars(game.result)} Round complete</h2>
-      ${coach(game.clean===5 ? 'Five sentences. And you didn’t ask me for a thing.' :
+      ${coach(game.finishedAll?'You built all 100 sentences! Pick any lesson to keep playing.':game.clean===5 ? 'Five sentences. And you didn’t ask me for a thing.' :
         `${game.clean} of 5 on the first try without hints.`, game.clean===5?'proud':'pleased')}
-      ${game.id+1<levels.length?btn('level'+(game.id+1),'Next lesson →',primary):'You finished the course!'}
-      ${btn('level'+game.id,'Replay')}</div>`;
+      ${game.id+1<levels.length?btn('level'+(game.id+1),'Next lesson →',primary):'<p>All ten lessons complete · '+completed()+' of 100 sentences</p>'}
+      ${btn('level'+game.id,newSet(game.id)?'Play 5 more':'Replay')}</div>`;
     if(!card) return top+`<div class="fl-banner"><h2>${level.title}</h2>${coach(level.tip)}
       <p><strong>${level.pattern}</strong></p>
-      <p>${mode==='Echo'?'Listen and tap the words in the order you hear them. Replay as often as you like.':'Read the English and tap the words in Celan order.'} Tap a placed word to take it back.</p>
-      ${mode==='Build' && level.cards.every(c=>c.narration) ? `<p>${btn('autoEnglish','Nicola · English autoplay '+(autoEnglish?'on':'off'),`aria-pressed="${autoEnglish}"`)}</p>` : ''}
+      ${newSet(game.id)?'<p>Five new sentences · Hear the English first and the Celan after each answer.</p>':best(game.id)&&reviewPool(game.id).length>=2?'<p>Three from this lesson and two from other lessons you’ve finished.</p>':''}
+      <p>Read the English and tap the words in Celan order. Tap a placed word to take it back.</p>
+      ${level.cards.every(c=>c.narration) ? `<p>${btn('autoEnglish','Nicola · English autoplay '+(autoEnglish?'on':'off'),`aria-pressed="${autoEnglish}"`)}</p>` : ''}
       ${btn('start','Start round →',primary)}</div>`;
     const tile=n=>btn('tile'+n,esc(card.words[n]),done?'disabled':'');
     return top+`<div class="fl-banner"><small>SENTENCE ${index+1} OF 5</small>
       <h2>${esc(card.english)}</h2>
       <div class="fl-listen">
         ${card.narration?btn('english','▶ English','aria-label="Hear Nicola read the English sentence"'):''}
-        ${mode==='Echo'||done?btn('play','▶ Celan')+btn('slow','▶ Slow','aria-label="Hear Celan slowly"'):''}
+        ${done?btn('play','▶ Celan')+btn('slow','▶ Slow','aria-label="Hear Celan slowly"'):''}
       </div>
       <div class="fl-tiles fl-answer${!done && !answer.length ? ' fl-empty' : ''}">${done?esc(card.text):answer.map(tile).join('')||'Tap a word to begin'}</div></div>
-      ${done ? review(card,level) : `<div class="fl-tiles">${pool.filter(n=>!answer.includes(n)).map(tile).join('')}</div>`}
+      ${done ? review(card) : `<div class="fl-tiles">${pool.filter(n=>!answer.includes(n)).map(tile).join('')}</div>`}
       <div role="status">${done ? '' : message ? coach(esc(message),react?'thinking':'thinking-still') : ''}</div>
       <div class="fl-actions">${done?btn('next',index===4?'See results →':'Next sentence →',primary):
         btn('hint',['Hint','Next clue','Place a word','Hints used'][hint],hint===3?'disabled':'')+
         btn('check','Check',answer.length===pool.length?primary:'disabled')}</div>
-      ${done ? '' : `<p class="fl-tip">${esc(level.tip)}</p>`}`;
+      ${done ? '' : `<p class="fl-tip">${esc(card.tip)}</p>`}`;
   }
   function render(action='') {
     // Rebuilding the tile bank must not restart a reaction on each tap.
@@ -240,11 +337,13 @@
     }
     if(action==='play'||action==='slow') return play(action==='slow' ? 0.75 : 1);
     if(action==='home') { stop(); game=null; }
-    else if(['Build','Echo'].includes(action)) mode=action;
     else if(action.startsWith('level')) {
       const id=Number(action.slice(5));
       game={id,level:levels[id],index:0,clean:0};
-    } else if(action==='start') startCard();
+    } else if(action==='start'){
+      game.cards=round(game.id,game.level);
+      startCard();
+    }
     else if(action.startsWith('tile')) {
       const n=Number(action.slice(4)), pos=game.answer.indexOf(n);
       if(pos<0) game.answer.push(n);
@@ -256,6 +355,7 @@
       if(game.hint===1 && game.card.text.startsWith('ver ')) play(1,'./flow-nicola.mp3');
     } else if(action==='check') {
       if(mismatch()===game.card.words.length) {
+        mix.record(game.card,!game.hint&&!game.tries);
         game.done=true;
         if(!game.hint&&!game.tries) game.clean++;
         play();
@@ -268,8 +368,9 @@
       if(++game.index<5) startCard();
       else {
         game.result=game.clean===5?3:game.clean>=3?2:1;
-        const k=mode+game.id;
-        scores[k]=Math.max(scores[k]||0,game.result);
+        game.finishedAll=newSet(game.id)&&completed()===95;
+        if(newSet(game.id))scores['Extra'+game.id]=true;
+        scores['Build'+game.id]=Math.max(best(game.id),game.result);
         try {localStorage.setItem(key,JSON.stringify(scores));} catch {}
       }
     }

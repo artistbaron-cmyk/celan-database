@@ -1,3 +1,4 @@
+let mixSave;
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const read=name=>fs.readFileSync(__dirname+'/'+name,'utf8');
 const nodes={};
@@ -12,9 +13,9 @@ const ctx=vm.createContext({
   document:{createElement:()=>({}),getElementById:node,body:node('body')},performance:{now:()=>now},
   Audio:class{constructor(){player=this}play(){return Promise.resolve()}pause(){}},
   requestAnimationFrame(fn){frame=fn},cancelAnimationFrame(){},clearTimeout(){next=null},setTimeout(fn,ms){next=fn;delay=ms},
-  localStorage:{getItem(){return saved},setItem(k,v){saved=v}}
+  localStorage:{getItem(k){return k.startsWith('celan.mix.')?mixSave:saved},setItem(k,v){if(k.startsWith('celan.mix.'))mixSave=v;else saved=v}}
 });
-for(const f of ['word-pop-data.js','game-voice.js','app_data/audio_catalog.js'])vm.runInContext(read(f),ctx);
+for(const f of ['word-pop-data.js','game-mix.js','game-voice.js','app_data/audio_catalog.js'])vm.runInContext(read(f),ctx);
 const parse=vm.runInContext(read('script.js').split('function rowsToObjects')[0]+';parseCsv',ctx);
 const entries=new Map();
 for(const [id,,visible,,meaning,,,,senseId] of parse(read('app_data/dictionary_senses.csv'))){
@@ -46,6 +47,13 @@ assert.match(api.pair([lake,sun],lake,0).clue,/shore/);
 assert.equal(api.compatible(nature[16],nature[0]),false);
 assert.equal(api.compatible(nature[8],nature[9]),false);
 const click=a=>node('rushView').click({target:{closest:()=>({dataset:{rush:a}})}});
+const openings=new Set();
+for(let i=0;i<8;i++){
+  click('0');
+  openings.add(api.game.word.id);
+  click('exit');
+}
+assert.equal(openings.size,8);
 click('0');
 const card=node('.cr-card');
 function hearPair(){
@@ -67,7 +75,17 @@ correct();
 assert.equal(api.game.points,50);
 assert.equal(api.game.combo,0);
 next();
-for(let i=0;i<10;i++){correct();if(i<9)next()}
+let luckyCount=0;
+for(let i=0;i<10;i++){
+  const {points,lucky}=api.game;
+  correct();
+  if(lucky){
+    luckyCount++;
+    assert.equal(api.game.points-points,100*(1+Math.floor(api.game.combo/5))+100);
+  }
+  if(i<9)next();
+}
+assert.equal(luckyCount,1);
 assert.equal(api.game.rush,15000);
 assert.equal(api.game.hints,3);
 assert.match(node('.cr-message').innerHTML,/Golden Rush!.*Double points/);

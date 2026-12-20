@@ -12,24 +12,30 @@
     try { localStorage.setItem(key,JSON.stringify(save)); }
     catch { volatile = true; }
   }
-  function shuffle(items){
-    const a = items.slice();
-    for(let i=a.length-1;i>0;i--){
-      const j = Math.floor(Math.random()*(i+1));
-      [a[i],a[j]] = [a[j],a[i]];
-    }
-    return a;
-  }
+  const {shuffle}=window.gameMix;
+  const mix=window.gameMix.create('pop');
+  const priority=w=>Math.min(3,save.misses[w.id]||0);
   const rating = n => n===10 ? 3 : n>=8 ? 2 : n>=6 ? 1 : 0;
   const stars = r => save.stars[r] || 0;
   const frontier = () => Array.from({length:50},(_,i)=>i).find(i=>!stars(i)) ?? 50;
+  function introduced(i){
+    const deck=decks[i].words;
+    const ids=save.introduced?.[i];
+    if(ids)return deck.filter(w=>ids.includes(w.id));
+    // Old saves introduced the first 10, then 7 words per passed round.
+    const passed=Math.max(0,Math.min(4,frontier()-5*i));
+    return deck.slice(0,passed?3+7*passed:0);
+  }
   function deal(r){
-    const deck = decks[Math.floor(r/5)].words;
-    const step = r%5;
-    if(!step) return shuffle(deck.slice(0,10));
-    const start = 3+7*step;
-    const old = shuffle(deck.slice(0,start)).sort((a,b)=>(save.misses[b.id]||0)-(save.misses[a.id]||0));
-    return shuffle(step===4 ? old.slice(0,10) : deck.slice(start,start+7).concat(old.slice(0,3)));
+    if(typeof r!=='number'){
+      const available=decks.slice(0,1+Math.floor(frontier()/5)).flatMap(d=>d.words);
+      return mix.mix(available,10,priority);
+    }
+    const i=Math.floor(r/5), deck=decks[i].words, old=introduced(i);
+    if(stars(r)||r%5===4)return mix.mix(old,10,priority);
+    const fresh=mix.draw(deck.filter(w=>!old.includes(w)),r%5?7:10);
+    const returning=mix.draw(old,10-fresh.length,{review:2,wild:1,priority});
+    return shuffle([...fresh,...returning]);
   }
   const motifs = [
     'M8 72L38 22L56 51L69 34L94 72Z M27 41L38 46L45 36',
@@ -72,7 +78,7 @@
   const events={reverse:'Reverse Pop',listen:'Listen Up',double:'Double Pop',wind:'Whirlwind'};
   function schedule(showdown){
     const modes=shuffle(['reverse','double','wind',...(save.quiet?[]:['listen'])]);
-    const slots=showdown?[1,3,5,7,9]:[2,5,8];
+    const slots=showdown?[1,3,5,7,9]:[2,5+Math.floor(Math.random()*2),8+Math.floor(Math.random()*2)];
     // Leave room for the second word of a double.
     return Object.fromEntries(slots.map((slot,i)=>[slot,slot===9?'reverse':modes[i%modes.length]]));
   }
@@ -110,7 +116,7 @@
       <p>${f>=i*5+5?'Card earned! ':''}Get 6 of 10 right on your first try to earn a star and advance. Missed words come back.</p>
       ${Array.from({length:5},(_,j)=>{
         const r=i*5+j;
-        return button(`<span>${j===4?'Showdown':'Round '+(j+1)}</span><span>${r>f?'Locked':stars(r)?'★'.repeat(stars(r))+'☆'.repeat(3-stars(r)):j?'7 new · 3 returning':'10 new words'}</span>`,'play:'+r,'wp-row',r>f);
+        return button(`<span>${j===4?'Showdown':'Round '+(j+1)}</span><span>${r>f?'Locked':stars(r)?'★'.repeat(stars(r))+'☆'.repeat(3-stars(r)):j===4?'10 returning':j?'7 new · 3 returning':'10 new words'}</span>`,'play:'+r,'wp-row',r>f);
       }).join('')}</div>`);
   }
   function speak(item){voice.pronounce(item);}
@@ -119,7 +125,7 @@
     stop();
     enableEffects();
     const arcade=r==='arcade',showdown=typeof r==='number'&&r%5===4;
-    const pool=arcade||r==='mixed'?shuffle(decks.slice(0,Math.min(10,1+Math.floor(frontier()/5))).flatMap(d=>d.words)).slice(0,10):deal(r);
+    const pool=mix.begin(r,deal(r));
     game={r,arcade,pool,queue:pool.slice(),missed:new Set(),score:0,combo:0,lives:3,count:0,showdown,events:schedule(showdown),turn:0,bonus:0,freeze:true};
     document.body.classList.add('wp-playing');
     root.innerHTML=`<div class="wp-screen"><div class="wp-phone"><div class="wp-bar">${button('‹ Exit','exit')}<strong>${arcade?'Arcade':r==='mixed'?'Mixed Pop':showdown?'Showdown':decks[Math.floor(r/5)].name+' · '+(r%5+1)}</strong>${button('Pause','pause')}</div>
@@ -194,7 +200,8 @@
     const g=game;
     if(!g.queue.length){
       if(!g.arcade)return finish();
-      g.queue=shuffle(g.pool);
+      g.pool=mix.begin(g.r,deal(g.r));
+      g.queue=g.pool.slice();
       g.events=schedule(false);
       g.turn=0;
       g.freeze=true;
@@ -267,6 +274,7 @@
     get('field').classList.add('hold');
     g.right.classList.add('correct');
     const ok=item===g.target;
+    mix.record(g.target,ok);
     g.completed=ok;
     if(ok){
       g.combo++;
@@ -371,6 +379,11 @@
     const earned=normal && n && r%5===4 && frontier()===r;
     if(arcade)save.high=Math.max(points,save.high||0);
     if(normal){
+      if(n&&!stars(r)&&r%5!==4){
+        const i=Math.floor(r/5);
+        save.introduced??={};
+        save.introduced[i]=[...new Set([...introduced(i),...pool].map(w=>w.id))];
+      }
       save.stars[r]=Math.max(n,stars(r));
       for(const item of pool){
         const old=save.misses[item.id]||0;

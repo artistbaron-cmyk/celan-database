@@ -1,11 +1,13 @@
+let mixSave;
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const read=file=>fs.readFileSync(__dirname+'/'+file,'utf8');
 let saved, player, toggle;
 const root={addEventListener(k,fn){this[k]=fn}};
 const ctx=vm.createContext({window:{},document:{getElementById:()=>root},
   Audio:class{constructor(src){this.src=src;player=this} play(){return Promise.resolve()} pause(){this.paused=true}},
-  localStorage:{getItem(k){return k.endsWith('-english')?toggle:saved},setItem(k,v){if(k.endsWith('-english'))toggle=v;else saved=v}}});
+  localStorage:{getItem(k){return k.startsWith('celan.mix.')?mixSave:k.endsWith('-english')?toggle:saved},setItem(k,v){if(k.startsWith('celan.mix.'))mixSave=v;else if(k.endsWith('-english'))toggle=v;else saved=v}}});
 vm.runInContext(read('app_data/audio_catalog.js'),ctx);
+vm.runInContext(read('game-mix.js'),ctx);
 const rows=vm.runInContext(read('script.js').split('function rowsToObjects')[0]+read('script.js').match(/function rowsToObjects[^]*?\n}/)[0]+';text=>rowsToObjects(parseCsv(text))',ctx);
 vm.runInContext(read('flow.js').replace('window.CelanFlow=', 'globalThis.test={get levels(){return levels},get g(){return game},roles,readings};window.CelanFlow='),ctx);
 const api=ctx.window.CelanFlow, test=ctx.test;
@@ -20,9 +22,24 @@ assert.match(read('flow-nicola.svg'),/prefers-reduced-motion:no-preference/);
 assert.match(root.innerHTML,/level1" disabled/);
 const unique=new Set();
 const tracks=JSON.parse(read('../audio/flow/english/manifest.json')).recordings.filter(r=>r.active);
-assert.equal(tracks.length,50);
-assert.equal(new Set(tracks.map(r=>r.generation_id)).size,50);
+assert.equal(tracks.length,100);
+assert.equal(new Set(tracks.map(r=>r.generation_id)).size,100);
 const played=new Set();
+function checkNarration(card){
+  assert.equal(player.src,card.narration);
+  const track=tracks.find(r=>'../audio/flow/english/'+r.file===card.narration);
+  assert.equal(track.text,card.english);
+  assert.equal(track.direction,'[engaging, instructional]');
+  assert.equal(track.entry_id,card.id);
+  const audio=fs.readFileSync(__dirname+'/'+decodeURIComponent(card.narration));
+  assert.ok(audio.length);
+  assert.equal(require('node:crypto').createHash('sha256').update(audio).digest('hex'),track.sha256);
+  played.add(track.entry_id);
+  const prompt=player;
+  tap('english');assert.ok(prompt.paused);
+  assert.equal(player.src,card.narration);
+}
+
 for(const [id,level] of test.levels.entries()){
   assert.ok(level.guide,level.title);
   assert.equal(level.cards.length,5);
@@ -36,21 +53,18 @@ for(const [id,level] of test.levels.entries()){
     unique.add(card.text);
   }
   tap('level'+id);tap('start');
-  for(const card of level.cards){
+  assert.deepEqual(new Set(test.g.cards),new Set(level.cards));
+  for(const card of test.g.cards){
     assert.doesNotMatch(root.innerHTML,/flow-nicola.svg|fl-review|<details/);
     assert.ok(root.innerHTML.includes(card.english));
-    assert.equal(player.src,card.narration);
-    const track=tracks.find(r=>'../audio/flow/english/'+r.file===card.narration);
-    assert.equal(track.text,card.english);
-    assert.equal(track.direction,'[engaging, instructional]');
-    assert.ok(fs.statSync(__dirname+'/'+decodeURIComponent(card.narration)).size);
-    played.add(track.entry_id);
-    const prompt=player;
-    tap('english');assert.ok(prompt.paused);
-    assert.equal(player.src,card.narration);
+    checkNarration(card);
     card.words.forEach((_,i)=>tap('tile'+i));
     tap('check');assert.ok(root.innerHTML.includes(card.text));
     assert.equal(player.src,card.src);
+    if(['PE-FAP1-0058','PE-PSAC1-0002'].includes(card.id)){
+      assert.equal(card.src,'../audio/flow/celan/'+card.id+'.mp3');
+      tap('slow');assert.equal(player.src,card.src);
+    }
     assert.match(root.innerHTML,/flow-nicola.svg\?v=2#pleased/);
     const reading=test.readings.get(card.words.join(' '));
     assert.ok(reading,card.text);
@@ -68,57 +82,106 @@ for(const [id,level] of test.levels.entries()){
 }
 assert.equal(unique.size,50);
 assert.equal(played.size,50);
-tap('Echo');tap('level5');tap('start');
-for(const [i,card] of test.g.level.cards.entries()){
+assert.doesNotMatch(root.innerHTML,/Echo|data-flow="Build"|fl-modes/);
+const reviewPage=read('flow-expansion-review.html');
+for(const [i,level] of test.levels.entries()){
+  tap('level'+i);
+  assert.match(root.innerHTML,/Five new sentences/);
+  tap('start');
+  assert.equal(level.extra.length,5);
+  assert.deepEqual(new Set(test.g.cards),new Set(level.extra));
+  for(const card of test.g.cards){
+    assert.ok(card.words.length>=4&&card.words.length<=7);
+    assert.equal(card.order.length,card.words.length,card.text);
+    for(const role of card.order)assert.ok(test.roles[role]);
+    assert.ok(card.pattern.split(' → ').every(Boolean));
+    assert.ok(root.innerHTML.includes(card.english));
+    assert.ok(reviewPage.includes('src="'+card.src+'"'),card.id);
+    assert.ok(reviewPage.includes(card.english)&&reviewPage.includes(card.text),card.text);
+    checkNarration(card);
+    assert.ok(reviewPage.includes('src="'+card.narration+'"'));
+    assert.ok(fs.statSync(__dirname+'/'+decodeURIComponent(card.src)).size);
+    if(card.id==='PE-UHEI1-0023'){
+      tap('tile0');tap('tile3');tap('tile2');
+      tap('hint');tap('hint');tap('hint');
+      assert.deepEqual([...test.g.answer],[0,3,2,1]);
+      tap('tile4');
+    }else card.words.forEach((_,n)=>tap('tile'+n));
+    tap('check');
+    const reading=test.readings.get(card.words.join(' '));
+    assert.ok(reading,card.text);
+    assert.equal(reading.glosses.length,reading.parts.length);
+    assert.ok(root.innerHTML.includes(reading.note));
+    assert.equal(player.src,card.src);
+    tap('slow');assert.equal(player.playbackRate,.75);
+    unique.add(card.text);
+    tap('next');
+  }
+  assert.equal(JSON.parse(saved)['Extra'+i],true);
+  tap('home');
+}
+assert.equal(unique.size,100);
+assert.equal(played.size,100);
+assert.match(root.innerHTML,/100 \/ 100/);
+tap('level5');tap('start');
+assert.equal(test.g.cards.filter(c=>c.title===test.g.level.title).length,3);
+assert.equal(new Set(test.g.cards).size,5);
+for(const [i,card] of test.g.cards.entries()){
   assert.ok(root.innerHTML.includes(card.english));
-  assert.equal(player.src,card.src);
-  tap('english');assert.equal(player.src,card.narration);
-  tap('slow');assert.equal(player.playbackRate,.75);assert.equal(player.src,card.src);
+  assert.equal(player.src,card.narration);
+  assert.doesNotMatch(root.innerHTML,/data-flow="(play|slow)"/);
   if(i<2){
     tap('tile1');tap('tile0');
     card.words.slice(2).forEach((_,j)=>tap('tile'+(j+2)));
     if(i===0){tap('check');assert.equal(test.g.tries,1);assert.doesNotMatch(root.innerHTML,/fl-review/)}
-    tap('hint');assert.equal(player.src,'./flow-nicola.mp3');
+    tap('hint');if(card.text.startsWith('ver '))assert.equal(player.src,'./flow-nicola.mp3');
     assert.match(root.innerHTML,/flow-nicola.svg\?v=2#thinking/);
     tap('hint');tap('hint');assert.equal(test.g.answer[0],0);
     const last=card.words.length-1;
     tap('tile'+last);assert.match(root.innerHTML,/#thinking-still/);
   }
   card.words.forEach((_,n)=>{if(!test.g.answer.includes(n))tap('tile'+n)});
-  tap('check');assert.match(root.innerHTML,/fl-review/);tap('next');
+  tap('check');assert.match(root.innerHTML,/fl-review/);
+  tap('slow');assert.equal(player.playbackRate,.75);assert.equal(player.src,card.src);
+  tap('next');
 }
-assert.equal(JSON.parse(saved).Echo5,2);
+assert.equal(test.g.result,2);
+assert.equal(JSON.parse(saved).Echo5,undefined);
 assert.equal(JSON.parse(saved).Build5,3);
 tap('home');tap('level0');tap('start');
+test.g.card.words.forEach((_,n)=>tap('tile'+n));tap('check');
 const celan=player;
 assert.equal(celan.src,test.g.card.src);
 tap('english');assert.ok(celan.paused);assert.equal(player.src,test.g.card.narration);
 const english=player;
 tap('play');assert.ok(english.paused);assert.equal(player.src,celan.src);
-tap('home');tap('Build');tap('level0');tap('autoEnglish');
+tap('home');tap('level0');tap('autoEnglish');
 assert.equal(toggle,'off');
 const prior=player;tap('start');assert.equal(player,prior);
 tap('english');assert.equal(player.src,test.g.card.narration);
 api.activate(false);assert.ok(player.paused);
+// Simulate a player who unlocked lesson 7 through Echo alone.
+const oldScores=JSON.parse(saved);
+delete oldScores.Build5;
+saved=JSON.stringify({...oldScores,Echo5:2,Echo0:1});
 const beforeReload=saved;
+const lastStart=JSON.parse(mixSave).starts[0][0];
 vm.runInContext(read('flow.js'),ctx);
 ctx.window.CelanFlow.init(rows(read('app_data/dictionary_examples.csv')),rows(read('app_data/grammar_guide.csv')),r=>r.original_wording,ctx.window.CELAN_AUDIO_CATALOG,'../audio');
 ctx.window.CelanFlow.activate(true);
 assert.match(root.innerHTML,/level9"[^>]*>[^]*?★★★/);
 tap('level0');assert.match(root.innerHTML,/English autoplay off/);tap('home');
-tap('Echo');
+assert.match(root.innerHTML,/level0"[^>]*>[^]*?★★★/);
+assert.doesNotMatch(root.innerHTML,/level6" disabled|Echo/);
 assert.match(root.innerHTML,/level5"[^>]*>[^]*?★★☆/);
 assert.equal(saved,beforeReload);
-for(const [lesson,index,entry] of [[0,0,'PE-FAP1-0058'],[9,4,'PE-PSAC1-0002']]){
-  tap('level'+lesson);tap('start');
-  for(const card of test.levels[lesson].cards.slice(0,index)){
-    card.words.forEach((_,n)=>tap('tile'+n));
-    tap('check');tap('next');
-  }
-  const expected='../audio/flow/celan/'+entry+'.mp3';
-  assert.equal(test.levels[lesson].cards[index].src,expected);
-  assert.equal(player.src,expected);
-  tap('slow');assert.equal(player.src,expected);
+const starts=new Set();
+for(let i=0;i<5;i++){
+  tap('level0');tap('start');
+  const id=JSON.parse(mixSave).starts[0][0];
+  if(!i)assert.notEqual(id,lastStart);
+  starts.add(id);
   tap('home');
 }
-console.log('PASS Celan Flow recordings, lessons, Build, Echo, hints, retries and progress');
+assert.equal(starts.size,5);
+console.log('PASS Celan Flow recordings, lessons, sentence building, legacy scores, hints, retries and progress');
