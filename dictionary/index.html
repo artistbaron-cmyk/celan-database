@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./practice.css?v=20261115-mobile-reader" />
   <link rel="stylesheet" href="./word-pop.css?v=3">
   <link rel="stylesheet" href="./rush.css?v=4">
+  <link rel="stylesheet" href="./your-turn.css?v=2">
   <link rel="stylesheet" href="./flow.css?v=7">
   <link rel="stylesheet" href="./grammar.css">
   <link rel="stylesheet" href="./expressions.css">
@@ -114,9 +115,19 @@
           </svg>
           <strong>Celan Flow</strong><span>Arrange Celan words to match the English sentence.</span>
         </button>
+        <button id="turnViewBtn" type="button" aria-controls="turnView">
+          <svg viewBox="0 0 120 96" aria-hidden="true">
+            <path fill="#20596a" d="M58 32h42q13 0 13 13v21q0 12-13 12h-1v13L81 78H58q-12 0-12-12V45q0-13 12-13"/>
+            <path fill="#ffca27" d="M18 8h48q13 0 13 13v23q0 12-13 12H41L22 70V56h-4Q6 56 6 44V21Q6 8 18 8"/>
+            <g fill="#173647"><circle cx="26" cy="32" r="4"/><circle cx="42" cy="32" r="4"/><circle cx="58" cy="32" r="4"/></g>
+            <path d="M71 62q12 11 25-5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <strong>Your Turn</strong><span>Choose a reply and see where the conversation goes.</span>
+        </button>
       </div>
     </section>
     <button id="backToGames" class="hidden" type="button">‹ All games</button>
+    <section id="turnView" class="hidden" aria-label="Your Turn"></section>
     <section id="flowView" class="hidden" aria-label="Celan Flow"></section>
     <section id="rushView" class="hidden" aria-label="Celan Rush"></section>
     <section id="popView" class="hidden" aria-label="Word Pop"></section>
@@ -356,7 +367,8 @@
   <script src="./word-pop.js?v=4"></script>
   <script src="./rush.js?v=5"></script>
   <script src="./flow.js?v=13"></script>
-  <script src="./script.js?v=20261218-stories"></script>
+  <script src="./your-turn.js?v=2"></script>
+  <script src="./script.js?v=20261219-turn"></script>
   <script src="./conversations.js?v=20261215-discovery"></script>
   <script src="./app_data/raft_story.js?v=reviewed-edition"></script>
   <script src="./stories.js?v=reader"></script>

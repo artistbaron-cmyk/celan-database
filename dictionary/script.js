@@ -403,7 +403,7 @@ function renderWordTypeFilter() {
 }
 
 function renderActiveView() {
-  const gameOpen = ["pop", "rush", "flow"].includes(state.activeView);
+  const gameOpen = ["pop", "rush", "flow", "turn"].includes(state.activeView);
   const tab = gameOpen ? "games" : state.activeView;
   const titles = { stories: "Stories", games: "Games", dictionary: "Dictionary", expressions: "Expressions", conversations: "Conversations", rules: "Grammar Guide", forge: "Phrase Builder" };
   const title = document.getElementById("workspaceTitle");
@@ -442,6 +442,9 @@ function renderActiveView() {
   document.getElementById("rushView").classList.toggle("hidden", !rushing);
   document.getElementById("rushViewBtn").classList.toggle("active", rushing);
   window.CelanRush?.activate(rushing, appHeadwords, state.familyIndex);
+  const turning = state.activeView === "turn";
+  document.getElementById("turnView").classList.toggle("hidden", !turning);
+  window.YourTurn?.activate(turning);
   const flowing = state.activeView === "flow";
   document.getElementById("flowView").classList.toggle("hidden", !flowing);
   window.CelanFlow?.activate(flowing);
@@ -2719,6 +2722,7 @@ function entrySnapshot() {
 
 function entryURL(target) {
   if (state.activeView === "games") return "#games";
+  if (state.activeView === "turn") return "#your-turn";
   if (state.activeView === "flow") return "#flow";
   if (state.activeView === "rush") return "#rush";
   if (state.activeView === "pop") return "#word-pop";
@@ -2808,7 +2812,7 @@ function entryFromHash() {
 
 function initEntryNavigation() {
   if (!window.history || !window.location) return;
-  const requested = new Map([["#forge","forge"],["#games","games"],["#flow","flow"],["#rush","rush"],["#word-pop","pop"],["#conversations","conversations"]]).get(window.location.hash);
+  const requested = new Map([["#forge","forge"],["#games","games"],["#your-turn","turn"],["#flow","flow"],["#rush","rush"],["#word-pop","pop"],["#conversations","conversations"]]).get(window.location.hash);
   const saved = window.history.state;
   entryNavigation.index = saved?.celanEntry ? saved.index : 0;
   entryNavigation.last = saved?.celanEntry ? saved.last : 0;
@@ -3246,10 +3250,14 @@ function showGames(){
   const previous = state.activeView;
   state.activeView = "games";
   renderActiveView();
-  if (previous === "pop" || previous === "rush" || previous === "flow") document.getElementById(previous+"ViewBtn").focus();
+  if (previous === "pop" || previous === "rush" || previous === "flow" || previous === "turn") document.getElementById(previous+"ViewBtn").focus();
 }
 document.getElementById("gamesViewBtn").addEventListener("click", showGames);
 document.getElementById("backToGames").addEventListener("click", showGames);
+document.getElementById("turnViewBtn").addEventListener("click", () => {
+  state.activeView = "turn";
+  renderActiveView();
+});
 document.getElementById("flowViewBtn").addEventListener("click", () => {
   state.activeView = "flow";
   renderActiveView();

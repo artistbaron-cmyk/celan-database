@@ -24,6 +24,7 @@ assert.deepEqual(scripts, [
   './word-pop.js',
   './rush.js',
   './flow.js',
+  './your-turn.js',
   './script.js',
   './conversations.js',
   './app_data/raft_story.js',
