@@ -10,6 +10,7 @@
     return copy;
   }
 
+  const histories=new Map();
   function create(name) {
     const key='celan.mix.'+name+'.v1';
     let history={recent:[],starts:{},difficulty:{}};
@@ -17,10 +18,21 @@
       const saved=JSON.parse(localStorage.getItem(key));
       if(Array.isArray(saved?.recent) && saved.starts && saved.difficulty) history=saved;
     } catch {}
+    histories.set(name,history);
     function save(){
       try { localStorage.setItem(key,JSON.stringify(history)); } catch {}
     }
-    function record(item,clean){
+    // Store evidence separately for recognition, comprehension and application.
+    function practice(ids,clean){
+      history.words??={};
+      for(const id of new Set(ids)){
+        const prior=history.words[id]||0;
+        history.words[id]=clean?Math.min(5,prior+1):Math.max(0,prior-1);
+      }
+    }
+    function record(item,clean,applied=[]){
+      if(name==='pop'||name==='rush')practice([item.id],clean);
+      if(name==='flow')practice(applied,clean);
       const d=history.difficulty;
       d[item.id]=Math.min(4,Math.max(0,(d[item.id]||0)+(clean?-1:2)));
       history.recent=[item.id,...history.recent.filter(id=>id!==item.id)].slice(0,10);
@@ -61,7 +73,26 @@
       save();
       return [first,...items.filter(w=>w!==first)];
     }
-    return {draw,mix,begin,record};
+    function expose(ids){
+      history.words??={};
+      for(const id of ids)history.words[id]??=0;
+      save();
+    }
+    function familiarity(id){
+      const pop=histories.get('pop'),rush=histories.get('rush');
+      const recognition=pop?.words?.[id]||0;
+      const comprehension=rush?.words?.[id]||0;
+      const application=history.words?.[id]||0;
+      let prior;
+      if(id.includes('-s'))try{prior=JSON.parse(localStorage.getItem('celan.rush.v1'))?.practice?.[id]}catch{}
+      const seen=prior||[pop,rush,history].some(h=>Object.hasOwn(h?.words||{},id)||Object.hasOwn(h?.difficulty||{},id));
+      const confirmed=prior?.match&&prior.no?.length>=2;
+      const total=recognition+comprehension+application;
+      if(application>=3||(application>=1&&(confirmed||total>=4)))return 'Mastered';
+      if(confirmed||total>=2)return 'Familiar';
+      return seen?'Learning':'Unseen';
+    }
+    return {draw,mix,begin,record,familiarity,expose};
   }
   window.gameMix={create,shuffle};
 })();

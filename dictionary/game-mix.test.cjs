@@ -27,3 +27,23 @@ for(const name of ['pop','rush','flow']){
 const offline=load({getItem(){throw Error()},setItem(){throw Error()}}).create('flow');
 assert.notEqual(offline.begin(0,pool)[0],offline.begin(0,pool)[0]);
 console.log('PASS: distinct openers across reloads, review priority, fresh draws and blocked storage');
+const progress=new Map();
+function shared(){
+  const api=load({getItem:k=>progress.get(k),setItem:(k,v)=>progress.set(k,v)});
+  return ['pop','rush','flow'].map(n=>api.create(n));
+}
+const [pop,rush,flow]=shared();
+const water={id:'dren-s1'};
+assert.equal(flow.familiarity(water.id),'Unseen');
+pop.record(water,true);
+assert.equal(flow.familiarity(water.id),'Learning');
+rush.record(water,true);
+assert.equal(flow.familiarity(water.id),'Familiar');
+flow.record({id:'sentence'},true,[water.id,water.id]);
+assert.equal(flow.familiarity(water.id),'Familiar');
+flow.record({id:'sentence2'},true,[water.id]);
+assert.equal(shared()[2].familiarity(water.id),'Mastered');
+assert.equal(flow.familiarity('dren-s2'),'Unseen');
+progress.set('celan.rush.v1',JSON.stringify({practice:{'ser-s1':{match:true,no:['x','y']}}}));
+assert.equal(flow.familiarity('ser-s1'),'Familiar');
+console.log('PASS shared familiarity, prior Rush progress, distinct senses and reload');

@@ -169,6 +169,67 @@
     return [parts.join(' '), {parts, glosses, note}];
   }));
 
+  // Split phrase glosses explicitly. A peek never gives away a neighbouring tile.
+  const groups={
+    'an I':'to|me','an fennildren':'in|tea','thal pralor':'from|table',
+    'an velmarin':'in|ancient tree','an verdor':'in|forest','an vorkor':'by|door',
+    'kaan vorkor':'outside|door','ser welkrez':'together by|communal fire',
+    'thal krezor':'from|fire','an dren':'to|water','an varbelor':'at|station',
+    'an zhirshara':'on|railway','an vethdren':'to|hidden water source','an xarphelor':'in|shelter',
+    'an tera':'at|home','nor Varash':'about|the future','an deni':'at|this place',
+    'an anor':'in|the interior','nor eshjor':'during|gale','ka trakor':'without|shoes',
+    'thal Shalor':'from|sanctuary of light','an Eshvan':'to|shop','an nethlor':'on|beds',
+    'ser Ya':'with|you','an thar-ian':'in|my heart','an korkalvar-ian':'on|my shoulder',
+    'an korin-ian':'in|my hand','an trakor-ian':'in|my shoe','vethvar teremil':'behind|house',
+    'an shara':'on|path or road','an welpralor':'in|plaza','an nakin':'to|competitor',
+    'an khumkes':'to|audience','an serin':'to|friends','an Varthas':'to|Varthas, the city',
+    'nor rim':'during|celebration','karvek deni':'toolkit|this','an pralor':'on|table',
+    'ser aennorral':'with|musician','an krezor':'by|hearth','an terlin':'on|beach',
+    'an teremil':'at|home','nor vethkinn':'time marker|yesterday','karvek denya':'toolkit|that, near you',
+    'an evan':'to|market','nor shalkinn':'time marker|tomorrow','an Verdor':'in|forest',
+    'kalor thal':'strength of spirit|balance','an rath':'target marker|enemy',
+    'drenvor denya':'bowl|that, near you','var I':'to|me','ver rinaen':'not|is or exists',
+    'an neth':'in|rest','ver jorvaraen':'do not|accelerate','an felshara':'in|lane',
+    'thal Terra':'from|living world','an unar lunwek':'in|one|month','nor thalkinn':'time marker|today',
+    'thal morl':'from|mountain','ser aiv':'with|pain','an breka-ian':'in|my chest',
+    'shan numor-ian':'through|my throat','ser korpir-ian':'with|my thumb',
+    'I-ka kadzhiren':'my|brother','ser karthael':'with|drum','vethvar I':'behind|me',
+    'del sivvok':'two|teams','an jornak':'in|race','kaan mekor':'outside|building'
+  };
+  // Only link deck senses used in these exercises. For example, shalaen
+  // means “see” here, while the current Word Pop card teaches “hope”.
+  const linked=new Set(('dren morl sadar verdor fenrek eshjor ser felka varadan morlak zornelar fennildren vorkor pralor drenvor nethlor kavvek eshtrakor dor vekaen kaxaraen jekaen sharaen dar sivrethaen kes numaen anshanaen mbaen vial reth vialaen rethaen fahohm daku unar del lunwek zor').split(' '));
+  const senses=new Map((window.wordPopDecks||[]).flatMap(d=>d.words.map(w=>[w.word.toLowerCase(),w.id])));
+  function tileInfo(card){
+    const reading=readings.get(card.words.join(' '));
+    return reading.parts.flatMap((part,i)=>{
+      const meanings=part.includes(' ')?groups[part].split('|'):[reading.glosses[i]];
+      if(part==='an teremil'&&reading.glosses[i]==='home')meanings[0]='to';
+      return part.split(' ').map((word,j)=>{
+        const form=word.toLowerCase().replace(/[;,]$/,'');
+        const meaning=meanings[j];
+        const same=linked.has(form)&&!(form==='ser'&&part!=='ser')&&
+          !(form==='kes'&&meaning!=='notice')&&!(form==='reth'&&meaning==='or');
+        const id=(same&&senses.get(form))||'flow:'+form+':'+meaning;
+        return {id,meaning,status:mix.familiarity(id)};
+      });
+    });
+  }
+  function cost(info){
+    if(game.peeks.has(info.id)||info.status==='Unseen')return 0;
+    if(info.status==='Mastered'||!game.free)return 5;
+    return 0;
+  }
+  function peek(n){
+    const info=game.info[n];
+    const price=cost(info);
+    if(!game.peeks.has(info.id)){
+      if(!price&&info.status!=='Unseen')game.free--;
+      game.penalty+=price;
+      game.peeks.add(info.id);
+    }
+    return game.card.words[n]+' · '+info.meaning+' — '+info.status+(price?' · −5 pts':'');
+  }
   function review(card) {
     const reading = readings.get(card.words.join(' '));
     const pairs = reading ? reading.parts.map((part,i)=>
@@ -237,7 +298,7 @@
       ${coach(completed()===100?'You’ve built all 100 sentences! Pick a lesson for a fresh mix.':
         levels.some((_,i)=>newSet(i))?'Choose a lesson marked +5 for five new sentences.':'Tap the words to build a Celan sentence. Finish five to unlock the next lesson and five more sentences here.')}
       <div class="fl-progress"><progress aria-label="Sentences completed" value="${completed()}" max="100"></progress>${completed()} / 100</div></div>
-      <details><summary>How to earn stars</summary>Finish for one star. Get three sentences right on the first try without hints for two stars, or all five for three. Listening again is always free.</details>
+      <details><summary>How to earn stars</summary>Finish for one star. Get three sentences right on the first try without hints for two stars, or all five for three. Peeks leave your stars alone. Earn 100 points per sentence and 25 extra for Clean Flow on a first try without peeks or hints.</details>
       <div class="fl-levels">${levels.map(({title,cards},i)=>{
         const unlocked = !i || best(i-1);
         const ready = cards.every(Boolean);
@@ -271,7 +332,7 @@
       [pool[i],pool[j]]=[pool[j],pool[i]];
     }
     if(pool.every((n,i)=>card.words[n]===card.words[i])) pool.push(pool.shift());
-    Object.assign(game,{card,pool,answer:[],hint:0,tries:0,done:false,message:''});
+    Object.assign(game,{card,pool,answer:[],hint:0,tries:0,done:false,message:'',info:tileInfo(card),peeks:new Set(),free:2,penalty:0,peekMode:false,definition:''});
     if(autoEnglish && card.narration) play(1,card.narration);
   }
   function mismatch() {
@@ -298,18 +359,20 @@
     if(!game) return home();
     const {level,index,card,answer,pool,done,hint,message}=game;
     const top=`<div class="fl-top">${btn('home','‹ Lessons')} <strong>${card&&!game.result&&card.title!==level.title?'Review · '+card.title:level.title}</strong></div>`;
-    if(game.result) return top+`<div class="fl-banner"><h2>${stars(game.result)} Round complete</h2>
-      ${coach(game.finishedAll?'You built all 100 sentences! Pick any lesson to keep playing.':game.clean===5 ? 'Five sentences. And you didn’t ask me for a thing.' :
-        `${game.clean} of 5 on the first try without hints.`, game.clean===5?'proud':'pleased')}
+    if(game.result) return top+`<div class="fl-banner"><h2>${stars(game.result)} Round complete</h2><p>${game.points} points · Best Clean Flow streak ${game.longest}</p>
+      ${coach(game.finishedAll?'You built all 100 sentences! Pick any lesson to keep playing.':game.longest===5 ? 'Five in a row. A perfect Clean Flow!' :
+        `${game.clean} of 5 on the first try without hints.`, game.longest===5?'proud':'pleased')}
       ${game.id+1<levels.length?btn('level'+(game.id+1),'Next lesson →',primary):'<p>All ten lessons complete · '+completed()+' of 100 sentences</p>'}
       ${btn('level'+game.id,newSet(game.id)?'Play 5 more':'Replay')}</div>`;
     if(!card) return top+`<div class="fl-banner"><h2>${level.title}</h2>${coach(level.tip)}
       <p><strong>${level.pattern}</strong></p>
       ${newSet(game.id)?'<p>Five new sentences · Hear the English first and the Celan after each answer.</p>':best(game.id)&&reviewPool(game.id).length>=2?'<p>Three from this lesson and two from other lessons you’ve finished.</p>':''}
       <p>Read the English and tap the words in Celan order. Tap a placed word to take it back.</p>
+      <p>Hold a word to see its meaning, or tap Peek and choose a word. New words are free. You get two free peeks per sentence for words you’re learning. Mastered words and extra peeks cost 5 points each. Check the same word again for free.</p>
+      <p>Clean Flow ✦ Get it right on your first try without peeks or hints for 25 bonus points.</p>
       ${level.cards.every(c=>c.narration) ? `<p>${btn('autoEnglish','Nicola · English autoplay '+(autoEnglish?'on':'off'),`aria-pressed="${autoEnglish}"`)}</p>` : ''}
       ${btn('start','Start round →',primary)}</div>`;
-    const tile=n=>btn('tile'+n,esc(card.words[n]),done?'disabled':'');
+    const tile=n=>btn('tile'+n,esc(card.words[n])+'<sup'+(cost(game.info[n])?'':' hidden')+'>−5</sup>');
     return top+`<div class="fl-banner"><small>SENTENCE ${index+1} OF 5</small>
       <h2>${esc(card.english)}</h2>
       <div class="fl-listen">
@@ -317,19 +380,28 @@
         ${done?btn('play','▶ Celan')+btn('slow','▶ Slow','aria-label="Hear Celan slowly"'):''}
       </div>
       <div class="fl-tiles fl-answer${!done && !answer.length ? ' fl-empty' : ''}">${done?esc(card.text):answer.map(tile).join('')||'Tap a word to begin'}</div></div>
-      ${done ? review(card) : `<div class="fl-tiles">${pool.filter(n=>!answer.includes(n)).map(tile).join('')}</div>`}
+      ${done ? `<div class="fl-score">${game.bonus?'✦ Clean Flow · '+game.streak+' in a row · ':''}+${game.gain} pts · ${game.points} total</div>`+review(card) : `<div class="fl-tiles">${pool.filter(n=>!answer.includes(n)).map(tile).join('')}</div>
+        <div class="fl-peeks">${btn('peek',game.peekMode?'Cancel peek':'Peek',`aria-pressed="${game.peekMode}"`)}
+        <span class="fl-budget">${budget()}</span></div>
+        <div role="status" class="fl-definition">${game.peekMode?'Tap a word to see its meaning.':esc(game.definition)}</div>
+        <div class="fl-float" role="status" hidden></div>`}
       <div role="status">${done ? '' : message ? coach(esc(message),react?'thinking':'thinking-still') : ''}</div>
       <div class="fl-actions">${done?btn('next',index===4?'See results →':'Next sentence →',primary):
         btn('hint',['Hint','Next clue','Place a word','Hints used'][hint],hint===3?'disabled':'')+
         btn('check','Check',answer.length===pool.length?primary:'disabled')}</div>
       ${done ? '' : `<p class="fl-tip">${esc(card.tip)}</p>`}`;
   }
+  function budget(){
+    return game.free+' free · New words always free'+(game.penalty?' · −'+game.penalty+' pts':'');
+  }
   function render(action='') {
+    cancelHold();
     // Rebuilding the tile bank must not restart a reaction on each tap.
     const react = action==='hint' || action==='check';
     root.innerHTML=screen(react)+'<div class="fl-status" role="status"></div>';
   }
   function act(action) {
+    if(action==='check'||action==='hint'){game.peekMode=false;game.definition=''}
     if(action==='english' && game?.card?.narration) return play(1,game.card.narration);
     if(action==='autoEnglish') {
       autoEnglish=!autoEnglish;
@@ -339,12 +411,18 @@
     if(action==='home') { stop(); game=null; }
     else if(action.startsWith('level')) {
       const id=Number(action.slice(5));
-      game={id,level:levels[id],index:0,clean:0};
+      game={id,level:levels[id],index:0,clean:0,points:0,streak:0,longest:0};
     } else if(action==='start'){
       game.cards=round(game.id,game.level);
       startCard();
     }
-    else if(action.startsWith('tile')) {
+    else if(action==='peek'){
+      game.peekMode=!game.peekMode;game.definition='';
+    } else if(action.startsWith('tile')&&game.peekMode){
+      game.definition=peek(Number(action.slice(4)));
+      game.peekMode=false;
+    } else if(action.startsWith('tile')) {
+      game.definition='';
       const n=Number(action.slice(4)), pos=game.answer.indexOf(n);
       if(pos<0) game.answer.push(n);
       else game.answer.splice(pos,1);
@@ -355,7 +433,13 @@
       if(game.hint===1 && game.card.text.startsWith('ver ')) play(1,'./flow-nicola.mp3');
     } else if(action==='check') {
       if(mismatch()===game.card.words.length) {
-        mix.record(game.card,!game.hint&&!game.tries);
+        game.bonus=!game.hint&&!game.tries&&!game.peeks.size;
+        game.streak=game.bonus?game.streak+1:0;
+        game.longest=Math.max(game.longest,game.streak);
+        game.gain=100-game.penalty+(game.bonus?25:0);
+        game.points+=game.gain;
+        mix.record(game.card,game.bonus,game.bonus?game.info.map(w=>w.id):[]);
+        if(!game.bonus)mix.expose(game.info.map(w=>w.id));
         game.done=true;
         if(!game.hint&&!game.tries) game.clean++;
         play();
@@ -379,12 +463,51 @@
     root.querySelector?.(focus)?.focus({preventScroll:true});
     if(!action.startsWith('tile') && action!=='hint') root.scrollIntoView?.({block:'nearest'});
   }
+  let hold,blocked;
+  function cancelHold(){
+    if(!hold)return;
+    clearTimeout(hold.timer);
+    const tip=root.querySelector('.fl-float');
+    if(tip)tip.hidden=true;
+    hold=null;
+  }
+  root.addEventListener('pointerdown',e=>{
+    cancelHold();blocked=null;
+    const tile=e.target.closest('[data-flow^="tile"]');
+    if(!tile||e.button!==0||!e.isPrimary||game.peekMode)return;
+    const n=Number(tile.dataset.flow.slice(4));
+    tile.setPointerCapture?.(e.pointerId);
+    hold={id:e.pointerId,x:e.clientX,y:e.clientY,timer:setTimeout(()=>{
+      blocked=tile;
+      const tip=root.querySelector('.fl-float');
+      root.querySelector('.fl-definition').textContent=game.definition='';
+      tip.textContent=peek(n);
+      tip.hidden=false;
+      const box=tile.getBoundingClientRect();
+      tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,box.left+(box.width-tip.offsetWidth)/2))+'px';
+      tip.style.top=(box.top>tip.offsetHeight+12?box.top-tip.offsetHeight-8:box.bottom+8)+'px';
+      root.querySelector('.fl-budget').textContent=budget();
+      for(const el of root.querySelectorAll('[data-flow^="tile"]')){
+        el.querySelector('sup').hidden=!cost(game.info[Number(el.dataset.flow.slice(4))]);
+      }
+    },450)};
+  });
+  root.addEventListener('pointermove',e=>{
+    if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>12){
+      blocked=e.target.closest('[data-flow^="tile"]');cancelHold();
+    }
+  });
+  for(const type of ['pointerup','pointercancel','lostpointercapture']){
+    root.addEventListener(type,e=>{if(hold?.id===e.pointerId)cancelHold()});
+  }
+  root.addEventListener('contextmenu',e=>{if(e.target.closest('[data-flow^="tile"]'))e.preventDefault()});
   root.addEventListener('click',e=>{
     const button=e.target.closest('[data-flow]');
+    if(button&&blocked===button&&e.detail){blocked=null;return}
     if(button&&!button.disabled) act(button.dataset.flow);
   });
   window.CelanFlow={init,activate(on){
-    if(!on) stop();
+    if(!on){cancelHold();stop()}
     if(on&&levels&&(!active||!root.innerHTML)) render();
     active=on;
   }};

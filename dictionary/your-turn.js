@@ -315,10 +315,10 @@
             `<span>Turn ${i+1} · ${esc(line(t.choice).celan)}<i>${esc(line(t.choice).english)}</i></span>↶`,'yt-resume')).join('')}</details>`:''}
         ${temp?'<p>Progress is available for this visit only.</p>':''}`;
     }
-    const show=english||reply;
+
     const head=top+`<div class="yt-stage yt-${place.id}">${portrait(place,game.mood)}
       <div class="yt-bubble"><small>${place.person}</small>${listen(ref,place.person)}
-      <h2 tabindex="-1">${esc(speaker.celan)}</h2>${show?'<i>'+esc(speaker.english)+'</i>':''}</div></div>`;
+      <h2 tabindex="-1">${esc(speaker.celan)}</h2><i>${esc(speaker.english)}</i></div></div>`;
     if(reply){
       const answer=line(reply[0]);
       return head+`<div class="yt-said">${listen(reply[0],'your answer')}<small>YOU</small>
@@ -329,7 +329,7 @@
         <div class="yt-actions">${button('retry','Try another reply')}${button('next',nodes[reply[1]]?'Continue →':'See ending →','yt-main')}</div>`;
     }
     return head+`<p class="yt-context">${context}</p>
-      <div class="yt-bar"><b>Your reply</b>${button('hint','Nicola’s hint','','aria-pressed="'+game.hint+'"')}${button('english',english?'Hide English':'English','','aria-pressed="'+english+'"')}</div>
+      <div class="yt-bar"><b>Your reply</b>${button('hint','Nicola’s hint','','aria-pressed="'+game.hint+'"')}${button('english',english?'Hide meanings':'Reply meanings','','aria-pressed="'+english+'"')}</div>
       ${game.hint?coach(hint):''}
       ${choices.map(([key],i)=>{
         const answer=line(key);

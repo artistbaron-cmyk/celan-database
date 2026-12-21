@@ -7,9 +7,10 @@ const ctx=vm.createContext({window:{},document:{getElementById:()=>root},
   Audio:class{constructor(src){this.src=src;player=this} play(){return Promise.resolve()} pause(){this.paused=true}},
   localStorage:{getItem(k){return k.startsWith('celan.mix.')?mixSave:k.endsWith('-english')?toggle:saved},setItem(k,v){if(k.startsWith('celan.mix.'))mixSave=v;else if(k.endsWith('-english'))toggle=v;else saved=v}}});
 vm.runInContext(read('app_data/audio_catalog.js'),ctx);
+vm.runInContext(read('word-pop-data.js'),ctx);
 vm.runInContext(read('game-mix.js'),ctx);
 const rows=vm.runInContext(read('script.js').split('function rowsToObjects')[0]+read('script.js').match(/function rowsToObjects[^]*?\n}/)[0]+';text=>rowsToObjects(parseCsv(text))',ctx);
-vm.runInContext(read('flow.js').replace('window.CelanFlow=', 'globalThis.test={get levels(){return levels},get g(){return game},roles,readings};window.CelanFlow='),ctx);
+vm.runInContext(read('flow.js').replace('window.CelanFlow=', 'globalThis.test={get levels(){return levels},get g(){return game},roles,readings,tileInfo};window.CelanFlow='),ctx);
 const api=ctx.window.CelanFlow, test=ctx.test;
 api.init(rows(read('app_data/dictionary_examples.csv')),rows(read('app_data/grammar_guide.csv')),r=>r.original_wording,ctx.window.CELAN_AUDIO_CATALOG,'../audio');
 api.activate(true);
@@ -20,6 +21,18 @@ function tap(flow){
 assert.match(root.innerHTML,/flow-nicola.svg\?v=2#welcome/);
 assert.match(read('flow-nicola.svg'),/prefers-reduced-motion:no-preference/);
 assert.match(root.innerHTML,/level1" disabled/);
+for(const {parts} of test.readings.values()){
+  const words=parts.join(' ').split(' ');
+  const info=test.tileInfo({words});
+  assert.equal(info.length,words.length);
+  assert(info.every(w=>w.meaning&&w.id));
+}
+const sense=words=>test.tileInfo({words:words.split(' ')});
+assert.equal(sense('tal ser fennildren an I')[1].id,'ser-s1');
+assert.equal(sense('vanesh varadan ser Ya')[2].meaning,'with');
+assert.notEqual(sense('vanesh varadan ser Ya')[2].id,'ser-s1');
+assert.equal(sense('ra drenaen Ya dren reth phelvin')[4].meaning,'or');
+assert.notEqual(sense('ra drenaen Ya dren reth phelvin')[4].id,'reth-s1');
 const unique=new Set();
 const tracks=JSON.parse(read('../audio/flow/english/manifest.json')).recordings.filter(r=>r.active);
 assert.equal(tracks.length,100);
@@ -77,7 +90,7 @@ for(const [id,level] of test.levels.entries()){
     tap('next');
   }
   assert.match(root.innerHTML,/#proud/);
-  assert.equal(test.g.result,3);
+  assert.equal(test.g.result,3);assert.equal(test.g.points,625);assert.equal(test.g.longest,5);
   tap('home');
 }
 assert.equal(unique.size,50);
@@ -166,7 +179,7 @@ delete oldScores.Build5;
 saved=JSON.stringify({...oldScores,Echo5:2,Echo0:1});
 const beforeReload=saved;
 const lastStart=JSON.parse(mixSave).starts[0][0];
-vm.runInContext(read('flow.js'),ctx);
+vm.runInContext(read('flow.js').replace('window.CelanFlow=', 'globalThis.current=()=>game;window.CelanFlow='),ctx);
 ctx.window.CelanFlow.init(rows(read('app_data/dictionary_examples.csv')),rows(read('app_data/grammar_guide.csv')),r=>r.original_wording,ctx.window.CELAN_AUDIO_CATALOG,'../audio');
 ctx.window.CelanFlow.activate(true);
 assert.match(root.innerHTML,/level9"[^>]*>[^]*?★★★/);
@@ -185,3 +198,32 @@ for(let i=0;i<5;i++){
 }
 assert.equal(starts.size,5);
 console.log('PASS Celan Flow recordings, lessons, sentence building, legacy scores, hints, retries and progress');
+// Start a fresh round and simulate both Peek controls without a browser.
+tap('level0');tap('start');
+const round=ctx.current();
+round.info.forEach((w,i)=>w.status=i===0?'Unseen':'Learning');
+const look=i=>{tap('peek');tap('tile'+i);assert.equal(round.answer.length,0)};
+look(0);assert.equal(round.free,2);assert(root.innerHTML.includes(round.info[0].meaning));
+look(1);look(1);assert.equal(round.free,1);
+look(2);assert.equal(round.free,0);assert.equal(round.penalty,0);
+look(3);look(3);assert.equal(round.penalty,5);
+round.card.words.forEach((_,i)=>tap('tile'+i));
+tap('check');assert.equal(round.points,95);assert.equal(round.streak,0);
+tap('next');assert.equal(round.free,2);
+round.info[0].status='Mastered';
+const tile={dataset:{flow:'tile0'},getBoundingClientRect:()=>({top:100,left:0,width:60})};
+const tip={hidden:true,style:{},offsetHeight:30,offsetWidth:120};
+const stub={focus(){}};
+root.querySelector=s=>s==='.fl-float'?tip:stub;
+root.querySelectorAll=()=>[];
+let holdTimer;
+ctx.setTimeout=fn=>{holdTimer=fn;return 1};
+ctx.clearTimeout=()=>{holdTimer=null};
+ctx.innerWidth=360;
+const event={button:0,isPrimary:true,pointerId:1,detail:1,target:{closest:()=>tile}};
+root.pointerdown(event);root.pointercancel(event);assert.equal(holdTimer,null);
+root.pointerdown(event);holdTimer();assert(!tip.hidden);
+root.pointerup(event);root.click(event);assert(tip.hidden);
+assert.equal(round.answer.length,0);assert.equal(round.penalty,5);assert.equal(round.free,2);
+tap('tile0');assert.equal(round.answer.length,1);
+console.log('PASS Peek costs, hold/release, cancellation, tile placement and Clean Flow');
