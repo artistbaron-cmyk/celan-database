@@ -21,6 +21,7 @@
   }
   function setMode(next){
     mode=next;
+    if(mode==="Immersion"&&index===0)window.raftPlayer.celan();
     get("storiesView").classList.toggle("celan-only",mode==="Immersion");
     get("storiesView").classList.toggle("parallel",mode==="Parallel");
     modes.forEach(m=>get("story"+m).setAttribute("aria-pressed",String(m===mode)));
@@ -68,6 +69,7 @@
   function renderChapter(i, move = true) {
     if (!raftStory[i]) return;
     index = i;
+    window.raftPlayer.show(i);
     get("storyArt").innerHTML=raftArt.landscape(i);
     get("storiesView").style?.setProperty("--scene",raftArt.scenes[i][6]);
     setMode(mode);
@@ -83,8 +85,8 @@
     get("storyLines").innerHTML = lines.map(([celan, english],j) => {
       const speaker=speakers[i][j];
       const voice=speaker?'<div class="story-voice">'+raftArt.portrait(speaker)+speaker+'</div>':'';
-      return '<div class="story-passage">'+voice+'<p class="story-celan" lang="x-celan">' + linkedPassage(celan)
-        + '</p><p class="story-translation" lang="en">' + escapeMarkup(english) + '</p></div>';
+      return '<div class="story-passage">'+voice+'<p class="story-celan" lang="x-celan">' + (i===0?window.raftPlayer.wrap(j,"celan",linkedPassage):linkedPassage(celan))
+        + '</p><p class="story-translation" lang="en">' + (i===0?window.raftPlayer.wrap(j,"english",escapeMarkup):escapeMarkup(english)) + '</p></div>';
     }).join("");
     if (move) {
       get("storyHeading").focus({preventScroll:true});
@@ -98,6 +100,7 @@
   });
   function showWord(group){
     if(!group)return;
+    window.raftPlayer.pause();
     currentWord=normalizeHeadword(group.term);
     const parts=state.familyIndex?.get(group.id)?.components||[];
     get("storyTerm").textContent=group.term;
@@ -118,6 +121,7 @@
     get("storySave").textContent=saved.has(currentWord)?"Remove from saved words":"Save word";
   });
   get("storySaved").addEventListener("click",()=>{
+    window.raftPlayer.pause();
     get("storyTerm").textContent="Saved words";
     get("storySave").hidden=true;
     const list=get("storyMeanings");
@@ -131,6 +135,9 @@
       list.appendChild(btn);
     }
     get("storyGloss").showModal();
+  });
+  get("storyTrack").addEventListener("change",()=>{
+    if(mode==="Immersion"&&get("storyTrack").value!=="celan")setMode("Book");
   });
   get("storyPrev").addEventListener("click", () => renderChapter(index - 1));
   get("storyNext").addEventListener("click", () => renderChapter(index + 1));

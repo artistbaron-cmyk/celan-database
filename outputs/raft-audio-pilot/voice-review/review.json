@@ -1,0 +1,62 @@
+{
+  "flow_id": "5oaVle0n9r3CdKk30UDj",
+  "model": "eleven_v4",
+  "active": true,
+  "takes": [
+    {
+      "id": "celan-1-1",
+      "role": "narrator",
+      "voice": "Braon",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "text": "an kinnshal, tha-var Savi ser Meva an mahrpralor.",
+      "prompt": "an kinnshal, tha-var Savi ser Meva an mahrpralor.",
+      "generation_id": "xsHEVF9tQm77gul2LHtJ",
+      "sha256": "17af006cc28b3cab6a5aca9c3007594b9bd16c3416cf126449d0b7e6263228bf",
+      "duration": 4.205714
+    },
+    {
+      "id": "celan-1-2",
+      "role": "narrator",
+      "voice": "Braon",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "text": "tha-rinaen mahrpralor nevu thal awekshara.",
+      "prompt": "tha-rinaen mahrpralor nevu thal awekshara.",
+      "generation_id": "cMRnqTbud3flg2EjVzU7",
+      "sha256": "64a543177326b1d2c509b65593c684175174c3c51f2587b1d779ae1df20a6f09",
+      "duration": 3.474286
+    },
+    {
+      "id": "celan-1-3",
+      "role": "narrator",
+      "voice": "Braon",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "text": "tha-rinaen mahrpral an dren, ser tha-rinaen xarvekin an mahrpral.",
+      "prompt": "tha-rinaen mahrpral an dren, ser tha-rinaen ksarvekin an mahrpral.",
+      "generation_id": "FhOAAgFxXYmpBcdLoXc6",
+      "sha256": "9d9333c5eb4ed7fc6dc7b2a42ea537743eba1f9520f3c694eec34ce3848386e4",
+      "duration": 4.91102
+    },
+    {
+      "id": "celan-1-4",
+      "role": "narrator",
+      "voice": "Braon",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "text": "tha-kes Savi lormek.",
+      "prompt": "tha-kes Savi lormek.",
+      "generation_id": "i4KqrxFT9hIuOkg3kSoS",
+      "sha256": "6733b64883321f256aa72e902c1421277d683ca47ec435636241c189d446c572",
+      "duration": 1.802449
+    },
+    {
+      "id": "celan-6-4",
+      "role": "Toren",
+      "voice": "Lily - Velvety Actress",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "ra tha-vekaen Ya jelkor?\"",
+      "prompt": "[playful] ra tha-vekaen Ya zhehl-kohr?",
+      "generation_id": "ZXavj1AVcl5YuFCSPMp5",
+      "sha256": "9ce7851a8f4da7da19c7c75b649a77bcad6cd2bf00174729c88e5be759787055",
+      "duration": 2.429388
+    }
+  ]
+}

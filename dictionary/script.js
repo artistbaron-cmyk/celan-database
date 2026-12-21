@@ -422,6 +422,7 @@ function renderActiveView() {
   els.expressionsView.classList.toggle("hidden", !expressionsActive);
   els.rulesView.classList.toggle("hidden", !rulesActive);
   els.forgeView.classList.toggle("hidden", !forgeActive);
+  if(tab!=="stories")window.raftPlayer?.pause();
   document.getElementById("storiesView").classList.toggle("hidden", tab !== "stories");
   document.getElementById("storiesViewBtn").classList.toggle("active", tab === "stories");
   els.conversationsView.classList.toggle("hidden", !conversationsActive);

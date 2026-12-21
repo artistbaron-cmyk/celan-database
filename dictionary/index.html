@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="./grammar.css">
   <link rel="stylesheet" href="./expressions.css">
   <link rel="stylesheet" href="./discovery.css?v=5">
-  <link rel="stylesheet" href="./stories.css?v=journey">
+  <link rel="stylesheet" href="./stories.css?v=audio1">
   <link rel="stylesheet" href="./navigation.css?v=1">
 </head>
 <body>
@@ -96,6 +96,24 @@
             <h4 id="storyHeading" tabindex="-1"></h4>
             <p id="storyIntro"></p>
           </header>
+          <section id="storyPlayer" aria-label="Chapter narration" hidden>
+            <div class="story-transport">
+              <button type="button" id="storyPlay">▶ Read along</button>
+              <button type="button" id="storyRepeat" aria-label="Replay current line">↺ Replay</button>
+              <button type="button" id="storySpeed" aria-label="Slow playback" aria-pressed="false">1×</button>
+              <select id="storyTrack" aria-label="Narration language">
+                <option value="celan">Celan</option>
+                <option value="english">English</option>
+                <option value="both">Celan then English</option>
+              </select>
+            </div>
+            <div class="story-options">
+              <label><input type="checkbox" id="storyListen"> Listen only</label>
+              <label><input type="checkbox" id="storySound"> Dock sounds</label>
+              <span id="storyPlaying" role="status"></span>
+            </div>
+            <input id="storySeek" type="range" min="0" value="0" step="1" aria-label="Narration line">
+          </section>
           <p class="story-hint" id="storyHint">Tap a Celan word to explore its meaning.</p>
           <div class="story-column-labels" aria-hidden="true"><span>Celan</span><span>English</span></div>
           <div id="storyLines"></div>
@@ -407,10 +425,11 @@
   <script src="./rush.js?v=5"></script>
   <script src="./flow.js?v=14"></script>
   <script src="./your-turn.js?v=3"></script>
-  <script src="./script.js?v=20261219-turn"></script>
+  <script src="./script.js?v=audio1-20261219-turn"></script>
   <script src="./conversations.js?v=20261215-discovery"></script>
   <script src="./app_data/raft_story.js?v=reviewed-edition"></script>
   <script src="./story-art.js?v=1"></script>
-  <script src="./stories.js?v=journey"></script>
+  <script src="./story-audio.js?v=2"></script>
+  <script src="./stories.js?v=audio1"></script>
 </body>
 </html>

@@ -141,3 +141,39 @@
   .parallel .story-word-with-punctuation {white-space:normal}
   .parallel .story-celan button {overflow-wrap:anywhere}
 }
+
+#storyPlayer {
+  position:sticky;top:6px;z-index:3;margin:18px auto 14px;
+  padding:12px 15px 6px;border-radius:20px;background:#15394a;color:#fff;
+  box-shadow:0 5px 16px #102f4020
+}
+.story-transport,.story-options {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#storyPlayer :is(button,select) {
+  background:#285365;color:#fff;border:1px solid #608596;
+  border-radius:14px;padding:8px 12px;min-height:44px;cursor:pointer;font:inherit
+}
+#storyPlayer #storyPlay {background:#ffce00;color:#15394a;border-color:transparent;font-weight:600;min-width:125px}
+#storyPlayer select {margin-left:auto;max-width:100%;width:auto}
+#storyPlayer :is(button,select,input):focus-visible {outline:2px solid white;outline-offset:2px}
+#storyPlayer button[aria-pressed=true] {background:#c5ebfa;color:#15394a}
+.story-options {font-size:.88rem;margin-top:6px;gap:5px 16px}
+.story-options label {display:flex;align-items:center;gap:5px;min-height:32px;cursor:pointer}
+#storyPlayer input {accent-color:#ffce00;cursor:pointer;margin:0}
+#storyPlayer input[type=checkbox] {width:17px;height:17px}
+#storyPlaying {color:#c5ebfa;margin-left:auto}
+#storyPlayer #storySeek {width:100%;padding:0;height:20px;min-height:0;display:block}
+.story-cue {scroll-margin-top:180px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.story-cue.reading {background:#ffdf79;color:#123545;box-shadow:0 0 0 2px #ffdf79}
+#storiesView.listening :is(#storyHint,.story-column-labels,#storyLines,#storyIntro) {display:none}
+#storiesView.listening .story-cover {min-height:clamp(280px,35vw,450px)}
+@media(max-width:650px) {
+  #storyPlayer {padding:10px 10px 4px;top:2px;border-radius:15px}
+  .story-transport {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px;font-size:.86rem}
+  #storyPlayer :is(button,select) {padding:5px 8px;min-width:0}
+  #storyPlayer #storyPlay {min-width:0}
+  #storyPlayer select {grid-column:1/-1;width:100%}
+  .story-options {font-size:.8rem;gap:0 10px}
+  #storyPlaying {width:100%;text-align:center}
+  .story-cue {scroll-margin-top:220px}
+  #storiesView.listening #storyArt {height:200px}
+}
