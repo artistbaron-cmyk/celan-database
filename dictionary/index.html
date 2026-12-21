@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="./grammar.css">
   <link rel="stylesheet" href="./expressions.css">
   <link rel="stylesheet" href="./discovery.css?v=4">
-  <link rel="stylesheet" href="./stories.css?v=reader">
+  <link rel="stylesheet" href="./stories.css?v=journey">
   <link rel="stylesheet" href="./navigation.css?v=1">
 </head>
 <body>
@@ -74,25 +74,29 @@
 
     <article id="storiesView" class="hidden" aria-labelledby="storyTitle">
       <header class="story-cover">
-        <h3 id="storyTitle" lang="x-celan">Kinnshara ser Mahrpral</h3>
-        <p>A Day’s Journey with the Raft</p>
+        <div id="storyArt"></div>
+        <div class="story-titles"><h3 id="storyTitle" lang="x-celan">Kinnshara ser Mahrpral</h3>
+        <p>A Day’s Journey with the Raft</p></div>
       </header>
       <div class="story-layout">
-        <nav class="story-library" aria-labelledby="storyContentsHeading">
-          <h4 id="storyContentsHeading">Chapters</h4>
+        <nav class="story-library" aria-label="Chapters">
           <ol id="storyContents"></ol>
         </nav>
         <section id="storyReader" class="story-reader" aria-labelledby="storyHeading" aria-describedby="storyHint">
           <div class="story-tools">
-            <select id="storyChapter" aria-label="Choose chapter"></select>
             <span class="story-position">Chapter <span id="storyCount"></span></span>
-            <label class="story-language"><input id="storyEnglish" type="checkbox" checked> Show English</label>
+            <div id="storyModes" role="group" aria-label="Reading style">
+              <button type="button" id="storyBook">Storybook</button>
+              <button type="button" id="storyParallel">Parallel</button>
+              <button type="button" id="storyImmersion">Immersion</button>
+            </div>
+            <button type="button" id="storySaved">Saved words</button>
           </div>
           <header class="story-chapter-header">
             <h4 id="storyHeading" tabindex="-1"></h4>
             <p id="storyIntro"></p>
           </header>
-          <p class="story-hint" id="storyHint">Select an underlined word to see its meaning.</p>
+          <p class="story-hint" id="storyHint">Tap a Celan word to explore its meaning.</p>
           <div class="story-column-labels" aria-hidden="true"><span>Celan</span><span>English</span></div>
           <div id="storyLines"></div>
           <nav class="story-navigation" aria-label="Previous and next chapter">
@@ -107,6 +111,7 @@
           <form method="dialog"><button type="submit" autofocus>Close</button></form>
         </header>
         <div id="storyMeanings"></div>
+        <button type="button" id="storySave">Save word</button>
       </dialog>
     </article>
 
@@ -393,6 +398,7 @@
   <script src="./script.js?v=20261219-turn"></script>
   <script src="./conversations.js?v=20261215-discovery"></script>
   <script src="./app_data/raft_story.js?v=reviewed-edition"></script>
-  <script src="./stories.js?v=reader"></script>
+  <script src="./story-art.js?v=1"></script>
+  <script src="./stories.js?v=journey"></script>
 </body>
 </html>

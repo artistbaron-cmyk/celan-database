@@ -28,6 +28,7 @@ assert.deepEqual(scripts, [
   './script.js',
   './conversations.js',
   './app_data/raft_story.js',
+  './story-art.js',
   './stories.js'
 ]);
 const bundleContext = vm.createContext({window:{}});

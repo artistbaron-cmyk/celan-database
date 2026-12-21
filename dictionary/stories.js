@@ -1,13 +1,33 @@
 (() => {
   const get = id => document.getElementById(id);
-  const menu = get("storyChapter");
-  let index = 0;
+  const storageKey="celan.raft.reader.v1";
+  let memory={};
+  try {memory=JSON.parse(localStorage.getItem(storageKey))||{}} catch {}
+  let index=Number.isInteger(memory.chapter)&&raftStory[memory.chapter]?memory.chapter:0;
+  const saved=new Set(Array.isArray(memory.words)?memory.words:[]);
+  const modes=["Book","Parallel","Immersion"];
+  let mode=modes.includes(memory.mode)?memory.mode:"Book";
+  let currentWord;
+  const speakers=[
+    [null,"Savi","Meva",null,"Dalen","Toren","Dalen","Nara"],
+    ["Dalen","Nara",null,"Toren","Nara","Meva","Savi","Toren"],
+    [null,"Dalen",null,"Toren","Meva",null,"Nara","Dalen"],
+    [null,"Dalen","Nara",null,"Toren",null,"Toren",null],
+    ["Toren",null,null,null,"Meva","Nara","Toren","Savi"]
+  ];
+  function remember(){
+    try{localStorage.setItem(storageKey,JSON.stringify({chapter:index,mode,words:[...saved]}))}catch{}
+    get("storySaved").textContent="Saved words · "+saved.size;
+  }
+  function setMode(next){
+    mode=next;
+    get("storiesView").classList.toggle("celan-only",mode==="Immersion");
+    get("storiesView").classList.toggle("parallel",mode==="Parallel");
+    modes.forEach(m=>get("story"+m).setAttribute("aria-pressed",String(m===mode)));
+    remember();
+  }
+  modes.forEach(m=>get("story"+m).addEventListener("click",()=>setMode(m)));
   const chapterButtons = raftStory.map(({title}, i) => {
-    const option = document.createElement("option");
-    option.value = String(i);
-    option.textContent = (i + 1) + ". " + title;
-    menu.appendChild(option);
-
     const row = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
@@ -16,7 +36,9 @@
     number.textContent = String(i + 1).padStart(2, "0");
     number.setAttribute("aria-hidden", "true");
     const name = document.createElement("span");
-    name.textContent = title;
+    name.textContent = raftArt.scenes[i][0];
+    button.title=title;
+    button.setAttribute("aria-label",name.textContent+" · "+title);
     button.append(number, name);
     button.addEventListener("click", () => renderChapter(i));
     row.appendChild(button);
@@ -46,7 +68,9 @@
   function renderChapter(i, move = true) {
     if (!raftStory[i]) return;
     index = i;
-    menu.value = String(i);
+    get("storyArt").innerHTML=raftArt.landscape(i);
+    get("storiesView").style?.setProperty("--scene",raftArt.scenes[i][6]);
+    setMode(mode);
     chapterButtons.forEach((button, chapter) => button.setAttribute("aria-current", chapter === i ? "step" : "false"));
     const {title, intro, lines} = raftStory[i];
     get("storyHeading").textContent = title;
@@ -56,27 +80,58 @@
     get("storyNext").disabled = i === raftStory.length - 1;
     get("storyPrevTitle").textContent = raftStory[i - 1]?.title || "";
     get("storyNextTitle").textContent = raftStory[i + 1]?.title || "";
-    get("storyLines").innerHTML = lines.map(([celan, english]) =>
-      '<div class="story-passage"><p class="story-celan" lang="x-celan">' + linkedPassage(celan)
-      + '</p><p class="story-translation" lang="en">' + escapeMarkup(english) + '</p></div>').join("");
+    get("storyLines").innerHTML = lines.map(([celan, english],j) => {
+      const speaker=speakers[i][j];
+      const voice=speaker?'<div class="story-voice">'+raftArt.portrait(speaker)+speaker+'</div>':'';
+      return '<div class="story-passage">'+voice+'<p class="story-celan" lang="x-celan">' + linkedPassage(celan)
+        + '</p><p class="story-translation" lang="en">' + escapeMarkup(english) + '</p></div>';
+    }).join("");
     if (move) {
       get("storyHeading").focus({preventScroll:true});
-      get("storyReader").scrollIntoView({block:"start"});
+      get("storiesView").scrollIntoView({block:"start"});
     }
   }
 
   get("storyLines").addEventListener("click", event => {
     if (event.target.tagName !== "BUTTON") return;
-    const group = entry(event.target.textContent);
-    get("storyTerm").textContent = group.term;
-    get("storyMeanings").innerHTML = displayUses(group).map(s =>
-      '<p><span class="story-word-type">' + escapeMarkup(s.type) + '</span> '
-      + escapeMarkup(s.meaning) + '</p>').join("");
+    showWord(entry(event.target.textContent));
+  });
+  function showWord(group){
+    if(!group)return;
+    currentWord=normalizeHeadword(group.term);
+    const parts=state.familyIndex?.get(group.id)?.components||[];
+    get("storyTerm").textContent=group.term;
+    get("storyMeanings").innerHTML='<div class="story-sound">'+audioButton(audioCatalog.headwords[group.id],group.term)
+      +escapeMarkup(group.pronunciation||"")+'</div>'+displayUses(group).map(s =>
+        '<p><span class="story-word-type">' + escapeMarkup(s.type) + '</span> '
+        + escapeMarkup(s.meaning) + '</p>').join("")
+      +(parts.length>1?'<h5>Inside the word</h5>'+parts.map(p=>'<p><b>'+escapeMarkup(p.form)+'</b> '+escapeMarkup(p.meaning||"")+'</p>').join(""):"");
+    attachAudioButtons(get("storyMeanings"));
+    get("storySave").hidden=false;
+    get("storySave").textContent=saved.has(currentWord)?"Remove from saved words":"Save word";
+    if(!get("storyGloss").open)get("storyGloss").showModal();
+  }
+  get("storySave").addEventListener("click",()=>{
+    if(saved.has(currentWord))saved.delete(currentWord);
+    else saved.add(currentWord);
+    remember();
+    get("storySave").textContent=saved.has(currentWord)?"Remove from saved words":"Save word";
+  });
+  get("storySaved").addEventListener("click",()=>{
+    get("storyTerm").textContent="Saved words";
+    get("storySave").hidden=true;
+    const list=get("storyMeanings");
+    list.innerHTML=saved.size?"":"<p>Tap a Celan word in the story and choose Save word to keep it here.</p>";
+    for(const key of saved){
+      const group=appHeadwords.get(key);
+      if(!group)continue;
+      const btn=document.createElement("button");
+      btn.type="button";btn.textContent=group.term;
+      btn.addEventListener("click",()=>showWord(group));
+      list.appendChild(btn);
+    }
     get("storyGloss").showModal();
   });
-  get("storyEnglish").addEventListener("change", event =>
-    get("storiesView").classList.toggle("celan-only", !event.target.checked));
-  menu.addEventListener("change", () => renderChapter(Number(menu.value)));
   get("storyPrev").addEventListener("click", () => renderChapter(index - 1));
   get("storyNext").addEventListener("click", () => renderChapter(index + 1));
   get("storiesViewBtn").addEventListener("click", () => {
