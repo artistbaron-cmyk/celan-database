@@ -56,7 +56,10 @@
 
 #storyTerm {
   margin: 0;
-  font: 400 1.9rem/1.2 Georgia, serif;
+  font-family: inherit;
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
@@ -76,8 +79,8 @@
 #storyArt svg {width:100%;height:100%;display:block}
 #storyArt::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#102f40,transparent 55%)}
 .story-titles {padding:32px 4%;width:57%;color:#fff9e9}
-#storyTitle {font:normal clamp(40px,4.7vw,64px)/1.01 Georgia,serif;letter-spacing:-.045em;max-width:12ch;margin:0;text-wrap:balance}
-.story-titles p {color:var(--scene);font:italic clamp(17px,1.6vw,22px)/1.35 Georgia,serif;margin:14px 0 0}
+#storyTitle {font-family:inherit;font-size:clamp(40px,4.7vw,64px);font-weight:400;line-height:1.08;letter-spacing:-.045em;max-width:12ch;margin:0;text-wrap:balance}
+.story-titles p {color:var(--scene);font-size:clamp(17px,1.6vw,22px);font-style:italic;line-height:1.35;margin:14px 0 0}
 #storyContents {display:flex;list-style:none;padding:0;margin:14px auto 22px;max-width:820px;position:relative}
 #storyContents:before {content:"";position:absolute;top:24px;left:10%;right:10%;border-top:2px dashed var(--reading-line)}
 #storyContents li {position:relative;flex:1;min-width:0}
@@ -97,7 +100,7 @@
 #storyModes button[aria-pressed=true] {background:var(--card);color:var(--ink);box-shadow:0 2px 6px #102f401a;font-weight:600}
 #storySaved {padding-inline:0}
 .story-chapter-header {margin-top:24px}
-#storyHeading {font:400 clamp(28px,3.5vw,43px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0;color:var(--ink);text-wrap:balance}
+#storyHeading {font-family:inherit;font-size:clamp(28px,3.5vw,43px);font-weight:400;line-height:1.1;letter-spacing:-.035em;margin:0;color:var(--ink);text-wrap:balance}
 #storyIntro {display:none}
 .parallel #storyIntro {display:block;max-width:74ch;color:var(--secondary-ink);line-height:1.6}
 .story-hint {font-size:.88rem;color:var(--secondary-ink);margin:10px 0 18px}
@@ -109,7 +112,7 @@
 .story-voice {grid-column:1/-1;color:var(--blue);font-size:.92rem;font-weight:600;margin-bottom:6px}
 .story-voice svg {width:40px;height:40px;border-radius:50%}
 .story-passage:has(.story-voice) {padding:15px 22px 18px;border-radius:4px 22px 22px;background:color-mix(in srgb,var(--scene) 11%,var(--card));border:none}
-.story-celan {margin:0;font:400 clamp(20px,1.65vw,23px)/1.63 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+.story-celan {margin:0;font-size:clamp(20px,1.65vw,23px);line-height:1.63;color:var(--ink);overflow-wrap:anywhere}
 .story-celan button {display:inline;font:inherit;color:inherit;padding:0;margin:0;border:0;min-height:0;background:none;cursor:pointer;border-radius:4px;vertical-align:baseline}
 .story-celan button:is(:hover,:focus-visible) {background:var(--sun);color:#15394a}
 .story-word-with-punctuation {white-space:nowrap}
