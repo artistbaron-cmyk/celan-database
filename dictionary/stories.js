@@ -21,7 +21,7 @@
   }
   function setMode(next){
     mode=next;
-    if(mode==="Immersion"&&index===0)window.raftPlayer.celan();
+    if(mode==="Immersion")window.raftPlayer.celan();
     get("storiesView").classList.toggle("celan-only",mode==="Immersion");
     get("storiesView").classList.toggle("parallel",mode==="Parallel");
     modes.forEach(m=>get("story"+m).setAttribute("aria-pressed",String(m===mode)));
@@ -82,11 +82,12 @@
     get("storyNext").disabled = i === raftStory.length - 1;
     get("storyPrevTitle").textContent = raftStory[i - 1]?.title || "";
     get("storyNextTitle").textContent = raftStory[i + 1]?.title || "";
+    const hasAudio = window.raftPlayer.hasAudio(i);
     get("storyLines").innerHTML = lines.map(([celan, english],j) => {
       const speaker=speakers[i][j];
       const voice=speaker?'<div class="story-voice">'+raftArt.portrait(speaker)+speaker+'</div>':'';
-      return '<div class="story-passage">'+voice+'<p class="story-celan" lang="x-celan">' + (i===0?window.raftPlayer.wrap(j,"celan",linkedPassage):linkedPassage(celan))
-        + '</p><p class="story-translation" lang="en">' + (i===0?window.raftPlayer.wrap(j,"english",escapeMarkup):escapeMarkup(english)) + '</p></div>';
+      return '<div class="story-passage">'+voice+'<p class="story-celan" lang="x-celan">' + (hasAudio?window.raftPlayer.wrap(j,"celan",linkedPassage):linkedPassage(celan))
+        + '</p><p class="story-translation" lang="en">' + (hasAudio?window.raftPlayer.wrap(j,"english",escapeMarkup):escapeMarkup(english)) + '</p></div>';
     }).join("");
     if (move) {
       get("storyHeading").focus({preventScroll:true});

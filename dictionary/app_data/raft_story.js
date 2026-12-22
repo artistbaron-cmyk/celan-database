@@ -59,7 +59,7 @@ const raftStory = [
       ],
       [
         "tha-shalaen Nara zor, vara tha-bren Nara fennil an drenfel. \"rinaen fennil woreth an deni,\" tha-aen La.",
-        "Nara saw the animal, then gathered herbs by the stream. \"There are plenty of herbs here,\" she said."
+        "Nara saw the animal, then gathered herbs by the stream. \"There are plenty of herbs here,\" Nara said."
       ],
       [
         "tha-aloraen Meva kavvek an felverd sernor tha-bren Meva felorin. \"ah!\" tha-aen Meva. \"ra tha-pelvokaen kavvek?\"",
@@ -127,7 +127,7 @@ const raftStory = [
       ],
       [
         "tha-pelaen Nara vilor ser morlak. \"nolaen I nesh, Dalen!\" tha-aen Nara. \"rinaen I emilrav an nor-ka.\"",
-        "Nara sliced the fruit and bread. \"I can smell the fish, Dalen!\" she said. \"I’m hungry now.\""
+        "Nara sliced the fruit and bread. \"I can smell the fish, Dalen!\" Nara said. \"I’m hungry now.\""
       ],
       [
         "tha-olankrezaen Dalen nesh ser teravin. tha-dor Dalen emil an drenvorin. tha-velaen peth serin nesh, teravin, morlak, ser vilor an mahr.",
