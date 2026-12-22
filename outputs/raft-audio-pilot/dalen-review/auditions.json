@@ -1,0 +1,26 @@
+{
+  "active": false,
+  "id": "celan-5-3",
+  "model": "eleven_v4",
+  "takes": [
+    {
+      "voice": "Muzi - Enthusiastic & Confident",
+      "voice_id": "jfLeFmLoH5V4th81km3O",
+      "prompt": "ra dar mahrpral mahrwek, reth varal Ilin an nor-ka?",
+      "generation_id": "MXwRQp3YWIrZs9yuccRY",
+      "file": "Muzi.mp3",
+      "sha256": "5ba6ccfff53263bacfc07fa5b64ad33b518c433018df6cbcfecf8eac31ad8e55",
+      "duration": 4.04898
+    },
+    {
+      "voice": "Will - Relaxed Optimist",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "prompt": "ra dar mahrpral mahrwek, reth varal Ilin an nor-ka?",
+      "generation_id": "eIqrVcSzNAMUMoY7zbWm",
+      "file": "Will.mp3",
+      "sha256": "736d50ff0d8cd516e2768c5f9b8d52ef1042ca2d2b79f23d71f32bbe377439a9",
+      "duration": 3.866122
+    }
+  ],
+  "selected_voice_id": "bIHbv24MWmeRgasZH58o"
+}

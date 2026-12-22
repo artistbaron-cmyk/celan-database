@@ -1,0 +1,106 @@
+{
+  "active": false,
+  "model": "eleven_v4",
+  "flow_id": "5oaVle0n9r3CdKk30UDj",
+  "takes": [
+    {
+      "id": "celan-2-2",
+      "role": "narrator",
+      "text": "tha-aen Savi.",
+      "prompt": "tha-aen Savi.",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "voice": "Braon",
+      "generation_id": "ixlYkEni5SFKm7XSf956",
+      "sha256": "3ee5937d7d152443685ca2c5ed6b79272469c7bc7afbc4b0db996438ced25b27",
+      "duration": 1.410612
+    },
+    {
+      "id": "celan-3-2",
+      "role": "narrator",
+      "text": "tha-aen Meva.",
+      "prompt": "tha-aen Meva.",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "voice": "Braon",
+      "generation_id": "Qj7qZdLcduw42f32Tc2Q",
+      "sha256": "2665ea5c1e7c5cc1f6dac44f97cd562e60658e0440fbebf817dab4b77f332cad",
+      "duration": 1.567347
+    },
+    {
+      "id": "celan-4-1",
+      "role": "narrator",
+      "text": "nor aenor, tha-shalaen Lako Nara, Toren, ser Dalen an shara.",
+      "prompt": "nor aenor, tha-shalaen Lako Nara, Toren, ser Dalen an shara.",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "voice": "Braon",
+      "generation_id": "4G1QvYm3o67Awbwk0Sg1",
+      "sha256": "544378b628908a197c4a37faa68d519256f83bd15ad38a936ac7c1f68864a3d2",
+      "duration": 5.720816
+    },
+    {
+      "id": "celan-4-2",
+      "role": "narrator",
+      "text": "tha-vekaen Nara krezdrenvek, tha-vekaen Toren shalkor, ser tha-vekaen Dalen krezpral.",
+      "prompt": "tha-vekaen Nara krezdrenvek, tha-vekaen Toren shalkor, ser tha-vekaen Dalen krezpral.",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "voice": "Braon",
+      "generation_id": "LYDeQlzGEU2BAsebqmSf",
+      "sha256": "49d86c787d8191a6dac330ca6f870a65e6b501f764fcc23d02b84376dff03133",
+      "duration": 6.60898
+    },
+    {
+      "id": "celan-5-2",
+      "role": "narrator",
+      "text": "tha-aen Dalen.",
+      "prompt": "tha-aen Dalen.",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "voice": "Braon",
+      "generation_id": "3wDu5TJdT32qmZJ1Ln2M",
+      "sha256": "209b924e45a1e85df9dd81094530981a4c891cf7cca0de35a80c9bc283ceda95",
+      "duration": 1.48898
+    },
+    {
+      "id": "celan-6-1",
+      "role": "narrator",
+      "text": "tha-kes Toren dren an mahrpralor.",
+      "prompt": "tha-kes Toren dren an mahrpralor.",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "voice": "Braon",
+      "generation_id": "WJsoBmBgvYece5DttpXW",
+      "sha256": "e9ae176f038b88d6982d51683f0993eca23afc2928955a8b3791af538ed41808",
+      "duration": 2.429388
+    },
+    {
+      "id": "celan-7-1",
+      "role": "narrator",
+      "text": "tha-havaen Dalen.",
+      "prompt": "tha-havaen Dalen.",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "voice": "Braon",
+      "generation_id": "6tWRvEfYRJhgppOC8AbK",
+      "sha256": "948534d598c03ad05bdf1e15b2582bb7016c02c83d893695ad9843d01dbfc3e7",
+      "duration": 1.567347
+    },
+    {
+      "id": "celan-8-2",
+      "role": "narrator",
+      "text": "tha-aen Nara.",
+      "prompt": "tha-aen Nara.",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "voice": "Braon",
+      "generation_id": "Iql7oikelf48SjbuvmmN",
+      "sha256": "fc7d49c8c3136802c2a4e8bb8210205c6479886b661cdee6544e0ebbbf99e1f9",
+      "duration": 1.306122
+    },
+    {
+      "id": "celan-8-5",
+      "role": "narrator",
+      "text": "tha-anvekaen peth serin mahrpral, ser tha-var mahrpral an mahr.",
+      "prompt": "tha-anvekaen peth serin mahrpral, ser tha-var mahrpral an mahr.",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX",
+      "voice": "Braon",
+      "generation_id": "rceRCMyXbHiLmx5BGEPN",
+      "sha256": "83b2216b36285c482bbead7b0c42f2b9b93de7651ca45ac5d30e1e2f8f1db356",
+      "duration": 4.440816
+    }
+  ]
+}
