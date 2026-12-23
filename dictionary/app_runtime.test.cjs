@@ -9,7 +9,7 @@ function element(){
   get innerHTML(){return markup},set innerHTML(value){markup=value;this.children=[];queries=new Map()},
   classList:{add(name){classes.add(name)},remove(name){classes.delete(name)},toggle(name,on=!classes.has(name)){if(on)classes.add(name);else classes.delete(name)},contains(name){return classes.has(name)}},
   append(...children){this.children.push(...children)},appendChild(child){this.children.push(child);return child},
-  addEventListener(type,fn){(listeners[type]||=[]).push(fn)},emit(type,target=this){for(const fn of [...(listeners[type]||[])])fn({target})},
+  addEventListener(type,fn){(listeners[type]||=[]).push(fn)},emit(type,target=this){for(const fn of [...(listeners[type]||[])])fn({target,preventDefault(){}})},
   setAttribute(name,value){attributes[name]=value},getAttribute(name){return attributes[name]??null},
   contains(target){return this.children.some(child=>child===target||child.contains?.(target))||[...queries.values()].flat().some(child=>child===target||child.contains?.(target))},
   querySelector(selector){return this.querySelectorAll(selector)[0]||null},
@@ -59,6 +59,25 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  for(let i=0;i<100&&!api.state.groupedEntries.length;i++)await new Promise(resolve=>setTimeout(resolve,50));
  assert.equal(api.state.groupedEntries.length,1503);
  const story=id=>document.getElementById(id);
+ assert.equal(api.state.activeView,'home');
+ assert.deepEqual([...html.matchAll(/<button [^>]*id="(\w+)ViewBtn"/g)].slice(0,8).map(m=>m[1]),
+   ['home','dictionary','rules','expressions','conversations','stories','games','forge']);
+ const homeWords=new Set(),homeGames=new Set();
+ for(let day=1;day<=18;day++){
+   const slot=day%4;
+   window.CelanHome.render(new Date(2026,11,day,[1,8,13,18][slot]));
+   const greeting=story('homeGreeting').querySelectorAll('.audio-play');
+   assert.equal(greeting[0].getAttribute('aria-label'),'Play '+['Zhilva','Nekvar','Kelithor','Tlosen'][slot]);
+   const clips=story('homeWord').querySelectorAll('.audio-play');
+   assert.equal(clips.length,2);
+   for(const btn of [...greeting,...clips])assert.ok(fs.existsSync(path.join(__dirname,'../audio',decodeURIComponent(btn.dataset.audioPath))));
+   homeWords.add(clips[0].dataset.audioPath);
+   homeGames.add(story('homeGameName').textContent);
+ }
+ assert.equal(homeWords.size,18);
+ assert.equal(homeGames.size,4);
+ assert.equal(story('resumeLabel').textContent,'Start here');
+ assert.match(story('homeStoryArt').innerHTML,/home-sky/);
  story('storiesViewBtn').emit('click');
  assert.equal(story('workspaceTitle').textContent,'Stories');
  assert.match(story('storyArt').innerHTML,/viewBox/);
@@ -1097,5 +1116,29 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  window.history.forward();window.history.forward();
  assert.equal(api.state.selectedId,'ser');
  assert.equal(stack.length,3);
+ story('homeViewBtn').emit('click');
+ assert.equal(stack[cursor].url,'/dictionary/index.html');
+ assert.match(story('resumeTitle').textContent,/Grammar Guide/);
+ story('homeQuery').value='water';
+ story('homeSearch').emit('submit');
+ assert.equal(stack[cursor].url,'#dictionary');
+ assert.equal(api.state.searchMode,'english');
+ assert.equal(api.state.filtered[0].id,'dren');
+ window.history.back();
+ assert.equal(story('homeQuery').value,'water');
+ story('homeQuery').value='dren';
+ story('homeSearch').emit('submit');
+ assert.equal(stack[cursor].url,'#word=dren');
+ window.history.back();
+ story('homeResume').emit('click');
+ assert.equal(stack[cursor].url,'#grammar=GR-V1-0008-1');
+ story('homeViewBtn').emit('click');
+ story('homeStory').emit('click');
+ chapters[2].emit('click');
+ story('homeViewBtn').emit('click');
+ assert.match(story('resumeTitle').textContent,/Rain by the Waterfall/);
+ assert.equal(story('homeStoryAction').textContent,'Open conversation');
+ story('homeResume').emit('click');
+ assert.equal(stack[cursor].url,'#stories=3');
  console.log('PASS: approved sources load and dictionary lookup, family links, examples, grammar, expressions, and Phrase Builder inputs remain available.');
 })().catch(error=>{console.error(error);process.exit(1)});

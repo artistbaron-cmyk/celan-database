@@ -13,6 +13,9 @@
   border-bottom:0;
 }
 .app-header .top {text-align:center;margin:0}
+#homeViewBtn {display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;border-radius:6px}
+#homeViewBtn:focus-visible {outline:2px solid white;outline-offset:5px}
+#homeViewBtn:hover #celanLogo {fill:white}
 .app .app-header .brand-mark {
   width:120px;height:auto;padding:0;margin:auto;
   border-radius:0;background:none;
@@ -79,11 +82,13 @@
 @media(max-width:430px){
   .app-header .top p {display:none}
   .app .app-header .brand-mark {width:100px}
-  .app-header .view-switcher button:nth-child(3) {flex-grow:1.7;flex-basis:29%}
-  .app-header .view-switcher button:nth-child(4) {flex-basis:18%}
+  .app-header .view-switcher button:nth-child(2) {flex-basis:19%}
+  .app-header .view-switcher button:nth-child(4) {flex-basis:28%}
 }
 @media(max-width:360px){
-  .app-header .view-switcher button:nth-child(-n+4) {flex:1 0 auto}
+  .app-header .view-switcher button {font-size:10px}
+  .app-header .view-switcher {gap:2px}
+  .app-header .view-switcher button:nth-child(4) {flex-basis:29%}
 }
 @media(prefers-reduced-motion:reduce){
   .app-header .view-switcher button {transition:none}

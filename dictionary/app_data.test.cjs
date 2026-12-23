@@ -30,7 +30,8 @@ assert.deepEqual(scripts, [
   './app_data/raft_story.js',
   './story-art.js',
   './story-audio.js',
-  './stories.js'
+  './stories.js',
+  './home.js'
 ]);
 const bundleContext = vm.createContext({window:{}});
 vm.runInContext(fs.readFileSync(path.join(dataDir,'embedded_data.js'),'utf8'),bundleContext);

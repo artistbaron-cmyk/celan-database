@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" fill="none">
+  <defs>
+    <g id="pine"><path d="m0 0-10 30 6-2-13 24 10-4-16 27h46L8 48l10 4L4 28l6 2z"/><path d="M-3 65h6v21h-6z"/></g>
+    <path id="glint" d="M0-16Q2-2 14 0 2 2 0 16-2 2-14 0-2-2 0-16Z"/>
+    <path id="bird" d="M0 0q9-2 14 6 3-11 15-13" stroke="#24546a" stroke-linecap="round" stroke-width="3"/>
+    <g id="leaf"><path d="M0 0Q-32-38-7-68 8-52 0 0Z"/><path stroke="#86bfac" stroke-width="2" d="M0 0q-9-28-7-51"/></g>
+  </defs>
+  <circle cx="268" cy="139" r="73" fill="#ffcc18"/>
+  <path fill="#fff" d="M88 117q10-15 45-14 20-35 55-13 18-6 30 12 30 0 39 15Zm390-49q22-17 61-13 25-54 78-20 47-11 55 14 37-1 66 19z"/>
+  <path d="M39 248 210 148l55 26 100-80 177 89 113-58 46 22 99-81v211H35Z" fill="#a2d7e2"/>
+  <path d="m260 179 105-85 60 53-63-28-20 26-2-11Z" fill="#eaf8fa"/>
+  <path d="M100 233 174 185l33 7 50-27 109 36 47-13 88 6 81-29 63 4 110-40 45-46v207H100Z" fill="#5ea6b8"/>
+  <path d="M107 234q29-31 68-25l50 15 87-21 59-33 60 10 109 30 150-16 110-76v140H107Z" fill="#337887"/>
+  <path d="M78 232h722v68H78Z" fill="#6dc5da"/>
+  <path d="M205 233h89m-76 9h84m-41 10h61m-69 6h24m8 8h45m-58 9h23m45-33h20m-48 44h30m302-37h96m-87 18h22" stroke="#fff4bd" stroke-linecap="round" stroke-width="4"/>
+  <path d="m758 183 42-55v111l-176-8zM0 300l110-49 57-11 48 9-50 8 138 43z" fill="#285c69"/>
+  <g fill="#205365">
+    <use href="#pine" transform="translate(749 121) scale(1.3)"/><use href="#pine" transform="translate(712 154) scale(.9)"/>
+    <use href="#pine" transform="translate(685 176) scale(.63)"/><use href="#pine" transform="translate(778 68) scale(2)"/>
+    <use href="#pine" transform="translate(160 178) scale(.82)"/><use href="#pine" transform="translate(186 207) scale(.5)"/>
+  </g>
+  <path d="M0 298q142-23 203-20l112 22H0Zm607 2q155-40 193-115v115Z" fill="#15394a"/>
+  <g fill="#1c6871">
+    <use href="#leaf" transform="translate(711 294) rotate(-67) scale(1.3)"/>
+    <use href="#leaf" transform="translate(746 278) rotate(-34) scale(1.55)"/>
+    <use href="#leaf" transform="translate(756 288) rotate(23) scale(1.8)"/>
+    <use href="#leaf" transform="translate(172 292) rotate(-33) scale(.85)"/>
+    <use href="#leaf" transform="translate(183 298) rotate(39) scale(.9)"/>
+  </g>
+  <g fill="#f04b4f"><circle cx="719" cy="257" r="7"/><circle cx="700" cy="253" r="9"/><circle cx="702" cy="270" r="6"/><circle cx="171" cy="271" r="6"/><circle cx="183" cy="264" r="5"/></g>
+  <use href="#bird" x="223" y="45"/><use href="#bird" transform="translate(268 29) scale(.7)"/><use href="#bird" transform="translate(186 39) scale(.57)"/>
+  <use href="#glint" x="637" y="96" fill="#fff"/><use href="#glint" x="369" y="60" fill="#ff6259"/>
+  <use href="#glint" x="335" y="190" fill="#fff"/><use href="#glint" x="120" y="146" fill="#fff"/>
+</svg>

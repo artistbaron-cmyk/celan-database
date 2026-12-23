@@ -1,0 +1,121 @@
+.app-workspace:has(> #homeView:not(.hidden)) > .workspace-header {display:none}
+#homeView {--gutter:clamp(16px,2vw,28px);padding-top:var(--gutter);color:var(--ink)}
+#homeView button {cursor:pointer}
+.welcome {
+  position:relative;isolation:isolate;overflow:hidden;border-radius:22px;
+  color:#15394a;background:#def3fb;padding:clamp(30px,3vw,46px) 4%;
+}
+.welcome-scenery {
+  position:absolute;inset:0 0 0 auto;width:67%;z-index:-2;
+  background:url("./home-scene.svg") center right / cover no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000 24%)
+}
+.welcome-nicola {position:absolute;right:14%;bottom:-1px;height:97%;width:auto;z-index:-1}
+.welcome h2,.welcome p {margin:0}
+#homeGreeting {display:flex;align-items:center;gap:18px;font-size:clamp(46px,5vw,80px);line-height:1.15;letter-spacing:-.05em;font-weight:600}
+#homeEnglish {margin-top:3px;font-size:clamp(21px,1.9vw,29px);line-height:1.3;letter-spacing:-.025em}
+#homeView .audio-play {margin:0;flex:none;border:0;width:36px;height:36px;color:#15394a;background:var(--sun);font-size:13px}
+#homeGreeting .audio-play {width:46px;height:46px;font-size:16px}
+#homeView .today-line button {background:var(--reading);width:30px;min-width:30px;height:30px;font-size:11px}
+#homeView .audio-play:is(:hover,.is-playing),#homeSearch button:hover {color:#ffce00;background:#15394a}
+#homeSearch {
+  display:flex;align-items:center;gap:12px;background:#fff;border-radius:50px;
+  margin-top:24px;padding:6px 6px 6px 19px;width:min(47%,530px);box-shadow:0 3px 0 #173d5114
+}
+#homeSearch svg {display:block;flex:none;width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#homeSearch input {min-width:0;flex:1;background:transparent;border:none;outline:none;font-size:16px;color:#15394a;padding:0}
+#homeSearch input::placeholder {color:#536974;opacity:1}
+#homeSearch:focus-within {outline:2px solid #15394a;outline-offset:2px}
+#homeSearch button {width:42px;height:42px;display:grid;place-items:center;color:#15394a;background:var(--sun);border:none;border-radius:50%}
+#homeResume {
+  width:100%;margin:var(--gutter) 0;display:flex;align-items:center;text-align:left;
+  gap:18px;border:none;background:var(--field);color:inherit;padding:18px 26px;border-radius:16px
+}
+#homeResume svg {width:32px;flex:none}
+#homeResume strong {display:block;line-height:1.35;font-size:clamp(16px,1.4vw,21px);font-weight:500;letter-spacing:-.02em}
+#resumeLabel {display:block;font-size:14px;color:var(--secondary-ink);margin-bottom:3px}
+.home-action {display:inline-flex;gap:9px;align-items:center;color:var(--blue);font-size:15px;font-weight:600}
+.home-action::after {content:"→";font-size:1.25em;line-height:1;transition:transform .16s ease-out}
+#homeResume .home-action {margin-left:auto}
+#homeResume:hover {background:var(--reading)}
+.home-features {display:grid;grid-template-columns:1.14fr .86fr 1fr;gap:clamp(14px,1.5vw,22px)}
+.home-features>*,#homeEntry {border:0;background:none;color:inherit;text-align:left;padding:0}
+.home-features>* {
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  border-radius:20px;min-width:0;padding:clamp(20px,2vw,32px);overflow:hidden
+}
+.home-features .home-action,#homeEntry {margin-top:auto;padding-top:19px}
+.home-label {
+  display:flex;align-items:center;gap:8px;margin:0 0 18px;
+  font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.105em;line-height:1.4
+}
+.home-label::before {content:"";width:8px;height:8px;background:#ef4850;border-radius:50%}
+.home-features strong {display:block;font-weight:500;font-size:clamp(24px,2vw,32px);line-height:1.18;letter-spacing:-.035em}
+.home-word {border:1px solid var(--reading-line);background:var(--card)}
+.home-word .home-label,#homeEntry {color:var(--blue)}
+#homeWord {width:100%}
+.today-term,.today-line {display:flex;align-items:center;gap:12px}
+.today-term strong {font-size:clamp(30px,2.7vw,43px)}
+.today-meaning {font-size:18px;color:var(--blue);margin-top:2px}
+.today-line {margin:14px 0 3px;border-top:1px solid var(--line);padding-top:12px;font-weight:500;font-size:17px}
+.today-translation {color:var(--secondary-ink);font-size:15px}
+#homeGame {background:#ffda51;color:#15394a}
+#homeGame .home-action {color:inherit}
+#homeGameArt {display:flex;align-items:center;margin:-6px 0 12px;flex:1}
+#homeGameArt svg {width:96px;max-height:80px;transform:rotate(-6deg)}
+#homeChallenge {margin-top:6px;font-size:16px;line-height:1.45}
+#homeStory {isolation:isolate;background:#102f43;color:white;justify-content:flex-end}
+#homeStoryArt {position:absolute;z-index:-1;inset:0 0 38%;mask-image:linear-gradient(black 58%,transparent)}
+#homeStoryArt svg {height:100%;width:100%;display:block}
+#homeStoryArt:has(img) {mask-image:none;display:grid;place-items:center}
+#homeStoryArt img {width:70%;height:100%;min-height:0;max-height:145px;object-fit:contain}
+#homeStory .home-label {margin:140px 0 9px;color:#bfe8fd}
+#homeStory .home-label::before {background:#ffce00}
+#homeStory .home-action {margin-top:0;color:#ffda51}
+#homeView button:hover .home-action::after,#homeEntry:hover::after {transform:translateX(4px)}
+html[data-theme="dark"] #homeView .today-line button:not(:hover,:active,.is-playing) {color:var(--blue)}
+@media(max-width:1000px) {
+  .welcome-nicola {right:9%;height:auto;width:26%;max-height:99%;object-fit:contain;object-position:bottom}
+  .welcome-scenery {width:58%;background-position:center}
+  #homeGreeting {font-size:clamp(36px,5.4vw,55px);gap:12px}
+  #homeSearch {width:54%}
+  .home-features {grid-template-columns:1fr 1fr}
+  #homeStory {grid-column:1/-1;min-height:175px;justify-content:center}
+  #homeStoryArt {inset:0 0 0 40%;mask-image:linear-gradient(to right,transparent,#000 35%)}
+  #homeStory .home-label {margin:0 0 12px}
+  #homeStory strong {max-width:45%}
+}
+@media(max-width:660px) {
+  .welcome {padding:18px 14px 14px;border-radius:17px}
+  .welcome-copy {display:flex;flex-direction:column;justify-content:center;min-height:clamp(110px,29vw,155px)}
+  #homeGreeting {font-size:clamp(27px,7.3vw,44px);gap:7px}
+  #homeEnglish {font-size:clamp(16px,4vw,20px)}
+  #homeGreeting .audio-play {width:33px;min-width:33px;height:33px;font-size:11px}
+  .welcome-nicola {right:3.5%;bottom:59px;width:35%;height:auto;max-height:68%}
+  .welcome-scenery {width:58%;bottom:42px;background-position:36% center;mask-image:linear-gradient(to right,transparent,#000 28%),linear-gradient(black 82%,transparent);mask-composite:intersect}
+  #homeSearch {width:100%;margin-top:9px;padding:4px 4px 4px 14px;gap:8px}
+  #homeSearch input {font-size:16px}
+  #homeSearch button {height:38px;width:38px}
+  #homeSearch svg {width:18px}
+  #homeResume {gap:10px;padding:14px 12px}
+  #homeResume svg {width:23px}
+  #resumeLabel {font-size:12px}
+  #homeResume .home-action {font-size:0;gap:0}
+  #homeResume .home-action::after {font-size:22px}
+  .home-features {grid-template-columns:minmax(0,1fr)}
+  .home-label {margin:0 0 10px;font-size:11px}
+  #homeGameArt {position:absolute;right:16px;top:24%;width:26%}
+  #homeChallenge {max-width:68%;font-size:15px}
+  #homeStory {min-height:188px}
+  #homeStory strong {max-width:61%;font-size:22px}
+  #homeStoryArt {inset:0 0 0 34%;mask-image:linear-gradient(to right,transparent 5%,#000 78%)}
+  #homeStoryArt:has(img) {left:59%}
+  #homeStoryArt img {width:90%}
+  #homeStory .home-label {margin-bottom:10px}
+}
+@media(max-width:370px){
+  #homeGreeting {font-size:23px;gap:4px}
+  .welcome-nicola {width:34%;right:3%}
+  #homeSearch input {font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.home-action::after {transition:none}}

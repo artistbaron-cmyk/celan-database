@@ -184,7 +184,7 @@ const state = {
   activeLetter: "ALL",
   activeWordType: "ALL",
   searchMode: "all",
-  activeView: "dictionary",
+  activeView: "home",
   forgeLastSubmitted: ""
 };
 
@@ -406,13 +406,14 @@ function renderWordTypeFilter() {
 function renderActiveView() {
   const gameOpen = ["pop", "rush", "flow", "turn"].includes(state.activeView);
   const tab = gameOpen ? "games" : state.activeView;
-  const titles = { stories: "Stories", games: "Games", dictionary: "Dictionary", expressions: "Expressions", conversations: "Conversations", rules: "Grammar Guide", forge: "Phrase Builder" };
+  const titles = { home: "Home", stories: "Stories", games: "Games", dictionary: "Dictionary", expressions: "Expressions", conversations: "Conversations", rules: "Grammar Guide", forge: "Phrase Builder" };
   const title = document.getElementById("workspaceTitle");
   if (title) title.textContent = titles[tab] || "Dictionary";
   for (const view of Object.keys(titles)) {
-    const buttonId = { stories: "storiesViewBtn", games: "gamesViewBtn", dictionary: "dictionaryViewBtn", expressions: "expressionsViewBtn", conversations: "conversationsViewBtn", rules: "rulesViewBtn", forge: "forgeViewBtn" }[view];
-    document.getElementById(buttonId)?.setAttribute("aria-current", view === tab ? "page" : "false");
+    document.getElementById(view+"ViewBtn")?.setAttribute("aria-current", view === tab ? "page" : "false");
   }
+  document.getElementById("homeView").classList.toggle("hidden", tab !== "home");
+  if (tab === "home") window.CelanHome?.render();
   const dictionaryActive = state.activeView === "dictionary";
   const expressionsActive = state.activeView === "expressions";
   const rulesActive = state.activeView === "rules";
@@ -2856,7 +2857,7 @@ function findBestLexiconMatch(rootTerm) {
 // Only deliberate changes of destination add history. Filters and scrolling
 // update the current entry, so Back never steps through individual keystrokes.
 const viewPaths = {
-  dictionary:"", expressions:"expressions", conversations:"conversations", stories:"stories",
+  home:"", dictionary:"dictionary", expressions:"expressions", conversations:"conversations", stories:"stories",
   rules:"grammar", forge:"forge", games:"games", turn:"your-turn", flow:"flow", rush:"rush", pop:"word-pop"
 };
 const entryNavigation = {ready:false, index:0, last:0, target:null, timer:null, previousView:null};
@@ -2869,7 +2870,9 @@ function entrySnapshot() {
     listScroll:els.resultList.scrollTop, narrow:window.matchMedia("(max-width: 950px)").matches,
     mobileDetail:els.dictionaryView.classList.contains("mobile-detail-open")
   };
-  if (page.view === "rules") {
+  if (page.view === "home") {
+    page.search = document.getElementById("homeQuery").value;
+  } else if (page.view === "rules") {
     page.search = els.ruleSearchInput.value;
     page.part = state.guidePart;
     page.indexScroll = state.grammarIndexScroll;
@@ -2894,8 +2897,9 @@ function entrySnapshot() {
 }
 
 function pageHash(page) {
+  if (page.view === "home") return "";
   if (page.view === "dictionary") {
-    return page.target ? "#"+page.target.kind+"="+encodeURIComponent(page.target.value) : "";
+    return page.target ? "#"+page.target.kind+"="+encodeURIComponent(page.target.value) : "#dictionary";
   }
   return "#"+viewPaths[page.view]+(page.key ? "="+encodeURIComponent(page.key) : "");
 }
@@ -2905,7 +2909,7 @@ function pageFromHash() {
   let key;
   try { key = decodeURIComponent(rest.join("=")); } catch { key = ""; }
   if (key && (path==="word" || path==="root")) return {view:"dictionary",target:{kind:path,value:key}};
-  const view = Object.keys(viewPaths).find(view=>viewPaths[view]===path) || "dictionary";
+  const view = Object.keys(viewPaths).find(view=>viewPaths[view]===path) || "home";
   return {view, key};
 }
 
@@ -2921,6 +2925,7 @@ function updateEntryNavigation() {
 
 function saveEntryHistory(method="replaceState", page=entrySnapshot()) {
   clearTimeout(entryNavigation.timer);
+  window.CelanHome?.remember(page);
   const {index,last} = entryNavigation;
   const url = pageHash(page) || window.location.pathname+window.location.search;
   window.history[method]({celanEntry:page,index,last}, "", url);
@@ -3036,11 +3041,8 @@ function restoreExpressions(page) {
   if (entry) openExpression(entry);
 }
 
-function restorePage(saved) {
-  clearTimeout(entryNavigation.timer);
-  const page = saved || pageFromHash();
+function displayPage(page) {
   const view = page.view || "dictionary";
-  entryNavigation.previousView = page.previousView || null;
   audioPlayer?.pause();
   resetAudioButton();
   for (const id of ["expressionDialog","storyGloss"]) document.getElementById(id).close?.();
@@ -3049,12 +3051,19 @@ function restorePage(saved) {
   } else {
     state.activeView = view;
     renderActiveView();
+    if (view === "home") document.getElementById("homeQuery").value = page.search || "";
     if (view === "rules") restoreGrammar(page);
     if (view === "expressions") restoreExpressions(page);
     if (view === "conversations") window.CelanConversations?.restore(page.key);
     if (view === "stories") window.CelanStories.open(page);
   }
-  if (saved || !page.key) window.scrollTo?.(page.scrollX || 0,page.scrollY || 0);
+  if (page.scrollY != null || !page.key || view==="stories") window.scrollTo?.(page.scrollX || 0,page.scrollY || 0);
+}
+
+function restorePage(saved) {
+  clearTimeout(entryNavigation.timer);
+  entryNavigation.previousView = saved?.previousView || null;
+  displayPage(saved || pageFromHash());
   updateEntryNavigation();
   saveEntryHistory();
 }
@@ -3078,7 +3087,7 @@ function initEntryNavigation() {
     clearTimeout(entryNavigation.timer);
     entryNavigation.timer = setTimeout(remember, 120);
   };
-  for (const input of [els.searchInput,els.expressionSearchInput,els.ruleSearchInput]) input.addEventListener("input",remember);
+  for (const input of [els.searchInput,els.expressionSearchInput,els.ruleSearchInput,document.getElementById("homeQuery")]) input.addEventListener("input",remember);
   for (const select of [els.searchMode,els.wordTypeFilter,els.expressionTypeFilter,els.expressionNationFilter]) select.addEventListener("change",remember);
   for (const el of [els.azBar,els.loadMoreResults,els.mobileResultsBack,document.getElementById("guidePhrase"),document.getElementById("expressionMoments"),
       document.getElementById("expressionLoadMore"),document.getElementById("expressionReset")]) el.addEventListener("click",remember);
@@ -3433,7 +3442,7 @@ async function init() {
   applyExpressionFilters();
   applyRuleFilters();
   initPhraseBuilder(examples);
-  if (!window.history || !window.location) renderWordValley();
+  renderWordValley();
   // The chapter and conversation readers are loaded after this script.
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initEntryNavigation, {once:true});
   else initEntryNavigation();
@@ -3486,6 +3495,7 @@ function openView(view) {
   navigatePage(() => {
     const previous = state.activeView;
     state.activeView = view;
+    if (view === "home") document.getElementById("homeQuery").value = "";
     if (view === "rules") showGrammarIndex(false, false);
     renderActiveView();
     if (view === "conversations") window.CelanConversations?.showCategories(true);
