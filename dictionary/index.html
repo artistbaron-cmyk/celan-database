@@ -13,11 +13,11 @@
   <link rel="stylesheet" href="./rush.css?v=4">
   <link rel="stylesheet" href="./your-turn.css?v=2">
   <link rel="stylesheet" href="./flow.css?v=8">
-  <link rel="stylesheet" href="./grammar.css">
+  <link rel="stylesheet" href="./grammar.css?v=sentence-walk">
   <link rel="stylesheet" href="./expressions.css">
   <link rel="stylesheet" href="./discovery.css?v=5">
   <link rel="stylesheet" href="./stories.css?v=brand-type">
-  <link rel="stylesheet" href="./navigation.css?v=1">
+  <link rel="stylesheet" href="./navigation.css?v=2">
 </head>
 <body>
   <div class="bg"></div>
@@ -344,18 +344,31 @@
 
     <section id="rulesView" class="hidden">
       <section id="grammarBrowser" class="grammar-browser" aria-label="Grammar chapter index" tabindex="-1">
+        <div class="guide-scene">
+          <div class="guide-demo">
+            <h2 class="discover-label">Grammar Guide</h2>
+            <p id="guideInstruction">Tap to explore the sentence.</p>
+            <div class="guide-phrase" id="guidePhrase" role="group" aria-labelledby="guideInstruction" lang="x-celan">
+              <button type="button" data-part="action" aria-pressed="true">var</button>
+              <button type="button" data-part="speaker" aria-pressed="false">I</button>
+              <button type="button" data-part="goal" aria-pressed="false">an dren.</button>
+            </div>
+            <p class="guide-english" id="guideEnglish"><span data-part="speaker">I</span> <span data-part="action" class="matched">go</span> <span data-part="goal">to the water.</span></p>
+            <p id="guideNote" role="status">Celan usually puts the action first. Here, var means “go.”</p>
+          </div>
+          <img src="./grammar-walk.svg" alt="" width="560" height="260">
+        </div>
         <div class="guide-search">
           <label for="ruleSearchInput">Find a grammar topic</label>
-          <input id="ruleSearchInput" type="search" placeholder="Try “plural”, “pronounce X” or “word order”" />
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="ruleSearchInput" type="search" placeholder="Search grammar" />
         </div>
         <nav id="chapterIndex" aria-label="Chapters"></nav>
         <section id="ruleSearchResults" class="panel rule-results hidden" aria-label="Grammar search results"></section>
-        <div class="grammar-lesson-menu">
-          <div>
-            <div id="lessonStrip" class="lesson-strip"></div>
-            <div id="companionStrip" class="companion-strip"></div>
-          </div>
-        </div>
+        <nav class="grammar-lesson-menu" aria-label="Chapters and questions">
+          <div id="lessonStrip" class="lesson-strip"></div>
+          <div id="companionStrip" class="companion-strip"></div>
+        </nav>
       </section>
       <section id="grammarReader" class="rules-stage" aria-label="Selected grammar lesson" hidden>
         <div class="grammar-toolbar">
@@ -425,7 +438,7 @@
   <script src="./rush.js?v=5"></script>
   <script src="./flow.js?v=14"></script>
   <script src="./your-turn.js?v=3"></script>
-  <script src="./script.js?v=audio1-20261219-turn"></script>
+  <script src="./script.js?v=sentence-walk"></script>
   <script src="./conversations.js?v=20261215-discovery"></script>
   <script src="./app_data/raft_story.js?v=nara-attribution"></script>
   <script src="./story-art.js?v=1"></script>

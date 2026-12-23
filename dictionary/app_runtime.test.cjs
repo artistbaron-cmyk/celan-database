@@ -277,6 +277,26 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.equal(browser.hidden,false);
  assert.equal(reader.hidden,true,'the landing page shows chapters without a second pane');
  const menu=elements.get('lessonStrip');
+ const guidePhrase=document.getElementById('guidePhrase');
+ const translation=document.getElementById('guideEnglish');
+ const parts=['action','speaker','goal'].map(part=>Object.assign(element(),{dataset:{part}}));
+ const glosses=['speaker','action','goal'].map(part=>Object.assign(element(),{dataset:{part}}));
+ guidePhrase.querySelectorAll=()=>parts;
+ translation.querySelectorAll=()=>glosses;
+ for (const [index,expected] of [[1,/“ee/],[2,/destination/],[0,/“go/]]) {
+   guidePhrase.emit('click',parts[index]);
+   assert.match(document.getElementById('guideNote').textContent,expected);
+   assert.deepEqual(parts.filter(p=>p.getAttribute('aria-pressed')==='true'),[parts[index]]);
+   assert.deepEqual(glosses.filter(p=>p.classList.contains('matched')).map(p=>p.dataset.part),[parts[index].dataset.part]);
+ }
+ const allChapters=menu.innerHTML+elements.get('companionStrip').innerHTML;
+ assert.equal((allChapters.match(/class="grammar-group"/g)||[]).length,9);
+ for(const [,topic,jump] of allChapters.matchAll(/data-topic="([^"]+)" data-jump="([^"]+)"/g)){
+   const target=api.state.grammarRules.find(rule=>rule.id===topic);
+   assert.ok(target,topic);
+   api.renderRuleDetail(target);
+   assert.ok(elements.get('ruleDetailView').innerHTML.includes('id="grammar-'+jump+'"'),jump);
+ }
  const lessonIds=[...menu.innerHTML.matchAll(/data-lesson-id="([^"]+)"/g)].map(match=>match[1]);
  assert.equal(lessonIds[0],'LESSON-MEANING','meaning is the first grammar chapter');
  const meaningButton=element();meaningButton.dataset.lessonId=lessonIds[0];

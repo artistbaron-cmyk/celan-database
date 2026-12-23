@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" fill="none">
+  <defs>
+    <path id="tree" fill="currentColor" d="M-2 0v-10h-18l10-21h-7l12-24h-6L0-80l12 25H6l11 24h-7l11 21H2V0Z"/>
+    <path id="bird" d="M0 0q10-2 15 6 2-10 12-12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path id="shine" fill="white" d="M0-9 2-2 8 0 2 2 0 9-2 2-8 0-2-2Z"/>
+  </defs>
+  <circle cx="351" cy="87" r="61" fill="#ffce00"/>
+  <g fill="white">
+    <path d="M123 87q2-13 20-12a24 24 0 0 1 47-6q17-5 23 10 16-2 20 8Z"/>
+    <path d="M385 60q5-12 26-10a20 20 0 0 1 38-2q14-6 20 5 15 0 19 7Z"/>
+    <path d="M298 83h54l-72 5h-38Z"/>
+  </g>
+  <g color="#27566b">
+    <use href="#bird" x="207" y="45"/>
+    <use href="#bird" transform="translate(244 58) scale(.7)"/>
+    <use href="#bird" transform="translate(249 29) scale(.55)"/>
+  </g>
+  <path fill="#a1d5e7" d="m84 167 129-70 59 35 39-17 43 22 88-57 118 57v64H84Z"/>
+  <path fill="#64adca" d="m312 154 67-45 18 4 89-81 74 64v81Z"/>
+  <path fill="#4182a1" d="m486 32 74 64v67l-60-60 10 4Z"/>
+  <path fill="#fff" d="m429 84 57-52 48 42-34-11 4 13-23-15-31 24 4-13Z"/>
+  <path fill="#79bbaa" d="M70 189q80-84 204-49t286-35v85Z"/>
+  <path fill="#37838a" d="M308 167q68-25 156-28t96-20v60H308Z"/>
+  <path fill="#266475" d="M102 159q56-39 127-14l115 27-251 5Z"/>
+  <g color="#347980">
+    <use href="#tree" transform="translate(447 148) scale(.47)"/>
+    <use href="#tree" transform="translate(465 147) scale(.66)"/>
+    <use href="#tree" transform="translate(482 146) scale(.38)"/>
+  </g>
+  <path fill="#75c8e6" d="M155 166h405v94H155Z"/>
+  <path fill="#b8edfb" d="m284 166 156 1-54 8 30 4-94 3 58 5-38 5-49-5Z"/>
+  <path stroke="#f9fcfd" stroke-width="3" stroke-linecap="round" d="M261 175h32m62 0h14m67 4h29m-153 16h43m11 0h9m8 19h53m-23-14h12m-73 33h40m-77-21h21"/>
+  <use href="#shine" x="397" y="189"/>
+  <use href="#shine" x="339" y="215"/>
+  <path fill="#20536a" d="M560 153q-46 0-85 14l85 9Z"/>
+  <path fill="#83bd95" d="M0 260q83-90 172-84t151 40l-80 5 131 39Z"/>
+  <path fill="#ffe09a" d="M67 260q46-54 173-55l26 5q-90 5-107 50Z"/>
+  <g color="#286974">
+    <use href="#tree" transform="translate(110 204) scale(1.23)"/>
+    <use href="#tree" transform="translate(146 195) scale(.83)"/>
+    <use href="#tree" transform="translate(500 222) scale(1.4)"/>
+  </g>
+  <g color="#15394a">
+    <use href="#tree" transform="translate(542 232) scale(2.4)"/>
+    <use href="#tree" transform="translate(467 232) scale(.94)"/>
+  </g>
+  <!-- A traveller on the lakeside path. -->
+  <ellipse cx="222" cy="211" rx="33" ry="2.5" fill="#d3a153"/>
+  <path fill="#15394a" d="m212 161 14 4-4 21-17 20 2 5h-12l16-29z"/>
+  <path fill="#285b6b" d="m217 166 12-6 4 22 11 22 7 4-10 3-16-23Z"/>
+  <path fill="#975338" d="M216 120h17l4 8-3 1-1 6h-6l-1 6-12-3Z"/>
+  <path fill="#15394a" d="M232 120q-1 6-8 7 0 6-6 8l-7-2a7 7 0 1 1-5-12q-1-11 11-12 10-4 15 5 8-1 6 5Z"/>
+  <path fill="#ff6255" d="M213 133q11-1 15 5l6 31h-27Z"/>
+  <path stroke="#975338" stroke-width="5" stroke-linecap="round" d="m239 154 10 1"/>
+  <path stroke="#df3d3e" stroke-width="8" stroke-linecap="round" d="m224 141 7 12 12 1"/>
+  <rect width="16" height="25" rx="5" transform="translate(202 136) rotate(10)" fill="#15394a"/>
+  <path fill="#ffce00" d="m228 135-3 5-14-3q-13-12-36 0 8-17 26-10l12 5Z"/>
+  <path fill="#286674" d="M0 260q34-39 95-43l44 43Zm560-60q-78 3-172 60h172Z"/>
+  <path fill="#15394a" d="M0 260q49-27 87-15l-9-17 28 16-2-20q16 5 20 24l15-11 8 12q36-17 68 11Zm560-43q-39 3-69 26l-1-19-17 21-7-12-16 16q-60-7-79 11h189Z"/>
+  <g fill="#ff675d"><circle cx="102" cy="227" r="5"/><circle cx="90" cy="220" r="4"/><circle cx="137" cy="238" r="4"/><circle cx="466" cy="235" r="5"/><circle cx="478" cy="224" r="4"/></g>
+  <g fill="#ffce00"><circle cx="126" cy="226" r="4"/><circle cx="446" cy="242" r="5"/><circle cx="494" cy="221" r="5"/></g>
+</svg>

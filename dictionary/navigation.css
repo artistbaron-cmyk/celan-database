@@ -82,6 +82,9 @@
   .app-header .view-switcher button:nth-child(3) {flex-grow:1.7;flex-basis:29%}
   .app-header .view-switcher button:nth-child(4) {flex-basis:18%}
 }
+@media(max-width:360px){
+  .app-header .view-switcher button:nth-child(-n+4) {flex:1 0 auto}
+}
 @media(prefers-reduced-motion:reduce){
   .app-header .view-switcher button {transition:none}
 }

@@ -1505,50 +1505,77 @@ function buildLessonOverviewEntries(rules) {
   });
 }
 
+// The explicit destination example in RG-VSO has different word order in English.
+const guideNotes = {
+  action: "Celan usually puts the action first. Here, var means “go.”",
+  speaker: "I sounds like “ee.” It tells you who’s going.",
+  goal: "Dren means “water.” Here, an points to the destination."
+};
+document.getElementById("guidePhrase").addEventListener("click", event => {
+  const selected = event.target.dataset.part;
+  if (!Object.hasOwn(guideNotes, selected)) return;
+  for (const part of document.getElementById("guidePhrase").querySelectorAll("[data-part]")) {
+    part.setAttribute("aria-pressed", String(part.dataset.part === selected));
+  }
+  for (const part of document.getElementById("guideEnglish").querySelectorAll("[data-part]")) {
+    part.classList.toggle("matched", part.dataset.part === selected);
+  }
+  document.getElementById("guideNote").textContent = guideNotes[selected];
+});
+
 // Each chapter starts with a small observation learners can test for themselves.
 // A numeric link addresses a section in the chapter overview. Rule IDs open full rules.
 const grammarStarts = {
   "GR-V1-0008": {
+    icon:"M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 9h8m-8 4h4",
     sample:"ser", question:"Can one word mean “friend,” “with” and “and”?",
     answer:"Yes. Look at what ser connects. It can name a person, show who comes along, or join two things.",
-    links:[["How does context change a word?",1],["How do I describe a friend?",2],["Try a reading exercise",6]]
+    links:[["How does context change a word?",1],["How do I describe a friend?",2],["What makes an expression poetic?",4],["Try a reading exercise",6]]
   },
   "RG-PRONUNCIATION": {
+    icon:"M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4",
     sample:"Wek", question:"Would you say wehk or vehk?",
     answer:"Both work. Try a soft English w, then bring your teeth to your lower lip for a firmer v.",
-    links:[["How do I pronounce X?",2],["What sounds can AE make?",4],["How do sounds flow together?",10]]
+    links:[["How do I pronounce X?",2],["What sounds can AE make?",4],["How do the five vowels sound?",6],["How do sounds flow together?",10]]
   },
   "LESSON-SENTENCE-SHAPE": {
+    icon:"M3 5h11v5H3zM18 5h3v5h-3zM3 14h5v5H3zM12 14h9v5h-9z",
     sample:"var I an dren.", question:"Why does “I go to the water” start with var?",
     answer:"Celan usually puts the action first. Read it in three beats.  var (go) · I (the speaker) · an dren (to the water).",
     links:[["What comes first in a sentence?","RG-VSO","vso word order sentence structure"],["How do I ask a question or give a command?","RG-QUESTIONS-COMMANDS","ra va imperative questions commands"],["When do I use a question ending?","GR-SIP1-0001","mu nu zhe sha lo ri what when why how where who question endings"],["How do I say something happened yesterday?","GR-V1-0014","past tense future tense continuous"]]
   },
   "LESSON-WORD-BUILDING": {
+    icon:"M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5",
     sample:"Morl + Dren", question:"What do mountain and water make together?",
     answer:"Morldren means waterfall. The two roots give you a clue. The dictionary tells you what the whole word means.",
     links:[["How do roots fit together?",1],["How do I make a plural?","GR-V2-0001"],["What does -eth do?",4]]
   },
   "LESSON-POSSESSION-RELATION": {
+    icon:"M14 7l2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0M10 17l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0M8 16l8-8",
     sample:"doran-ian", question:"Which part tells you whose torso it is?",
     answer:"The ending -ian means my. Here it comes after the body part, so doran-ian means my torso.",
     links:[["How do I say my or your?",1],["When does the owner come first?",2],["How do I describe place and time?","RG-PREPOSITIONS"]]
   },
   "LESSON-NUMBER-MEASURE": {
+    icon:"M9 3 6 21M18 3l-3 18M4 8h17M3 16h17",
     sample:"tenar unar", question:"If tenar is ten and unar is one, what number is this?",
     answer:"Eleven. Here the smaller number follows ten and adds to it.",
     links:[["How do I count to ten?",0],["How do I build larger numbers?",2],["How do I say a fraction?","GR-FRAC-0001"]]
   },
   "LESSON-GENDER-ADDRESS-SOCIAL": {
+    icon:"M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM1 21a7 7 0 0 1 14 0M16 5a3.5 3.5 0 0 1 0 7m1 3a6 6 0 0 1 6 6",
     sample:"Li-Ser", question:"What changes when you add Li- to Ser?",
     answer:"You are still addressing a friend. Li- adds respect to the way you address them.",
     links:[["Which pronoun do I use?","GR-V1-0006"],["How do I show respect?",3],["How does Celan express gender?",1]]
   },
   "LESSON-WRITING-CONVENTIONS": {
+    icon:"m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5m-5 11h7",
     sample:"var I an dren.", question:"Why is the second word capitalized?",
     answer:"The pronoun I keeps its capital. An ordinary verb like var can begin a sentence in lowercase.",
     links:[["Do sentences start with a capital?",1],["What about names and titles?",3],["How can capitals show emphasis?",4]]
   },
   "PAGE-CULTURAL-VOICE": {
+    icon:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z",
     sample:"One language, eight nations", question:"Can the same word sound different across Ohnosha?",
     answer:"Yes. Some speakers smooth the sounds together. Others keep the consonants distinct. Listen for the difference in rhythm.",
     links:[["What changes between cultures?",1],["Explore the eight national voices",2],["How does it sound in practice?",3]]
@@ -1588,7 +1615,7 @@ function selectGrammarTopic(id, target=id) {
 function renderLessonStrip() {
   const all=[...RULE_LESSONS,...RULE_COMPANIONS];
   document.getElementById("chapterIndex").innerHTML=`<label for="chapterJump">Go to chapter</label>
-    <select id="chapterJump"><option value="">All chapters</option>${all.map(item=>`<option value="${resolveLessonSelection(item.id)}">${item.title}</option>`).join("")}</select>`;
+    <select id="chapterJump"><option value="">Go to chapter</option>${all.map(item=>`<option value="${resolveLessonSelection(item.id)}">${item.title}</option>`).join("")}</select>`;
   document.getElementById("chapterJump").addEventListener("change",e=>{
     const id=e.target.value;
     e.target.value="";
@@ -1603,11 +1630,11 @@ function renderGrammarGroup(lesson,i){
   const start=grammarStarts[id];
   const companion=companionMeta(id);
   const attrs=companion?`class="companion-card" data-companion-id="${id}"`:`class="lesson-card" data-lesson-id="${lesson.id}"`;
-  return `<section class="grammar-group">
+  return `<section class="grammar-group" data-tone="${["sky","sun","coral"][i%3]}">
     <h3><button type="button" ${attrs}>
-      <span class="guide-number">${String(i+1).padStart(2,"0")}</span>
-      <span>${lesson.title}<small>${start?.sample||lesson.description}</small></span>
-      <span aria-hidden="true">→</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="${start?.icon||""}"/></svg>
+      <span><small>Chapter ${String(i+1).padStart(2,"0")}</small>${lesson.title}</span>
+      <span class="guide-arrow" aria-hidden="true">→</span>
     </button></h3>
     <div>${(start?.links||[]).map(([label,key])=>`<button type="button" data-topic="${typeof key==="number"?id:key}" data-jump="${typeof key==="number"?id+"-"+key:key}">${label}</button>`).join("")}</div>
   </section>`;
