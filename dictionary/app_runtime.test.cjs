@@ -12,6 +12,7 @@ function element(){
   addEventListener(type,fn){(listeners[type]||=[]).push(fn)},emit(type,target=this){for(const fn of [...(listeners[type]||[])])fn({target})},
   setAttribute(name,value){attributes[name]=value},getAttribute(name){return attributes[name]??null},
   contains(target){return this.children.some(child=>child===target||child.contains?.(target))||[...queries.values()].flat().some(child=>child===target||child.contains?.(target))},
+  querySelector(selector){return this.querySelectorAll(selector)[0]||null},
   querySelectorAll(selector){
    if(!['[data-address]','[data-intent]','[data-person]','[data-reading]','[data-try-phrase]','[data-valley]','[data-valley-open]','[data-expression-moment]','[data-expression-open]','.audio-play'].includes(selector))return [];
    if(queries.has(selector))return queries.get(selector);
@@ -283,8 +284,13 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  const glosses=['speaker','action','goal'].map(part=>Object.assign(element(),{dataset:{part}}));
  guidePhrase.querySelectorAll=()=>parts;
  translation.querySelectorAll=()=>glosses;
+ assert.match(elements.get('guideListen').innerHTML,/PE-V1-0001/);
  for (const [index,expected] of [[1,/“ee/],[2,/destination/],[0,/“go/]]) {
    guidePhrase.emit('click',parts[index]);
+   const words=elements.get('guideWords');
+   const expectedWords=[['var'],['i'],['an','dren']][index];
+   assert.deepEqual([...words.innerHTML.matchAll(/href="#word=([^"]+)"/g)].map(m=>m[1]),expectedWords);
+   assert.deepEqual(words.querySelectorAll('.audio-play').map(b=>b.dataset.audioPath.match(/HW-(.*?)%20/)[1]),expectedWords);
    assert.match(document.getElementById('guideNote').textContent,expected);
    assert.deepEqual(parts.filter(p=>p.getAttribute('aria-pressed')==='true'),[parts[index]]);
    assert.deepEqual(glosses.filter(p=>p.classList.contains('matched')).map(p=>p.dataset.part),[parts[index].dataset.part]);
@@ -310,6 +316,9 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.match(meaningHtml,/There is bread and water\./);
  assert.equal([...meaningHtml.matchAll(/<details class="guide-answer">/g)].length,4,'exercise explanations stay closed until requested');
  assert.match(meaningHtml,/data-headword="Ser"/,'learners can look up the words being taught');
+ assert.match(meaningHtml,/href="#word=ser" data-headword="Ser">ser<\/a>/);
+ assert.match(meaningHtml,/PE-ER2-0078[^"]+" aria-label="Play var ser an dren\."/);
+ assert.match(meaningHtml,/PE-HLPS1-0011[^"]+" aria-label="Play dovkelaen I ser Ya\."/);
  const meaningRule=api.state.grammarRules.find(rule=>rule.id==='GR-V1-0008');
  assert.ok(meaningRule.searchText.includes('person they are joking with'),'exercise explanations are searchable');
  elements.get('grammarBack').emit('click');
@@ -332,8 +341,9 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
   assert.ok(relatedId);
   const button=element();button.dataset.ruleId=relatedId;
   const detail=elements.get('ruleDetailView');
-  detail.querySelectorAll=selector=>selector==='[data-rule-id]'?[button]:[];
-  api.renderRuleDetail(current);detail.querySelectorAll=()=>[];
+  const query=detail.querySelectorAll;
+  detail.querySelectorAll=selector=>selector==='[data-rule-id]'?[button]:query.call(detail,selector);
+  api.renderRuleDetail(current);detail.querySelectorAll=query;
   assert.ok(detail.innerHTML.includes(`data-rule-id="${relatedId}"`));
   button.emit('click');
   assert.equal(api.state.selectedRuleId,relatedId);
@@ -376,13 +386,20 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  const guide=elements.get('ruleDetailView');
  assert.match(guide.innerHTML,/class="grammar-outline"/);
  assert.doesNotMatch(guide.innerHTML,/class="guide-contents"|Topics in /);
+ const guideAudio=new Set(),guideLinks=new Set();
  for(const rule of api.state.grammarRules.filter(r=>r.id!=='LESSON-PRONUNCIATION')){
    api.renderRuleDetail(rule);
+   for(const [,src] of guide.innerHTML.matchAll(/data-audio-path="([^"]+)"/g))guideAudio.add(src);
+   for(const [,id] of guide.innerHTML.matchAll(/href="#word=([^"]+)"/g))guideLinks.add(decodeURIComponent(id));
    assert.ok(guide.innerHTML.includes('id="grammar-'+rule.id+'"'),rule.id);
    const ids=[...guide.innerHTML.matchAll(/id="grammar-([^"]+)"/g)].map(m=>m[1]);
    assert.equal(ids.length,new Set(ids).size,'chapter anchors must be unique');
    for(const [,key] of guide.innerHTML.matchAll(/data-jump="([^"]+)"/g))assert.ok(ids.includes(key),key);
  }
+ for(const src of guideAudio)assert.ok(fs.existsSync(path.join(__dirname,'../audio',decodeURIComponent(src))),src);
+ for(const id of guideLinks)assert.ok(api.state.groupedEntries.some(g=>g.id===id),id);
+ assert.ok(guideAudio.size>200 && guideLinks.size>180);
+ console.log('Guide coverage:',guideLinks.size,'Dictionary entries and',guideAudio.size,'local recordings');
  for(const [query,id] of [['ra','RG-QUESTIONS-COMMANDS'],['word order','RG-VSO'],['pronounce X','RG-PRONUNCIATION'],['plural','GR-V2-0001']]){
    search.value=query;api.applyRuleFilters();
    assert.equal(api.state.filteredRules[0].id,id,query);
@@ -1036,5 +1053,49 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  }
  valley.querySelectorAll('[data-valley-open]')[0].emit('click');
  assert.equal(api.state.selectedId,'lun');
+ // Model the browser's history stack. Search and scrolling update the current
+ // page, while opening a topic or a Dictionary word adds a new destination.
+ const nav=vm.runInContext('({initEntryNavigation,selectGrammarTopic,jumpToHeadword,restorePage,guideExample})',context);
+ assert.doesNotMatch(nav.guideExample('var I an dren?'),/PE-V1-0001/);
+ assert.match(nav.guideExample('tha-var'),/href="#word=var"/);
+ assert.doesNotMatch(nav.guideExample('tha-var'),/HW-var%20/);
+ const stack=[],events={};
+ let cursor=0;
+ window.location={hash:'#grammar',pathname:'/dictionary/index.html',search:''};
+ window.addEventListener=(type,fn)=>{events[type]=fn};
+ window.history={
+   get state(){return stack[cursor]?.data},
+   replaceState(data,_,url){stack[cursor]={data,url}},
+   pushState(data,_,url){stack.splice(++cursor,Infinity,{data,url})},
+   back(){events.popstate({state:stack[--cursor].data})},
+   forward(){events.popstate({state:stack[++cursor].data})}
+ };
+ nav.initEntryNavigation();
+ guidePhrase.emit('click',parts[2]);
+ search.value='friend';search.emit('input');
+ window.scrollY=230;
+ nav.selectGrammarTopic('GR-V1-0008','GR-V1-0008-1');
+ assert.equal(stack[cursor].url,'#grammar=GR-V1-0008-1');
+ window.scrollY=640;
+ guide.querySelectorAll('.audio-play').find(b=>b.dataset.audioPath.includes('PE-ER2-0078')).emit('click');
+ assert.equal(playedAudio.at(-1).paused,false);
+ nav.jumpToHeadword('Ser');
+ assert.equal(playedAudio.at(-1).paused,true);
+ assert.equal(stack[cursor].url,'#word=ser');
+ assert.equal(elements.get('entryBack').textContent,'← Grammar Guide');
+ elements.get('entryBack').emit('click');
+ assert.equal(api.state.grammarKey,'GR-V1-0008-1');
+ assert.equal(window.scrollY,640);
+ window.scrollY=0;
+ nav.restorePage(window.history.state.celanEntry);
+ assert.equal(window.scrollY,640);
+ window.history.back();
+ assert.equal(api.state.grammarKey,null);
+ assert.equal(search.value,'friend');
+ assert.equal(api.state.guidePart,'goal');
+ assert.equal(window.scrollY,230);
+ window.history.forward();window.history.forward();
+ assert.equal(api.state.selectedId,'ser');
+ assert.equal(stack.length,3);
  console.log('PASS: approved sources load and dictionary lookup, family links, examples, grammar, expressions, and Phrase Builder inputs remain available.');
 })().catch(error=>{console.error(error);process.exit(1)});

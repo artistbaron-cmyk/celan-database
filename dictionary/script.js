@@ -179,6 +179,7 @@ const state = {
   expressionMoment: "all",
   expressionVisibleCount: EXPRESSION_BATCH_SIZE,
   selectedRuleId: null,
+  grammarKey: null,
   grammarIndexScroll: { x: 0, y: 0 },
   activeLetter: "ALL",
   activeWordType: "ALL",
@@ -755,14 +756,18 @@ function renderExpressionList(appendFrom = 0) {
     item.querySelectorAll("[data-expression-open]").forEach(button => {
       button.setAttribute("aria-current", entry.expression_id === state.selectedExpressionId ? "true" : "false");
       button.addEventListener("click", () => {
-        selectExpressionCard(entry.expression_id);
-        renderExpressionDetail(entry);
-        document.getElementById("expressionDialog")?.showModal?.();
+        navigatePage(() => openExpression(entry));
       });
     });
     attachAudioButtons(item);
     els.expressionResultList.appendChild(item);
   });
+}
+
+function openExpression(entry) {
+  selectExpressionCard(entry.expression_id);
+  renderExpressionDetail(entry);
+  document.getElementById("expressionDialog")?.showModal?.();
 }
 
 function expressionHeadwords(entry) {
@@ -798,9 +803,6 @@ function renderExpressionDetail(entry) {
   `;
   els.expressionDetailView.querySelectorAll("[data-expression-headword]").forEach((button) => {
     button.addEventListener("click", () => {
-      document.getElementById("expressionDialog")?.close?.();
-      state.activeView = "dictionary";
-      renderActiveView();
       jumpToHeadword(button.dataset.expressionHeadword);
     });
   });
@@ -1512,8 +1514,12 @@ const guideNotes = {
   goal: "Dren means “water.” Here, an points to the destination."
 };
 document.getElementById("guidePhrase").addEventListener("click", event => {
-  const selected = event.target.dataset.part;
+  selectGuidePart(event.target.dataset.part);
+});
+
+function selectGuidePart(selected) {
   if (!Object.hasOwn(guideNotes, selected)) return;
+  state.guidePart = selected;
   for (const part of document.getElementById("guidePhrase").querySelectorAll("[data-part]")) {
     part.setAttribute("aria-pressed", String(part.dataset.part === selected));
   }
@@ -1521,7 +1527,8 @@ document.getElementById("guidePhrase").addEventListener("click", event => {
     part.classList.toggle("matched", part.dataset.part === selected);
   }
   document.getElementById("guideNote").textContent = guideNotes[selected];
-});
+  renderGuideWords(selected);
+}
 
 // Each chapter starts with a small observation learners can test for themselves.
 // A numeric link addresses a section in the chapter overview. Rule IDs open full rules.
@@ -1606,7 +1613,12 @@ function grammarTargets(chapter) {
 function selectGrammarTopic(id, target=id) {
   const rule = state.grammarRules.find(item=>item.id===id);
   if (!rule) return;
-  state.selectedRuleId=id;
+  navigatePage(() => displayGrammarTopic(rule, target));
+}
+
+function displayGrammarTopic(rule, target) {
+  state.selectedRuleId=rule.id;
+  state.grammarKey=target;
   const mainId = resolveLessonSelection(rule.lessonId) || rule.id;
   renderRuleDetail(rule);
   openGrammarReader(target===mainId ? null : target);
@@ -1650,8 +1662,15 @@ function bindGrammarGroup(list,selector){
 }
 
 function jumpGrammar(key) {
+  navigatePage(() => focusGrammar(key));
+}
+
+function focusGrammar(key) {
   const destination = document.getElementById("grammar-"+key);
   if(!destination)return;
+  state.grammarKey=key;
+  const topic = destination.closest?.(".grammar-topic");
+  if (topic) state.selectedRuleId = topic.id.slice("grammar-".length);
   document.getElementById("grammarJump").value="";
   els.ruleDetailView.querySelectorAll("[data-jump]").forEach(btn=>{
     if(btn.dataset.jump===key)btn.setAttribute("aria-current","location");
@@ -1670,17 +1689,13 @@ function openGrammarReader(target) {
   els.rulesView.classList.add("is-reading");
   document.getElementById("grammarBrowser").hidden = true;
   document.getElementById("grammarReader").hidden = false;
-  window.requestAnimationFrame(() => {
-    if(target) {
-      jumpGrammar(target);
-      return;
-    }
-    document.getElementById("grammarReader").scrollIntoView({ behavior: "auto", block: "start" });
-    els.ruleDetailView.focus?.({ preventScroll: true });
-  });
+  if (target) return focusGrammar(target);
+  document.getElementById("grammarReader").scrollIntoView({ behavior: "auto", block: "start" });
+  els.ruleDetailView.focus?.({ preventScroll: true });
 }
 
 function showGrammarIndex(restoreScroll = true, focus = true) {
+  state.grammarKey=null;
   const wasReading = els.rulesView.classList.contains("is-reading");
   els.rulesView.classList.remove("is-reading");
   const browser = document.getElementById("grammarBrowser");
@@ -1693,7 +1708,7 @@ function showGrammarIndex(restoreScroll = true, focus = true) {
   }
 }
 
-document.getElementById("grammarBack")?.addEventListener("click", () => showGrammarIndex());
+document.getElementById("grammarBack")?.addEventListener("click", () => navigatePage(() => showGrammarIndex()));
 
 function renderCompanionStrip() {
   els.companionStrip.innerHTML=RULE_COMPANIONS.map((item,i)=>renderGrammarGroup(item,i+RULE_LESSONS.length)).join("");
@@ -1785,28 +1800,134 @@ function formatRuleText(text) {
   return String(text || "").replace(/`([^`]+)`/g, '<span class="celan-inline">$1</span>');
 }
 
+// Use the same recordings as the Dictionary. Keep punctuation, hyphens and
+// word boundaries significant so a question never inherits statement audio.
+const guideRecordings = new Map();
+const guideForms = new Map();
+function guideKey(text) {
+  return text.normalize("NFKC").replace(/[‘’ʼ]/g,"'").trim().replace(/\s+/g," ").toLowerCase();
+}
+function exampleRecording(example) {
+  const key = example.entry_id || "text:"+example.celan_text.trim().toLowerCase();
+  return audioCatalog.phrases[key] || audioCatalog.phrases[audioCatalog.exampleAliases?.[key]];
+}
+function initGuideAudio(examples) {
+  for (const row of examples) {
+    const clip = exampleRecording(row);
+    const key = guideKey(row.celan_text);
+    if (clip && !guideRecordings.has(key)) guideRecordings.set(key, clip);
+  }
+  for (const entry of state.expressions) {
+    const key=guideKey(entry.celan_expression);
+    const clip=audioCatalog.phrases[entry.expression_id];
+    if (clip && !guideRecordings.has(key)) guideRecordings.set(key,clip);
+  }
+  for (const group of appHeadwords.values()) {
+    guideForms.set(group.id,{group,clip:audioCatalog.headwords[group.id]});
+  }
+  for (const group of appHeadwords.values()) {
+    (group.canonicalMetadata?.variants || []).forEach((variant,i)=>{
+      if (!variant.form) return;
+      const key=guideKey(variant.form);
+      const clip=audioCatalog.variants[group.id+"#v"+String(i+1).padStart(2,"0")];
+      if (!guideForms.has(key)) guideForms.set(key,{group,clip});
+    });
+  }
+  const sentence = grammarStarts["LESSON-SENTENCE-SHAPE"].sample;
+  const listen = document.getElementById("guideListen");
+  listen.innerHTML=audioButton(guideRecordings.get(guideKey(sentence)),sentence);
+  attachAudioButtons(listen);
+  selectGuidePart("action");
+}
+
+function guideLink(form, label) {
+  const id=form.group.id;
+  return `<a class="guide-word" href="#word=${encodeURIComponent(id)}" data-headword="${escapeMarkup(form.group.term)}">${escapeMarkup(label)}</a>`;
+}
+
+// Only link a derived form to its base when the structure is known. A base
+// recording would mispronounce the marked form, so keep playback independent.
+function guideWord(word) {
+  const key = guideKey(word);
+  if (guideForms.has(key)) return guideLink(guideForms.get(key),word);
+  const base = key.replace(/^(tha|nor|li)-/, "").replace(/-(ka|ian|ya|oshen|yako)$/, "");
+  if (base !== key && guideForms.has(base)) return guideLink(guideForms.get(base),word);
+  if (/^var(al|ath|as)$/.test(key) && guideForms.has("var")) return guideLink(guideForms.get("var"),word);
+  return escapeMarkup(word);
+}
+
+function guideExample(text) {
+  const key=guideKey(text);
+  const form=guideForms.get(key);
+  const clip=form?.clip || guideRecordings.get(key);
+  const linked=text.split(/(-?[a-zA-Z]+(?:['’ʼ-][a-zA-Z]+)*-?)/g)
+    .map((piece,i)=>i%2 ? guideWord(piece) : escapeMarkup(piece)).join("");
+  return `<span class="celan-inline">${linked}</span>${audioButton(clip,text,true)}`;
+}
+function connectGuideWords(container) {
+  container.querySelectorAll(".guide-word").forEach(link=>link.addEventListener("click",event=>{
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    jumpToHeadword(link.dataset.headword);
+  }));
+  attachAudioButtons(container);
+}
+function renderGuideWords(part) {
+  const words={action:["var"],speaker:["I"],goal:["an","dren"]}[part];
+  const group=document.getElementById("guideWords");
+  if (activeAudioButton && group.contains(activeAudioButton)) {
+    audioPlayer.pause();
+    resetAudioButton();
+  }
+  group.innerHTML=words.map(word=>`<span>${guideExample(word)}</span>`).join("");
+  connectGuideWords(group);
+}
+
+// The guide uses backticks for Celan and older lists pair examples with a
+// translation after a dash or slash. Leave English prose and glosses untouched.
+function guideText(text) {
+  return String(text || "").split("`").map((piece,i)=>{
+    if (i%2) return piece==="Go I to the water." ? formatRuleText("`"+piece+"`") : guideExample(piece);
+    return escapeMarkup(piece).replace(/“([^”]+)”/g,(quote,sample)=>
+      guideRecordings.has(guideKey(sample)) ? "“"+guideExample(sample)+"”" : quote);
+  }).join("");
+}
+function guideLine(line) {
+  if (line.includes("`")) return guideText(line);
+  return line.split(" / ").map(part=>{
+    const [,label,sample,rest]=part.match(/^([^:]+: )?(.+?)( — .*| \(.*|$)/) || [];
+    if (!sample) return guideText(part);
+    const key=guideKey(sample);
+    const known=guideForms.has(key) || guideRecordings.has(key);
+    const tokens=key.match(/[a-z]+(?:['-][a-z]+)*/g) || [];
+    const isCelan=tokens.length>1 && tokens.every(token=>guideForms.has(token) || token.includes("-") && token.split("-").some(w=>guideForms.has(w)));
+    if (!known && !isCelan) return guideText(part);
+    return escapeMarkup(label)+guideExample(sample)+guideText(rest);
+  }).join(" / ");
+}
+
 function renderRuleBody(text) {
   const lines = splitRuleLines(text);
   if (!lines.length) return "";
   if (lines.length === 1 && !/●/.test(text || "")) {
-    return `<p>${formatRuleText(lines[0])}</p>`;
+    return `<p>${guideLine(lines[0])}</p>`;
   }
-  return `<ul class="rule-list">${lines.map((line) => `<li>${formatRuleText(line)}</li>`).join("")}</ul>`;
+  return `<ul class="rule-list">${lines.map((line) => `<li>${guideLine(line)}</li>`).join("")}</ul>`;
 }
 
 function renderGuideSections(sections,ruleId) {
   return sections.map((section, index) => `
     <section class="guide-section" id="grammar-${ruleId}-${index}" tabindex="-1">
-      <h4>${formatRuleText(section.title)}</h4>
-      ${section.body ? `<p>${formatRuleText(section.body)}</p>` : ""}
+      <h4>${guideText(section.title)}</h4>
+      ${section.body ? `<p>${guideText(section.body)}</p>` : ""}
       ${section.list?.length ? `<ul class="rule-list">${section.list.map((item) => {
         if (typeof item === "string") {
-          return `<li>${formatRuleText(item)}</li>`;
+          return `<li>${guideLine(item)}</li>`;
         }
-        return `<li class="guide-point"><span class="guide-point-title">${formatRuleText(item.title)}</span>${item.copy ? `<span class="guide-point-copy">${formatRuleText(item.copy)}</span>` : ""}</li>`;
+        return `<li class="guide-point"><span class="guide-point-title">${guideLine(item.title)}</span>${item.copy ? `<span class="guide-point-copy">${guideText(item.copy)}</span>` : ""}</li>`;
       }).join("")}</ul>` : ""}
       ${section.practice?.length ? `<ol class="rule-list guide-practice">${section.practice.map((item) => `
-        <li><p>${formatRuleText(item.prompt)}</p><details class="guide-answer"><summary>Show explanation</summary><p>${formatRuleText(item.answer)}</p></details></li>
+        <li><p>${guideText(item.prompt)}</p><details class="guide-answer"><summary>Show explanation</summary><p>${guideText(item.answer)}</p></details></li>
       `).join("")}</ol>` : ""}
     </section>
   `).join("");
@@ -1874,24 +1995,20 @@ function renderRuleDetail(rule) {
       const purpose=isGenericRulePurpose(item.purpose)||body===item.purpose?"":item.purpose;
       return `<section class="grammar-topic" id="grammar-${item.id}" tabindex="-1">
         <h${i?3:2}>${item.rule_name}</h${i?3:2}>
-        ${!i&&start?`<div class="guide-try"><strong>${start.sample}</strong><p>${start.question}</p><details><summary>Show explanation</summary><p>${start.answer}</p></details></div>`:""}
-        ${purpose?`<p class="grammar-purpose">${formatRuleText(purpose)}</p>`:""}
+        ${!i&&start?`<div class="guide-try"><strong>${start.sample==="One language, eight nations"?start.sample:guideExample(start.sample)}</strong><p>${start.question}</p><details><summary>Show explanation</summary><p>${start.answer}</p></details></div>`:""}
+        ${purpose?`<p class="grammar-purpose">${guideText(purpose)}</p>`:""}
         ${item.guideSections?.length?renderGuideSections(item.guideSections,item.id):renderRuleBody(body)}
         ${examples?`<div class="grammar-examples"><h4>Examples</h4>${renderRuleBody(examples)}</div>`:""}
-        ${words.length?`<h4>Related words</h4><p class="family-line">${renderFamilyLinks(words,"data-headword")}</p>`:""}
+        ${words.length?`<h4>Related words</h4><p class="family-line">${words.map(word=>`<span class="guide-related">${guideExample(word)}</span>`).join(" ")}</p>`:""}
       </section>`;
     }).join("")}</div>`;
-  els.ruleDetailView.querySelectorAll(".family-link").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      state.activeView="dictionary";
-      renderActiveView();
-      jumpToHeadword(btn.dataset.headword);
-    });
-  });
+  connectGuideWords(els.ruleDetailView);
   els.ruleDetailView.querySelectorAll("[data-rule-id]").forEach(btn=>{
     btn.addEventListener("click",()=>{
-      state.selectedRuleId=btn.dataset.ruleId;
-      jumpGrammar(btn.dataset.jump || btn.dataset.ruleId);
+      navigatePage(() => {
+        state.selectedRuleId=btn.dataset.ruleId;
+        focusGrammar(btn.dataset.jump || btn.dataset.ruleId);
+      });
     });
   });
 }
@@ -2497,8 +2614,7 @@ function renderExampleCard(example) {
   const kind = example.display_kind || '';
   const kindLabel = kind === 'related_idiom' ? 'Idiom or saying' : kind === 'related_phrase' ? 'Phrase' : '';
   const placement = `${example.section || ''}:${example.display_order || ''}`;
-  const aliasKey = example.entry_id || `text:${example.celan_text.trim().toLowerCase()}`;
-  const clip = audioCatalog.phrases[example.entry_id] || audioCatalog.phrases[audioCatalog.exampleAliases?.[aliasKey]];
+  const clip = exampleRecording(example);
   return `<div class="sentence-example" data-example-placement="${escapeMarkup(placement)}">${kindLabel ? `<p class="example-kind">${kindLabel}</p>` : ''}<p class="example-celan">${escapeMarkup(example.celan_text)}${audioButton(clip, example.celan_text, true)}</p>${example.translation ? `<p class="example-english">“${escapeMarkup(example.translation)}”</p>` : ''}</div>`;
 }
 
@@ -2737,51 +2853,108 @@ function findBestLexiconMatch(rootTerm) {
     || (headwordOverride(group.term)?.aliases || []).some(alias => normalizeHeadword(alias) === needle)) || null;
 }
 
-// Each word/root is a browser-history destination; rendering alone never adds history.
-const entryNavigation = { ready: false, index: 0, last: 0, target: null };
+// Only deliberate changes of destination add history. Filters and scrolling
+// update the current entry, so Back never steps through individual keystrokes.
+const viewPaths = {
+  dictionary:"", expressions:"expressions", conversations:"conversations", stories:"stories",
+  rules:"grammar", forge:"forge", games:"games", turn:"your-turn", flow:"flow", rush:"rush", pop:"word-pop"
+};
+const entryNavigation = {ready:false, index:0, last:0, target:null, timer:null, previousView:null};
 
 function entrySnapshot() {
-  return {
-    target: entryNavigation.target, query: els.searchInput.value,
-    mode: state.searchMode, type: state.activeWordType, letter: state.activeLetter,
-    visible: state.visibleResultCount, scrollX: window.scrollX || 0, scrollY: window.scrollY || 0
+  const page = {
+    view:state.activeView, previousView:entryNavigation.previousView, target:entryNavigation.target, query:els.searchInput.value,
+    mode:state.searchMode, type:state.activeWordType, letter:state.activeLetter,
+    visible:state.visibleResultCount, scrollX:window.scrollX || 0, scrollY:window.scrollY || 0,
+    listScroll:els.resultList.scrollTop, narrow:window.matchMedia("(max-width: 950px)").matches,
+    mobileDetail:els.dictionaryView.classList.contains("mobile-detail-open")
   };
+  if (page.view === "rules") {
+    page.search = els.ruleSearchInput.value;
+    page.part = state.guidePart;
+    page.indexScroll = state.grammarIndexScroll;
+    page.key = state.grammarKey;
+    if (page.key) {
+      page.open = [...els.ruleDetailView.querySelectorAll("details")].map(el=>el.open);
+      page.outline = els.ruleDetailView.querySelector(".grammar-outline")?.scrollTop;
+    }
+  } else if (page.view === "expressions") {
+    page.search = els.expressionSearchInput.value;
+    page.moment = state.expressionMoment;
+    page.nation = els.expressionNationFilter.value;
+    page.expressionType = els.expressionTypeFilter.value;
+    page.count = state.expressionVisibleCount;
+    page.key = document.getElementById("expressionDialog").open ? state.selectedExpressionId : null;
+  } else if (page.view === "stories") {
+    Object.assign(page, window.CelanStories.snapshot());
+  } else if (page.view === "conversations") {
+    page.key = window.CelanConversations?.current();
+  }
+  return page;
 }
 
-function entryURL(target) {
-  if (state.activeView === "games") return "#games";
-  if (state.activeView === "turn") return "#your-turn";
-  if (state.activeView === "flow") return "#flow";
-  if (state.activeView === "rush") return "#rush";
-  if (state.activeView === "pop") return "#word-pop";
-  if (state.activeView === "conversations") return "#conversations";
-  return target ? `#${target.kind}=${encodeURIComponent(target.value)}` : window.location.pathname + window.location.search;
+function pageHash(page) {
+  if (page.view === "dictionary") {
+    return page.target ? "#"+page.target.kind+"="+encodeURIComponent(page.target.value) : "";
+  }
+  return "#"+viewPaths[page.view]+(page.key ? "="+encodeURIComponent(page.key) : "");
+}
+
+function pageFromHash() {
+  const [path,...rest] = window.location.hash.slice(1).split("=");
+  let key;
+  try { key = decodeURIComponent(rest.join("=")); } catch { key = ""; }
+  if (key && (path==="word" || path==="root")) return {view:"dictionary",target:{kind:path,value:key}};
+  const view = Object.keys(viewPaths).find(view=>viewPaths[view]===path) || "dictionary";
+  return {view, key};
 }
 
 function updateEntryNavigation() {
-  if (els.entryBack) els.entryBack.disabled = entryNavigation.index === 0;
+  if (els.entryBack) {
+    els.entryBack.disabled = entryNavigation.index === 0;
+    els.entryBack.textContent = entryNavigation.previousView === "rules" ? "← Grammar Guide" : "← Back";
+  }
   if (els.entryForward) els.entryForward.disabled = entryNavigation.index >= entryNavigation.last;
   if (els.entryHistoryStatus) els.entryHistoryStatus.textContent = entryNavigation.target
-    ? "Word history" : "Select a word to begin";
+    ? "Browsing history" : "Select a word to begin";
 }
 
-function saveEntryHistory(method) {
-  window.history[method]({ celanEntry: entrySnapshot(), index: entryNavigation.index,
-    last: entryNavigation.last }, "", entryURL(entryNavigation.target));
+function saveEntryHistory(method="replaceState", page=entrySnapshot()) {
+  clearTimeout(entryNavigation.timer);
+  const {index,last} = entryNavigation;
+  const url = pageHash(page) || window.location.pathname+window.location.search;
+  window.history[method]({celanEntry:page,index,last}, "", url);
 }
+
+function navigatePage(change) {
+  if (!entryNavigation.ready) return change();
+  const before = entrySnapshot();
+  saveEntryHistory("replaceState", before);
+  audioPlayer?.pause();
+  resetAudioButton();
+  change();
+  const after = entrySnapshot();
+  const changed = pageHash(before)!==pageHash(after) || before.gloss!==after.gloss;
+  if (changed) {
+    entryNavigation.last = ++entryNavigation.index;
+    entryNavigation.previousView = after.previousView = before.view;
+  }
+  saveEntryHistory(changed ? "pushState" : "replaceState", after);
+  updateEntryNavigation();
+}
+window.celanNavigate = navigatePage;
 
 function navigateEntry(target, render) {
-  if (!entryNavigation.ready) { render(); return; }
-  const changed = JSON.stringify(target) !== JSON.stringify(entryNavigation.target);
-  saveEntryHistory("replaceState");
-  render();
-  entryNavigation.target = target;
-  if (changed) {
-    entryNavigation.index += 1;
-    entryNavigation.last = entryNavigation.index;
-  }
-  saveEntryHistory(changed ? "pushState" : "replaceState");
-  updateEntryNavigation();
+  navigatePage(() => {
+    const crossing = state.activeView !== "dictionary";
+    if (crossing) {
+      state.activeView = "dictionary";
+      renderActiveView();
+      window.scrollTo?.(0,0);
+    }
+    entryNavigation.target = target;
+    render();
+  });
 }
 
 function restoreEntry(snapshot) {
@@ -2817,7 +2990,8 @@ function restoreEntry(snapshot) {
   }
   renderList();
   updateEntryNavigation();
-  window.scrollTo?.(snapshot.scrollX || 0, snapshot.scrollY || 0);
+  if (snapshot.mobileDetail === false && snapshot.narrow) els.dictionaryView.classList.remove("mobile-detail-open");
+  if (snapshot.listScroll != null) els.resultList.scrollTop = snapshot.listScroll;
 }
 
 function showMobileDictionaryDetail() {
@@ -2831,53 +3005,102 @@ els.mobileResultsBack?.addEventListener("click", () => {
   els.dictionaryView.scrollIntoView?.({ block: "start" });
 });
 
-function entryFromHash() {
-  const match = /^#(word|root)=(.*)$/.exec(window.location.hash);
-  if (!match) return null;
-  try { return { kind: match[1], value: decodeURIComponent(match[2]) }; }
-  catch { return null; }
+function restoreGrammar(page) {
+  selectGuidePart(page.part || "action");
+  els.ruleSearchInput.value = page.search || "";
+  applyRuleFilters();
+  // Resolve only known keys, including links to a section inside a rule.
+  const target = page.key && grammarTargets(viewerRuleEntries()).find(item=>item.key===page.key);
+  if (!target) {
+    showGrammarIndex(false, false);
+    return;
+  }
+  displayGrammarTopic(target.rule, target.key);
+  state.grammarIndexScroll = page.indexScroll || {x:0,y:0};
+  els.ruleDetailView.querySelectorAll("details").forEach((el,i)=>el.open=!!page.open?.[i]);
+  const outline = els.ruleDetailView.querySelector(".grammar-outline");
+  if (outline && page.outline != null) outline.scrollTop = page.outline;
+}
+
+function restoreExpressions(page) {
+  els.expressionSearchInput.value = page.search || "";
+  els.expressionTypeFilter.value = page.expressionType || "ALL";
+  els.expressionNationFilter.value = page.nation || "ALL";
+  state.expressionMoment = page.moment || "all";
+  applyExpressionFilters();
+  if (page.count > state.expressionVisibleCount) {
+    state.expressionVisibleCount = page.count;
+    renderExpressionList();
+  }
+  const entry = state.expressions.find(e=>e.expression_id===page.key);
+  if (entry) openExpression(entry);
+}
+
+function restorePage(saved) {
+  clearTimeout(entryNavigation.timer);
+  const page = saved || pageFromHash();
+  const view = page.view || "dictionary";
+  entryNavigation.previousView = page.previousView || null;
+  audioPlayer?.pause();
+  resetAudioButton();
+  for (const id of ["expressionDialog","storyGloss"]) document.getElementById(id).close?.();
+  if (view === "dictionary") {
+    restoreEntry(page);
+  } else {
+    state.activeView = view;
+    renderActiveView();
+    if (view === "rules") restoreGrammar(page);
+    if (view === "expressions") restoreExpressions(page);
+    if (view === "conversations") window.CelanConversations?.restore(page.key);
+    if (view === "stories") window.CelanStories.open(page);
+  }
+  if (saved || !page.key) window.scrollTo?.(page.scrollX || 0,page.scrollY || 0);
+  updateEntryNavigation();
+  saveEntryHistory();
 }
 
 function initEntryNavigation() {
   if (!window.history || !window.location) return;
-  const requested = new Map([["#forge","forge"],["#games","games"],["#your-turn","turn"],["#flow","flow"],["#rush","rush"],["#word-pop","pop"],["#conversations","conversations"]]).get(window.location.hash);
   const saved = window.history.state;
   entryNavigation.index = saved?.celanEntry ? saved.index : 0;
   entryNavigation.last = saved?.celanEntry ? saved.last : 0;
-  entryNavigation.ready = true;
-  restoreEntry(saved?.celanEntry || { target: entryFromHash() });
-  if (requested) {
-    state.activeView = requested;
-    renderActiveView();
-  }
-  saveEntryHistory("replaceState");
   window.history.scrollRestoration = "manual";
+  restorePage(saved?.celanEntry);
+  entryNavigation.ready = true;
   window.addEventListener("popstate", event => {
-    if (event.state?.celanEntry) {
-      entryNavigation.index = event.state.index;
-      restoreEntry(event.state.celanEntry);
-      saveEntryHistory("replaceState");
-    } else {
-      entryNavigation.index += 1;
-      entryNavigation.last = entryNavigation.index;
-      restoreEntry({ target: entryFromHash() });
-      saveEntryHistory("replaceState");
-    }
+    if (event.state?.celanEntry) entryNavigation.index = event.state.index;
+    else entryNavigation.last = ++entryNavigation.index;
+    restorePage(event.state?.celanEntry);
   });
-  // Keep the current destination current even when Back is used in browser chrome.
-  const remember = () => saveEntryHistory("replaceState");
-  els.searchInput.addEventListener("input", remember);
-  els.searchMode.addEventListener("change", remember);
-  els.wordTypeFilter.addEventListener("change", remember);
-  els.azBar.addEventListener("click", remember);
-  els.loadMoreResults.addEventListener("click", remember);
-  window.addEventListener("scroll", remember, { passive: true });
-  window.addEventListener("pagehide", remember);
+
+  const remember = () => saveEntryHistory();
+  const rememberSoon = () => {
+    clearTimeout(entryNavigation.timer);
+    entryNavigation.timer = setTimeout(remember, 120);
+  };
+  for (const input of [els.searchInput,els.expressionSearchInput,els.ruleSearchInput]) input.addEventListener("input",remember);
+  for (const select of [els.searchMode,els.wordTypeFilter,els.expressionTypeFilter,els.expressionNationFilter]) select.addEventListener("change",remember);
+  for (const el of [els.azBar,els.loadMoreResults,els.mobileResultsBack,document.getElementById("guidePhrase"),document.getElementById("expressionMoments"),
+      document.getElementById("expressionLoadMore"),document.getElementById("expressionReset")]) el.addEventListener("click",remember);
+  window.addEventListener("scroll",rememberSoon,{passive:true,capture:true});
+  els.ruleDetailView.addEventListener("toggle",remember,true);
+  window.addEventListener("pagehide",remember);
+  for (const id of ["expressionDialog","storyGloss"]) {
+    const dialog = document.getElementById(id);
+    dialog.addEventListener("close",()=>{
+      // Programmatic closes during a page change already have a new destination.
+      const page = window.history.state?.celanEntry;
+      if (dialog.open || !page || page.view!==state.activeView) return;
+      if (id==="expressionDialog" ? !page.key || page.view!=="expressions" : !page.gloss) return;
+      if (entryNavigation.index>0) window.history.back();
+      else remember();
+    });
+  }
   els.entryBack?.addEventListener("click", () => {
-    if (entryNavigation.index > 0) { saveEntryHistory("replaceState"); window.history.back(); }
+    if (entryNavigation.index > 0) { remember(); window.history.back(); }
   });
   els.entryForward?.addEventListener("click", () => {
-    if (entryNavigation.index < entryNavigation.last) { saveEntryHistory("replaceState"); window.history.forward(); }
+    if (entryNavigation.index < entryNavigation.last) { remember(); window.history.forward(); }
   });
 }
 
@@ -3195,6 +3418,7 @@ async function init() {
   RULE_LESSONS = grammar.lessons;
   RULE_COMPANIONS = grammar.companions;
   state.expressions = expressions;
+  initGuideAudio(examples);
   state.filteredExpressions = [...state.expressions];
   state.forgeParts = phraseBuilder.forgeParts;
   state.rootLookup = phraseBuilder.rootLookup;
@@ -3210,7 +3434,9 @@ async function init() {
   applyRuleFilters();
   initPhraseBuilder(examples);
   if (!window.history || !window.location) renderWordValley();
-  initEntryNavigation();
+  // The chapter and conversation readers are loaded after this script.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initEntryNavigation, {once:true});
+  else initEntryNavigation();
 }
 
 els.searchInput.addEventListener("input", applyFilters);
@@ -3256,52 +3482,24 @@ els.forgeForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   submitForge();
 });
-els.dictionaryViewBtn.addEventListener("click", () => {
-  state.activeView = "dictionary";
-  renderActiveView();
-});
-els.expressionsViewBtn.addEventListener("click", () => {
-  state.activeView = "expressions";
-  renderActiveView();
-});
-els.conversationsViewBtn.addEventListener("click", () => {
-  state.activeView = "conversations";
-  window.CelanConversations?.showCategories(true);
-  renderActiveView();
-});
-els.rulesViewBtn.addEventListener("click", () => {
-  state.activeView = "rules";
-  showGrammarIndex(false, false);
-  renderActiveView();
-});
-function showGames(){
-  const previous = state.activeView;
-  state.activeView = "games";
-  renderActiveView();
-  if (previous === "pop" || previous === "rush" || previous === "flow" || previous === "turn") document.getElementById(previous+"ViewBtn").focus();
+function openView(view) {
+  navigatePage(() => {
+    const previous = state.activeView;
+    state.activeView = view;
+    if (view === "rules") showGrammarIndex(false, false);
+    renderActiveView();
+    if (view === "conversations") window.CelanConversations?.showCategories(true);
+    if (view === "stories") window.CelanStories?.open();
+    window.scrollTo?.(0, 0);
+    if (view === "games" && ["pop","rush","flow","turn"].includes(previous)) {
+      document.getElementById(previous+"ViewBtn").focus({preventScroll:true});
+    }
+  });
 }
-document.getElementById("gamesViewBtn").addEventListener("click", showGames);
-document.getElementById("backToGames").addEventListener("click", showGames);
-document.getElementById("turnViewBtn").addEventListener("click", () => {
-  state.activeView = "turn";
-  renderActiveView();
-});
-document.getElementById("flowViewBtn").addEventListener("click", () => {
-  state.activeView = "flow";
-  renderActiveView();
-});
-document.getElementById("rushViewBtn").addEventListener("click", () => {
-  state.activeView = "rush";
-  renderActiveView();
-});
-document.getElementById("popViewBtn").addEventListener("click", () => {
-  state.activeView = "pop";
-  renderActiveView();
-});
-els.forgeViewBtn.addEventListener("click", () => {
-  state.activeView = "forge";
-  renderActiveView();
-});
+for (const view of Object.keys(viewPaths)) {
+  document.getElementById(view+"ViewBtn").addEventListener("click", () => openView(view));
+}
+document.getElementById("backToGames").addEventListener("click", () => openView("games"));
 
 init().catch((err) => {
   els.emptyState.classList.remove("hidden");

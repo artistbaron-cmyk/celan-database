@@ -126,3 +126,26 @@ html[data-theme="dark"] #grammarBrowser {--coral-wash:#523733}
   .guide-demo {padding-inline:12px}
   #rulesView .guide-phrase button {font-size:22px;padding-inline:7px}
 }
+
+/* A word opens its entry. A play button always uses the adjacent example. */
+#rulesView .guide-word {color:inherit;text-decoration:underline dotted;text-underline-offset:.2em;text-decoration-thickness:1px}
+#rulesView .guide-word:hover {text-decoration:underline solid;text-decoration-color:var(--sun);text-decoration-thickness:3px}
+#rulesView .audio-play {
+  display:inline-grid;place-items:center;vertical-align:middle;width:32px;height:32px;
+  margin:0 4px 0 6px;padding:0;font-size:11px;line-height:1;border-radius:50%;
+  background:var(--reading);border:1px solid var(--reading-line);color:var(--blue)
+}
+#rulesView .audio-play:is(:hover,.is-playing) {background:var(--sun);color:#15394a}
+#rulesView #guideListen .audio-play {width:44px;height:44px;margin:0;font-size:15px;background:var(--card);color:var(--blue)}
+#rulesView #guideListen .audio-play:is(:hover,.is-playing) {background:#15394a;color:#ffce00}
+.guide-phrase {align-items:center}
+.guide-lookup,#guideWords,.guide-related,#guideWords>span {display:inline-flex;align-items:center;gap:9px}
+.guide-lookup {margin-top:10px;flex-wrap:wrap;color:var(--blue);font-size:14px}
+.guide-related,#guideWords>span {gap:0;background:var(--card);border:1px solid var(--reading-line);border-radius:24px;padding:3px 0 3px 12px}
+.guide-related {margin:2px 0}
+#rulesView .guide-related .guide-word,#guideWords .guide-word {padding-block:5px}
+@media(max-width:365px){
+  #rulesView .guide-phrase>button {font-size:20px;padding-inline:5px}
+  .guide-phrase {gap:4px}
+  #rulesView #guideListen .audio-play {min-width:36px;width:36px;height:36px;min-height:36px}
+}

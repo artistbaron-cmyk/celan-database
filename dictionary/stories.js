@@ -41,7 +41,7 @@
     button.title=title;
     button.setAttribute("aria-label",name.textContent+" · "+title);
     button.append(number, name);
-    button.addEventListener("click", () => renderChapter(i));
+    button.addEventListener("click", () => window.celanNavigate(()=>renderChapter(i)));
     row.appendChild(button);
     get("storyContents").appendChild(row);
     return button;
@@ -97,7 +97,7 @@
 
   get("storyLines").addEventListener("click", event => {
     if (event.target.tagName !== "BUTTON") return;
-    showWord(entry(event.target.textContent));
+    window.celanNavigate(()=>showWord(entry(event.target.textContent)));
   });
   function showWord(group){
     if(!group)return;
@@ -121,7 +121,8 @@
     remember();
     get("storySave").textContent=saved.has(currentWord)?"Remove from saved words":"Save word";
   });
-  get("storySaved").addEventListener("click",()=>{
+  get("storySaved").addEventListener("click",()=>window.celanNavigate(showSaved));
+  function showSaved(){
     window.raftPlayer.pause();
     get("storyTerm").textContent="Saved words";
     get("storySave").hidden=true;
@@ -132,17 +133,17 @@
       if(!group)continue;
       const btn=document.createElement("button");
       btn.type="button";btn.textContent=group.term;
-      btn.addEventListener("click",()=>showWord(group));
+      btn.addEventListener("click",()=>window.celanNavigate(()=>showWord(group)));
       list.appendChild(btn);
     }
     get("storyGloss").showModal();
-  });
+  }
   get("storyTrack").addEventListener("change",()=>{
     if(mode==="Immersion"&&get("storyTrack").value!=="celan")setMode("Book");
   });
-  get("storyPrev").addEventListener("click", () => renderChapter(index - 1));
-  get("storyNext").addEventListener("click", () => renderChapter(index + 1));
-  get("storiesViewBtn").addEventListener("click", () => {
+  get("storyPrev").addEventListener("click", () => window.celanNavigate(()=>renderChapter(index - 1)));
+  get("storyNext").addEventListener("click", () => window.celanNavigate(()=>renderChapter(index + 1)));
+  function open(page={}) {
     if (!variants.size) {
       for (const group of appHeadwords.values()) {
         for (const variant of group.canonicalMetadata?.variants || []) {
@@ -150,8 +151,14 @@
         }
       }
     }
-    state.activeView = "stories";
-    renderActiveView();
-    renderChapter(index, false);
-  });
+    const requested = Number(page.key)-1;
+    if(modes.includes(page.storyMode)) mode=page.storyMode;
+    renderChapter(raftStory[requested] ? requested : index, false);
+    if(page.gloss===":saved") showSaved();
+    else if(page.gloss) showWord(appHeadwords.get(page.gloss));
+  }
+  window.CelanStories = {open, snapshot:()=>({
+    key:String(index+1),storyMode:mode,
+    gloss:get("storyGloss").open ? (get("storySave").hidden ? ":saved" : currentWord) : null
+  })};
 })();

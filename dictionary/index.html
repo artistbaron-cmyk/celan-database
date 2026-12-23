@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="./rush.css?v=4">
   <link rel="stylesheet" href="./your-turn.css?v=2">
   <link rel="stylesheet" href="./flow.css?v=8">
-  <link rel="stylesheet" href="./grammar.css?v=sentence-walk">
+  <link rel="stylesheet" href="./grammar.css?v=guide-audio">
   <link rel="stylesheet" href="./expressions.css">
   <link rel="stylesheet" href="./discovery.css?v=5">
   <link rel="stylesheet" href="./stories.css?v=brand-type">
@@ -352,9 +352,11 @@
               <button type="button" data-part="action" aria-pressed="true">var</button>
               <button type="button" data-part="speaker" aria-pressed="false">I</button>
               <button type="button" data-part="goal" aria-pressed="false">an dren.</button>
+              <span id="guideListen"></span>
             </div>
             <p class="guide-english" id="guideEnglish"><span data-part="speaker">I</span> <span data-part="action" class="matched">go</span> <span data-part="goal">to the water.</span></p>
             <p id="guideNote" role="status">Celan usually puts the action first. Here, var means “go.”</p>
+            <div class="guide-lookup">Dictionary <span id="guideWords"></span></div>
           </div>
           <img src="./grammar-walk.svg" alt="" width="560" height="260">
         </div>
@@ -438,11 +440,11 @@
   <script src="./rush.js?v=5"></script>
   <script src="./flow.js?v=14"></script>
   <script src="./your-turn.js?v=3"></script>
-  <script src="./script.js?v=sentence-walk"></script>
-  <script src="./conversations.js?v=20261215-discovery"></script>
+  <script src="./script.js?v=app-history-audio"></script>
+  <script src="./conversations.js?v=app-history"></script>
   <script src="./app_data/raft_story.js?v=nara-attribution"></script>
   <script src="./story-art.js?v=1"></script>
   <script src="./story-audio.js?v=5"></script>
-  <script src="./stories.js?v=audio2"></script>
+  <script src="./stories.js?v=app-history"></script>
 </body>
 </html>

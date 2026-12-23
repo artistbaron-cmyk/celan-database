@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const navigate = window.celanNavigate || (change => change());
   const scenes = window.CELAN_CONVERSATIONS || [];
   const categories = window.CELAN_CONVERSATION_CATEGORIES || [];
   let scene = scenes[0];
@@ -133,7 +134,7 @@
     byId("CollectionDescription").textContent = category.description;
     sceneList.innerHTML = categoryScenes().map(item => `<button class="conversation-scene" type="button" data-scene="${escape(item.id)}" aria-controls="conversationTranscript"><span><strong>${escape(item.title)}</strong><small>${escape(item.focus)}</small></span><span aria-hidden="true">→</span></button>`).join("");
     sceneButtons = [...sceneList.querySelectorAll("[data-scene]")];
-    sceneButtons.forEach(button => button.addEventListener("click", () => showScene(button.dataset.scene)));
+    sceneButtons.forEach(button => button.addEventListener("click", () => navigate(()=>showScene(button.dataset.scene))));
     picker.innerHTML = categoryScenes().map(item => `<option value="${escape(item.id)}">${escape(item.title)}</option>`).join("");
     showScene(selectedId || categoryScenes()[0].id);
     if (!narrowScreen?.matches) byId("CollectionTitle").focus({preventScroll:true});
@@ -168,7 +169,7 @@
     byId('FeatureArt').src=feature.id==='volume-02-scene-06'?'./conversation-doors.svg':'./conversation-chat.svg';
   }
   function playScene(item){
-    showCategory(item.categoryId,item.id);
+    navigate(()=>showCategory(item.categoryId,item.id));
     play();
   }
   renderFeature();
@@ -187,24 +188,24 @@
     <span class="conversation-category-title">Surprise me</span>
     <span class="conversation-category-copy">Play a conversation from any collection.</span></button>`;
   byId("Shuffle").addEventListener("click",()=>playScene(scenes[Math.floor(Math.random()*scenes.length)]));
-  categoryGrid.querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => showCategory(button.dataset.category)));
-  byId("CategoriesBack").addEventListener("click", () => showCategories(true));
+  categoryGrid.querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => navigate(()=>showCategory(button.dataset.category))));
+  byId("CategoriesBack").addEventListener("click", () => navigate(()=>showCategories(true)));
   byId("BrowseToggle").addEventListener("click", () => {
     const open = collection.classList.toggle("is-browsing");
     byId("BrowseToggle").setAttribute("aria-expanded", String(open));
     byId("BrowseToggle").textContent = open ? "Close browse" : "Browse";
     if (open) picker.focus();
   });
-  picker.addEventListener("change", () => showScene(picker.value));
+  picker.addEventListener("change", () => navigate(()=>showScene(picker.value)));
   byId("Previous").addEventListener("click", () => {
     const index = categoryScenes().findIndex(item => item.id === scene.id);
-    if (index > 0) { showScene(categoryScenes()[index - 1].id); byId("Title").focus(); }
+    if (index > 0) { navigate(()=>showScene(categoryScenes()[index - 1].id)); byId("Title").focus(); }
   });
   byId("Next").addEventListener("click", () => {
     const index = categoryScenes().findIndex(item => item.id === scene.id);
     const following = categoryScenes()[index + 1];
-    if (following) { showScene(following.id); byId("Title").focus(); }
-    else showCategories(true);
+    if (following) { navigate(()=>showScene(following.id)); byId("Title").focus(); }
+    else navigate(()=>showCategories(true));
   });
 
   function update() {
@@ -365,6 +366,14 @@
     status.textContent = "The recording is unavailable. Check that the audio folder is beside the dictionary, then try Play again.";
   });
   window.addEventListener("pagehide", pause);
-  window.CelanConversations = { pause, showCategories };
+  window.CelanConversations = {
+    pause, showCategories,
+    current:()=>collection.classList.contains("hidden") ? null : scene.id,
+    restore(id){
+      const item=scenes.find(s=>s.id===id);
+      if (item) showCategory(item.categoryId,id);
+      else showCategories();
+    }
+  };
   showCategories();
 })();
