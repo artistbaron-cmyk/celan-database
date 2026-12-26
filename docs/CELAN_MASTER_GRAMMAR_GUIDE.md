@@ -229,6 +229,16 @@ The word **`I`** sounds like **ee**. **`La`** does not tell you whether the pers
 
 **Exactly two?** Use the middle column. `Var Inko an Varthas.` means “We two are going to the city.” `Ra aen Yako an I?` asks, “Are you two speaking to me?” You do not need a plural word for a pair.
 
+**Between two people.** A dual pronoun names both people in one word. Put it directly after **`serdel`** (“between”).
+
+| Celan | English |
+| --- | --- |
+| `serdel Inko` | Between the two of us |
+| `serdel Yako` | Between the two of you |
+| `serdel Lako` | Between the two of them |
+
+In *Serdel Inko*, Luma and Tavi sit together. **`Tha-dor La drenvor serdel Lako.`** — “Luma placed the bowl between the two of them.” A narrator calls the pair **`Lako`**. Speaking to Tavi, Luma could describe the same spot as **`serdel Inko`**.
+
 **A larger “we”?** Ask whether the listener belongs in it. Imagine speaking to a friend about a meal you will share: `Velaen Ilin an morlak.` means “We [you and I] are eating the bread.” Now imagine guards speaking to someone who is leaving them: `Arth Imen an kaleth. Var Ya.` means “We [the guards, not you] protect the fortress. You must go.” The difference between **`Ilin`** and **`Imen`** tells the listener whether “we” includes them.
 
 ### 4.2 Naming a person

@@ -150,7 +150,16 @@ assert.equal(fs.existsSync(path.join(dataDir,'grammar_guide.json')),false,'old g
 const expressions=JSON.parse(bundle['expressions_app.json']);
 assert.equal(entries.length,1503);
 assert.equal(senses.filter(row=>row.visible==='Yes').length,1575);
-assert.equal(examples.length,9286);
+assert.equal(examples.length,9298);
+for (const [i, pronoun] of ['inko','yako','lako'].entries()) {
+  for (const n of [i+1,i+4]) {
+    const id='PE-SD1-000'+n;
+    const rows=examples.filter(row=>row.entry_id===id);
+    assert.deepEqual(rows.map(row=>row.headword_id).sort(),[pronoun,'serdel'].sort());
+    assert.ok(rows.every(row=>row.celan_text.toLowerCase().includes('serdel '+pronoun)));
+    assert.equal(audio.phrases[id]?.voice,n<=3?'Ehshara':'Ayinde');
+  }
+}
 assert.equal(grammar.rules.length,52);
 assert.equal(grammar.lessons.length,8);
 assert.equal(grammar.companions.length,1);
@@ -236,7 +245,7 @@ for(const row of examples){
     assert.equal(visibleById.get(row.sense_id)?.meaning,row.sense_meaning,'example meaning wording differs from its link: '+row.sense_id);
   }
 }
-assert.equal(explicitExampleLinks,306,'meaning links should remain explicit');
+assert.equal(explicitExampleLinks,312,'meaning links should remain explicit');
 assert.deepEqual(pendingAudio.headwords.slice().sort(),entries.filter(e=>!audio.headwords[e.id]).map(e=>e.id).sort());
 assert.equal(audio.headwords.kadzhiren.voice,'Braon','brother must use the user-supplied standalone Braon recording');
 for(const [id,meaning] of [['vethkinn','Yesterday'],['thalkinn','Today'],['shalkinn','Tomorrow']]){

@@ -418,6 +418,7 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  for(const src of guideAudio)assert.ok(fs.existsSync(path.join(__dirname,'../audio',decodeURIComponent(src))),src);
  for(const id of guideLinks)assert.ok(api.state.groupedEntries.some(g=>g.id===id),id);
  assert.ok(guideAudio.size>200 && guideLinks.size>180);
+ for(let i=1;i<=6;i++)assert.ok([...guideAudio].some(src=>src.includes('PE-SD1-000'+i)), 'Missing Serdel recording '+i);
  console.log('Guide coverage:',guideLinks.size,'Dictionary entries and',guideAudio.size,'local recordings');
  for(const [query,id] of [['ra','RG-QUESTIONS-COMMANDS'],['word order','RG-VSO'],['pronounce X','RG-PRONUNCIATION'],['plural','GR-V2-0001']]){
    search.value=query;api.applyRuleFilters();

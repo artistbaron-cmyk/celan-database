@@ -971,3 +971,17 @@ Status: Approved by the user on 2026-10-30.
 The user approved the five strongest and eight additional forms in `outputs/euphony_variant_audit_2026_10_29.md`: **Eshadren**, **Eshapralaen**, **Mahrapral**, **Morlashara**, **Neshabrenral**, **Rethashara**, **Rethashen**, **Vethashal**, **Vethadren**, **Eshatrakor**, **Awekashara**, **Morlazhir**, and **Arthaverd**. Each is an optional pronunciation and spelling variant of its existing unsmoothed headword, with the same lexical meaning and no additional headword or sense. Their exact parent links and written pronunciations are recorded in `outputs/euphony_variant_approval_2026_10_30.json` and the app dictionary metadata.
 
 The user finds **Ravwek** and **Ndemwek** satisfactory without smoothing and chose to leave the lower-priority group as it is. No Wek alternatives or lower-priority forms from the audit are approved by this decision. The 13 new variants are visible in the app with dedicated Ehshara `eleven_v4` audio in `audio/headwords/variants/volume_002/`. The user listened to and approved all 13 recordings on 2026-10-30.
+
+## ED-0052 · Serdel with dual pronouns
+
+Approved by the creator alongside the title *Serdel Inko* (“Between the Two of Us”).
+
+Serdel means “between.” A dual pronoun names both people in one word, so you can place it directly after serdel.
+
+- **serdel Inko** means “between the two of us.”
+- **serdel Yako** means “between the two of you.”
+- **serdel Lako** means “between the two of them.”
+
+The two people may also be named separately with **ser**, as in **serdel Tavi ser Luma**. This decision covers the grammatical construction. Figurative readings remain contextual. No headword or additional lexical sense is created.
+
+The [Celan manuscript](../docs/serdel-inko.txt) uses the third-person form in Chapter 4. See GR-SD1-0001 and the dual pronouns in GR-V4-0005.
