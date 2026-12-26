@@ -75,6 +75,7 @@
     });
   }
   const effectLabel=()=>save.silent?'Effects off':'Effects on';
+  const sunTime=2000, sunPoints=150;
   const events={reverse:'Reverse Pop',listen:'Listen Up',double:'Double Pop',wind:'Whirlwind'};
   function schedule(showdown){
     const modes=shuffle(['reverse','double','wind',...(save.quiet?[]:['listen'])]);
@@ -101,7 +102,7 @@
     page(`<div class="wp-bar"><div><h3>Your path</h3>${f} of 50 rounds · ★ ${total} / 150</div>
     ${button('Arcade · ♥♥♥','arcade')}${button(f===50?'Mixed Pop':f?'Continue':'Play Nature',f===50?'mixed':'play:'+f,'wp-primary')}</div>
     <div class="wp-bar wp-settings">${button(narratorLabel(),'narrator')}${button(effectLabel(),'effects')}
-    <details><summary>Special pops</summary><p>Three in a row unlock Sunburst. Tap the suns for extra points. Gold is worth 100!</p>
+    <details><summary>Special pops</summary><p>Three in a row unlock Sunburst. Match the English clue to one of your last three words in ${sunTime/1000} seconds for ${sunPoints} bonus points. Your streak and lives are safe.</p>
     <p>Reverse Pop flips the languages. Double Pop asks for two words in order. Whirlwind adds a sideways swirl. Listen Up uses Nicola’s voice, with a free reveal.</p>
     <p>Freeze gives you four extra seconds once per round. Every fifth round is a Showdown.</p></details></div>
     <div class="wp-grid">${decks.map((d,i)=>{
@@ -126,7 +127,7 @@
     enableEffects();
     const arcade=r==='arcade',showdown=typeof r==='number'&&r%5===4;
     const pool=mix.begin(r,deal(r));
-    game={r,arcade,pool,queue:pool.slice(),missed:new Set(),score:0,combo:0,lives:3,count:0,showdown,events:schedule(showdown),turn:0,bonus:0,freeze:true};
+    game={r,arcade,pool,queue:pool.slice(),missed:new Set(),score:0,combo:0,lives:3,count:0,showdown,events:schedule(showdown),turn:0,bonus:0,recent:[],freeze:true};
     document.body.classList.add('wp-playing');
     root.innerHTML=`<div class="wp-screen"><div class="wp-phone"><div class="wp-bar">${button('‹ Exit','exit')}<strong>${arcade?'Arcade':r==='mixed'?'Mixed Pop':showdown?'Showdown':decks[Math.floor(r/5)].name+' · '+(r%5+1)}</strong>${button('Pause','pause')}</div>
       <div class="wp-bar wp-score"></div><div class="wp-board${showdown?' showdown':''}"><div class="wp-prompt" aria-live="polite"></div><div class="wp-field"></div></div>
@@ -152,11 +153,14 @@
     if(g.frozen)get('freeze').textContent='❄ '+Math.ceil((g.thaw-now)/1000)+'s';
     const left=g.deadline-now;
     if(left<=0){
-      if(g.sun)return endSun();
+      if(g.sun)return settleSun(null);
       return answer(null);
     }
     const clock=get('clock');
-    clock.textContent=Math.ceil((g.frozen?g.deadline-g.thaw:left)/1000)+'s';
+    if(g.sun){
+      clock.textContent=(Math.ceil(left/100)/10).toFixed(1)+'s';
+      get('board').style.setProperty('--sun-left',left/sunTime);
+    }else clock.textContent=Math.ceil((g.frozen?g.deadline-g.thaw:left)/1000)+'s';
     clock.classList.toggle('urgent',!g.sun&&!g.frozen&&left<=3000);
     timer=setTimeout(tick,Math.min(left,100));
   }
@@ -221,6 +225,7 @@
     const field=get('field');
     field.replaceChildren();
     field.classList.remove('hold','frozen','sunburst');
+    get('board').classList.remove('solar');
     field.classList.toggle('wind',g.mode==='wind');
     const speed=g.arcade?Math.max(6,18-g.count*.5):12;
     field.style.setProperty('--speed',speed+'s');
@@ -284,8 +289,10 @@
       g.right.classList.add('burst');
       const scale=[392,494,587,659,784,988];
       chime([scale[(g.combo-1)%scale.length]]);
-      if(g.combo%3===0)g.sunDue=g.combo;
-      get('note').textContent=g.target.word+' · '+g.target.hint+'   +'+points+(g.sunDue?'  ☀':'');
+      // Arcade can repeat a word across waves. Keep the choices distinct.
+      g.recent=[g.target,...g.recent.filter(w=>w.id!==g.target.id)].slice(0,3);
+      if(g.combo%3===0 && g.recent.length===3)g.sunDue=g.recent;
+      get('note').textContent=g.target.word+' · '+g.target.hint+'   +'+points+(g.sunDue?'  ☀ Sunburst earned':'');
     }else{
       if(item)b.classList.add('wrong');
       g.combo=0;
@@ -306,46 +313,57 @@
   }
   function sunburst(){
     const g=game,field=get('field');
-    const streak=g.sunDue;
-    g.busy=g.sunDue=false;
-    g.sun=true;
-    g.collected=0;
-    g.extra=0;
+    const choices=g.sunDue;
+    // Avoid asking for the word that was just spoken on the previous pop.
+    const round={target:shuffle(choices.filter(w=>w!==g.target))[0]};
+    g.sun=round;
+    g.busy=false;
+    g.sunDue=null;
+    get('board').classList.remove('special');
     get('board').classList.add('solar');
-    get('prompt').innerHTML='<span class="wp-title">Bonus · '+streak+' in a row</span><strong>Sunburst!</strong>Tap the suns';
-    get('note').textContent='Blue +25 · Gold +100';
+    get('prompt').innerHTML='<span class="wp-title">☀ Sunburst · +'+sunPoints+'</span><strong>'+round.target.hint+'</strong>Tap the matching word';
+    get('note').textContent='One tap · Your streak is safe';
+    field.replaceChildren();
+    field.classList.remove('hold','wind','frozen');
     field.classList.add('sunburst');
-    chime([523,659,784,1047]);
-    shuffle([25,25,100]).forEach((value,i)=>{
+    shuffle(choices).forEach(item=>{
       const sun=document.createElement('button');
-      sun.className='wp-sun'+(value===100?' gold':'');
-      sun.style.setProperty('--pos',i);
-      sun.textContent='+'+value;
+      sun.type='button';
+      sun.className='wp-sun';
+      sun.textContent=item.word;
+      if(item===round.target)round.right=sun;
       sun.onclick=()=>{
-        if(game!==g||!g.sun||g.paused||sun.disabled||performance.now()>=g.deadline)return;
-        sun.disabled=true;
-        sun.classList.add('caught');
-        g.score+=value;
-        g.extra+=value;
-        g.bonus+=value;
-        get('note').textContent='Sunburst +'+g.extra+' · '+g.score+' pts';
-        chime(value===100?[880,1319]:[784]);
-        if(++g.collected===3)endSun();
+        if(game!==g||g.sun!==round||g.paused)return;
+        settleSun(performance.now()<g.deadline ? item : null);
       };
       field.append(sun);
     });
-    root.querySelector('[data-do=pause]').focus({preventScroll:true});
-    beginClock(3000);
+    chime([659,988]);
+    if(!save.quiet)voice.prompt(round.target);
+    field.children[0].focus({preventScroll:true});
+    beginClock(sunTime);
   }
-  function endSun(){
+  function settleSun(item){
     clearTimeout(timer);
-    const field=get('field');
-    field.querySelectorAll('.wp-sun').forEach(b=>b.remove());
-    field.classList.remove('sunburst');
-    get('board').classList.remove('solar');
-    game.sun=false;
+    const g=game,{target,right}=g.sun;
+    const won=item===target;
+    g.sun=null;
+    g.busy=true;
+    get('board').style.setProperty('--sun-left',0);
+    for(const b of get('field').children)b.disabled=true;
+    right.classList.add('match');
+    if(won){
+      g.score+=sunPoints;
+      g.bonus+=sunPoints;
+      chime([784,988,1319]);
+    }
+    get('note').textContent=(won?'+'+sunPoints:item?'No bonus':'Time’s up')+' · '+target.word+' = '+target.hint;
     score();
-    continuePlay();
+    timer=setTimeout(()=>{
+      if(game!==g)return;
+      if(g.paused){g.pending=true;return;}
+      continuePlay();
+    },won?450:850);
   }
   function pause(){
     if(!game)return;

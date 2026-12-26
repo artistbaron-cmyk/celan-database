@@ -24,14 +24,15 @@ body.wp-playing {overflow:hidden}
 .wp-phone strong {font-weight:500}
 .wp-score {padding:0 6px;font-size:13px}
 .wp-score b {padding:4px 12px;border-radius:20px}
-.wp-board {display:grid;grid-template-rows:auto 1fr;position:relative;overflow:hidden;border-radius:23px;background:linear-gradient(160deg,var(--surface),transparent 65%),var(--reading);border:1px solid var(--reading-line);isolation:isolate}
+/* Focusing a bubble must never scroll the prompt out of the board. */
+.wp-board {display:grid;grid-template-rows:auto 1fr;position:relative;overflow:clip;border-radius:23px;background:linear-gradient(160deg,var(--surface),transparent 65%),var(--reading);border:1px solid var(--reading-line);isolation:isolate}
 .wp-board::before,.wp-board::after {content:"";position:absolute;z-index:-1;width:135%;height:50%;border-radius:50%;background:#98d2f038;left:-48%;bottom:-30%;transform:rotate(9deg)}
 .wp-board::after {left:14%;bottom:-33%;transform:rotate(-12deg);background:#70bce839}
 .wp-prompt {text-align:center;padding:16px 8px 6px;color:var(--blue)}
 .wp-prompt strong {display:block;font-size:clamp(23px,7vw,34px);letter-spacing:-.04em;line-height:1.13;color:var(--ink);text-wrap:balance}
 .wp-prompt::after {content:"";display:block;width:58px;border-bottom:5px solid var(--sun);border-radius:50%;margin:8px auto}
 .wp-note {text-align:center;min-height:48px;display:grid;place-items:center;font-size:14px}
-.wp-field {position:relative;container-type:size;overflow:hidden}
+.wp-field {position:relative;container-type:size;overflow:clip}
 #popView .wp-bubble {
  position:absolute;left:var(--x,50%);transform:translate(-50%,-50%);
  width:max-content;max-width:80%;height:min(24cqw,19cqh);min-width:min(24cqw,19cqh);
@@ -96,25 +97,47 @@ body.wp-playing {overflow:hidden}
 @keyframes wp-whirl {0%,100%{translate:-7cqw}50%{translate:7cqw}}
 #popView .wp-bubble.burst {scale:1.07;transition:scale .23s cubic-bezier(.2,2,.55,1);transform-origin:0 0}
 #popView .wp-bubble.wrong {border:3px solid #d94349}
-.wp-board.solar {background:radial-gradient(ellipse at 50% 55%,var(--accent-soft),var(--reading) 78%)}
-.wp-board.solar .wp-prompt strong {font-size:clamp(30px,9vw,42px)}
-#popView .sunburst .wp-bubble {visibility:hidden}
-#popView .wp-sun {position:absolute;left:calc(21% + var(--pos)*29%);top:55%;translate:-50% -50%;width:min(23cqw,32cqh);aspect-ratio:1;min-width:48px;padding:0;border-radius:50%;background:#9ddffa;color:#12374c;border:3px solid #fff9;box-shadow:0 6px 0 #2c799826, inset 0 -6px 12px #2a708427;font-weight:700;animation:wp-drift 1.4s ease-in-out infinite alternate;animation-delay:calc(-.55s*var(--pos));touch-action:manipulation}
-#popView .wp-sun:nth-last-child(2){top:26%}
-#popView .wp-sun.gold {background:var(--sun);color:var(--sun-ink)}
-.wp-sun::before {content:"";position:absolute;inset:-14%;border-radius:50%;border:4px dotted currentColor;opacity:.5}
-#popView .wp-sun.caught {opacity:0;scale:1.3;transition:scale .2s,opacity .2s}
-#popView .paused .wp-sun {animation-play-state:paused}
-@keyframes wp-drift {to{transform:translateY(9cqh)}}
-@media(max-height:600px){
+/* Sunburst keeps the tap targets still. Only the time bar moves. */
+.wp-board.solar {
+ background:repeating-conic-gradient(from -9deg at 50% 58%,#ffffff24 0deg 10deg,transparent 10deg 21deg),
+ radial-gradient(ellipse at 50% 58%,#fff6c6,#ffcf32 85%);
+ color:#15394a
+}
+.wp-board.solar::before,.wp-board.solar:not(.paused)::after {display:none}
+.wp-board.solar .wp-prompt,.wp-board.solar .wp-prompt strong {color:inherit}
+.wp-board.solar .wp-title {color:#ffdc48;background:#15394a;letter-spacing:.03em}
+.wp-board.solar .wp-prompt strong {margin-bottom:4px}
+.wp-board.solar .wp-prompt::after {
+ width:90%;height:7px;margin-top:12px;border:none;border-radius:12px;
+ background:linear-gradient(to right,#15394a calc(100% * var(--sun-left)),#15394a24 0)
+}
+.wp-field.sunburst {
+ display:grid;align-content:center;justify-items:center;gap:clamp(7px,2vh,18px);
+ padding-bottom:min(6vh,44px)
+}
+#popView .wp-sun {
+ position:relative;width:82%;height:clamp(44px,23cqh,78px);padding:0 12px;
+ border-radius:20px;border:2px solid #fff;background:#fff;color:#15394a;
+ box-shadow:0 5px 0 #b67b19;font-size:clamp(17px,6cqw,25px);font-weight:600;
+ touch-action:manipulation
+}
+#popView .wp-sun:active {transform:translateY(3px);box-shadow:0 2px 0 #b67b19}
+#popView .wp-sun:focus-visible {outline-color:#15394a}
+#popView .wp-sun:disabled {opacity:.48;box-shadow:none}
+#popView .wp-sun.match {background:#15394a;color:#fff;opacity:1;border-color:#15394a}
+#popView .wp-sun.match::before {content:"✓";color:#ffdc48;margin-right:8px}
+#popView .solar.paused::after {color:var(--ink)}
+@media(max-height:600px) {
+ .wp-field.sunburst {gap:7px;padding-bottom:6px}
+ .wp-board.solar .wp-prompt::after {margin-top:6px}
  .wp-prompt {padding:6px 5px 2px}
  .wp-prompt strong {font-size:22px}
  .wp-title {margin-bottom:1px}
  #popView .wp-bubble {min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){
- #popView .wp-field.wind .wp-bubble,#popView .wp-sun {animation:none}
- #popView .wp-bubble.burst,#popView .wp-sun.caught {scale:1;transition:none}
+ #popView .wp-field.wind .wp-bubble {animation:none}
+ #popView .wp-bubble.burst {scale:1;transition:none}
 }
 #popView .wind .wp-bubble {--x:50%}
 #popView .wp-bubble.long {--x:50%;overflow-wrap:anywhere}

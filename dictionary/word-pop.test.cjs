@@ -39,7 +39,29 @@ const click=action=>root.click({target:{closest:()=>({dataset:{do:action}})}});
 const promptText=()=>lookup('.wp-prompt').innerHTML;
 const suns=()=>lookup('.wp-field').querySelectorAll('.wp-sun');
 const modes=new Set();
-function pop(miss=false){
+function sunTarget(){
+  assert.match(promptText(),/Sunburst.*Tap the matching word/);
+  const hint=promptText().split('<strong>')[1].split('<')[0];
+  const target=all.find(w=>w.hint===hint);
+  assert.ok(target,hint);
+  assert.equal(suns().length,3);
+  assert.equal(new Set(suns().map(b=>b.textContent)).size,3);
+  const right=suns().find(b=>b.textContent===target.word);
+  assert.ok(right);
+  assert.equal(player.src,'../audio/games/english/'+encodeURIComponent(target.id)+'.mp3');
+  assert.equal(lookup('.wp-clock').textContent,'2.0s');
+  assert.ok(lookup('.wp-freeze').disabled);
+  return right;
+}
+function timeoutSun(right){
+  const before=lookup('.wp-score').innerHTML.split('<span class="wp-clock"')[0];
+  now+=2000;advance();
+  right.onclick();
+  assert.match(lookup('.wp-note').textContent,/Time’s up/);
+  assert.equal(lookup('.wp-score').innerHTML,before);
+  advance();
+}
+function pop(miss=false,onSun=timeoutSun){
   if(promptText().includes('Show word'))click('reveal');
   const reverse=promptText().includes('Reverse Pop');
   modes.add(promptText().split('wp-title">')[1].split('<')[0]);
@@ -53,9 +75,10 @@ function pop(miss=false){
   (miss?choices.find(b=>b!==right[0]):right[0]).onclick();
   assert.ok(player.src.endsWith(catalog.headwords[target.word.toLowerCase()].path));
   advance();
-  if(suns().length){
-    assert.equal(suns().length,3);
-    now+=3000;advance();
+  if(suns().length && !suns()[0].disabled){
+    const match=sunTarget();
+    assert.notEqual(match.textContent,target.word);
+    onSun(match);
   }
   return target.word;
 }
@@ -124,30 +147,28 @@ now+=3000;advance();
 assert.equal(lookup('.wp-clock').textContent,'11s');
 click('freeze');
 assert.equal(lookup('.wp-freeze').disabled,true);
-pop();pop();
-const third=promptText();
-if(third.includes('Show word'))click('reveal');
-const hint=promptText().split('<strong>')[1].split('<')[0];
-const reverse=third.includes('Reverse Pop');
-const findTarget=all.find(w=>(reverse?w.word:w.hint)===hint);
-lookup('.wp-field').children.find(b=>b.textContent===(reverse?findTarget.hint:findTarget.word)).onclick();
-advance();
-const doubled=third.includes('Double Pop');
+const earned=[pop(),pop()];
+let match;
+earned.push(pop(false,right=>{match=right}));
+const doubled=!match;
 if(doubled){
-  assert.equal(suns().length,0);
   assert.match(promptText(),/Double Pop/);
-  const second=promptText().split('<strong>')[1].split('<')[0];
-  const word=all.find(w=>w.hint===second).word;
-  lookup('.wp-field').children.find(b=>b.textContent===word).onclick();
-  advance();
+  pop(false,right=>{match=right});
 }
-assert.equal(suns().length,3);
+assert.deepEqual(suns().map(b=>b.textContent).sort(),earned.sort());
+now+=500;advance();
+assert.equal(lookup('.wp-clock').textContent,'1.5s');
 click('pause');
-suns()[0].onclick();
-assert.ok(!suns()[0].disabled);
+match.onclick();
+assert.ok(!match.disabled);
 now+=5000;click('pause');
-for(const b of suns()){b.onclick();b.onclick()}
+assert.equal(lookup('.wp-clock').textContent,'1.5s');
+match.onclick();
+for(const b of suns()){assert.ok(b.disabled);b.onclick()}
+assert.match(lookup('.wp-note').textContent,/^\+150/);
 assert.match(lookup('.wp-score').innerHTML,doubled?/4 streak.*550 pts/:/3 streak.*450 pts/);
+advance();
+assert.equal(suns().length,0);
 for(let i=doubled?4:3;i<10;i++)pop();
 assert.equal(JSON.parse(saved).stars[0],3);
 assert.match(root.innerHTML,/150 of your points/);
@@ -164,9 +185,24 @@ pop();
 pop(true);pop(true);pop(true);
 assert.equal(JSON.parse(saved).high,100);
 click('arcade');
+let attempted=false;
+for(let i=0;i<4;i++)pop(false,right=>{
+  suns().find(b=>b!==right).onclick();
+  right.onclick();
+  assert.match(lookup('.wp-note').textContent,/No bonus/);
+  assert.match(lookup('.wp-score').innerHTML,/♥♥♥.*(3 streak.*300 pts|4 streak.*400 pts)/);
+  click('pause');advance();
+  assert.match(promptText(),/Sunburst/);
+  click('pause');
+  assert.equal(suns().length,0);
+  attempted=true;
+});
+assert.ok(attempted);
+click('exit');
+click('arcade');
 const firstWave=new Set(Array.from({length:10},()=>pop()));
 const secondWave=new Set(Array.from({length:10},()=>pop()));
 assert.equal(firstWave.size,10);
 assert.equal(secondWave.size,10);
 assert.ok([...secondWave].filter(w=>!firstWave.has(w)).length>=6);
-console.log('PASS: all recordings, 50 rounds, review mix, retries, stars, reload, Arcade');
+console.log('PASS: all recordings, 50 rounds, Sunburst, review mix, retries, stars, reload, Arcade');
