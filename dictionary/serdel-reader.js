@@ -8,7 +8,16 @@
   let manifest=window.serdelAudio||[],queue=[],position=0,playing=false,token=0,audio,loadedCue,loadedPath,finished=false;
   const chooser=document.createElement("div");
   chooser.className="story-choose";
-  chooser.innerHTML='<label for="storyChoose">Your stories</label><select id="storyChoose"><option value="raft">A Day’s Journey with the Raft</option><option value="serdel-inko">Between the Two of Us</option></select>';
+  chooser.setAttribute("role","navigation");
+  chooser.setAttribute("aria-label","Choose a story");
+  const cardArt=(svg,prefix)=>svg.replace(/id="([^"]+)"/g,(_,id)=>'id="'+prefix+id+'"').replace(/url\(#([^)]+)\)/g,(_,id)=>'url(#'+prefix+id+')');
+  chooser.innerHTML='<p class="story-choose-heading">Your stories</p>'+[
+    {id:"chooseRaft",title:"Kinnshara ser Mahrpral",english:"A Day’s Journey with the Raft",art:cardArt(raftArt.landscape(0),"choose-raft-")},
+    {id:"chooseSerdel",title:data.title,english:data.englishTitle,art:cardArt(serdelArt.landscape(0),"choose-serdel-")}
+  ].map(c=>`<button type="button" id="${c.id}" class="story-choice" aria-pressed="false">
+    <span class="story-choice-art">${c.art}</span>
+    <span class="story-choice-copy"><strong lang="x-celan">${c.title}</strong><span>${c.english}</span><small class="story-choice-current">Reading now</small><small class="story-choice-open">Open story →</small></span>
+    </button>`).join("");
   root.prepend(chooser);
   const shell=document.createElement("div");
   shell.className="serdel-shell";shell.hidden=true;
@@ -252,16 +261,28 @@
   const oldPause=window.raftPlayer.pause;window.raftPlayer.pause=()=>{oldPause();pause()};
   function activate(next){
     pause();oldPause();active=next;
-    root.classList.toggle("serdel-active",active);shell.hidden=!active;$("storyChoose").value=active?data.id:"raft";
+    root.classList.toggle("serdel-active",active);shell.hidden=!active;
+    $("chooseRaft").setAttribute("aria-pressed",String(!active));
+    $("chooseSerdel").setAttribute("aria-pressed",String(active));
     root.setAttribute("aria-labelledby",active?"siTitle":"storyTitle");
     try{localStorage.setItem("celan.story.selected",active?data.id:"raft")}catch{}
     if(active&&!rendered)renderChapters();
     remember();
   }
-  $("storyChoose").onchange=()=>window.celanNavigate(()=>{
-    activate($("storyChoose").value===data.id);
-    if(active){readingMode(mode);markChapter(chapter);showResume();root.scrollIntoView({block:"start"})}else prior.open({});
-  });
+  function chooseStory(next){
+    if(active===next)return;
+    window.celanNavigate(()=>{
+      activate(next);
+      if(active){
+        readingMode(mode);markChapter(chapter);showResume();
+        const nextCue=queue.findIndex(c=>c.chapter===chapter&&c.passage===(memory.passage||0));
+        if(nextCue>=0)position=nextCue;loadedCue=undefined;finished=false;
+      }else prior.open({scrollY:0});
+      root.scrollIntoView({block:"start"});
+    });
+  }
+  $("chooseRaft").onclick=()=>chooseStory(false);
+  $("chooseSerdel").onclick=()=>chooseStory(true);
   function showResume(){
     const c=chapter, p=memory.passage||0;
     $("siBegin").hidden=!(c||p);
