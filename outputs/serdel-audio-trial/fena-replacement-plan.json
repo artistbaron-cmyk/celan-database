@@ -1,0 +1,58 @@
+{
+  "status": "Prepared for external-send approval",
+  "reuse": "fena-audition.mp3 replaces celan-1-5-5",
+  "takes": [
+    {
+      "id": "celan-1-1-2",
+      "chapter": 0,
+      "passage": 0,
+      "order": 1,
+      "language": "celan",
+      "role": "child",
+      "text": "“I,”",
+      "prompt": "[shyly] -ee,",
+      "voice": "Fena",
+      "voice_id": "BlgEcC0TfWpBak7FmvHW",
+      "casting_status": "User selected Fena after Celan audition"
+    },
+    {
+      "id": "celan-1-1-5",
+      "chapter": 0,
+      "passage": 0,
+      "order": 4,
+      "language": "celan",
+      "role": "child",
+      "text": "“I!”",
+      "prompt": "[excited] -ee!",
+      "voice": "Fena",
+      "voice_id": "BlgEcC0TfWpBak7FmvHW",
+      "casting_status": "User selected Fena after Celan audition"
+    },
+    {
+      "id": "celan-1-3-2",
+      "chapter": 0,
+      "passage": 2,
+      "order": 1,
+      "language": "celan",
+      "role": "child",
+      "text": "“feneth,”",
+      "prompt": "feneth,",
+      "voice": "Fena",
+      "voice_id": "BlgEcC0TfWpBak7FmvHW",
+      "casting_status": "User selected Fena after Celan audition"
+    },
+    {
+      "id": "celan-1-4-4",
+      "chapter": 0,
+      "passage": 3,
+      "order": 3,
+      "language": "celan",
+      "role": "child",
+      "text": "“Tavi ser Luma!”",
+      "prompt": "[excited] Tavi ser Luma!",
+      "voice": "Fena",
+      "voice_id": "BlgEcC0TfWpBak7FmvHW",
+      "casting_status": "User selected Fena after Celan audition"
+    }
+  ]
+}

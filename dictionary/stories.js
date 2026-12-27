@@ -28,7 +28,12 @@
     remember();
   }
   modes.forEach(m=>get("story"+m).addEventListener("click",()=>setMode(m)));
+  const jump=get("raftJump");
   const chapterButtons = raftStory.map(({title}, i) => {
+    const option=document.createElement("option");
+    option.value=String(i);
+    option.textContent=(i+1)+" · "+title;
+    jump.appendChild(option);
     const row = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
@@ -41,7 +46,7 @@
     button.title=title;
     button.setAttribute("aria-label",name.textContent+" · "+title);
     button.append(number, name);
-    button.addEventListener("click", () => window.celanNavigate(()=>renderChapter(i)));
+    button.addEventListener("click", () => window.celanNavigate(()=>jumpTo(i)));
     row.appendChild(button);
     get("storyContents").appendChild(row);
     return button;
@@ -66,34 +71,96 @@
     }).join("");
   }
 
-  function renderChapter(i, move = true) {
-    if (!raftStory[i]) return;
-    index = i;
-    window.raftPlayer.show(i);
+  const player=window.raftPlayer;
+  const root=get("storiesView");
+  const listening=()=>get("storyListen").checked;
+  let rendered=false, coverIndex;
+  function cover(i){
+    if(coverIndex===i)return;
+    coverIndex=i;
     get("storyArt").innerHTML=raftArt.landscape(i);
-    get("storiesView").style?.setProperty("--scene",raftArt.scenes[i][6]);
-    setMode(mode);
-    chapterButtons.forEach((button, chapter) => button.setAttribute("aria-current", chapter === i ? "step" : "false"));
-    const {title, intro, lines} = raftStory[i];
-    get("storyHeading").textContent = title;
-    get("storyIntro").textContent = intro;
-    get("storyCount").textContent = (i + 1) + " / " + raftStory.length;
-    get("storyPrev").disabled = i === 0;
-    get("storyNext").disabled = i === raftStory.length - 1;
-    get("storyPrevTitle").textContent = raftStory[i - 1]?.title || "";
-    get("storyNextTitle").textContent = raftStory[i + 1]?.title || "";
-    const hasAudio = window.raftPlayer.hasAudio(i);
-    get("storyLines").innerHTML = lines.map(([celan, english],j) => {
-      const speaker=speakers[i][j];
-      const voice=speaker?'<div class="story-voice">'+raftArt.portrait(speaker)+speaker+'</div>':'';
-      return '<div class="story-passage">'+voice+'<p class="story-celan" lang="x-celan">' + (hasAudio?window.raftPlayer.wrap(j,"celan",linkedPassage):linkedPassage(celan))
-        + '</p><p class="story-translation" lang="en">' + (hasAudio?window.raftPlayer.wrap(j,"english",escapeMarkup):escapeMarkup(english)) + '</p></div>';
+    get("storyHeading").textContent=raftStory[i].celanTitle;
+    get("raftEnglishTitle").textContent=raftStory[i].title;
+    get("storyIntro").textContent=raftStory[i].intro;
+  }
+
+  function renderBook(){
+    if(rendered)return;
+    get("storyLines").innerHTML=raftStory.map(({title,celanTitle,intro,lines},i)=>{
+      // The original scenes share gradient names when displayed individually.
+      const scene=i?raftArt.landscape(i).replace(/(id="|url\(#)(sky|light)/g,"$1raft-"+i+"-$2"):"";
+      const opening=i?`<header class="story-cover raft-cover">
+          <div class="raft-scene">${scene}</div>
+          <div class="story-titles"><small>Chapter 0${i+1}</small>
+            <h4 id="raftHeading${i}" tabindex="-1" lang="x-celan">${escapeMarkup(celanTitle)}</h4><p>${escapeMarkup(title)}</p>
+          </div>
+        </header><p class="raft-intro">${escapeMarkup(intro)}</p>`:"";
+      const content=lines.map(([celan,english],j)=>{
+        const speaker=speakers[i][j];
+        const voice=speaker?'<div class="story-voice">'+raftArt.portrait(speaker)+speaker+'</div>':'';
+        const ce=player.hasAudio(i)?player.wrap(i,j,"celan",linkedPassage):linkedPassage(celan);
+        const en=player.hasAudio(i)?player.wrap(i,j,"english",escapeMarkup):escapeMarkup(english);
+        return '<div class="story-passage">'+voice+'<p class="story-celan" lang="x-celan">'+ce+'</p><p class="story-translation" lang="en">'+en+'</p></div>';
+      }).join("");
+      return `<section class="raft-chapter" id="raftChapter${i}" aria-labelledby="${i?'raftHeading'+i:'storyHeading'}" style="--scene:${raftArt.scenes[i][6]}">${opening}${content}</section>`;
     }).join("");
-    if (move) {
-      get("storyHeading").focus({preventScroll:true});
-      get("storiesView").scrollIntoView({block:"start"});
+    rendered=true;
+  }
+
+  player.onChapter=i=>{
+    index=i;
+    cover(listening()?i:0);
+    jump.value=String(i);
+    get("raftCurrent").textContent=(i+1)+" · "+raftArt.scenes[i][0];
+    root.style?.setProperty("--scene",raftArt.scenes[listening()?i:0][6]);
+    chapterButtons.forEach((button,n)=>button.setAttribute("aria-current",n===i?"step":"false"));
+    get("storyCount").textContent=(i+1)+" / "+raftStory.length;
+    get("storyPrev").disabled=i===0;
+    get("storyNext").disabled=i===raftStory.length-1;
+    get("storyPrevTitle").textContent=raftStory[i-1]?.title||"";
+    get("storyNextTitle").textContent=raftStory[i+1]?.title||"";
+    remember();
+  };
+
+  function scrollToChapter(i){
+    const section=get("raftChapter"+i);
+    if(!i||listening())root.scrollIntoView({block:"start"});
+    else {
+      const controls=get("storyPlayer").getBoundingClientRect?.().height||0;
+      section.style?.setProperty("--raft-clearance",controls+24+"px");
+      section.scrollIntoView({block:"start"});
     }
   }
+  function jumpTo(i){
+    if(!raftStory[i])return;
+    player.show(i);
+    scrollToChapter(i);
+    get(i&&!listening()?"raftHeading"+i:"storyHeading").focus({preventScroll:true});
+  }
+  jump.addEventListener("change",()=>window.celanNavigate(()=>jumpTo(Number(jump.value))));
+  get("raftTop").addEventListener("click",()=>window.celanNavigate(()=>jumpTo(0)));
+
+  // Scrolling selects the chapter for the next play. An active recording owns
+  // the player until paused, so browsing ahead cannot interrupt the narrator.
+  let framePending=false;
+  function followScroll(){
+    framePending=false;
+    if(!rendered||root.classList.contains("hidden")||root.classList.contains("serdel-active")
+      ||listening()||player.playing||get("storyGloss").open)return;
+    const edge=Math.max(get("storyPlayer").getBoundingClientRect().bottom+32,window.innerHeight*.3);
+    let visible=0;
+    for(let i=1;i<raftStory.length;i++){
+      if(get("raftChapter"+i).getBoundingClientRect().top>edge)break;
+      visible=i;
+    }
+    if(index!==visible)player.show(visible);
+  }
+  window.addEventListener("scroll",()=>{
+    if(!framePending&&rendered){
+      framePending=true;
+      window.requestAnimationFrame(followScroll);
+    }
+  },{passive:true});
 
   get("storyLines").addEventListener("click", event => {
     if (event.target.tagName !== "BUTTON") return;
@@ -116,6 +183,7 @@
     if(!get("storyGloss").open)get("storyGloss").showModal();
   }
   get("storySave").addEventListener("click",()=>{
+    if(get("storiesView").classList.contains("serdel-active"))return;
     if(saved.has(currentWord))saved.delete(currentWord);
     else saved.add(currentWord);
     remember();
@@ -141,8 +209,8 @@
   get("storyTrack").addEventListener("change",()=>{
     if(mode==="Immersion"&&get("storyTrack").value!=="celan")setMode("Book");
   });
-  get("storyPrev").addEventListener("click", () => window.celanNavigate(()=>renderChapter(index - 1)));
-  get("storyNext").addEventListener("click", () => window.celanNavigate(()=>renderChapter(index + 1)));
+  get("storyPrev").addEventListener("click", () => window.celanNavigate(()=>jumpTo(index - 1)));
+  get("storyNext").addEventListener("click", () => window.celanNavigate(()=>jumpTo(index + 1)));
   function open(page={}) {
     if (!variants.size) {
       for (const group of appHeadwords.values()) {
@@ -153,7 +221,12 @@
     }
     const requested = Number(page.key)-1;
     if(modes.includes(page.storyMode)) mode=page.storyMode;
-    renderChapter(raftStory[requested] ? requested : index, false);
+    renderBook();
+    player.show(raftStory[requested]?requested:index);
+    setMode(mode);
+    if(page.scrollY==null&&index&&!listening())window.requestAnimationFrame(()=>{
+      if(!root.classList.contains("hidden")&&!root.classList.contains("serdel-active"))scrollToChapter(index);
+    });
     if(page.gloss===":saved") showSaved();
     else if(page.gloss) showWord(appHeadwords.get(page.gloss));
   }

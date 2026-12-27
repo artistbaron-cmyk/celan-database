@@ -985,3 +985,7 @@ Serdel means “between.” A dual pronoun names both people in one word, so you
 The two people may also be named separately with **ser**, as in **serdel Tavi ser Luma**. This decision covers the grammatical construction. Figurative readings remain contextual. No headword or additional lexical sense is created.
 
 The [Celan manuscript](../docs/serdel-inko.txt) uses the third-person form in Chapter 4. See GR-SD1-0001 and the dual pronouns in GR-V4-0005.
+
+## ED-0053 · Literary titles
+
+Capitalize the first word of a Celan story or chapter title. After that, keep capitals for names, established pronouns, titles of respect and other meaningful distinctions. A writer may deliberately elevate an image. In *Kinnshara ser Mahrpral*, the raft has that distinction. In *Drenalor nevu thal morldren*, the waterfall is an ordinary landmark. Narration and dialogue follow ordinary Celan capitalization.

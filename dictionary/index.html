@@ -16,7 +16,8 @@
   <link rel="stylesheet" href="./grammar.css?v=guide-audio">
   <link rel="stylesheet" href="./expressions.css">
   <link rel="stylesheet" href="./discovery.css?v=5">
-  <link rel="stylesheet" href="./stories.css?v=brand-type">
+  <link rel="stylesheet" href="./stories.css?v=raft-titles6">
+  <link rel="stylesheet" href="./serdel-reader.css?v=narration2">
   <link rel="stylesheet" href="./navigation.css?v=home">
   <link rel="stylesheet" href="./home.css?v=1">
 </head>
@@ -137,7 +138,8 @@
             <button type="button" id="storySaved">Saved words</button>
           </div>
           <header class="story-chapter-header">
-            <h4 id="storyHeading" tabindex="-1"></h4>
+            <h4 id="storyHeading" lang="x-celan" tabindex="-1"></h4>
+            <p id="raftEnglishTitle"></p>
             <p id="storyIntro"></p>
           </header>
           <section id="storyPlayer" aria-label="Chapter narration" hidden>
@@ -152,6 +154,7 @@
               </select>
             </div>
             <div class="story-options">
+              <label class="raft-jump"><span id="raftCurrent"></span><select id="raftJump" aria-label="Jump to raft chapter"></select></label>
               <label><input type="checkbox" id="storyListen"> Listen only</label>
               <label id="storySoundOption"><input type="checkbox" id="storySound"> Dock sounds</label>
               <span id="storyPlaying" role="status"></span>
@@ -161,6 +164,7 @@
           <p class="story-hint" id="storyHint">Tap a Celan word to explore its meaning.</p>
           <div class="story-column-labels" aria-hidden="true"><span>Celan</span><span>English</span></div>
           <div id="storyLines"></div>
+          <button type="button" id="raftTop">Back to the beginning ↑</button>
           <nav class="story-navigation" aria-label="Previous and next chapter">
             <button id="storyPrev" type="button"><span>← Previous</span><span id="storyPrevTitle"></span></button>
             <button id="storyNext" type="button"><span>Next →</span><span id="storyNextTitle"></span></button>
@@ -486,10 +490,14 @@
   <script src="./your-turn.js?v=3"></script>
   <script src="./script.js?v=home"></script>
   <script src="./conversations.js?v=app-history"></script>
-  <script src="./app_data/raft_story.js?v=nara-attribution"></script>
+  <script src="./app_data/raft_story.js?v=title-case7"></script>
   <script src="./story-art.js?v=1"></script>
-  <script src="./story-audio.js?v=5"></script>
-  <script src="./stories.js?v=app-history"></script>
+  <script src="./story-audio.js?v=raft-scroll"></script>
+  <script src="./stories.js?v=raft-titles6"></script>
+  <script src="./app_data/serdel_story.js?v=title-case7"></script>
+  <script src="./serdel-art.js?v=grove2"></script>
+  <script src="./app_data/serdel_audio.js?v=1"></script>
+  <script src="./serdel-reader.js?v=narration2"></script>
   <script src="./home.js?v=1"></script>
 </body>
 </html>

@@ -180,3 +180,41 @@
   .story-cue {scroll-margin-top:220px}
   #storiesView.listening #storyArt {height:200px}
 }
+
+/* The player stays in reach as the reader moves between scenes. */
+#storiesView:not(.listening) .story-navigation, #storiesView.listening #raftTop {display:none}
+#raftTop {display:block;margin:28px auto;padding:12px 20px;background:var(--sun);color:var(--sun-ink);border:0;border-radius:14px;cursor:pointer;font:inherit}
+.raft-chapter {scroll-margin-top:var(--raft-clearance,160px)}
+.raft-cover {margin:46px 0 24px;min-height:clamp(205px,22vw,275px);background:#102f40;isolation:isolate}
+.raft-cover .story-titles {position:relative;z-index:1;width:53%;padding:28px 4%;color:#fff9e9}
+.raft-scene {position:absolute;inset:0 0 0 12%;z-index:0}
+.raft-scene svg {width:100%;height:100%;display:block}
+.raft-scene::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#102f40 5%,#102f40cf 26%,transparent 64%)}
+.raft-cover small {color:#fff9e9;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.raft-cover h4 {font:inherit;font-size:clamp(36px,4.8vw,52px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 0;color:inherit}
+.raft-cover .story-titles p {font-size:clamp(17px,1.85vw,21px);text-wrap:balance}
+.raft-intro {display:none;color:var(--secondary-ink);line-height:1.6;max-width:74ch}
+.parallel .raft-intro {display:block}
+.raft-jump {position:relative;color:#ffdf79;font-weight:600}
+.raft-jump::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-left:3px}
+#storyPlayer #raftJump {opacity:0;position:absolute;inset:0;width:100%;height:100%;min-height:0}
+.raft-jump:focus-within {outline:2px solid white;outline-offset:2px}
+@media(max-width:760px){
+ .raft-cover {min-height:0;margin:32px 0 18px}
+ .raft-scene {position:relative;inset:auto;height:clamp(132px,38vw,210px)}
+ .raft-scene::after {background:linear-gradient(transparent 78%,#102f40)}
+ .raft-cover .story-titles {padding:2px 14px 20px;width:100%}
+ .raft-cover h4 {font-size:32px;margin-top:6px}
+ .raft-cover .story-titles p {font-size:16px}
+}
+
+.raft-cover h4:focus {outline:none}
+.raft-cover:has(h4:focus-visible) {box-shadow:0 0 0 3px var(--scene)}
+
+#raftEnglishTitle {font-size:1.12rem;font-style:italic;color:var(--blue);margin:10px 0 0}
+.raft-cover h4 {font-size:clamp(29px,3.6vw,40px);text-wrap:balance;overflow-wrap:anywhere}
+.raft-cover .story-titles {width:58%;padding-block:24px}
+@media(max-width:760px){
+ .raft-cover .story-titles {width:100%;padding-block:4px 18px}
+ .raft-cover h4 {font-size:clamp(24px,6vw,32px)}
+}

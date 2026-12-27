@@ -1,0 +1,17 @@
+{
+  "status": "Awaiting approval before external generation",
+  "line": "ver rinaen Ya an verdmarin!",
+  "english": "You’re not in the tree!",
+  "prompt": "[surprised] ver rinaen Ya an verdmarin!",
+  "generations_count": 1,
+  "candidates": [
+    {
+      "name": "Fena",
+      "voice_id": "BlgEcC0TfWpBak7FmvHW"
+    },
+    {
+      "name": "Emmaline - young British girl",
+      "voice_id": "nDJIICjR9zfJExIFeSCN"
+    }
+  ]
+}

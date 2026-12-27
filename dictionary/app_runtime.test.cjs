@@ -9,6 +9,7 @@ function element(){
   get innerHTML(){return markup},set innerHTML(value){markup=value;this.children=[];queries=new Map()},
   classList:{add(name){classes.add(name)},remove(name){classes.delete(name)},toggle(name,on=!classes.has(name)){if(on)classes.add(name);else classes.delete(name)},contains(name){return classes.has(name)}},
   append(...children){this.children.push(...children)},appendChild(child){this.children.push(child);return child},
+  prepend(...children){this.children.unshift(...children)},replaceChildren(...children){this.children=[...children]},
   addEventListener(type,fn){(listeners[type]||=[]).push(fn)},emit(type,target=this){for(const fn of [...(listeners[type]||[])])fn({target,preventDefault(){}})},
   setAttribute(name,value){attributes[name]=value},getAttribute(name){return attributes[name]??null},
   contains(target){return this.children.some(child=>child===target||child.contains?.(target))||[...queries.values()].flat().some(child=>child===target||child.contains?.(target))},
@@ -108,8 +109,16 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
    if(i)story('storyNext').emit('click');
    assert.equal(story('storyCount').textContent,(i+1)+' / 5');
    assert.equal(chapters.findIndex(button=>button.getAttribute('aria-current')==='step'),i);
-   assert.equal(story('storyLines').innerHTML.match(/story-translation/g).length,8);
+   assert.equal(story('storyLines').innerHTML.match(/story-translation/g).length,40);
  }
+ const book=story('storyLines').innerHTML;
+ assert.equal(story('storyHeading').textContent,'Kinnshal an awekshara ser mahrpralor');
+ assert.equal(story('raftEnglishTitle').textContent,'Dawn at the Spring-fed Canal and Dock');
+ for(const {celanTitle,title} of vm.runInContext('raftStory.slice(1)',context)){
+   assert.ok(book.includes('>'+celanTitle+'</h4><p>'+title+'</p>'));
+ }
+ assert.equal((book.match(/class="raft-chapter"/g)||[]).length,5);
+ assert.equal(new Set([...book.matchAll(/id="(raft-\d+-cue-[^"]+)"/g)].map(m=>m[1])).size,228);
  assert.ok(story('storyNext').disabled);
  assert.match(story('storyLines').innerHTML,/the village gate/);
  assert.match(story('storyLines').innerHTML,/every friend went home/);
@@ -121,15 +130,15 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  story('storyBook').emit('click');
  assert.ok(!story('storiesView').classList.contains('celan-only'));
  story('storyPrev').emit('click');
- assert.equal(story('storyHeading').textContent,'Evening Feast and Starlight');
+ assert.equal(story('raftCurrent').textContent,'4 · Feast');
  chapters[0].emit('click');
  assert.ok(story('storyPrev').disabled);
  chapters[1].emit('click');
  assert.equal(chapters[1].getAttribute('aria-current'),'step');
- assert.equal(story('storyHeading').textContent,'Into the Coastal Forest');
+ assert.equal(story('raftCurrent').textContent,'2 · Forest');
  assert.match(story('storyLines').innerHTML,/<span class="story-word-with-punctuation"><button[^>]+>deni<\/button>,&quot;<\/span>/);
- assert.equal(story('storyPrevTitle').textContent,'Dawn at the Canal and Dock');
- assert.ok(story('storyHeading').focused&&story('storiesView').scrolls);
+ assert.equal(story('storyPrevTitle').textContent,'Dawn at the Spring-fed Canal and Dock');
+ assert.ok(story('raftHeading1').focused&&story('storiesView').scrolls);
  story('dictionaryViewBtn').emit('click');
  assert.ok(story('storiesView').classList.contains('hidden'));
  const acceptance=process.argv.includes('--acceptance-audit');
@@ -1137,9 +1146,61 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  story('homeStory').emit('click');
  chapters[2].emit('click');
  story('homeViewBtn').emit('click');
- assert.match(story('resumeTitle').textContent,/Rain by the Waterfall/);
+ assert.match(story('resumeTitle').textContent,/Rain Near the Waterfall/);
  assert.equal(story('homeStoryAction').textContent,'Open conversation');
  story('homeResume').emit('click');
  assert.equal(stack[cursor].url,'#stories=3');
- console.log('PASS: approved sources load and dictionary lookup, family links, examples, grammar, expressions, and Phrase Builder inputs remain available.');
+ window.CelanStories.open({key:'serdel-inko:4',storyMode:'parallel'});
+ assert.equal(window.CelanStories.snapshot().key,'serdel-inko:4');
+ assert.equal(window.CelanStories.snapshot().storyMode,'parallel');
+ assert.ok(story('storiesView').classList.contains('serdel-active'));
+ assert.equal((story('siChapters').innerHTML.match(/class="si-chapter"/g)||[]).length,5);
+ assert.equal((story('siChapters').innerHTML.match(/class="si-passage"/g)||[]).length,40);
+ const pages=story('siChapters').innerHTML;
+ const lines=window.serdelStory.chapters.flatMap(c=>c.lines.flatMap(([ce,en])=>{
+   const english=en.split('\n\n'),celan=ce.split('\n\n');
+   assert.equal(english.length,celan.length);
+   return celan.map((text,i)=>[text,english[i]]);
+ }));
+ const displayed=[...pages.matchAll(/<p class="si-celan story-celan"[^>]*>(.*?)<\/p>\s*<p class="si-english"[^>]*>(.*?)<\/p>/g)];
+ assert.equal(displayed.length,lines.length);
+ for(const [n,[,ce,en]] of displayed.entries()){
+   assert.equal(ce.replace(/<[^>]*>/g,''),lines[n][0]);
+   assert.equal(en,lines[n][1]);
+ }
+ assert.equal((pages.match(/class="si-art"/g)||[]).length,4);
+ for(const name of ['Tavi','Little girl','Luma','Sela','Luma’s parent'])assert.ok(pages.includes('</svg>'+name+'</div>'));
+ assert.equal(story('siAudio').hidden,false);
+ for(const language of ['celan','english','both']){
+   story('siTrack').value=language;story('siTrack').onchange();
+   story('siAudioJump').value='0';story('siAudioJump').onchange();
+   story('siPlay').onclick();
+   const narration=playedAudio.at(-1);
+   assert.match(narration.src,new RegExp('chapter-01/'+language+'\\.m4a'));
+   const expected=language==='celan'?183:language==='english'?40:223;
+   assert.equal(story('siSeek').max,expected-1);
+   for(let chapter=1;chapter<5;chapter++){
+     narration.onended();
+     assert.match(narration.src,new RegExp('chapter-0'+(chapter+1)+'/'+language+'\\.m4a'));
+     assert.equal(story('siAudioJump').value,String(chapter));
+     assert.equal(narration.currentTime,0);
+   }
+   narration.onended();
+   assert.equal(story('siAudioStatus').textContent,'Story complete');
+   assert.ok(narration.paused);
+ }
+ story('siAudioJump').value='0';story('siAudioJump').onchange();
+ story('siPlay').onclick();
+ const narration=playedAudio.at(-1),staleEnd=narration.onended;
+ narration.currentTime=1;story('siPlay').onclick();staleEnd();
+ assert.equal(story('siAudioJump').value,'0');assert.ok(narration.paused);
+ story('siPlay').onclick();assert.equal(narration.currentTime,1);
+ story('siSpeed').onclick();assert.equal(narration.playbackRate,.8);
+ story('siReplay').onclick();assert.equal(narration.currentTime,0);
+ story('siPlay').onclick();
+
+ window.CelanStories.open({key:'3'});
+ assert.ok(!story('storiesView').classList.contains('serdel-active'));
+ assert.equal(window.CelanStories.snapshot().key,'3');
+ console.log('PASS: approved sources load and dictionary lookup, family links, examples, grammar, expressions, and both story readers remain available.');
 })().catch(error=>{console.error(error);process.exit(1)});

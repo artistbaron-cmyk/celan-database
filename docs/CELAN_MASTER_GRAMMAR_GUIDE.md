@@ -108,6 +108,10 @@ Ask **why** a word has a capital. There are several good reasons, and each one h
 
 A capital can also add **poetic emphasis**. Compare the plain opening `ohmaen I Ya.` with the ceremonial line `Rinaen I an Thar-ka.` — “I am Desire itself.” The capital on **`Rinaen`** helps the declaration feel elevated; **`Thar-ka`** names Desire as something larger than an everyday feeling. In poetry, this is a deliberate choice of voice. It does not mean every word about feelings should be capitalized.
 
+**Story and chapter titles**
+
+Capitalize the first word of a Celan story or chapter title. After that, keep capitals for names, established pronouns, titles of respect and other meaningful distinctions. A writer may deliberately elevate an image. In *Kinnshara ser Mahrpral*, the raft has that distinction. In *Drenalor nevu thal morldren*, the waterfall is an ordinary landmark. Narration and dialogue follow ordinary Celan capitalization.
+
 When you read a new line, first ask whether a capital belongs to a **name, nation, title, or pronoun**. If none of those fits, ask whether the writer is pointing to a **sacred idea** or adding **poetic weight**. Do not add a capital to an ordinary opening only because English would.
 
 ### 2.2 Hyphens, fused roots, and word boundaries

@@ -69,10 +69,10 @@ for(const lang of ['celan','english','both']){
   assert(get('storyPlaying').textContent.startsWith(cue.language==='celan'?'Celan':'English'));
  }
  a.onended();
- assert.equal(get('storyPlaying').textContent,'Chapter complete');
- assert(a.paused&&audios[1].paused);
+ assert.equal(a.src,'../audio/stories/raft/chapter-02/'+lang+'.m4a?v=3');
+ assert(!a.paused&&audios[1].paused);
 }
-play.click();assert.equal(a.currentTime,0);a.onerror();assert.match(play.textContent,/Retry/);
+player.show(0);play.click();assert.equal(a.currentTime,0);a.onerror();assert.match(play.textContent,/Retry/);
 
 const {createHash} = require('node:crypto');
 const hash = data => createHash('sha256').update(data).digest('hex');
@@ -125,7 +125,13 @@ for (let index = 1; index < expectedSizes.length; index++) {
       assert.equal(get('storyPlaying').textContent, (cues[i].language === 'celan' ? 'Celan' : 'English') + ' · ' + (i + 1) + ' / ' + cues.length);
     }
     a.onended();
-    assert.equal(get('storyPlaying').textContent, 'Chapter complete');
+    if(index===4){
+      assert.equal(get('storyPlaying').textContent,'Story complete');
+      assert(a.paused);
+    }else{
+      assert.equal(a.src,'../audio/stories/raft/chapter-0'+(index+2)+'/'+language+'.m4a?v=3');
+      assert(!a.paused);
+    }
   }
 }
 player.show(0);

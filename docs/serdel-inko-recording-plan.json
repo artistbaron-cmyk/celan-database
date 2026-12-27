@@ -1,0 +1,45 @@
+{
+  "status": "All five chapters recorded, assembled and linked in the app. Chapter 1 listening-approved; Chapters 2–5 await listening review.",
+  "model_id": "eleven_v4",
+  "generations_count": 1,
+  "source_sha256": "5e5c377e24fb63107771e18eaff97f6e39837003f31a0543b58c3b04d69779eb",
+  "total_takes": 223,
+  "chapter_1_takes": 45,
+  "voices": {
+    "narrator": {
+      "name": "Braon",
+      "voice_id": "X4Lh5Ftnso6JSt25plzX"
+    },
+    "Tavi": {
+      "name": "Ayinde",
+      "voice_id": "77aEIu0qStu8Jwv1EdhX"
+    },
+    "Luma": {
+      "name": "Lily",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku"
+    },
+    "Sela": {
+      "name": "Ehshara",
+      "voice_id": "ej0ekewUzWvTFUiKsxvp"
+    },
+    "parent": {
+      "name": "Ehshara",
+      "voice_id": "ej0ekewUzWvTFUiKsxvp"
+    },
+    "child": {
+      "name": "Fena",
+      "voice_id": "BlgEcC0TfWpBak7FmvHW",
+      "status": "User selected"
+    },
+    "English": {
+      "name": "Nicola",
+      "voice_id": "85DL3i4Z7PIWbcOYSlQl"
+    }
+  },
+  "pronunciation": "Standalone I becomes -ee. Each x becomes ks.",
+  "review": "Assemble paced Celan and English chapter previews for listening before app integration.",
+  "direction": "Selective acting tags for Celan character dialogue. Braon narration and Nicola English narration have no acting tags.",
+  "completed_takes": 223,
+  "remaining_takes": 0,
+  "review_page": "outputs/serdel-audio-trial/index.html"
+}

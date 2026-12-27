@@ -1,6 +1,7 @@
 const raftStory = [
   {
-    "title": "Dawn at the Canal and Dock",
+    "celanTitle": "Kinnshal an awekshara ser mahrpralor",
+    "title": "Dawn at the Spring-fed Canal and Dock",
     "intro": "At first light, Savi and Meva meet at the dock by the spring-fed canal. Three friends arrive with supplies. They check the tide, tease each other about the seasoning, and set out.",
     "lines": [
       [
@@ -38,7 +39,8 @@ const raftStory = [
     ]
   },
   {
-    "title": "Into the Coastal Forest",
+    "celanTitle": "Shara var verdor an terramahr",
+    "title": "The Path Toward the Forest on the Coast",
     "intro": "The five friends land on the beach. Dalen stays to fish while the others follow a stream through the forest in search of herbs and berries.",
     "lines": [
       [
@@ -76,7 +78,8 @@ const raftStory = [
     ]
   },
   {
-    "title": "Rain by the Waterfall",
+    "celanTitle": "Drenalor nevu thal morldren",
+    "title": "Rain Near the Waterfall",
     "intro": "Clouds gather over the mountain. When cold rain reaches the shore, Dalen sends everyone to a cave by the waterfall, where they make tea over a fire.",
     "lines": [
       [
@@ -114,6 +117,7 @@ const raftStory = [
     ]
   },
   {
+    "celanTitle": "Welrim nor kilveth ser shal nyeleth",
     "title": "Evening Feast and Starlight",
     "intro": "By evening the rain has passed. The friends eat by the sea, make music, and see the Moon and a constellation reflected in a pool on the beach.",
     "lines": [
@@ -152,7 +156,8 @@ const raftStory = [
     ]
   },
   {
-    "title": "Returning Home Under the Moon",
+    "celanTitle": "Var an teremil morl Lun",
+    "title": "Going Home Under the Moon",
     "intro": "As midnight approaches, the friends load the raft and make their way home by lamplight. They say good night at the village gate.",
     "lines": [
       [

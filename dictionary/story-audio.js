@@ -110,7 +110,7 @@ window.raftPlayer=(()=>{
     }
   ];
   const chapters = timings.map((starts, index) => ({
-    starts,
+    index, starts,
     base: audioBase + '/stories/raft/chapter-' + String(index + 1).padStart(2, '0') + '/',
     passages: raftStory[index].lines.map(([celan, english], passage) => ({
       celan: split(celan, 'celan', passage),
@@ -119,8 +119,9 @@ window.raftPlayer=(()=>{
   }));
   const hasAudio = index => !!chapters[index];
   let chapter;
-  function wrap(i,language,formatter){
-    return chapter.passages[i][language].map(c=>'<span class="story-cue" id="cue-'+c.id+'">'+formatter(c.text)+'</span>').join(' ');
+  const cueId=(index,cue)=>'raft-'+index+'-cue-'+cue.id;
+  function wrap(index,i,language,formatter){
+    return chapters[index].passages[i][language].map(c=>'<span class="story-cue" id="'+cueId(index,c)+'">'+formatter(c.text)+'</span>').join(' ');
   }
   function update(follow=false){
     const cue=queue[position];
@@ -130,9 +131,9 @@ window.raftPlayer=(()=>{
     seek.value=position;
     const label=(cue.language==='celan'?'Celan':'English')+' · '+(position+1)+' / '+queue.length;
     seek.setAttribute('aria-valuetext',label);
-    get('storyPlaying').textContent=done?'Chapter complete':label;
+    get('storyPlaying').textContent=done?'Story complete':label;
     mark?.classList.remove('reading');
-    mark=get('cue-'+cue.id);
+    mark=get(cueId(chapter.index,cue));
     if(!done&&(running||loaded||position))mark?.classList.add('reading');
     if(follow&&!listen.checked){
       const box=mark?.getBoundingClientRect?.();
@@ -188,6 +189,12 @@ window.raftPlayer=(()=>{
     };
     voice.onended=()=>{
       if(token!==revision||!running)return;
+      const next=chapter.index+1;
+      if(hasAudio(next)){
+        show(next);
+        start();
+        return;
+      }
       position=queue.length-1;
       loaded='';done=true;pause();
     };
@@ -221,7 +228,10 @@ window.raftPlayer=(()=>{
     panel.hidden=!chapter;
     get('storySoundOption').hidden=i!==0;
     get('storiesView').classList.toggle('listening',!panel.hidden&&!!listen.checked);
-    if(!panel.hidden)sequence(track.value||'celan',false);
+    if(!panel.hidden){
+      sequence(track.value||'celan',false);
+      window.raftPlayer.onChapter?.(i);
+    }
   }
   play.addEventListener('click',()=>running?pause():start());
   get('storyRepeat').addEventListener('click',()=>select(position,true));
@@ -234,13 +244,14 @@ window.raftPlayer=(()=>{
   sound.addEventListener('change',ambience);
   listen.addEventListener('change',()=>{
     get('storiesView').classList.toggle('listening',listen.checked);
+    window.raftPlayer.onChapter?.(chapter.index);
     update(!listen.checked);
     if(listen.checked)get('storiesView').scrollIntoView({block:'start'});
   });
   seek.addEventListener('change',()=>select(Number(seek.value),running));
   track.addEventListener('change',()=>sequence(track.value,true));
   window.addEventListener('pagehide',pause);
-  return {show,wrap,pause,chapters,hasAudio,celan(){
+  return {show,wrap,pause,chapters,hasAudio,get playing(){return running},celan(){
     if(track.value!=='celan')sequence('celan',true);
   }};
 })();
