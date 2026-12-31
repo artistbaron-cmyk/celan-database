@@ -23,3 +23,6 @@ for i,c in enumerate(story['chapters']):
 raw=json.dumps(chapters,ensure_ascii=False,separators=(',',':'))
 Path('dictionary/app_data/serdel_audio.js').write_text('// Continuous chapter tracks with cue starts. Paths use the app audio base.\nwindow.serdelAudio = '+raw+'.map(chapter=>({tracks:Object.fromEntries(Object.entries(chapter.tracks).map(([language,track])=>[language,{...track,path:audioBase+track.path}]))}));\n')
 print('Verified',len(ids),'unique recordings, all 40 bilingual passages and 15 continuous tracks.')
+
+import subprocess
+subprocess.run(['python3','outputs/serdel-audio-trial/export_word_timings.py'],check=True)

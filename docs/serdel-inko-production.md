@@ -47,3 +47,5 @@ Chapter 1 has listening approval. Chapters 2–5 are recorded and available in t
 - [Chapter 5 review](../outputs/serdel-audio-trial/chapter-05.html)
 
 The app reuses each chapter’s continuous mix, advances automatically to the next chapter, supports chapter jumps, replay, speed adjustment and optional follow-scrolling. The manifest links every cue to the original script and each local recording.
+
+Read-along highlighting uses the first story’s existing yellow section style. Both stories use the same sentence and dialogue-turn splitter. A long recording is divided into those display sections using its saved word timings. Each sentence or dialogue turn stays highlighted until the next section begins. Follow-scrolling moves to that section. The same behavior applies in Celan, English and alternating mode.

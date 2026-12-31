@@ -251,7 +251,7 @@ window.raftPlayer=(()=>{
   seek.addEventListener('change',()=>select(Number(seek.value),running));
   track.addEventListener('change',()=>sequence(track.value,true));
   window.addEventListener('pagehide',pause);
-  return {show,wrap,pause,chapters,hasAudio,get playing(){return running},celan(){
+  return {show,wrap,pause,chapters,hasAudio,split,get playing(){return running},celan(){
     if(track.value!=='celan')sequence('celan',true);
   }};
 })();

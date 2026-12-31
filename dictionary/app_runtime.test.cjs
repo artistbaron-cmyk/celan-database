@@ -1166,18 +1166,24 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  assert.equal(displayed.length,lines.length);
  for(const [n,[,ce,en]] of displayed.entries()){
    assert.equal(ce.replace(/<[^>]*>/g,''),lines[n][0]);
-   assert.equal(en,lines[n][1]);
+   assert.equal(en.replace(/<[^>]*>/g,''),lines[n][1]);
  }
  assert.equal((pages.match(/class="si-art"/g)||[]).length,4);
  for(const name of ['Tavi','Little girl','Luma','Sela','Luma’s parent'])assert.ok(pages.includes('</svg>'+name+'</div>'));
  assert.equal(story('siAudio').hidden,false);
+ const sectionIds=[...pages.matchAll(/id="(siCue-[^"]+)"/g)].map(m=>m[1]);
+ assert.ok(sectionIds.length>=223);
+ assert.equal(new Set(sectionIds).size,sectionIds.length);
+ assert.ok(pages.includes('>“ra</button>')||pages.includes('>ra</button>'));
+ assert.ok(!pages.includes('si-timed-word'));
+
  for(const language of ['celan','english','both']){
    story('siTrack').value=language;story('siTrack').onchange();
    story('siAudioJump').value='0';story('siAudioJump').onchange();
    story('siPlay').onclick();
    const narration=playedAudio.at(-1);
    assert.match(narration.src,new RegExp('chapter-01/'+language+'\\.m4a'));
-   const expected=language==='celan'?183:language==='english'?40:223;
+   const expected=window.serdelAudio.reduce((total,c,i)=>total+c.tracks[language].cues.reduce((n,cue)=>n+window.raftPlayer.split(cue.text.replace(/[“”]/g,'"').replace(/\s+/g,' '),cue.language,cue.passage,cue.language==='english'&&i>0).length,0),0);
    assert.equal(story('siSeek').max,expected-1);
    for(let chapter=1;chapter<5;chapter++){
      narration.onended();
@@ -1195,10 +1201,32 @@ vm.runInContext('globalThis.appTest={state,findEnglishMatches,findBestLexiconMat
  narration.currentTime=1;story('siPlay').onclick();staleEnd();
  assert.equal(story('siAudioJump').value,'0');assert.ok(narration.paused);
  story('siPlay').onclick();assert.equal(narration.currentTime,1);
+ const firstCue=window.serdelAudio[0].tracks.both.cues[0];
+ const firstSection=story('siCue-'+firstCue.id+'-s0-0');
+ narration.currentTime=firstCue.words[1].start;narration.ontimeupdate();
+ assert.ok(firstSection.classList.contains('reading'));
+ const nextCue=window.serdelAudio[0].tracks.both.cues[1];
+ narration.currentTime=nextCue.start;narration.ontimeupdate();
+ assert.ok(!firstSection.classList.contains('reading'));
+ assert.ok(story('siCue-'+nextCue.id+'-s0-1').classList.contains('reading'));
+
  story('siSpeed').onclick();assert.equal(narration.playbackRate,.8);
- story('siReplay').onclick();assert.equal(narration.currentTime,0);
+ story('siReplay').onclick();assert.equal(narration.currentTime,nextCue.start);
  story('siPlay').onclick();
 
+ story('siTrack').value='celan';story('siTrack').onchange();
+ story('siAudioJump').value='0';story('siAudioJump').onchange();
+ story('siPlay').onclick();
+ const narrationSection=window.serdelAudio[0].tracks.celan.cues.find(c=>c.id==='celan-1-2-1');
+ const sentence0=story('siCue-'+narrationSection.id+'-s0-0');
+ const sentence1=story('siCue-'+narrationSection.id+'-s1-0');
+ narration.currentTime=narrationSection.words[0].start;narration.ontimeupdate();
+ assert.ok(sentence0.classList.contains('reading'));
+ assert.ok(!sentence1.classList.contains('reading'));
+ narration.currentTime=narrationSection.words[2].start;narration.ontimeupdate();
+ assert.ok(!sentence0.classList.contains('reading'));
+ assert.ok(sentence1.classList.contains('reading'));
+ story('siPlay').onclick();
  window.CelanStories.open({key:'3'});
  assert.ok(!story('storiesView').classList.contains('serdel-active'));
  assert.equal(window.CelanStories.snapshot().key,'3');

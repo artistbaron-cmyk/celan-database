@@ -5,7 +5,27 @@
   let memory={};
   try{memory=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}
   let active=false,chapter=Number.isInteger(memory.chapter)?Math.max(0,Math.min(4,memory.chapter)):0,mode=memory.mode||"book",currentWord,saved=new Set(memory.words||[]);
-  let manifest=window.serdelAudio||[],queue=[],position=0,playing=false,token=0,audio,loadedCue,loadedPath,finished=false;
+  let manifest=window.serdelAudio||[],queue=[],position=0,playing=false,token=0,audio,loadedCue,loadedPath,finished=false,markedSections=[];
+  // Use Story 1's sentence and dialogue-turn boundaries. Recording files may
+  // contain several such sections, located here using their saved word timings.
+  function sectionCues(cue,chapter){
+    let normalized="",offsets=[];
+    for(const token of cue.text.matchAll(/\s+|[^\s]/g)){
+      normalized+=/\s/.test(token[0])?" ":token[0].replace(/[“”]/g,'"');
+      offsets.push(token.index);
+    }
+    const parts=window.raftPlayer.split(normalized,cue.language,cue.passage,cue.language==="english"&&chapter>0);
+    let cursor=0;
+    return parts.map((part,n)=>{
+      const at=normalized.indexOf(part.text,cursor);
+      if(at<0)throw new Error("Story section does not match its recording: "+cue.id);
+      const from=offsets[at],to=offsets[at+part.text.length]??cue.text.length;
+      const word=cue.words?.find(w=>w.to>from);
+      cursor=at+part.text.length;
+      return {...cue,id:cue.id+"-s"+n,parentId:cue.id,text:cue.text.slice(from,to).trimEnd(),start:n?(word?.start??cue.start):cue.start};
+    });
+  }
+  manifest=manifest.map((chapter,i)=>({...chapter,tracks:Object.fromEntries(Object.entries(chapter.tracks).map(([lang,track])=>[lang,{...track,cues:track.cues.flatMap(cue=>sectionCues(cue,i))}]))}));
   const chooser=document.createElement("div");
   chooser.className="story-choose";
   chooser.setAttribute("role","navigation");
@@ -79,6 +99,31 @@
       return parts.length===3&&(parts[0]||parts[2])?'<span class="story-word-with-punctuation">'+html+'</span>':html;
     }).join("");
   }
+  const cueParts=new Map();
+  function timedParagraphs(source,language,i,j){
+    const formatter=language==="celan"?linked:escapeMarkup;
+    const cues=manifest[i]?.tracks?.[language]?.cues.filter(c=>c.passage===j)||[];
+    const ranges=[];let cursor=0;
+    for(const cue of cues){
+      const at=source.indexOf(cue.text,cursor);
+      if(at<0)continue;
+      ranges.push({from:at,to:at+cue.text.length,id:cue.id});
+      cueParts.set(cue.id,[]);cursor=at+cue.text.length;
+    }
+    let offset=0;
+    return source.split("\n\n").map((text,k)=>{
+      let html="",end=0;
+      for(const range of ranges){
+        const from=Math.max(0,range.from-offset),to=Math.min(text.length,range.to-offset);
+        if(to<=from)continue;
+        const id="siCue-"+range.id+"-"+k;
+        cueParts.get(range.id).push(id);
+        html+=formatter(text.slice(end,from))+'<span class="story-cue" id="'+id+'">'+formatter(text.slice(from,to))+'</span>';
+        end=to;
+      }
+      html+=formatter(text.slice(end));offset+=text.length+2;return html;
+    });
+  }
   // One speaker per paragraph, indexed within the original paired audio passages.
   // Periods keep narration and the tree's echoes unlabelled. M is the child's letter.
   const speakers=[
@@ -89,13 +134,13 @@
     [".TS",".TS",".T.",".TST","..LT",".TLTL","T..","TL.L."]
   ];
   function passage([ce,en],i,j){
-    const english=en.split("\n\n"), roles=speakers[i][j];
+    const english=timedParagraphs(en,"english",i,j),celan=timedParagraphs(ce,"celan",i,j),roles=speakers[i][j];
     const rows=ce.split("\n\n").map((text,k)=>{
       const key=roles[k];
       const voice=key==="M"||key==="."?'':portrait(key);
       return `<div class="si-line${voice?' si-dialogue':''}">${voice}
-        <p class="si-celan story-celan" lang="x-celan">${linked(text)}</p>
-        <p class="si-english" lang="en">${escapeMarkup(english[k])}</p>
+        <p class="si-celan story-celan" lang="x-celan">${celan[k]}</p>
+        <p class="si-english" lang="en">${english[k]}</p>
       </div>`;
     }).join('');
     return `<article class="si-passage" id="siPassage${i}-${j}" data-si-passage="${i}:${j}">${roles[0]==='M'?`<div class="si-letter">${j===1?'<strong>From Mechuma</strong>':''}${rows}</div>`:rows}</article>`;
@@ -162,6 +207,7 @@
   function readingMode(m){
     mode=["book","parallel","immersion"].includes(m)?m:"book";
     shell.dataset.mode=mode;
+    if(mode==="immersion"&&$("siTrack").value!=="celan"){$("siTrack").value="celan";buildQueue()}
     shell.querySelectorAll("[data-si-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.siMode===mode)));
     remember();
   }
@@ -203,6 +249,7 @@
   function pause(){token++;playing=false;audio?.pause();$("siPlay").textContent=finished?"↻ Play again":loadedCue?"▶ Resume":"▶ Read along"}
   function buildQueue(){
     const prior=queue[position];
+    markedSections.forEach(el=>el.classList.remove("reading"));markedSections=[];
     pause();const track=$("siTrack").value||"celan";$("siTrack").value=track;
     queue=manifest.flatMap((c,i)=>(c.tracks?.[track]?.cues||[]).map(cue=>({...cue,chapter:i,path:c.tracks[track].path})));
     let next=prior?queue.findIndex(c=>c.id===prior.id):-1;
@@ -213,19 +260,27 @@
     $("siSeek").max=Math.max(0,queue.length-1);$("siSeek").value=position;
     $("siAudioStatus").textContent=queue.length?"Choose a language and listen.":"Narration in preparation";
   }
+
+  function paintSection(follow){
+    const cue=queue[position];if(!cue)return;
+    markedSections.forEach(el=>el.classList.remove("reading"));
+    markedSections=(cueParts.get(cue.id)||[]).map(id=>$(id)).filter(Boolean);
+    markedSections.forEach(el=>el.classList.add("reading"));
+    if(follow&&$("siFollow").checked){
+      const el=markedSections[0],box=el?.getBoundingClientRect?.(),bar=$("siAudio").getBoundingClientRect?.();
+      if(box&&bar&&(box.top<bar.bottom+12||box.bottom>window.innerHeight-30))el.scrollIntoView({block:"center"});
+    }
+  }
   function highlight(follow){
     const cue=queue[position];if(!cue)return;
-    shell.querySelectorAll(".si-reading").forEach(el=>el.classList.remove("si-reading"));
-    const el=$("siPassage"+cue.chapter+"-"+cue.passage);el.classList.add("si-reading");
+
     memory.passage=cue.passage;markChapter(cue.chapter);
     $("siAudioStatus").textContent=(cue.language==="celan"?"Celan":"English")+" · "+(position+1)+" / "+queue.length;
     $("siSeek").value=position;
     $("siSeek").setAttribute("aria-valuetext",$("siAudioStatus").textContent);
-    if(follow&&$("siFollow").checked){
-      const box=el.getBoundingClientRect?.(),bar=$("siAudio").getBoundingClientRect?.();
-      if(box&&bar&&(box.top<bar.bottom+12||box.top>window.innerHeight-60))el.scrollIntoView({block:"center"});
-    }
+    paintSection(follow);
   }
+
   async function play(){
     if(!active||!queue.length)return;
     if(finished){position=0;finished=false;loadedCue=undefined}
@@ -253,7 +308,7 @@
   }
   $("siPlay").onclick=()=>{if(playing)pause();else play()};
   $("siReplay").onclick=()=>{pause();finished=false;loadedCue=undefined;play()};
-  $("siTrack").onchange=()=>{const resume=playing;buildQueue();if(resume)play()};
+  $("siTrack").onchange=()=>{const resume=playing;if(mode==="immersion"&&$("siTrack").value!=="celan")readingMode("book");buildQueue();if(resume)play()};
   $("siSeek").onchange=()=>{const resume=playing;pause();position=Number($("siSeek").value);loadedCue=undefined;finished=false;if(resume)play();else highlight(true)};
   $("siAudioJump").onchange=()=>window.celanNavigate(()=>jump(Number($("siAudioJump").value)));
   $("siSpeed").onclick=()=>{const slow=$("siSpeed").getAttribute("aria-pressed")!=="true";$("siSpeed").setAttribute("aria-pressed",String(slow));$("siSpeed").textContent=slow?"0.8×":"1×";if(audio)audio.playbackRate=slow?.8:1};
